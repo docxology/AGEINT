@@ -50,6 +50,7 @@ public-domain, or scholarly sources encoded in the source layer.
 | [`architecture.md`](architecture.md) | Tokenized templates and build separation |
 | [`testing_philosophy.md`](testing_philosophy.md) | Test fixtures and no-mocks policy |
 | [`rendering_pipeline.md`](rendering_pipeline.md) | Generated manuscript → PDF |
+| [Manuscript source and verification status](manuscript/MANUSCRIPT_STATUS.md) | Canonical inputs, generated sections, and scope of retained verification |
 | [`orchestration_contract.md`](orchestration_contract.md) | Registry-backed build, audit, source-pack, and Mermaid extension contracts |
 | [`style_guide.md`](style_guide.md) | Defensive educational prose |
 | [`syntax_guide.md`](syntax_guide.md) | Citations and cross-refs |
