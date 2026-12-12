@@ -6,6 +6,20 @@ The [offline assurance guide](offline_assurance.md) explains how to verify the s
 
 Project-local documentation for the AGEINT curriculum.
 
+## Documentation tree
+
+- [`AGENTS.md`](AGENTS.md) — documentation-tree editing rules.
+- [`manuscript/README.md`](manuscript/README.md) — canonical manuscript source map, `Sections` list, split bibliography, and build command.
+- [`manuscript/MANUSCRIPT_STATUS.md`](manuscript/MANUSCRIPT_STATUS.md) — repo type, revision, scope, evidence, and configured publication decision.
+- [`manuscript/AGENTS.md`](manuscript/AGENTS.md) and [`manuscript/SYNTAX.md`](manuscript/SYNTAX.md) — manuscript authoring and citation/cross-reference syntax.
+- [`manuscript/templates/README.md`](manuscript/templates/README.md) — neutral tokenized section-template library.
+- [`evidence/citation-provenance.md`](evidence/citation-provenance.md) — retained citation audit, replay script, and isolated render.
+- [`examples/assurance-note/README.md`](examples/assurance-note/README.md) — self-contained synthetic assurance-note example.
+- [`accessibility_rights_review.md`](accessibility_rights_review.md), [`data_lineage_registry.md`](data_lineage_registry.md), and [`evidence_package_map.md`](evidence_package_map.md) — rights, lineage, and evidence-package contracts.
+
+Generated manuscript sections live under `output/manuscript/` and are not
+documentation source. `docs/manuscript/` is the only maintained manuscript tree.
+
 ## Current source snapshot: live counts, anchors, figures, and readiness limits
 
 These counts are measured from the live source layer and should change only
