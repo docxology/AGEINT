@@ -2,6 +2,7 @@
 % AGEINT preamble: compact dense atlas — smaller font, smaller margins, red links.
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{etoolbox}
 \usepackage{xcolor}
 \usepackage{scrextend}
 \changefontsizes[8.9pt]{7.8pt}
@@ -9,6 +10,11 @@
 \renewcommand{\arraystretch}{0.88}
 \setlength{\LTpre}{2pt}
 \setlength{\LTpost}{2pt}
+% Keep the literal underscore visible and let narrow table cells wrap IDs.
+\AtBeginEnvironment{longtable}{%
+  \let\ageintTableUnderscore\_
+  \renewcommand{\_}{\ageintTableUnderscore\allowbreak}%
+}
 \geometry{margin=0.5in}
 \setcounter{tocdepth}{2}
 \makeatletter
