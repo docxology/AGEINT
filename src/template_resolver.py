@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 _TEMPLATE_ENV_VARS = ("AGEINT_TEMPLATE_REPO", "DOCXOLOGY_TEMPLATE_REPO", "DOCXOLOGY_TEMPLATE_ROOT", "TEMPLATE_REPO_ROOT")
+_GIT_CHECKOUT_ENV_VARS = {"GIT_DIR", "GIT_COMMON_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"}
 
 
 def _looks_like_template_repo(path: Path) -> bool:
@@ -40,6 +42,23 @@ def resolve_template_repo(start: Path | None = None) -> Path | None:
         if _looks_like_template_repo(resolved):
             return resolved
     return None
+
+
+def run_template_python_check(template: Path, script: Path, *, timeout: int) -> subprocess.CompletedProcess[str] | None:
+    """Run a check only if the resolved template is its own Git checkout root."""
+    # Running from another Git operation must not redirect discovery or the guard's index.
+    env = None
+    if not _GIT_CHECKOUT_ENV_VARS.isdisjoint(os.environ):
+        env = {key: value for key, value in os.environ.items() if key not in _GIT_CHECKOUT_ENV_VARS}
+    checkout = subprocess.run(
+        ["git", "rev-parse", "--show-toplevel"], cwd=template, env=env, check=False, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, errors="surrogateescape", timeout=5
+    )
+    if checkout.returncode != 0:
+        return None
+    top_level = Path(checkout.stdout.removesuffix("\n"))
+    if not top_level.is_absolute() or top_level.resolve() != template:
+        return None
+    return subprocess.run([sys.executable, str(script)], cwd=template, env=env, check=False, capture_output=True, text=True, errors="replace", timeout=timeout)
 
 
 def ensure_template_repo_on_path(start: Path | None = None) -> Path | None:

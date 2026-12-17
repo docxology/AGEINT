@@ -8,9 +8,13 @@
     "source": "data/curriculum/, source metadata, source refresh due, agency source coverage, generated figure registry, and generated manuscript files",
     "telemetry": {
       "agency_source_routing": {
+        "global_issues": 0,
+        "issue_rows": 0,
         "missing_metadata": 0,
         "new_official_us_ic_anchors": 56,
+        "ok": true,
         "routed": 56,
+        "status": "pass",
         "unrouted": 0
       },
       "curriculum": {
@@ -22,14 +26,19 @@
       },
       "outputs": {
         "generated_markdown_files": 330,
-        "registered_figures": 177
+        "registered_figures": 177,
+        "status": "count"
       },
       "source_freshness": {
-        "as_of": "2026-09-07",
+        "as_of": "2026-12-17",
         "due_or_stale": 0,
         "due_soon": 0,
+        "future_dates": 0,
+        "issue_rows": 0,
         "missing_dates": 0,
+        "ok": true,
         "rows": 472,
+        "status": "pass",
         "unknown_cadence": 0
       },
       "source_metadata": {
@@ -37,8 +46,12 @@
         "blank_tiers": 0,
         "fallback_rows": 0,
         "intelligence_anchors": 462,
+        "issue_rows": 0,
+        "ok": true,
         "records": 472,
-        "support_anchors": 10
+        "status": "pass",
+        "support_anchors": 10,
+        "support_semantic_issues": 0
       }
     }
   },

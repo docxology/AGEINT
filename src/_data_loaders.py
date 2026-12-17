@@ -20,12 +20,17 @@ def _load_yaml_mapping(path: Path) -> dict[str, Any]:
 
 @lru_cache(maxsize=1)
 def _load_concept_routes_yaml() -> dict[str, Any]:
-    primary = _load_yaml_mapping(_PROJECT_ROOT / "data" / "concept_routes.yaml")
-    supplement = _PROJECT_ROOT / "data" / "concept_routes_supplement.yaml"
-    if not supplement.is_file():
-        return primary
-    merged = dict(primary)
-    for section, rows in _load_yaml_mapping(supplement).items():
+    merged = _load_yaml_mapping(_PROJECT_ROOT / "data" / "concept_routes.yaml")
+    supplement_path = _PROJECT_ROOT / "data" / "concept_routes_supplement.yaml"
+    try:
+        supplement = _load_yaml_mapping(supplement_path)
+    except FileNotFoundError:
+        for section in ("concept_keyword_routes_b", "domain_concept_routes", "category_concept_frames"):
+            if section not in merged:
+                merged[section] = []
+        return merged
+
+    for section, rows in supplement.items():
         if section in merged and isinstance(merged[section], list) and isinstance(rows, list):
             merged[section] = [*merged[section], *rows]
         else:
@@ -273,8 +278,23 @@ def coursebook_profiles_payload() -> list[dict[str, Any]]:
     return rendered
 
 
-def validate_declarative_tables() -> dict[str, int]:
-    """Validate authoritative YAML tables and return row counts for reporting."""
+def validate_declarative_tables(project_root: Path = _PROJECT_ROOT) -> dict[str, int]:
+    """Validate required source YAML and return declarative table row counts."""
+    config_path = project_root / "docs" / "manuscript" / "config.yaml"
+    try:
+        config = _load_yaml_mapping(config_path)
+    except (yaml.YAMLError, UnicodeDecodeError) as exc:
+        raise ValueError(f"Invalid YAML in {config_path}: {exc}") from exc
+    if not config:
+        raise ValueError(f"Expected a non-empty mapping in {config_path}")
+    if "front_matter" in config and not isinstance(config["front_matter"], dict):
+        raise ValueError(f"Source manuscript front_matter must be a mapping: {config_path}")
+
+    from intelligence_content.source_packs import source_pack_registry
+
+    for source_class in ("agency", "research"):
+        source_pack_registry(source_class, project_root)
+
     profile_count = len(coursebook_profiles_payload())
     safety_payload = safety_artifact_tables_payload()
     risk_payload = topic_risk_routes_payload()

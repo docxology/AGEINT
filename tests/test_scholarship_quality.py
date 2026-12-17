@@ -19,8 +19,6 @@ from scholarship_quality import (
     render_scholarship_quality_markdown,
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
 
 def _write_overview(root: Path, text: str) -> None:
     path = root / "parts" / "unit" / "chapter" / "02-overview.md"
@@ -82,6 +80,17 @@ def test_scholarship_quality_warns_for_single_family_without_failing(tmp_path: P
     assert report.payload["summary"]["thin_claim_bearing_files"] == 0
     assert report.payload["summary"]["single_source_family_claim_bearing_files"] == 1
     assert report.payload["warning_rows"][0]["flags"] == ["single_source_family_claim_bearing"]
+
+
+def test_scholarship_quality_distinguishes_vendor_commentary_from_standards(tmp_path: Path) -> None:
+    commentary_key = "official_csa_nist_ai_agent_red_teaming_standards"
+    _write_overview(tmp_path, f"# Overview\n\nCompare vendor commentary [@{commentary_key}] and a federal standard [@official_nist_fips_197_aes].\n")
+
+    report = collect_scholarship_quality(tmp_path)
+
+    assert report.payload["summary"]["source_family_mentions"] == {"practitioner_vendor": 1, "standard": 1}
+    assert report.payload["warning_rows"] == []
+    assert citation_source_family(commentary_key) == "practitioner_vendor"
 
 
 def test_scholarship_quality_flags_broken_sat_method_contract(tmp_path: Path) -> None:
@@ -191,10 +200,16 @@ def test_citation_source_family_classifies_existing_anchor_keys() -> None:
     assert citation_source_family("scholarly_rethlefsen_2021_prisma_s", anchor_map) == "scholarly"
 
 
-def test_audit_scholarship_quality_script_writes_json_contract(built_output: Path) -> None:
-    assert (built_output / "manuscript").is_dir()
+def test_audit_scholarship_quality_script_writes_json_contract(audit_project: Path) -> None:
+    assert (audit_project / "output" / "manuscript").is_dir()
+    reports = audit_project / "output" / "reports"
+    json_path = reports / "scholarship_quality.json"
+    md_path = reports / "scholarship_quality.md"
+    json_path.unlink(missing_ok=True)
+    md_path.unlink(missing_ok=True)
+
     result = subprocess.run(
-        [sys.executable, str(PROJECT_ROOT / "scripts" / "audit_scholarship_quality.py"), "--format", "json", "--write"], cwd=PROJECT_ROOT, check=False, capture_output=True, text=True, timeout=180
+        [sys.executable, str(audit_project / "scripts" / "audit_scholarship_quality.py"), "--format", "json", "--write"], cwd=audit_project, check=False, capture_output=True, text=True, timeout=180
     )
     assert result.returncode == 0, result.stdout + result.stderr
     payload = json.loads(result.stdout)
@@ -202,5 +217,5 @@ def test_audit_scholarship_quality_script_writes_json_contract(built_output: Pat
     assert payload["summary"]["thin_claim_bearing_files"] == 0
     assert payload["analysis_validation_lane_contract"]["ok"] is True
     assert payload["analysis_validation_family_coverage"]["ok"] is True
-    assert (PROJECT_ROOT / "output" / "reports" / "scholarship_quality.json").is_file()
-    assert (PROJECT_ROOT / "output" / "reports" / "scholarship_quality.md").is_file()
+    assert json_path.is_file()
+    assert md_path.is_file()

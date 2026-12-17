@@ -2,11 +2,14 @@
 
 ## No mocks: real parser, source locks, figures, and generated outputs
 
-Tests use real curriculum shards, real builds, temp directories, and subprocess script smoke tests. Do not use `unittest.mock`, `MagicMock`, or `mocker.patch`. Environment isolation via pytest `monkeypatch.delenv` is limited to template-resolver branch tests.
+Tests use real curriculum shards, real builds, temp directories, and subprocess script smoke tests. Do not use `unittest.mock`, `MagicMock`, or `mocker.patch`. Scope environment changes to the test or scratch subprocess that needs them.
 
-## Session build fixture: shared rebuilt output for manuscript tests
+## Session fixture: read-only manuscript and registry checks
 
-`tests/conftest.py` defines `built_output` (session scope). It runs `run_build()` once when `output/manuscript/` or `output/figures/figure_registry.json` is missing. Integration tests depend on this generated tree.
+`built_output` requires `output/manuscript/` and `output/figures/figure_registry.json`.
+Run the [strict build](../README.md#strict-manuscript-rebuild) first if either is missing.
+Tests that write artifacts use [temporary projects](../tests/PATTERNS.md).
+Snapshot tests use the checked-in verification instant; the scheduled audit uses the live clock.
 
 ## Test categories: source identity, safety, figures, prose, and readiness
 

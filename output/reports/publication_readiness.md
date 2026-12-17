@@ -3,9 +3,9 @@
 | Measure | Value |
 |---|---:|
 | OK | true |
-| Generated at | 2026-09-07T19:49:29+00:00 |
+| Generated at | 2026-12-17T02:36:22+00:00 |
 | Generated Markdown files | 330 |
-| Generated citation occurrences | 16629 |
+| Generated citation occurrences | 16662 |
 | Registered figures | 177 |
 | PDF pages | 1863 |
 | Bad PDF link targets | 0 |
@@ -26,10 +26,13 @@
 | Check | Pass |
 |---|---:|
 | artifact evidence ok | true |
+| generated output fresh | true |
 | rendered references resolve | true |
 | reference quality ok | true |
+| stale output scans clean | true |
 | pdf quality ok | true |
 | figure quality ok | true |
+| citation source sections covered | true |
 | scholarship quality ok | true |
 | source metadata ok | true |
 | source refresh due ok | true |
@@ -48,6 +51,7 @@
 |---|---:|
 | Release surface scan | 0 |
 | Source/license posture | 0 |
+| Source refresh | 0 |
 | Artifact manifest | 0 |
 
 ## Release Decision

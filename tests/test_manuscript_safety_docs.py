@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 import re
 
@@ -229,7 +229,7 @@ def test_runtime_variables_are_auditable_and_source_backed() -> None:
     assert "Active-Inference Boundary Lens" in variables["INTELLIGENCE_PRACTICE_LENS_ROWS"]
 
 
-def test_research_anchors_include_verification_metadata() -> None:
+def test_research_anchors_include_verification_metadata(verification_instant: datetime) -> None:
     assert len(INTELLIGENCE_RESEARCH_ANCHORS) == 462
     assert REQUIRED_REFRESHED_ANCHOR_KEYS <= {anchor.key for anchor in INTELLIGENCE_RESEARCH_ANCHORS}
     assert REQUIRED_SOURCE_LANES <= {anchor.source_lane or anchor.domain for anchor in INTELLIGENCE_RESEARCH_ANCHORS}
@@ -238,7 +238,7 @@ def test_research_anchors_include_verification_metadata() -> None:
         assert set(expanded_profile_anchor_keys(profile)) <= anchor_keys, profile.identifier
     for anchor in INTELLIGENCE_RESEARCH_ANCHORS:
         checked = date.fromisoformat(anchor.checked_as_of)
-        assert date(2026, 5, 21) <= checked <= max(date.today(), date(2026, 6, 16))
+        assert date(2026, 5, 21) <= checked <= verification_instant.date()
         assert anchor.verification_note
         assert anchor.citation_role == "curriculum_anchor"
         assert anchor.source_lane or anchor.domain

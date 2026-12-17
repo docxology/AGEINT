@@ -12,7 +12,7 @@
       "citation_context_issues": 0,
       "claim_hard_fail_rows": 0,
       "figures": 177,
-      "generated_markdown_citation_occurrences": 16629,
+      "generated_markdown_citation_occurrences": 16662,
       "generated_markdown_files": 330,
       "generic_detail_heading_issues": 0,
       "new_official_us_ic_anchors": 56,
@@ -32,8 +32,10 @@
     "agency_source_coverage_ok": true,
     "artifact_evidence_ok": true,
     "artifact_manifest_ok": true,
+    "citation_source_sections_covered": true,
     "claim_calibration_ok": true,
     "figure_quality_ok": true,
+    "generated_output_fresh": true,
     "parent_confidentiality_guard_ok": true,
     "pdf_quality_ok": true,
     "reference_quality_ok": true,
@@ -44,16 +46,17 @@
     "source_license_posture_ok": true,
     "source_metadata_ok": true,
     "source_refresh_due_ok": true,
+    "stale_output_scans_clean": true,
     "task_prerequisites_done": true
   },
-  "generated_at": "2026-09-07T19:49:29+00:00",
+  "generated_at": "2026-12-17T02:36:22+00:00",
   "ok": true,
   "parent_confidentiality_guard": {
-    "checked": false,
+    "checked": true,
     "ok": true,
     "returncode": 0,
     "stderr": "",
-    "stdout": "not run in this invocation"
+    "stdout": "Confidentiality guard: only public canonical template projects are tracked."
   },
   "project": "AGEINT",
   "release_decision": "Ready for an explicit local release decision only when this report is ok. This report does not publish, push, archive, promote, or create a public record.",
@@ -75,38 +78,46 @@
   },
   "source_refresh_due": {
     "issue_row_count": 0,
-    "report_paths": [
-      "output/reports/source_refresh_due.json",
-      "output/reports/source_refresh_due.md"
-    ],
     "summary": {
       "bucket_counts": {
         "current": 472
       },
-      "cadence_counts": {
-        "annual": 322,
-        "biennial": 5,
-        "quarterly": 51,
-        "semiannual": 94
-      },
       "due_or_stale_count": 0,
       "due_soon_count": 0,
-      "flag_counts": {},
       "missing_checked_as_of_count": 0,
       "row_count": 472,
-      "source_lane_due_counts": {},
       "unknown_cadence_count": 0
     }
   },
   "task_status": {
     "ageint_27_status": "done",
     "ageint_m1_status": "todo",
+    "prerequisite_issues": [],
     "prerequisites_done": true,
     "release_milestone_still_todo": true,
     "required_done_tasks": {
-      "ageint-25": "done",
-      "ageint-26": "done",
-      "ageint-31": "done"
+      "ageint-13": "done",
+      "ageint-14": "done",
+      "ageint-15": "done",
+      "ageint-16": "done",
+      "ageint-17": "done",
+      "ageint-18": "done",
+      "ageint-19": "done",
+      "ageint-20": "done",
+      "ageint-21": "done",
+      "ageint-22": "done",
+      "ageint-23": "done",
+      "ageint-24": "done",
+      "ageint-27": "done",
+      "ageint-28": "done",
+      "ageint-29": "done",
+      "ageint-30": "done",
+      "ageint-31": "done",
+      "ageint-32": "done",
+      "ageint-33": "done",
+      "ageint-4": "done",
+      "ageint-5": "done",
+      "ageint-9": "done"
     }
   }
 }

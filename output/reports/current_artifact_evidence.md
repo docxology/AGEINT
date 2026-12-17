@@ -3,9 +3,9 @@
 | Measure | Value |
 |---|---:|
 | OK | true |
-| Generated at | 2026-09-07T19:25:04+00:00 |
+| Generated at | 2026-12-17T02:35:45+00:00 |
 | Generated Markdown files | 330 |
-| Generated citation occurrences | 16629 |
+| Generated citation occurrences | 16662 |
 | Thin claim-bearing files | 0 |
 | Single-family claim-bearing files | 0 |
 | SAT method contract | true |
@@ -25,9 +25,9 @@
 | Agency-source unrouted rows | 0 |
 | Agency-source missing metadata | 0 |
 | Claim calibration pass | true |
-| Claim-calibration candidate rows | 9129 |
+| Claim-calibration candidate rows | 9160 |
 | Claim-calibration hard fails | 0 |
-| Claim-calibration review warnings | 5132 |
+| Claim-calibration review warnings | 5136 |
 | Reference quality pass | true |
 | Reference-quality issue rows | 0 |
 | Generic detail-heading issues | 0 |
@@ -61,13 +61,13 @@
 
 **Scenario.** A reviewer trusts a copied PDF, citation count, current-evidence note, or green local report without proving that all registered audits passed against the same rebuilt artifact set.
 
-**Negative control.** Touch a source-owned route, template, or figure file after build; the evidence manifest must fail freshness. Insert a generated link to a local .md or .markdown target; rendered-reference evidence must fail. Restore a generic generated scaffold heading, incomplete lesson cross-link, or citation-only table row. Restore the old source-section coverage table header or stale scholarly source phrase. Make the PDF older than the combined manuscript or add a file: PDF target. Remove figure alt text, provenance, or readable PNG metadata from a registered figure. Collapse a source section to zero citations while retaining claim-bearing text. Remove the SAT figure reference, analysis-validation matrix reference, or one required claim class from orientation prose. Add one curated source-anchor row with an empty source_lane or source_tier. Set checked_as_of blank or past the allowed cadence for one source row. Add a new official US IC anchor without source_agency, source_pack, or pack routing. Add an unsupported measured-performance, p-value, or proof-language claim backed only by weak context.
+**Negative control.** Change the contents of a source-owned route, template, or figure file after a stamped build without rebuilding; the evidence manifest must fail freshness. Insert a generated link to a local .md or .markdown target; rendered-reference evidence must fail. Restore a generic generated scaffold heading, incomplete lesson cross-link, or citation-only table row. Restore the old source-section coverage table header or stale scholarly source phrase. Make the PDF older than the combined manuscript or add a file: PDF target. Remove figure alt text, provenance, or readable PNG metadata from a registered figure. Collapse a source section to zero citations while retaining claim-bearing text. Remove the SAT figure reference, analysis-validation matrix reference, or one required claim class from orientation prose. Add one curated source-anchor row with an empty source_lane or source_tier. Set checked_as_of blank or past the allowed cadence for one source row. Add a new official US IC anchor without source_agency, source_pack, or pack routing. Add an unsupported measured-performance, p-value, or proof-language claim backed only by weak context.
 
 ## Audit Contract Negative Controls
 
 | Contract | Check | Negative control |
 |---|---|---|
-| `generated_output_freshness` | `generated_output_fresh` | Touch a source-owned route, template, or figure file after build; the evidence manifest must fail freshness. |
+| `generated_output_freshness` | `generated_output_fresh` | Change the contents of a source-owned route, template, or figure file after a stamped build without rebuilding; the evidence manifest must fail freshness. |
 | `rendered_reference_resolution` | `rendered_references_resolve` | Insert a generated link to a local .md or .markdown target; rendered-reference evidence must fail. |
 | `reference_quality` | `reference_quality_ok` | Restore a generic generated scaffold heading, incomplete lesson cross-link, or citation-only table row. |
 | `stale_output_scan` | `stale_output_scans_clean` | Restore the old source-section coverage table header or stale scholarly source phrase. |

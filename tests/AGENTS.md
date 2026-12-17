@@ -29,4 +29,11 @@ Fragment quality across all six module sections lives in
 `test_chapter_fragment_quality.py` (overview primer distinct titles, worked-practice
 profile/lens references, architecture-source echo caps, required module section
 lengths). Token-boundary keyword routing regressions live in
-`test_topic_frame_routing.py`. The session-scoped `built_output` fixture in `conftest.py` ensures generated output exists before integration tests run (rebuilds when manuscript or figure registry is missing). A cold full `run_build()` can take several minutes locally; CI should cache `output/` when possible. Output-dependent tests request `built_output` and derive manuscript paths via `manuscript_dir()`.
+`test_topic_frame_routing.py`.
+
+Output-dependent tests request the read-only `built_output` fixture and derive
+manuscript paths via `manuscript_dir()`. The fixture fails if prepared artifacts
+are missing; follow the [strict rebuild instructions](../README.md#strict-manuscript-rebuild)
+before testing a cold checkout. Tests that write artifacts use scratch projects.
+Use `verification_instant` for timestamps in snapshot tests, not a suite-wide
+clock setting. See [test patterns](PATTERNS.md) for fixture details.

@@ -18,6 +18,11 @@ def _write_markdown(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def _write_jsonl(path: Path, *rows: dict[str, str | int]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(f"{json.dumps(row)}\n" for row in rows), encoding="utf-8")
+
+
 def test_claim_calibration_current_generated_output_passes(built_output: Path) -> None:
     report = collect_claim_calibration(built_output / "manuscript", project_root=PROJECT_ROOT)
 
@@ -46,6 +51,30 @@ def test_claim_calibration_flags_unsupported_performance_claim(tmp_path: Path) -
     assert row["claim_class"] == "empirical_or_evaluation"
     assert row["disposition"] == "fail"
     assert "direct official, standards, scholarly, law/policy, or source-quality support" in row["fix_hint"]
+
+
+def test_claim_calibration_rejects_apparent_authority_without_primary_support(tmp_path: Path) -> None:
+    context_tier = "practitioner_or_vendor_context"
+    _write_jsonl(
+        tmp_path / "data" / "research_anchors" / "scratch.jsonl",
+        {"key": "official_vendor_standards_brief", "source_tier": context_tier, "source_type": "secondary_commentary", "source_lane": "standards", "title": "Vendor brief on official standards"},
+    )
+    _write_jsonl(tmp_path / "data" / "curriculum" / "references" / "source-guide-scratch.jsonl", {"number": 1, "url": "https://www.iso.org/", "source_tier": context_tier})
+    expected = {
+        "official_unregistered_result": "unknown",
+        "scholarly_unregistered_result": "unknown",
+        "standard_unregistered_result": "unknown",
+        "official_vendor_standards_brief": context_tier,
+        "ageint001": context_tier,
+    }
+    manuscript = tmp_path / "manuscript"
+    _write_markdown(manuscript / "chapter.md", "# Chapter\n\n" + "\n\n".join(f"A classroom note reports statistically significant capability improvement [@{key}]." for key in expected))
+
+    report = collect_claim_calibration(manuscript, project_root=tmp_path)
+
+    assert report.ok is False
+    assert {row["citation_keys"][0]: row["source_support_profiles"][0]["strength"] for row in report.payload["hard_fail_rows"]} == expected
+    assert all(row["source_support_profiles"][0]["weak_context"] for row in report.payload["hard_fail_rows"])
 
 
 def test_claim_calibration_rejects_weak_source_only_statistical_claim(tmp_path: Path) -> None:
@@ -116,30 +145,64 @@ def test_claim_calibration_skips_headings_with_performance_terms(tmp_path: Path)
     assert report.payload["summary"]["candidate_rows"] == 0
 
 
-def test_claim_calibration_script_writes_json_contract(built_output: Path) -> None:
-    assert (built_output / "manuscript").is_dir()
+def test_claim_calibration_script_writes_json_contract(audit_project: Path) -> None:
+    assert (audit_project / "output" / "manuscript").is_dir()
+    reports = audit_project / "output" / "reports"
+    json_path = reports / "claim_calibration.json"
+    md_path = reports / "claim_calibration.md"
+    json_path.unlink(missing_ok=True)
+    md_path.unlink(missing_ok=True)
+
     result = subprocess.run(
-        [sys.executable, str(PROJECT_ROOT / "scripts" / "audit_claim_calibration.py"), "--format", "json", "--write"], cwd=PROJECT_ROOT, check=False, capture_output=True, text=True, timeout=180
+        [sys.executable, str(audit_project / "scripts" / "audit_claim_calibration.py"), "--format", "json", "--write"], cwd=audit_project, check=False, capture_output=True, text=True, timeout=180
     )
     assert result.returncode == 0, result.stdout + result.stderr
     payload = json.loads(result.stdout)
     assert payload["ok"] is True
     assert payload["summary"]["hard_fail_rows"] == 0
-    assert (PROJECT_ROOT / "output" / "reports" / "claim_calibration.json").is_file()
-    assert (PROJECT_ROOT / "output" / "reports" / "claim_calibration.md").is_file()
+    assert json_path.is_file()
+    assert md_path.is_file()
 
 
 def test_source_support_strength_classifies_curated_and_source_guide_keys() -> None:
     official = source_support_strength("official_nist_ai_rmf", PROJECT_ROOT)
+    standard = source_support_strength("official_nist_fips_197_aes", PROJECT_ROOT)
     scholarly = source_support_strength("scholarly_rethlefsen_2021_prisma_s", PROJECT_ROOT)
+    commentary = source_support_strength("official_csa_nist_ai_agent_red_teaming_standards", PROJECT_ROOT)
     weak = source_support_strength("ageint053", PROJECT_ROOT)
 
-    assert official.strength in {"official_primary", "standard_primary", "source_quality_anchor"}
+    assert official.strength == "source_quality_anchor"
     assert official.primary_support is True
+    assert standard.strength == "standard_primary"
+    assert standard.primary_support is True
     assert scholarly.strength == "scholarly_primary"
     assert scholarly.primary_support is True
+    assert commentary.strength == "practitioner_or_vendor_context"
+    assert commentary.primary_support is False
+    assert commentary.weak_context is True
     assert weak.primary_support is False
     assert weak.weak_context is True
+
+
+def test_source_guide_strength_matches_hosts_at_domain_boundaries(tmp_path: Path) -> None:
+    cases = (
+        ("https://ISO.ORG.:443/standards", "standard_primary"),
+        ("//standards.iso.org/standard", "standard_primary"),
+        ("https://NVLPUBS.NIST.GOV.:8443/report", "source_guide_primary"),
+        ("https://www.army.mil:443/report", "source_guide_primary"),
+        ("https://imitation-iso.org/standard", "source_guide_context"),
+        ("https://nist.gov.example.com/report", "source_guide_context"),
+        ("https://iso.org@example.com/standard", "source_guide_context"),
+        ("https://example.com:iso.org/standard", "source_guide_context"),
+        ("https://example.com\\@iso.org/standard", "source_guide_context"),
+        ("https://iso.org:invalid/standard", "source_guide_context"),
+        ("https://[v1.iso.org]/standard", "source_guide_context"),
+    )
+    _write_jsonl(tmp_path / "data" / "curriculum" / "references" / "source-guide-scratch.jsonl", *({"number": number, "url": url} for number, (url, _) in enumerate(cases, 1)))
+
+    for number, (url, expected_strength) in enumerate(cases, 1):
+        profile = source_support_strength(f"ageint{number:03d}", tmp_path)
+        assert profile.strength == expected_strength, url
 
 
 def test_support_profiles_for_keys_preserves_order_and_unknowns() -> None:

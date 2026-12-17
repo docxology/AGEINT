@@ -5,9 +5,9 @@
       {
         "check_id": "generated_output_fresh",
         "contract_id": "generated_output_freshness",
-        "negative_control": "Touch a source-owned route, template, or figure file after build; the evidence manifest must fail freshness.",
+        "negative_control": "Change the contents of a source-owned route, template, or figure file after a stamped build without rebuilding; the evidence manifest must fail freshness.",
         "publication_readiness_gate": true,
-        "purpose": "Prove source inputs are not newer than core generated output sentinels.",
+        "purpose": "Require core generated outputs to exist and the current source content to match the recorded build digest.",
         "report_paths": [
           "output/reports/current_artifact_evidence.json"
         ],
@@ -74,7 +74,7 @@
         "check_id": "citation_source_sections_covered",
         "contract_id": "citation_source_section_coverage",
         "negative_control": "Collapse a source section to zero citations while retaining claim-bearing text.",
-        "publication_readiness_gate": false,
+        "publication_readiness_gate": true,
         "purpose": "Require source sections to retain at least one supporting citation.",
         "report_paths": [
           "output/reports/current_artifact_evidence.json"
@@ -144,7 +144,7 @@
     ],
     "schema_version": "1.0"
   },
-  "generated_at": "2026-08-14T00:28:02+00:00",
+  "generated_at": "2026-12-17T02:35:09+00:00",
   "mermaid": {
     "diagram_type_count": 6,
     "diagram_types": [
@@ -198,8 +198,10 @@
       "figures/figure_registry.json",
       "figures/visual_quality_audit.json",
       "figures/cover/ageint-cover-synthesis.png",
+      "figures/cover/ageint-cover-synthesis.json",
       "manuscript/README.md",
-      "figures/frontmatter/ageint-evidence-transit-map.png"
+      "figures/frontmatter/ageint-evidence-transit-map.png",
+      "figures/frontmatter/ageint-evidence-transit-map.json"
     ],
     "project": "AGEINT",
     "schema_version": "1.0",
@@ -209,16 +211,20 @@
       "scripts/generate_figures.py",
       "scripts/z_generate_manuscript_variables.py",
       "data",
-      "manuscript/templates",
+      "docs/manuscript/config.yaml",
+      "docs/manuscript/templates",
       "src",
       "data/curriculum",
+      "SIST-Guide-TOC-and-Bibliography-v2.md",
       "src/manuscript_templates.py",
       "data/research_anchors",
       "data/curriculum/references",
       "src/manuscript_variables",
       "data/figures",
       "src/figures",
-      "src/manuscript_manifest"
+      "src/manuscript_manifest",
+      "docs/manuscript/preamble.md",
+      "docs/citation_workflow.md"
     ],
     "stage_count": 8,
     "stages": [
@@ -227,14 +233,15 @@
         "failure_mode": "A malformed route table or source surface reaches manuscript rendering.",
         "inputs": [
           "data",
-          "manuscript/templates",
+          "docs/manuscript/config.yaml",
+          "docs/manuscript/templates",
           "src"
         ],
         "outputs": [
           "output/README.md",
           "output/AGENTS.md"
         ],
-        "purpose": "Validate declarative curriculum, route, source, and template inputs before rendering.",
+        "purpose": "Validate declarative curriculum, route, source, template, and manuscript config inputs before rendering.",
         "stage_id": "source_validation",
         "strict_gate": "validate_declarative_tables",
         "title": "Source validation"
@@ -266,7 +273,7 @@
           "src/manuscript_templates.py"
         ],
         "outputs": [
-          "manuscript/templates/chapter.md"
+          "docs/manuscript/templates/chapter.md"
         ],
         "purpose": "Optionally regenerate neutral source templates without hard-coding generated chapter data.",
         "stage_id": "template_library",
@@ -285,7 +292,7 @@
         ],
         "outputs": [
           "output/data/manuscript_variables.json",
-          "manuscript/references-source-guide-001-050.bib",
+          "docs/manuscript/references-source-guide-001-050.bib",
           "output/manuscript/references-source-guide-001-050.bib"
         ],
         "purpose": "Refresh manuscript variables plus source and output BibTeX files from current references.",
@@ -306,7 +313,8 @@
         "outputs": [
           "output/figures/figure_registry.json",
           "output/figures/visual_quality_audit.json",
-          "output/figures/cover/ageint-cover-synthesis.png"
+          "output/figures/cover/ageint-cover-synthesis.png",
+          "output/figures/cover/ageint-cover-synthesis.json"
         ],
         "purpose": "Render Mermaid, Python, historical, and synthetic figures with registry metadata.",
         "stage_id": "figures",
@@ -321,7 +329,10 @@
         "failure_mode": "Generated prose, headings, citations, or cross-references drift from the manifest contract.",
         "inputs": [
           "src/manuscript_manifest",
-          "manuscript/templates",
+          "docs/manuscript/config.yaml",
+          "docs/manuscript/preamble.md",
+          "docs/manuscript/templates",
+          "docs/citation_workflow.md",
           "output/figures/figure_registry.json"
         ],
         "outputs": [
@@ -342,7 +353,8 @@
           "output/manuscript"
         ],
         "outputs": [
-          "output/figures/frontmatter/ageint-evidence-transit-map.png"
+          "output/figures/frontmatter/ageint-evidence-transit-map.png",
+          "output/figures/frontmatter/ageint-evidence-transit-map.json"
         ],
         "purpose": "Render the frontmatter evidence-transit figure from current curriculum and artifact counts.",
         "stage_id": "evidence_transit",
