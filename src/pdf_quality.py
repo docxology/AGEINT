@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from pathlib import Path
+import errno
 import json
+from os import stat_result
+from pathlib import Path
 import re
+import stat
 import subprocess
 from typing import Any
 
@@ -149,7 +152,8 @@ def pdf_metadata(pdf_path: Path) -> dict[str, str]:
 def audit_pdf_quality(pdf_path: Path, *, manuscript_dir: Path | None = None, banned_phrases: tuple[str, ...] = DEFAULT_BANNED_PHRASES) -> PdfQualityReport:
     """Audit a rendered PDF for stale output and reader-facing banned phrases."""
     pdf_path = Path(pdf_path)
-    if not pdf_path.is_file():
+    pdf_stat = _optional_stat(pdf_path)
+    if pdf_stat is None:
         return PdfQualityReport(
             pdf_path=str(pdf_path),
             exists=False,
@@ -161,16 +165,16 @@ def audit_pdf_quality(pdf_path: Path, *, manuscript_dir: Path | None = None, ban
             stale_pdf=True,
             banned_phrase_hits=(),
             flagged_pages=(),
-            link_audit=PdfLinkAudit(available=pdf_path.is_file()),
+            link_audit=PdfLinkAudit(available=False),
         )
 
+    pdf_mtime = _regular_file_mtime(pdf_path, pdf_stat)
     metadata = pdf_metadata(pdf_path)
     text = extract_pdf_text(pdf_path)
     pages = _split_pages(text)
     hits = _phrase_hits(pages, banned_phrases)
     link_audit = audit_pdf_links(pdf_path)
     newest_manuscript_mtime = _newest_pdf_source_mtime(pdf_path, manuscript_dir)
-    pdf_mtime = pdf_path.stat().st_mtime
     flagged_pages = tuple(sorted({hit.page for hit in hits}))
     return PdfQualityReport(
         pdf_path=str(pdf_path),
@@ -232,6 +236,8 @@ def audit_pdf_links(pdf_path: Path) -> PdfLinkAudit:
     issues: list[PdfLinkIssue] = []
     try:
         reader = PdfReader(str(pdf_path))
+    except OSError:
+        raise
     except Exception as exc:  # pragma: no cover - corrupt PDFs fail earlier via pdfinfo.
         return PdfLinkAudit(available=False, skipped_reason=f"pypdf could not read PDF annotations: {exc}")
 
@@ -287,23 +293,47 @@ def _forbidden_pdf_target(target: str) -> bool:
     return lowered.startswith("file:") or ".md" in lowered or ".markdown" in lowered
 
 
+def _optional_stat(path: Path) -> stat_result | None:
+    try:
+        return path.stat()
+    except FileNotFoundError:
+        # A dangling link is an invalid input, not an absent path.
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            return None
+        raise
+
+
+def _regular_file_mtime(path: Path, info: stat_result) -> float:
+    if not stat.S_ISREG(info.st_mode):
+        raise OSError(errno.EINVAL, "Path is not a regular file", path)
+    return info.st_mtime
+
+
+def _raise_walk_error(error: OSError) -> None:
+    raise error
+
+
 def _newest_markdown_mtime(manuscript_dir: Path | None) -> float:
     if manuscript_dir is None:
         return 0.0
     root = Path(manuscript_dir)
-    if not root.is_dir():
+    info = _optional_stat(root)
+    if info is None:
         return 0.0
-    mtimes = [path.stat().st_mtime for path in root.rglob("*.md") if path.name not in SUPPORT_DOC_NAMES]
-    return max(mtimes) if mtimes else 0.0
+    if not stat.S_ISDIR(info.st_mode):
+        raise NotADirectoryError(errno.ENOTDIR, "Manuscript path is not a directory", root)
+    markdown = (directory / name for directory, _, names in root.walk(on_error=_raise_walk_error) for name in names if name.endswith(".md") and name not in SUPPORT_DOC_NAMES)
+    return max((_regular_file_mtime(path, path.stat()) for path in markdown), default=0.0)
 
 
 def _newest_pdf_source_mtime(pdf_path: Path, manuscript_dir: Path | None) -> float:
     """Return the newest source timestamp that should precede the PDF."""
-    combined_sources = [pdf_path.parent / "_combined_manuscript.md", pdf_path.parent / "_combined_manuscript.tex"]
-    mtimes = [path.stat().st_mtime for path in combined_sources if path.is_file()]
-    if mtimes:
-        return max(mtimes)
-    return _newest_markdown_mtime(manuscript_dir)
+    parent = pdf_path.parent
+    combined_sources = (parent / "_combined_manuscript.md", parent / "_combined_manuscript.tex")
+    newest = max((_regular_file_mtime(path, info) for path in combined_sources if (info := _optional_stat(path)) is not None), default=None)
+    return newest if newest is not None else _newest_markdown_mtime(manuscript_dir)
 
 
 def _table_cell(value: object) -> str:

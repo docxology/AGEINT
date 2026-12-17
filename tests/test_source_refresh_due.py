@@ -2,15 +2,31 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timedelta
 import json
+import os
+from pathlib import Path
 import subprocess
 import sys
-from pathlib import Path
 
-from source_refresh_due import collect_source_refresh_due, render_source_refresh_due_markdown, source_refresh_due_figure_rows, write_source_refresh_due
+import pytest
+
+from source_refresh_due import collect_source_refresh_due, render_source_refresh_due_markdown, source_refresh_due_changed, source_refresh_due_figure_rows, write_source_refresh_due
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+REPORT_PATH = Path("output/reports/source_refresh_due.json")
+
+
+def _run_audit(project_root: Path, epoch: int, *args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(project_root / "scripts" / "audit_source_refresh_due.py"), "--format", "json", *args],
+        cwd=project_root,
+        env={**os.environ, "SOURCE_DATE_EPOCH": str(epoch), "PYTHONDONTWRITEBYTECODE": "1"},
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
 
 
 def _write_anchor(path: Path, payload: dict[str, object]) -> None:
@@ -18,10 +34,8 @@ def _write_anchor(path: Path, payload: dict[str, object]) -> None:
     path.write_text(json.dumps(payload) + "\n", encoding="utf-8")
 
 
-def test_source_refresh_due_current_rows_are_not_due() -> None:
-    # as_of must be at or after the latest committed `checked_as_of`; pin it to the
-    # 2026-09-07 re-verification pass so a future refresh only needs this date bumped.
-    report = collect_source_refresh_due(PROJECT_ROOT, as_of=date(2026, 9, 7))
+def test_source_refresh_due_current_rows_are_not_due(verification_instant: datetime) -> None:
+    report = collect_source_refresh_due(PROJECT_ROOT, as_of=verification_instant.date())
     summary = report.payload["summary"]
 
     assert report.ok is True
@@ -102,17 +116,38 @@ def test_source_refresh_due_figure_rows_expose_release_preflight_gate() -> None:
     assert "source rows" in flat
 
 
-def test_audit_source_refresh_due_script_writes_json_contract() -> None:
-    result = subprocess.run(
-        [sys.executable, str(PROJECT_ROOT / "scripts" / "audit_source_refresh_due.py"), "--format", "json", "--write"], cwd=PROJECT_ROOT, check=False, capture_output=True, text=True, timeout=180
-    )
+def test_audit_source_refresh_due_script_writes_json_contract(audit_project: Path, verification_instant: datetime) -> None:
+    json_path = audit_project / REPORT_PATH
+    markdown_path = json_path.with_suffix(".md")
+    baseline = json.loads(json_path.read_text(encoding="utf-8"))
+    json_path.unlink()
+    markdown_path.unlink()
+
+    # Use the check-in's verification instant, not the wall clock of the test run.
+    result = _run_audit(audit_project, int(verification_instant.timestamp()), "--write")
+
     assert result.returncode == 0, result.stdout + result.stderr
     payload = json.loads(result.stdout)
     assert payload["ok"] is True
+    assert payload["generated_at"] == verification_instant.isoformat(timespec="seconds")
+    assert payload["as_of"] == verification_instant.date().isoformat()
     assert payload["summary"]["row_count"] == 472
     assert payload["summary"]["due_or_stale_count"] == 0
-    assert (PROJECT_ROOT / "output" / "reports" / "source_refresh_due.json").is_file()
-    assert (PROJECT_ROOT / "output" / "reports" / "source_refresh_due.md").is_file()
+    assert payload == baseline
+    assert json.loads(json_path.read_text(encoding="utf-8")) == payload
+    assert f"| As of | {verification_instant.date().isoformat()} |" in markdown_path.read_text(encoding="utf-8")
+
+
+def test_audit_source_refresh_due_script_reports_due_rows(verification_instant: datetime) -> None:
+    later = verification_instant + timedelta(days=365)
+    result = _run_audit(PROJECT_ROOT, int(later.timestamp()))
+
+    assert result.returncode == 1, result.stdout + result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["ok"] is False
+    assert payload["generated_at"] == later.isoformat(timespec="seconds")
+    assert payload["as_of"] == later.date().isoformat()
+    assert any(row["bucket"] in {"due", "stale"} for row in payload["issue_rows"])
 
 
 def test_source_refresh_due_due_bucket_at_cadence_boundary(tmp_path: Path) -> None:
@@ -135,8 +170,7 @@ def test_source_refresh_due_due_bucket_at_cadence_boundary(tmp_path: Path) -> No
         },
     )
 
-    # checked 2025-06-14, as-of 2026-06-15 => 366 days >= 365 cadence => due.
-    report = collect_source_refresh_due(tmp_path, as_of=date(2026, 6, 15))
+    report = collect_source_refresh_due(tmp_path, as_of=date(2026, 6, 14))
 
     row = report.payload["issue_rows"][0]
     assert row["bucket"] == "due"
@@ -170,6 +204,49 @@ def test_source_refresh_due_future_checked_date_is_unknown(tmp_path: Path) -> No
     assert row["bucket"] == "unknown"
     assert "future_checked_as_of" in row["flags"]
     assert row["days_since_check"] is None or row["days_since_check"] < 0
+
+
+@pytest.mark.parametrize("checked", ["20260614", "2026-W24-7", "9999-12-31"], ids=["compact", "week-date", "due-overflow"])
+def test_source_refresh_due_reports_unusable_checked_dates(tmp_path: Path, checked: str) -> None:
+    _write_anchor(tmp_path / "data" / "research_anchors" / "intelligence-anchors-001-050.jsonl", {"key": "official_fixture", "checked_as_of": checked, "refresh_cadence": "monthly"})
+
+    report = collect_source_refresh_due(tmp_path, as_of=date(2026, 6, 14))
+
+    assert not report.ok
+    [row] = report.payload["issue_rows"]
+    assert row["checked_as_of"] == checked
+    assert row["bucket"] == "unknown"
+    assert row["flags"] == ["missing_or_invalid_checked_as_of"]
+    assert (row["due_date"], row["days_since_check"], row["days_until_due"]) == ("", None, None)
+    assert report.payload["summary"]["missing_checked_as_of_count"] == 1
+
+
+def test_source_refresh_due_accepts_latest_representable_due_date_with_pinned_as_of(tmp_path: Path) -> None:
+    _write_anchor(tmp_path / "data" / "research_anchors" / "intelligence-anchors-001-050.jsonl", {"key": "official_fixture", "checked_as_of": "9999-11-30", "refresh_cadence": "monthly"})
+
+    report = collect_source_refresh_due(tmp_path, as_of=date(9999, 12, 30))
+
+    assert report.ok
+    assert report.payload["as_of"] == "9999-12-30"
+    [row] = report.payload["rows"]
+    assert (row["due_date"], row["days_until_due"], row["bucket"]) == ("9999-12-31", 1, "due_soon")
+    snapshot = tmp_path / "pinned.json"
+    snapshot.write_text(json.dumps(report.payload), encoding="utf-8")
+    assert source_refresh_due_changed(snapshot, snapshot, audit_status="0") is False
+
+
+def test_source_refresh_due_comparison_accepts_scratch_and_support_shards(tmp_path: Path) -> None:
+    anchor_dir = tmp_path / "data" / "research_anchors"
+    metadata = {"checked_as_of": "2026-06-14", "refresh_cadence": "annual"}
+    _write_anchor(anchor_dir / "intelligence-anchors-scratch.jsonl", {**metadata, "key": "intelligence_fixture"})
+    _write_anchor(anchor_dir / "source-quality-anchors.jsonl", {**metadata, "key": "support_fixture"})
+
+    report = collect_source_refresh_due(tmp_path, as_of=date(2026, 6, 14))
+
+    assert {row["row_class"] for row in report.payload["rows"]} == {"intelligence", "source_quality"}
+    snapshot = tmp_path / "pinned.json"
+    snapshot.write_text(json.dumps(report.payload), encoding="utf-8")
+    assert source_refresh_due_changed(snapshot, snapshot, audit_status="0") is False
 
 
 def test_write_source_refresh_due_writes_json_and_markdown(tmp_path: Path) -> None:

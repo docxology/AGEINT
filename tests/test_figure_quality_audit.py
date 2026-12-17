@@ -6,20 +6,14 @@ import json
 from pathlib import Path
 
 from analysis_validation import ANALYSIS_VALIDATION_LANES, analysis_validation_family_rows, analysis_validation_matrix_rows
-from curriculum import load_curriculum
-from figures import FigureKind, load_figure_registry, render_figures
-from manuscript_manifest import build_manuscript_manifest
+from figures import FigureKind, load_figure_registry
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DATA = PROJECT_ROOT / "data" / "curriculum"
 
 
-def test_visual_quality_audit_matches_rendered_registry() -> None:
-    curriculum = load_curriculum(DATA)
-    manifest = build_manuscript_manifest(curriculum)
-    registry_path = render_figures(PROJECT_ROOT, curriculum, manifest, allow_placeholder_figures=True)
-    registry = load_figure_registry(registry_path)
-    audit_path = PROJECT_ROOT / registry["quality_audit_path"]
+def test_visual_quality_audit_matches_rendered_registry(built_output: Path) -> None:
+    registry = load_figure_registry(built_output / "figures" / "figure_registry.json")
+    audit_path = built_output.parent / registry["quality_audit_path"]
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
 
     assert audit["project"] == "AGEINT"

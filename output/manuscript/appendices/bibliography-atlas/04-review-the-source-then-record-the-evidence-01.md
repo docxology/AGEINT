@@ -1,17 +1,30 @@
-## Add or extend a citation: preserve identity and record metadata
+## Review the source, then record the evidence
 
 **Section anchor.** [@sec:bibliography_atlas].
 
-1. Preserve `ageint001` through `ageint231`; do not renumber locked source identities.
-2. Append new source-guide references after the locked range. Current generated guide keys extend through `ageint312`.
-3. For curated anchors, record `source_lane`, `source_tier`, `checked_as_of`, `verification_method`, `claim_scope`, `refresh_cadence`, `refresh_trigger`, `stakeholder_role`, `assurance_use`, and `rights_dimension`.
-4. Use Pandoc citation syntax such as `[@ageint137]` or `[@official_nist_ai_rmf]`.
-5. Use label-backed cross-references to the curriculum orientation section and curriculum-map figure rather than hard-coded section or figure numbers.
-6. Rebuild from the AGEINT root:
-
-```bash
-uv run python scripts/build_curriculum.py
-```
+1. Open the cited work on the issuing agency's, standards body's, publisher's,
+   or official project's site, or in the authoritative public-domain or scholarly
+   repository that hosts it. Match its title, issuing body or authors, and
+   version or publication status where relevant. Read enough of the accessible
+   content to verify the recorded `claim_scope`. A successful HTTP response,
+   search snippet, discovery tool, or third-party summary does not verify a
+   source. An abstract or overview can support only what it actually shows.
+2. If the URL fails or redirects, look for the canonical first-party location
+   of the **same work**. Update the URL and keep the key only after confirming
+   the identity and scope there. A successor edition or related work is not a
+   relocation. If access fails or identity or scope remains uncertain, leave
+   the URL and verification fields unchanged and report the key, URL, and
+   specific reason for the unresolved review. Do not bypass access controls.
+3. After direct review, set `checked_as_of` to the actual UTC review date
+   (`YYYY-MM-DD`), not the work's publication date or the snapshot date.
+   Record the review method in `verification_method` and use a concise
+   `verification_note` to say what you actually matched and what scope or
+   version the material supports. Mention relevant limits or a confirmed
+   relocation; don't repeat the curriculum-use `note` or imply full-text review
+   if only an abstract was available. Keep `source_lane`, `source_tier`,
+   `claim_scope`, `refresh_cadence`, `refresh_trigger`, `stakeholder_role`,
+   `assurance_use`, and `rights_dimension` explicit. Revisit the scope when a
+   meaningful change triggers review, even if the row is not yet due.
 
 never hand-edit `output/manuscript/` as the source of truth.
 
@@ -483,16 +496,3 @@ never hand-edit `output/manuscript/` as the source of truth.
 | 33.3.3 | AGEINT Frameworks and Infrastructure - Code Execution Risk and Sandboxing Requirements | 1 | [@ageint147] |
 | 33.4 | AGEINT Frameworks and Infrastructure - Semantic Kernel: Enterprise AI Orchestration | 1 | [@ageint147] |
 | 33.5 | AGEINT Frameworks and Infrastructure - AWS Agentic Patterns: Production Architecture Guide | 1 | [@ageint144] |
-| 33.5.1 | AGEINT Frameworks and Infrastructure - Basic Reasoning Agents | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
-| 33.5.2 | AGEINT Frameworks and Infrastructure - Tool-Based Agents (Function Calling and MCP Servers) | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
-| 33.5.3 | AGEINT Frameworks and Infrastructure - Computer-Use Agents | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
-| 33.5.4 | AGEINT Frameworks and Infrastructure - Coding Agents | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
-| 33.5.5 | AGEINT Frameworks and Infrastructure - Speech-to-Speech Agents | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
-| 33.5.6 | AGEINT Frameworks and Infrastructure - Orchestration Patterns: Supervisor, Parallel, Subgraph | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
-| 33.6 | AGEINT Frameworks and Infrastructure - Model Context Protocol (MCP): The USB Standard for Agentic AI | 4 | [@ageint155]; [@ageint156]; [@ageint157]; [@ageint158] |
-| 33.6.1 | AGEINT Frameworks and Infrastructure - MCP Architecture: Client, Server, Host | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
-| 33.6.2 | AGEINT Frameworks and Infrastructure - NSA Security Design Considerations for MCP | 1 | [@ageint155] |
-| 33.6.3 | AGEINT Frameworks and Infrastructure - MCP Security Risks: Tool Poisoning, Prompt Injection via Server | 1 | [@ageint159] |
-| 33.6.4 | AGEINT Frameworks and Infrastructure - MCP in Intelligence Workflows: Structured Tool Registration | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
-| 33.7 | AGEINT Frameworks and Infrastructure - Agent-to-Agent (A2A) Protocols: Interoperability Between Frameworks | 1 | [@ageint137] |
-| 33.8 | AGEINT Frameworks and Infrastructure - n8n and Make.com: No-Code/Low-Code Agentic Intelligence Pipelines | 1 | [@ageint153] |

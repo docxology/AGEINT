@@ -6,6 +6,9 @@ from dataclasses import dataclass
 from typing import Any
 
 
+_PDF_QUALITY_CHECK_ID = "pdf_quality_ok"
+
+
 @dataclass(frozen=True)
 class AuditContract:
     """One fail-closed audit surface and its negative-control obligation."""
@@ -36,8 +39,8 @@ AUDIT_CONTRACTS: tuple[AuditContract, ...] = (
         check_id="generated_output_fresh",
         title="Generated output freshness",
         report_paths=("output/reports/current_artifact_evidence.json",),
-        purpose="Prove source inputs are not newer than core generated output sentinels.",
-        negative_control="Touch a source-owned route, template, or figure file after build; the evidence manifest must fail freshness.",
+        purpose="Require core generated outputs to exist and the current source content to match the recorded build digest.",
+        negative_control="Change the contents of a source-owned route, template, or figure file after a stamped build without rebuilding; the evidence manifest must fail freshness.",
         publication_readiness_gate=True,
     ),
     AuditContract(
@@ -69,7 +72,7 @@ AUDIT_CONTRACTS: tuple[AuditContract, ...] = (
     ),
     AuditContract(
         contract_id="pdf_quality",
-        check_id="pdf_quality_ok",
+        check_id=_PDF_QUALITY_CHECK_ID,
         title="PDF quality",
         report_paths=("output/reports/current_artifact_evidence.json", "output/reports/pdf_quality.json"),
         purpose="Reject stale PDFs, bad PDF links, and unsafe annotation targets.",
@@ -92,6 +95,7 @@ AUDIT_CONTRACTS: tuple[AuditContract, ...] = (
         report_paths=("output/reports/current_artifact_evidence.json",),
         purpose="Require source sections to retain at least one supporting citation.",
         negative_control="Collapse a source section to zero citations while retaining claim-bearing text.",
+        publication_readiness_gate=True,
     ),
     AuditContract(
         contract_id="scholarship_quality",
@@ -152,12 +156,37 @@ def audit_contract_by_check_id() -> dict[str, AuditContract]:
 
 
 def publication_readiness_audit_check_ids() -> tuple[str, ...]:
-    """Return artifact-evidence check ids that publication readiness must surface."""
-    return tuple(
-        contract.check_id
-        for contract in AUDIT_CONTRACTS
-        if contract.publication_readiness_gate and contract.check_id not in {"generated_output_fresh", "stale_output_scans_clean", "citation_source_sections_covered"}
-    )
+    """Return unique readiness gate check ids in evidence-report order."""
+    return tuple(dict.fromkeys(contract.check_id for contract in AUDIT_CONTRACTS if contract.publication_readiness_gate))
+
+
+def artifact_evidence_ok_allowing_pdf_findings(payload: object) -> bool:
+    """Accept complete, consistent artifact evidence with at most a PDF finding."""
+    if not isinstance(payload, dict):
+        return False
+    checks = payload.get("checks")
+    if not isinstance(checks, dict) or any(contract.check_id not in checks for contract in AUDIT_CONTRACTS):
+        return False
+
+    pdf_ok = checks.get(_PDF_QUALITY_CHECK_ID)
+    if pdf_ok is not True and pdf_ok is not False:
+        return False
+    for check_id, passed in checks.items():
+        if not isinstance(check_id, str) or (check_id != _PDF_QUALITY_CHECK_ID and passed is not True):
+            return False
+    # Every other check passed, so the unwaived aggregate must match the PDF gate.
+    if payload.get("ok") is not pdf_ok:
+        return False
+
+    pdf = payload.get("pdf")
+    if not isinstance(pdf, dict) or pdf.get("ok") is not pdf_ok:
+        return False
+    exists = pdf.get("exists")
+    if exists is not True and (exists is not False or pdf_ok):
+        return False
+    # The link audit records its own process errors rather than raising them.
+    link_audit = pdf.get("link_audit")
+    return isinstance(link_audit, dict) and link_audit.get("available") is exists and link_audit.get("skipped_reason") == ""
 
 
 def false_certification_control() -> dict[str, Any]:
@@ -176,4 +205,13 @@ def audit_contract_report() -> dict[str, Any]:
     return {"schema_version": "1.0", "contract_count": len(AUDIT_CONTRACTS), "contracts": [contract.as_dict() for contract in AUDIT_CONTRACTS]}
 
 
-__all__ = ["AUDIT_CONTRACTS", "AuditContract", "audit_contract_by_check_id", "audit_contract_report", "audit_contracts", "false_certification_control", "publication_readiness_audit_check_ids"]
+__all__ = [
+    "AUDIT_CONTRACTS",
+    "AuditContract",
+    "artifact_evidence_ok_allowing_pdf_findings",
+    "audit_contract_by_check_id",
+    "audit_contract_report",
+    "audit_contracts",
+    "false_certification_control",
+    "publication_readiness_audit_check_ids",
+]

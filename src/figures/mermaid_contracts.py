@@ -20,15 +20,16 @@ class MermaidDiagramTypeContract:
         return {"diagram_type": self.diagram_type, "purpose": self.purpose, "source_prefix": self.source_prefix, "requires_reader_detail": self.requires_reader_detail}
 
 
+# Use SVG text because Mermaid CLI 12 mismeasures some HTML labels.
 _FLOWCHART_INIT = (
     "%%{init: {"
-    "'theme':'neutral',"
+    "'theme':'neutral','htmlLabels':false,"
     "'themeVariables':{'fontSize':'18px','fontFamily':'Arial, sans-serif',"
     "'primaryColor':'#dbeafe','primaryBorderColor':'#475569',"
     "'primaryTextColor':'#0f172a','lineColor':'#475569',"
     "'secondaryColor':'#dcfce7','tertiaryColor':'#fef3c7'},"
-    "'flowchart':{'htmlLabels':true,'nodeSpacing':38,'rankSpacing':46,'curve':'basis',"
-    "'subGraphTitleMargin':{'top':8,'bottom':12}}"
+    "'flowchart':{'htmlLabels':false,'nodeSpacing':38,'rankSpacing':46,'curve':'basis',"
+    "'padding':32,'wrappingWidth':205,'subGraphTitleMargin':{'top':8,'bottom':12}}"
     "}}%%\n"
 )
 

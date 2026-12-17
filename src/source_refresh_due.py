@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 import json
 from pathlib import Path
+import re
 from typing import Any
 from build_clock import build_date, build_timestamp
 
@@ -18,6 +19,9 @@ except ImportError:  # pragma: no cover - direct script imports
 
 CADENCE_DAYS: dict[str, int] = {"monthly": 31, "quarterly": 92, "semiannual": 183, "annual": 365, "biennial": 730}
 DUE_SOON_DAYS = 30
+
+_SOURCE_QUALITY_SHARD = "data/research_anchors/source-quality-anchors.jsonl"
+_INTELLIGENCE_SHARD = re.compile(r"data/research_anchors/intelligence-anchors-[^/\\\x00-\x1f\x7f]*\.jsonl")
 
 
 @dataclass(frozen=True)
@@ -162,6 +166,21 @@ def source_refresh_due_figure_rows(project_root: Path) -> tuple[tuple[str, tuple
     )
 
 
+def source_refresh_due_changed(baseline: Path, latest: Path, *, audit_status: str) -> bool:
+    """Compare validated snapshots, ignoring changes to the clock alone."""
+    current = _read_refresh_report(latest)
+    if audit_status != ("0" if current["ok"] else "1"):
+        raise ValueError(f"Invalid source-refresh report {latest}: report readiness does not match the audit exit status {audit_status}")
+    committed = _read_refresh_report(baseline)
+
+    for report in (current, committed):
+        del report["generated_at"], report["as_of"]
+        for rows in (report["rows"], report["issue_rows"]):
+            for row in rows:
+                del row["days_since_check"], row["days_until_due"]
+    return current != committed
+
+
 def _row_from_metadata(row: dict[str, Any], as_of: date) -> SourceRefreshDueRow:
     cadence = str(row.get("refresh_cadence") or "")
     checked_raw = str(row.get("checked_as_of") or "")
@@ -177,23 +196,26 @@ def _row_from_metadata(row: dict[str, Any], as_of: date) -> SourceRefreshDueRow:
     if cadence_days is None:
         flags.append("unknown_refresh_cadence")
     if checked is not None and cadence_days is not None:
-        days_since_check = (as_of - checked).days
-        due = date.fromordinal(checked.toordinal() + cadence_days)
-        due_date = due.isoformat()
-        days_until_due = (due - as_of).days
-        if days_since_check < 0:
-            bucket = "unknown"
-            flags.append("future_checked_as_of")
-        elif days_since_check >= cadence_days * 2:
-            bucket = "stale"
-            flags.append("refresh_stale")
-        elif days_since_check >= cadence_days:
-            bucket = "due"
-            flags.append("refresh_due")
-        elif days_until_due <= DUE_SOON_DAYS:
-            bucket = "due_soon"
+        due_ordinal = checked.toordinal() + cadence_days
+        if due_ordinal > date.max.toordinal():
+            flags.append("missing_or_invalid_checked_as_of")
         else:
-            bucket = "current"
+            days_since_check = (as_of - checked).days
+            due = date.fromordinal(due_ordinal)
+            due_date = due.isoformat()
+            days_until_due = (due - as_of).days
+            if days_since_check < 0:
+                flags.append("future_checked_as_of")
+            elif days_since_check >= cadence_days * 2:
+                bucket = "stale"
+                flags.append("refresh_stale")
+            elif days_since_check >= cadence_days:
+                bucket = "due"
+                flags.append("refresh_due")
+            elif days_until_due <= DUE_SOON_DAYS:
+                bucket = "due_soon"
+            else:
+                bucket = "current"
     return SourceRefreshDueRow(
         path=str(row.get("path") or ""),
         line=int(row.get("line") or 0),
@@ -230,11 +252,105 @@ def _is_blocking(row: SourceRefreshDueRow) -> bool:
     return bool(row.flags) and row.bucket != "due_soon"
 
 
-def _parse_date(value: str) -> date | None:
+def _read_refresh_report(path: Path) -> dict[str, Any]:
     try:
-        return date.fromisoformat(value)
+        with path.open(encoding="utf-8") as stream:
+            report = json.load(stream, parse_constant=_reject_json_constant, object_pairs_hook=_unique_json_object)
+        if report["project"] != "AGEINT" or report["schema_version"] != "1.0":
+            raise ValueError("unexpected project or schema version")
+        as_of = _parse_date(report["as_of"])
+        if as_of is None:
+            raise ValueError("as_of must be a YYYY-MM-DD date")
+        if not _is_iso_timestamp(report["generated_at"]):
+            raise ValueError("generated_at must be an ISO timestamp with a time zone")
+        if not isinstance(report["rows"], list):
+            raise ValueError("expected a rows array")
+
+        rows: list[SourceRefreshDueRow] = []
+        blocking = []
+        seen: set[tuple[str, int]] = set()
+        for index, raw in enumerate(report["rows"], start=1):
+            if not isinstance(raw, dict) or type(raw.get("line")) is not int or raw["line"] < 1:
+                raise ValueError(f"invalid source-refresh row {index}")
+            shard = raw.get("path")
+            if shard == _SOURCE_QUALITY_SHARD:
+                expected_class = "source_quality"
+            elif isinstance(shard, str) and _INTELLIGENCE_SHARD.fullmatch(shard):
+                expected_class = "intelligence"
+            else:
+                raise ValueError(f"invalid source-refresh row {index} path: {shard!r}")
+            if raw.get("row_class") != expected_class:
+                raise ValueError(f"source-refresh row {index} for {shard!r} must have row_class {expected_class!r}")
+            row = _row_from_metadata(raw, as_of)
+            if not _same_json_value(raw, row.as_dict()):
+                raise ValueError(f"source-refresh row {index} does not match its metadata and as_of date")
+            location = (row.path, row.line)
+            if location in seen:
+                raise ValueError(f"duplicate source-refresh row location {row.path!r}:{row.line}")
+            seen.add(location)
+            rows.append(row)
+            if _is_blocking(row):
+                blocking.append(raw)
+
+        if report["ok"] is not (bool(rows) and not blocking) or not _same_json_value(report["issue_row_count"], len(blocking)) or not _same_json_value(report["issue_rows"], blocking):
+            raise ValueError("inconsistent issue rows or readiness status")
+        if not _same_json_value(report["summary"], _summary(rows)):
+            raise ValueError("inconsistent summary counts")
+        return report
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError(f"Invalid source-refresh report {path}: {exc}") from exc
+
+
+def _same_json_value(actual: Any, expected: Any) -> bool:
+    # Python equality alone accepts booleans and floats in place of integer counters.
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(_same_json_value(actual[key], value) for key, value in expected.items())
+    if isinstance(expected, list):
+        return len(actual) == len(expected) and all(_same_json_value(a, b) for a, b in zip(actual, expected))
+    return actual == expected
+
+
+def _reject_json_constant(value: str) -> None:
+    raise ValueError(f"invalid JSON constant {value}")
+
+
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+def _parse_date(value: object) -> date | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = date.fromisoformat(value)
     except ValueError:
         return None
+    return parsed if parsed.isoformat() == value else None
+
+
+def _is_iso_timestamp(value: object) -> bool:
+    if (
+        not isinstance(value, str)
+        or re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?"
+            r"(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])",
+            value,
+        )
+        is None
+    ):
+        return False
+    try:
+        datetime.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
 
 
 def _cell(value: object) -> str:
@@ -248,6 +364,7 @@ __all__ = [
     "SourceRefreshDueRow",
     "collect_source_refresh_due",
     "render_source_refresh_due_markdown",
+    "source_refresh_due_changed",
     "source_refresh_due_figure_rows",
     "write_source_refresh_due",
 ]

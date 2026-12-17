@@ -20,6 +20,9 @@ jobs:
     name: Check source-refresh due dates
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
 
@@ -27,30 +30,51 @@ jobs:
         with:
           python-version-file: ".python-version"
 
-      - name: Sync dependencies (dev extra)
-        run: uv sync --extra dev
+      - name: Sync locked dependencies (dev extra)
+        run: uv sync --locked --extra dev
 
       - name: Compute current source-refresh-due facts
-        run: uv run python scripts/audit_source_refresh_due.py --format json > /tmp/source_refresh_due_latest.json
+        id: audit
+        run: |
+          # Exit 1 is meaningful only if the next step can validate a blocking report.
+          status=0
+          uv run --no-sync python scripts/audit_source_refresh_due.py --format json > "$RUNNER_TEMP/source_refresh_due_latest.json" || status=$?
+          case "$status" in
+            0|1) echo "status=$status" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Source-refresh audit exited with unexpected status $status"; exit "$status" ;;
+          esac
 
       - name: Compare with checked-in baseline
         id: diff
+        env:
+          AUDIT_STATUS: ${{ steps.audit.outputs.status }}
+          PYTHONPATH: src
         run: |
-          if jq -S . output/reports/source_refresh_due.json > /tmp/baseline.json \
-            && jq -S . /tmp/source_refresh_due_latest.json > /tmp/latest.json \
-            && cmp -s /tmp/baseline.json /tmp/latest.json; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
+          uv run --no-sync python - <<'PY'
+          import os
+          from pathlib import Path
+
+          from source_refresh_due import source_refresh_due_changed
+
+          try:
+              changed = source_refresh_due_changed(
+                  Path("output/reports/source_refresh_due.json"),
+                  Path(os.environ["RUNNER_TEMP"]) / "source_refresh_due_latest.json",
+                  audit_status=os.environ["AUDIT_STATUS"],
+              )
+          except ValueError as exc:
+              raise SystemExit(str(exc)) from exc
+
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+              print(f"changed={str(changed).lower()}", file=output)
+          PY
 
       - name: Upload freshness snapshot
-        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact@v7.0.2
         with:
           name: source-refresh-due-latest
-          path: /tmp/source_refresh_due_latest.json
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/source_refresh_due_latest.json
+          if-no-files-found: error
 
       - name: Open drift issue (skip if one is already open)
         if: steps.diff.outputs.changed == 'true'

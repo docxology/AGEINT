@@ -86,7 +86,7 @@
 | ic_information_environment_risk | 2 | annual | 2 scoped claim families |
 | ic_public_transparency | 7 | quarterly | 7 scoped claim families |
 | ics_ot_defense | 10 | annual | curriculum grounding and source-backed synthesis |
-| ics_ot_security_standards | 3 | semiannual | Supports bounded AGEINT discussion of ics_ot_security_standards and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures. |
+| ics_ot_security_standards | 3 | semiannual | 2 scoped claim families |
 | imint_joint_intelligence_doctrine | 1 | annual | Supports bounded AGEINT discussion of imint_joint_intelligence_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures. |
 | information_operations_doctrine | 1 | annual | Supports bounded AGEINT discussion of information_operations_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures. |
 | integrated_mission_management | 1 | annual | mission-management governance support for requirements-to-evidence substrate design |

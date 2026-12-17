@@ -3,7 +3,7 @@
 | Measure | Value |
 |---|---:|
 | OK | true |
-| Generated at | 2026-09-07T19:50:53+00:00 |
+| Generated at | 2026-12-17T02:35:09+00:00 |
 | Generated Markdown files | 330 |
 | Cited generated files | 294 |
 | Claim-bearing files | 275 |
@@ -21,12 +21,12 @@
 |---|---:|
 | curated_anchor | 32 |
 | law_policy | 19 |
-| official | 3096 |
-| practitioner_vendor | 105 |
+| official | 3119 |
+| practitioner_vendor | 110 |
 | public_domain | 21 |
-| scholarly | 693 |
+| scholarly | 694 |
 | source_guide | 1502 |
-| standard | 883 |
+| standard | 886 |
 
 ## Hard-Fail Rows
 

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from citation_workflow import (
     generated_markdown_citation_inventory,
@@ -56,14 +58,24 @@ def test_source_section_inventory_matches_current_curriculum() -> None:
     assert dict(summary.citation_count_distribution) == {1: 275, 2: 154, 3: 291, 4: 3}
 
 
-def test_rendered_workflow_markdown_names_authoring_surfaces() -> None:
+def test_rendered_workflow_markdown_has_portable_authoring_surfaces() -> None:
     curriculum = load_curriculum(DATA)
     rendered = render_citation_workflow_markdown(curriculum)
+    _, recipe_and_coverage = rendered.split("\n### Contributor recipe\n", 1)
+    recipe, _ = recipe_and_coverage.split("\n### Current citation coverage by source section\n", 1)
 
-    assert "`data/curriculum/`" in rendered
-    assert "`data/research_anchors/`" in rendered
-    assert "`src/intelligence_content/`" in rendered
-    assert "never hand-edit `output/manuscript/`" in rendered
+    assert "`data/curriculum/`" in recipe
+    assert "`data/research_anchors/`" in recipe
+    assert "`src/intelligence_content/`" in recipe
+    assert "never hand-edit `output/manuscript/`" in recipe
+
+    local_targets = []
+    for target in re.findall(r"\]\(\s*<?([^\s>)]+)", recipe):
+        url = urlsplit(target)
+        if url.path and not (url.scheme or url.netloc):
+            local_targets.append(target)
+    assert local_targets == []
+
     assert "| Source sections | 723 |" in rendered
     assert "| Section | Module and source section | Citations | Citation links |" in rendered
     assert "|---:|---|---:|---|" in rendered

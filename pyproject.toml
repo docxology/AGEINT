@@ -106,6 +106,7 @@ python_files = ["test_*.py"]
 python_functions = ["test_*"]
 addopts = "-v --tb=short --strict-markers"
 markers = [
+    "external_pdf: checks content of the release PDF rendered by the external template pipeline",
     "requires_mermaid: needs mmdc and Chrome headless shell for real Mermaid PNG renders",
 ]
 

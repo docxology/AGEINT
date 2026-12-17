@@ -8,36 +8,53 @@ DOI, open a PR, or create a public record.
 ## Readiness oracle: artifact evidence, source refresh, and release blockers
 
 Run the publication-readiness audit from the AGEINT root after a strict rebuild,
-PDF render, output copy, and artifact-evidence refresh:
+external PDF render and output copy, and artifact-evidence refresh. The audit
+writes `output/reports/publication_readiness.json` and `.md` with `--write`.
+It fails on private/local path leaks, Markdown-file links, stale PDFs, bad PDF
+link targets, PDF file actions, unresolved artifact evidence, artifact-manifest
+issues, missing source/license posture, due, stale, or invalid source-refresh
+rows, hard claim/scholarship failures, incomplete prerequisite tasks, or a
+failing parent-template confidentiality guard.
 
-```bash
-uv run python scripts/audit_publication_readiness.py --write --format markdown
-```
-
-The audit writes `output/reports/publication_readiness.json` and `.md`. It fails
-when any release-facing surface contains private/local path leaks, Markdown-file
-links, stale PDFs, bad PDF link targets, PDF file actions, unresolved artifact
-evidence, artifact-manifest issues, missing source/license posture, due or stale
-source-refresh rows, hard claim/scholarship failures, incomplete prerequisite
-tasks, or a failing parent-template confidentiality guard.
+In standalone CI, the dedicated PDF quality and publication-readiness reports
+are informational. The fresh artifact-evidence aggregate is blocking except
+when `pdf_quality_ok` is its sole failing check: `--allow-pdf-findings` changes
+only the command's exit code, leaving the report at `ok: false`. Keep the
+strict default for local release preflight, and do not skip the parent guard.
 
 ## Current evidence: local status, validators, and remaining release limits
 
-The 2026-06-16 local preflight is green:
+Use the [artifact-evidence report](../output/reports/current_artifact_evidence.md)
+([JSON](../output/reports/current_artifact_evidence.json)) for manuscript,
+citation, figure, and PDF metrics; the
+[source-refresh report](../output/reports/source_refresh_due.json) for source
+age and row findings; and the
+[publication-readiness report](../output/reports/publication_readiness.md)
+([JSON](../output/reports/publication_readiness.json)) for release blockers,
+the artifact manifest, source/license posture, and the parent guard. These
+files are snapshots: check `generated_at` and the source-refresh `as_of`
+before relying on them.
 
-- `publication_readiness.ok: true`
-- `artifact_manifest.issues: []`
-- `release_surface_scan.issue_count: 0`
-- `source_license_posture.ok: true`
-- `source_refresh_due.summary.row_count: 472`
-- `source_refresh_due.summary.due_or_stale_count: 0`
-- `artifact_evidence.summary.generated_markdown_files: 330`
-- `artifact_evidence.summary.generated_markdown_citation_occurrences: 16604`
-- `artifact_evidence.summary.figures: 177`
-- `artifact_evidence.checks.agency_source_coverage_ok: true`
-- `artifact_evidence.summary.pdf_pages: 1858`
-- `artifact_evidence.summary.pdf_stale: false`
-- AGEINT PDF audit: 6,289 URI links, 0 file actions, 0 bad link targets
+To verify the final release candidate:
+
+1. Run the [strict manuscript rebuild](../README.md#strict-manuscript-rebuild)
+   from the AGEINT root. It produces manuscript, data, and figures, not a PDF.
+2. From the sibling template root, run the parent Markdown and prerender
+   validators, render and validate the PDF, and refresh any copied output in
+   the candidate. See the [template render and validation steps](rendering_pipeline.md#pre-flight-validation-markdown-and-prerender-checks-before-pdf-work).
+3. Back at the AGEINT root, refresh the evidence with the live clock:
+   ```bash
+   (unset SOURCE_DATE_EPOCH; uv run python scripts/audit_source_refresh_due.py --format json)
+   uv run python scripts/audit_pdf_quality.py --format markdown
+   (unset SOURCE_DATE_EPOCH; uv run python scripts/audit_artifact_evidence.py --write --format markdown)
+   (unset SOURCE_DATE_EPOCH; uv run python scripts/audit_publication_readiness.py --write --format markdown)
+   ```
+   The artifact-evidence writer refreshes its six component reports from the
+   same observations used in the aggregate. The publication preflight runs the
+   parent tracked-project confidentiality guard by default. Review failing
+   checks, source rows, and PDF link and file-action findings before making
+   any release decision; a pinned rebuild clock does not verify today's source
+   freshness.
 
 The source/license posture records the book as CC BY 4.0, code as Apache-2.0,
 and source metadata as CC-BY-4.0. Generated figures are deterministic local
@@ -47,10 +64,8 @@ renderer.
 
 ## Release boundary: what local readiness does not publish or approve
 
-`ageint-27` is done because the local preflight bundle is green. `ageint-m1`
-remains todo because no public release, push, PR, archive, promotion,
-publication upload, DOI, or release record has been explicitly approved or
-performed. Before executing an actual public release, rerun the strict build,
-artifact-evidence audit, publication-readiness audit, parent template
-validators, parent tracked-project confidentiality guard, and PDF quality audit
-from the final release candidate.
+The `ageint-27` preflight bundle and the `ageint-m1` v1 release milestone are
+separate tasks in [`tasks.yaml`](../tasks.yaml). Neither a completed preflight
+task nor a passing report approves a public release, push, PR, archive,
+promotion, publication upload, DOI, or release record. Verify the final
+candidate as above and obtain explicit release approval.

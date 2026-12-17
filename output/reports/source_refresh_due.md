@@ -3,11 +3,11 @@
 | Measure | Value |
 |---|---:|
 | OK | true |
-| Generated at | 2026-11-23T21:29:09+00:00 |
-| As of | 2026-11-23 |
+| Generated at | 2026-12-17T02:35:09+00:00 |
+| As of | 2026-12-17 |
 | Rows | 472 |
-| Current | 370 |
-| Due soon | 102 |
+| Current | 472 |
+| Due soon | 0 |
 | Due | 0 |
 | Stale | 0 |
 | Unknown | 0 |
@@ -26,8 +26,7 @@
 
 | Bucket | Rows |
 |---|---:|
-| current | 370 |
-| due_soon | 102 |
+| current | 472 |
 
 ## Blocking Rows
 
