@@ -11,12 +11,15 @@ import re
 import urllib.error
 import urllib.request
 import uuid
-from typing import Any, cast
+from typing import Any, NamedTuple, cast
 
 from ._01_part import FigureSpec
 
 
-def _normalize_png_canvas(output: Path, size: int = 1400) -> None:
+DEFAULT_CANVAS_SIZE = 1400
+
+
+def _normalize_png_canvas(output: Path, size: int = DEFAULT_CANVAS_SIZE) -> None:
     """Fit a rendered PNG onto a square canvas for stable manuscript layout."""
     if not output.is_file():
         return
@@ -52,24 +55,35 @@ def _png_asset_is_valid(path: Path) -> bool:
     return True
 
 
-def _validate_png_asset(path: Path, spec: FigureSpec | None = None) -> None:
-    """Fail if *path* is absent, empty, non-PNG, or unreadable by Pillow."""
+class _PngAsset(NamedTuple):
+    size: tuple[int, int]
+    info: dict[str, Any]
+
+    @property
+    def placeholder(self) -> bool:
+        return self.info.get("AGEINT.Placeholder") == "true"
+
+
+def _validate_png_asset(path: Path, spec: FigureSpec | None = None) -> _PngAsset:
+    """Return dimensions and metadata from a verified PNG without decoding its pixels."""
     label = f" for {spec.label}" if spec is not None else ""
     if not path.is_file():
         raise FileNotFoundError(f"Missing figure asset{label}: {path}")
     if path.stat().st_size <= len(b"\x89PNG\r\n\x1a\n"):
         raise ValueError(f"Empty or truncated figure asset{label}: {path}")
-    if not path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
-        raise ValueError(f"Figure asset is not a PNG{label}: {path}")
     image_mod, _, _, _ = _pil_modules()
-    with image_mod.open(path) as image:
-        width, height = image.size
-        image.verify()
-    if width <= 0 or height <= 0:
+    with path.open("rb") as stream:
+        if stream.read(8) != b"\x89PNG\r\n\x1a\n":
+            raise ValueError(f"Figure asset is not a PNG{label}: {path}")
+        with image_mod.open(stream) as image:
+            png = _PngAsset(image.size, image.info)
+            image.verify()
+    if min(png.size) <= 0:
         raise ValueError(f"Figure asset has invalid dimensions{label}: {path}")
+    return png
 
 
-def _embed_png_metadata(path: Path, spec: FigureSpec) -> None:
+def _embed_png_metadata(path: Path, spec: FigureSpec, *, placeholder: bool = False) -> None:
     """Write a compact accessibility/provenance contract into PNG text chunks."""
     _validate_png_asset(path, spec)
     image_mod, _, _, _ = _pil_modules()
@@ -93,6 +107,8 @@ def _embed_png_metadata(path: Path, spec: FigureSpec) -> None:
         "AGEINT.InterpretationLimit": spec.interpretation_limit,
         "AGEINT.Provenance": json.dumps(spec.provenance, sort_keys=True),
     }
+    if placeholder:
+        metadata["AGEINT.Placeholder"] = "true"
     for key, value in metadata.items():
         png_info.add_text(key, str(value), zip=len(str(value)) > 160)
     with image_mod.open(path) as image:

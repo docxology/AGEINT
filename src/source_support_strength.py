@@ -15,8 +15,9 @@ except ImportError:  # pragma: no cover - direct script imports
 
 
 PRACTITIONER_VENDOR_CONTEXT = "practitioner_or_vendor_context"
+CONTEXT_TIER_FAMILIES = {PRACTITIONER_VENDOR_CONTEXT: "practitioner_vendor", "metadata_only_context": "metadata"}
 PRIMARY_STRENGTHS = frozenset({"official_primary", "standard_primary", "scholarly_primary", "law_policy_primary", "public_domain_primary", "source_quality_anchor", "source_guide_primary"})
-WEAK_STRENGTHS = frozenset({PRACTITIONER_VENDOR_CONTEXT, "social_or_video_context", "mirror_or_copy_context", "source_guide_context", "unknown"})
+WEAK_STRENGTHS = frozenset({*CONTEXT_TIER_FAMILIES, "social_or_video_context", "mirror_or_copy_context", "source_guide_context", "unknown"})
 
 OFFICIAL_DOMAINS = (".gov", ".mil", "dni.gov", "odni.gov", "cia.gov", "cisa.gov", "nist.gov", "nsa.gov", "usgs.gov", "oecd.org", "europa.eu", "international.gc.ca", "canada.ca", "ico.org.uk")
 STANDARD_DOMAINS = ("iso.org", "iec.ch", "ieee.org", "oasis-open.org", "w3.org", "rfc-editor.org", "ietf.org", "mitre.org")
@@ -86,15 +87,16 @@ def source_support_strength(key: str, project_root: Path) -> SourceSupportProfil
 
     root = Path(project_root)
     clean_key = key.strip().lstrip("@")
-    if clean_key.startswith("ageint") and clean_key[6:].isdigit():
-        row = _source_guide_index(root).get(clean_key)
-        if row is None:
-            return _unknown(clean_key)
-        return _profile_from_source_guide_row(clean_key, row)
-    anchor = _curated_anchor_index(root).get(clean_key)
-    if anchor is not None:
-        return _profile_from_anchor(clean_key, anchor)
-    return _unknown(clean_key)
+    guide_key = clean_key.startswith("ageint") and clean_key[6:].isdigit()
+    index = _source_guide_index(root) if guide_key else _curated_anchor_index(root)
+    row = index.get(clean_key)
+    if row is None:
+        return _unknown(clean_key)
+    # Explicit evidence limits take precedence over the publisher, key and routing lane.
+    tier = str(row.get("source_tier") or "").strip()
+    if family := CONTEXT_TIER_FAMILIES.get(tier):
+        return _profile(clean_key, tier, family, source_title=str(row.get("title", "")), source_url=str(row.get("url", "")), source_tier=tier)
+    return _profile_from_source_guide_row(clean_key, row) if guide_key else _profile_from_anchor(clean_key, row)
 
 
 def support_profiles_for_keys(keys: list[str] | tuple[str, ...], project_root: Path) -> list[SourceSupportProfile]:
@@ -143,8 +145,6 @@ def _curated_anchor_index(project_root: Path) -> dict[str, dict[str, Any]]:
 def _profile_from_source_guide_row(key: str, row: dict[str, Any]) -> SourceSupportProfile:
     url = str(row.get("url", ""))
     title = str(row.get("title", ""))
-    if row.get("source_tier") == PRACTITIONER_VENDOR_CONTEXT:
-        return _profile(key, PRACTITIONER_VENDOR_CONTEXT, "practitioner_vendor", source_title=title, source_url=url, source_tier=PRACTITIONER_VENDOR_CONTEXT)
     note_verified = bool(row.get("note_verified", False))
     host = _host(url)
     if _matches(host, SOCIAL_VIDEO_DOMAINS):
@@ -177,9 +177,6 @@ def _profile_from_source_guide_row(key: str, row: dict[str, Any]) -> SourceSuppo
 def _profile_from_anchor(key: str, row: dict[str, Any]) -> SourceSupportProfile:
     title = str(row.get("title", ""))
     url = str(row.get("url", ""))
-    explicit_tier = row.get("source_tier")
-    if explicit_tier == PRACTITIONER_VENDOR_CONTEXT:
-        return _profile(key, PRACTITIONER_VENDOR_CONTEXT, "practitioner_vendor", source_title=title, source_url=url, source_tier=PRACTITIONER_VENDOR_CONTEXT)
     text = " ".join(str(row.get(field, "")) for field in ("source_tier", "source_type", "source_lane", "domain", "citation_role", "key")).lower()
     if "source_quality_anchor" in text:
         strength = "source_quality_anchor"
@@ -205,7 +202,7 @@ def _profile_from_anchor(key: str, row: dict[str, Any]) -> SourceSupportProfile:
     else:
         strength = "curated_context"
         family = "curated_anchor"
-    return _profile(key, strength, family, source_title=title, source_url=url, source_tier=str(explicit_tier or row.get("source_type") or ""))
+    return _profile(key, strength, family, source_title=title, source_url=url, source_tier=str(row.get("source_tier") or row.get("source_type") or ""))
 
 
 def _profile(key: str, strength: str, family: str, *, source_title: str = "", source_url: str = "", source_tier: str = "") -> SourceSupportProfile:
@@ -251,6 +248,7 @@ def _matches(host: str, domains: tuple[str, ...]) -> bool:
 
 
 __all__ = [
+    "CONTEXT_TIER_FAMILIES",
     "PRACTITIONER_VENDOR_CONTEXT",
     "PRIMARY_STRENGTHS",
     "SourceSupportProfile",

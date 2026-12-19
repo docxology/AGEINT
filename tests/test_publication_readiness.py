@@ -16,9 +16,9 @@ from artifact_evidence import ArtifactEvidence
 from audit_contracts import audit_contracts
 from audit_fixtures import COMBINED_PDF, prepare_audit_pdf
 from pdf_quality import audit_pdf_quality
+from publication_fixtures import prepare_bound_render
 import publication_readiness as publication_readiness_module
 from publication_readiness import (
-    artifact_manifest_status,
     collect_publication_readiness,
     collect_source_license_posture,
     collect_task_status,
@@ -69,12 +69,8 @@ def green_artifact_payload(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> d
     monkeypatch.setenv("SOURCE_DATE_EPOCH", str(int(FIXTURE_INSTANT.timestamp())))
     _write_tasks(tmp_path, _task("ageint-25"), _task("ageint-27", "ageint-25"), _milestone("ageint-27"))
     _write(tmp_path / "docs" / "manuscript" / "config.yaml", yaml.safe_dump({"book": {"license": "CC BY 4.0", "code_license": "Apache-2.0"}}))
-    _write(
-        tmp_path / "output" / "figures" / "figure_registry.json", json.dumps({"schema_version": "1.5", "figures": [{"label": "fig:fixture", "kind": "mermaid", "provenance": {"source": "fixture"}}]})
-    )
     _write(tmp_path / "output" / "reports" / "source_metadata.json", json.dumps({"schema_version": "1.0", "summary": {"blank_source_lane_count": 0, "blank_source_tier_count": 0}}))
-    _write(tmp_path / "output" / "reports" / "artifact_manifest.json", json.dumps({"issues": []}))
-    _write(tmp_path / "output" / "manuscript" / "fixture.md", "# Fixture\n\nClean text.\n")
+    prepare_bound_render(tmp_path)
     _write(
         tmp_path / "data" / "research_anchors" / "intelligence-anchors-001-050.jsonl",
         json.dumps(
@@ -86,8 +82,8 @@ def green_artifact_payload(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> d
     payload = {
         "ok": True,
         "citations": {"generated_markdown_files": 3, "generated_markdown_citation_occurrences": 12},
-        "figures": {"figure_count": 2},
-        "pdf": {"page_count": 9, "stale_pdf": False, "link_audit": {"bad_target_count": 0}},
+        "figures": {"figure_count": 1},
+        "pdf": {"page_count": 1, "stale_pdf": False, "link_audit": {"bad_target_count": 0}},
         "claim_calibration": {"summary": {"hard_fail_rows": 0}},
         "scholarship_quality": {"hard_fail_rows": []},
         "checks": _green_artifact_checks(),
@@ -122,10 +118,15 @@ def _assert_snapshot_checks(payload: dict[str, Any], project_root: Path, *, stal
     assert summary["pdf_pages"] == 1
     assert summary["bad_pdf_link_targets"] == 0
     assert summary["pdf_stale"] is stale_pdf
-    expected_failures = {"artifact_evidence_ok", "pdf_quality_ok"} if stale_pdf else set()
+    # The fixture replaces the external PDF without replacing its manifest.
+    # Clock freshness and PDF quality cannot verify that render binding.
+    assert payload["artifact_manifest"]["external_render_binding"] == "unverified"
+    expected_failures = {"artifact_manifest_ok"}
+    if stale_pdf:
+        expected_failures.update({"artifact_evidence_ok", "pdf_quality_ok"})
     for check_id, passed in checks.items():
         assert passed is (check_id not in expected_failures), check_id
-    assert payload["ok"] is (not stale_pdf)
+    assert payload["ok"] is False
 
     if stale_pdf:
         # Readiness only summarizes PDF quality: verify that the fixture's
@@ -137,7 +138,7 @@ def _assert_snapshot_checks(payload: dict[str, Any], project_root: Path, *, stal
         assert pdf.link_audit.ok
 
 
-def test_publication_readiness_current_outputs_are_green_when_release_inputs_are_clean(audit_project: Path, verification_instant: datetime, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_publication_readiness_rejects_unbound_pdf_even_when_quality_passes(audit_project: Path, verification_instant: datetime, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("SOURCE_DATE_EPOCH", str(int(verification_instant.timestamp())))
     prepare_audit_pdf(audit_project, stale_pdf=False)
     report = collect_publication_readiness(audit_project, run_parent_guard=False)
@@ -154,6 +155,7 @@ def test_publication_readiness_current_outputs_are_green_when_release_inputs_are
 
     markdown = render_publication_readiness_markdown(report)
     assert "Publication Readiness" in markdown
+    assert "| External render binding | unverified |" in markdown
     assert "Release Decision" in markdown
 
 
@@ -238,29 +240,36 @@ def test_publication_readiness_requires_an_open_milestone(tmp_path: Path, green_
     assert report.ok is False
 
 
-def test_artifact_manifest_status_fails_on_missing_declared_output_issue(tmp_path: Path) -> None:
-    _write(tmp_path / "output" / "reports" / "artifact_manifest.json", json.dumps({"entries": [], "issues": ["missing declared output: projects/AGEINT/output"]}))
+@pytest.mark.parametrize("unsafe", ["/Users/private-case/note", "projects/working/private-case", r"C:\private-case\notes", "../private-case", ".codex/private-case", "TEMPLATE_PRIVATE_PROJECTS_ROOT"])
+@pytest.mark.parametrize("transitive", [False, True])
+def test_publication_never_discloses_unsafe_prerequisite_ids(tmp_path: Path, green_artifact_payload: dict[str, Any], unsafe: str, transitive: bool) -> None:
+    # A matching row must not make the unsafe dependency valid or leak its ID
+    # through the direct-task map, a missing-task error, or a cycle diagnostic.
+    if transitive:
+        _write_tasks(tmp_path, _milestone("ageint-33"), _task("ageint-33", unsafe), _task(unsafe, "ageint-33"))
+    else:
+        _write_tasks(tmp_path, _milestone(unsafe), _task(unsafe))
 
-    status = artifact_manifest_status(tmp_path)
+    json_path, md_path, report = publication_readiness_module.write_publication_readiness(tmp_path, run_parent_guard=False)
 
-    assert status["ok"] is False
-    assert status["issue_count"] == 1
-
-
-@pytest.mark.parametrize("manifest", ["{", "{}", '{"issues": null}', '{"issues": ""}'])
-def test_artifact_manifest_status_does_not_accept_missing_results(tmp_path: Path, manifest: str) -> None:
-    _write(tmp_path / "output" / "reports" / "artifact_manifest.json", manifest)
-
-    assert artifact_manifest_status(tmp_path)["ok"] is False
+    assert not report.ok
+    assert report.payload["checks"]["task_prerequisites_done"] is False
+    assert report.payload["task_status"]["prerequisite_issues"]
+    assert report.payload["task_status"]["required_done_tasks"] == ({"ageint-33": "done"} if transitive else {})
+    for text in (json.dumps(report.payload), json_path.read_text(encoding="utf-8"), md_path.read_text(encoding="utf-8")):
+        assert "private-case" not in text
+        assert "TEMPLATE_PRIVATE_PROJECTS_ROOT" not in text
 
 
-def test_publication_readiness_collects_green_fixture_without_pdf(tmp_path: Path, green_artifact_payload: dict[str, Any]) -> None:
+def test_publication_readiness_collects_bound_render(tmp_path: Path, green_artifact_payload: dict[str, Any]) -> None:
     report = collect_publication_readiness(tmp_path, run_parent_guard=False)
     payload = report.payload
 
     assert report.ok is True
     assert set(payload["checks"]) >= {*_declared_readiness_check_ids(), "generated_output_fresh", "stale_output_scans_clean", "citation_source_sections_covered"}
     assert payload["checks"]["artifact_manifest_ok"] is True
+    assert payload["artifact_manifest"]["external_render_binding"] == "verified"
+    assert "| External render binding | verified |" in render_publication_readiness_markdown(report)
     assert payload["checks"]["task_prerequisites_done"] is True
     assert payload["release_surface_scan"]["issue_count"] == 0
 

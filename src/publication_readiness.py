@@ -13,6 +13,7 @@ import subprocess
 from typing import Any, TypeGuard
 
 import yaml
+from _publication_manifest import MANIFEST_PATH, release_manifest_issues
 from build_clock import build_timestamp
 from schema_gate import load_json_with_schema
 
@@ -38,6 +39,7 @@ LOCAL_PATH_RE = re.compile(r"/Users/[^\s`'\"),;]+")
 MARKDOWN_FILE_LINK_RE = re.compile(r"\]\([^)]*\.m(?:d|arkdown)(?:[#)\s]|$)", re.IGNORECASE)
 FILE_URI_LINK_RE = re.compile(r"(\]\(\s*file:|href=[\"']file:)", re.IGNORECASE)
 _RELEASE_MILESTONE_ID = "ageint-m1"
+_TASK_ID = re.compile(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")
 _TASK_STATUSES = {"todo", "in_progress", "blocked", "done"}
 _REFRESH_COUNT_KEYS = ("row_count", "due_or_stale_count", "due_soon_count", "missing_checked_as_of_count", "unknown_cadence_count")
 _REFRESH_ISSUE_BUCKETS = ("due", "stale", "unknown")
@@ -210,6 +212,7 @@ def render_publication_readiness_markdown(report: PublicationReadinessReport) ->
         f"| Generated citation occurrences | {artifact['generated_markdown_citation_occurrences']} |",
         f"| Registered figures | {artifact['figures']} |",
         f"| PDF pages | {artifact['pdf_pages']} |",
+        f"| External render binding | {payload['artifact_manifest']['external_render_binding']} |",
         f"| Bad PDF link targets | {artifact['bad_pdf_link_targets']} |",
         f"| Claim hard-fail rows | {artifact['claim_hard_fail_rows']} |",
         f"| Scholarship hard-fail rows | {artifact['scholarship_hard_fail_rows']} |",
@@ -317,13 +320,9 @@ def collect_source_license_posture(project_root: Path) -> dict[str, Any]:
 
 
 def artifact_manifest_status(project_root: Path) -> dict[str, Any]:
-    path = Path(project_root) / "output" / "reports" / "artifact_manifest.json"
-    if not path.is_file():
-        return {"ok": False, "path": "output/reports/artifact_manifest.json", "issue_count": 1, "issues": ["missing artifact manifest"]}
-    payload = _load_json(path)
-    results = payload.get("issues") if isinstance(payload, dict) else None
-    issues = [str(issue) for issue in results] if isinstance(results, list) else ["invalid artifact manifest: expected an issues list"]
-    return {"ok": not issues, "path": "output/reports/artifact_manifest.json", "issue_count": len(issues), "issues": issues}
+    """Verify the external render binding independently of standalone PDF quality."""
+    issues = release_manifest_issues(Path(project_root))
+    return {"ok": not issues, "path": MANIFEST_PATH.as_posix(), "issue_count": len(issues), "issues": issues, "external_render_binding": "unverified" if issues else "verified"}
 
 
 def collect_task_status(project_root: Path) -> dict[str, Any]:
@@ -389,7 +388,8 @@ def collect_task_status(project_root: Path) -> dict[str, Any]:
 
 
 def _valid_task_id(value: object) -> TypeGuard[str]:
-    return isinstance(value, str) and bool(value) and not any(char.isspace() for char in value)
+    # Only public task slugs may become graph keys, diagnostics or report fields.
+    return isinstance(value, str) and _TASK_ID.fullmatch(value) is not None
 
 
 def _task_state(by_id: dict[str, dict[str, Any] | None], task_id: str) -> str:
@@ -441,13 +441,6 @@ def _issue(path: str, line: int, issue: str, text: str) -> ReleaseSurfaceIssue:
 
 def _load_json_with_schema(path: Path, *, output_root: Path) -> dict[str, Any]:
     return load_json_with_schema(path, output_root=output_root) if path.is_file() else {}
-
-
-def _load_json(path: Path) -> dict[str, Any]:
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
 
 
 class _TaskboardLoader(yaml.SafeLoader):

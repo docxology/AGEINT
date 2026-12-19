@@ -19,6 +19,7 @@ from intelligence_content import INTELLIGENCE_PROFILES, INTELLIGENCE_RESEARCH_AN
 from intelligence_content.source_packs import source_pack_contract_report, source_pack_registry, source_pack_snapshot
 from orchestration_audit import collect_orchestration_contract, render_orchestration_contract_markdown
 from orchestration_contracts import output_build_sentinels, pipeline_stage_contracts, source_freshness_roots, validate_pipeline_stage_contracts
+from test_validate_declarative_yaml import seed_render_tables
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -177,6 +178,7 @@ def _write_source_packs(root: Path, revision: str) -> None:
 def test_builds_pin_pack_routes_and_release_them_on_failure(tmp_path: Path, build: Callable[..., object]) -> None:
     root = tmp_path / "checkout"
     _write_source_packs(root, "initial")
+    seed_render_tables(root)
     config_path = root / "docs" / "manuscript" / "config.yaml"
     config_path.parent.mkdir(parents=True)
     config_path.write_text("title: Test manuscript\n", encoding="utf-8")

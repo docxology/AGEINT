@@ -15,6 +15,7 @@ from typing import NamedTuple
 
 import yaml
 
+from _data_loaders import validate_manuscript_inputs, validated_render_table_digests
 from curriculum import Curriculum, build_curriculum, write_compact_curriculum_payload, write_curriculum_shards
 from figures import FigureKind, load_figure_registry, render_evidence_transit_map, render_figures
 from intelligence_content.source_packs import _source_pack_snapshot_digests, source_pack_snapshot
@@ -115,10 +116,10 @@ def _content_digest(root: Path, paths: Iterable[Path], *, expected_digests: tupl
             actual = hashlib.file_digest(file, "sha256").digest()
         expected = pending.pop(relative, None)
         if expected is not None and actual != expected:
-            raise ValueError(f"Source pack changed after it was loaded: {root / relative}")
+            raise ValueError(f"Source input changed after it was loaded: {root / relative}")
         digest.update(actual)
     if pending:
-        raise FileNotFoundError(f"Missing pinned source pack: {root / next(iter(pending))}")
+        raise FileNotFoundError(f"Missing pinned source input: {root / next(iter(pending))}")
     return digest.hexdigest()
 
 
@@ -193,6 +194,7 @@ def _ordered_manuscript_paths(output: Path, paths: set[Path]) -> Iterator[Path]:
         has_chapter = False
         for unit in config["units"]:
             directory = manuscript / unit["directory"]
+            yield directory / "unit_intro.md"
             for row in unit["chapters"]:
                 has_chapter = True
                 yield directory / row["file"]
@@ -238,6 +240,10 @@ def _write_build_stamp_payload(output: Path, payload: dict[str, object]) -> Path
 
 def write_build_stamp(project_root: Path, output: Path) -> Path:
     """Bind a completed build's managed artifacts to its inputs."""
+    return _write_build_stamp(project_root, output, table_digests=None)
+
+
+def _write_build_stamp(project_root: Path, output: Path, *, table_digests: tuple[tuple[Path, bytes], ...] | None) -> Path:
     paths = _managed_output_paths(output)
     for relative in _ordered_manuscript_paths(output, paths):
         if relative.suffix != ".md" or relative not in paths:
@@ -271,11 +277,12 @@ def write_build_stamp(project_root: Path, output: Path) -> Path:
 
     pack_digests = _source_pack_snapshot_digests(project_root)
     try:
-        source_digest = _content_digest(project_root, (path.relative_to(project_root) for path in source_paths), expected_digests=pack_digests)
+        # Direct stamp writers have no preflight snapshot; check their inputs too.
+        pins = pack_digests + (table_digests or validated_render_table_digests(project_root))
+        source_digest = _content_digest(project_root, (path.relative_to(project_root) for path in source_paths), expected_digests=pins)
     except (OSError, ValueError):
-        if pack_digests:
-            # A scoped build cannot keep a stamp for bytes other than its snapshot.
-            _write_build_stamp_payload(output, {"status": "in_progress"})
+        # Never leave a stamp for bytes other than those used by the renderer.
+        _write_build_stamp_payload(output, {"status": "in_progress"})
         raise
 
     return _write_build_stamp_payload(output, {"schema_version": _BUILD_STAMP_SCHEMA_VERSION, "source_digest": source_digest, "output_digest": _content_digest(output, paths)})
@@ -367,10 +374,10 @@ def run_build(project_root: Path = PROJECT_ROOT, *, regenerate_source_template_l
     build_config = config or BuildConfig.from_env()
     validate_pipeline_stage_contracts()
     ensure_template_repo_on_path(root)
-    from _data_loaders import validate_declarative_tables
 
     with source_pack_snapshot(root):
-        validate_declarative_tables(project_root=root)
+        validate_manuscript_inputs(root)
+        table_digests = validated_render_table_digests(root)
         if allow_placeholder_figures is None:
             allow_placeholder_figures = build_config.allow_placeholder_figures
         output = root / "output"
@@ -402,7 +409,7 @@ def run_build(project_root: Path = PROJECT_ROOT, *, regenerate_source_template_l
         # and the figure registry, or the build fails on drift.
         verify_published_counts(root, curriculum_stats=curriculum.stats, figure_count=len(figure_registry))
         # A valid stamp certifies the complete output, including the counts gate.
-        write_build_stamp(root, output)
+        _write_build_stamp(root, output, table_digests=table_digests)
         return BuildResult(curriculum, written_templates, variables_path, figure_registry_path, output_manuscript)
 
 

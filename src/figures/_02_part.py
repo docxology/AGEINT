@@ -19,7 +19,7 @@ from ._02e_visual_semantics import _with_visual_semantics
 from ._03b_asset_renderers import _render_ai_concept_figure, _render_historical_figure
 from ._03l_cover_art import render_cover_art
 from ._03s_drawers import _sha256
-from ._04_part import _embed_png_metadata, _entry, _markdown_escape, _normalize_png_canvas, _png_asset_is_valid, _relative_posix, _temporary_png_path
+from ._04_part import DEFAULT_CANVAS_SIZE, _embed_png_metadata, _entry, _markdown_escape, _normalize_png_canvas, _png_asset_is_valid, _relative_posix, _temporary_png_path, _validate_png_asset
 from ._06_python_renderers import render_python_figure
 from .mermaid_contracts import mermaid_type_contract
 
@@ -315,15 +315,24 @@ def _mermaid_cache_matches(asset: Path, source_path: Path, source: bytes, marker
     try:
         # A registry rebuild can attest a smoke PNG's bytes, but cannot make
         # a restored render marker attest those bytes.
-        return marker.read_bytes() == _render_proof(source_sha256, prior_sha256) and source_path.read_bytes() == source and _sha256(asset) == prior_sha256 and _png_asset_is_valid(asset)
-    except OSError:
+        return marker.read_bytes() == _render_proof(source_sha256, prior_sha256) and source_path.read_bytes() == source and _sha256(asset) == prior_sha256 and not _validate_png_asset(asset).placeholder
+    except (OSError, SyntaxError, ValueError):
         return False
 
 
-def _historical_cache_matches(asset: Path, marker: Path, render_input: str) -> bool:
+def _historical_render_input(provenance: dict[str, str]) -> str:
+    return f"{provenance['asset_url']}\n{provenance['source_sha256']}"
+
+
+def _historical_cache_matches(asset: Path, marker: Path, render_input: str, *, title: str, canvas_size: int = DEFAULT_CANVAS_SIZE) -> bool:
     try:
-        return marker.read_bytes() == _render_proof(render_input, _sha256(asset)) and _png_asset_is_valid(asset)
-    except OSError:
+        if marker.read_bytes() != _render_proof(render_input, _sha256(asset)):
+            return False
+        # The title is painted into the plate. Check the proof-bound PNG before
+        # refreshing metadata, which cannot repaint it or resize the canvas.
+        png = _validate_png_asset(asset)
+        return not png.placeholder and png.info.get("AGEINT.Title") == title and png.size == (canvas_size, canvas_size)
+    except (OSError, SyntaxError, ValueError):
         return False
 
 
@@ -336,15 +345,16 @@ def _render_figure_asset(root: Path, curriculum: Curriculum, spec: FigureSpec, *
     render_input = ""
     source = b""
     reuse = False
+    canvas_size = int(spec.provenance.get("canvas_size", DEFAULT_CANVAS_SIZE))
     if source_path is not None:
         source = mermaid_source(curriculum, spec).encode("utf-8")
         render_input = hashlib.sha256(source).hexdigest()
         cache_marker = _render_marker(source_path)
         reuse = _mermaid_cache_matches(final_path, source_path, source, cache_marker, render_input, prior_sha256)
     elif spec.kind is FigureKind.HISTORICAL:
-        render_input = f"{spec.provenance['asset_url']}\n{spec.provenance['source_sha256']}"
+        render_input = _historical_render_input(spec.provenance)
         cache_marker = _render_marker(final_path)
-        reuse = _historical_cache_matches(final_path, cache_marker, render_input)
+        reuse = _historical_cache_matches(final_path, cache_marker, render_input, title=spec.title, canvas_size=canvas_size)
     if reuse and cache_marker is not None:
         _embed_png_metadata(final_path, spec)
         _publish_render_proof(cache_marker, _render_proof(render_input, _sha256(final_path)))
@@ -352,7 +362,6 @@ def _render_figure_asset(root: Path, curriculum: Curriculum, spec: FigureSpec, *
 
     temp_path = _temporary_png_path(final_path)
     real_render = True
-    canvas_size = int(spec.provenance.get("canvas_size", "1400"))
     try:
         if source_path is not None:
             real_render = render_mermaid_figure(source_path, source, temp_path, spec.title, allow_placeholder_figures=allow_placeholder_figures)
@@ -377,7 +386,7 @@ def _render_figure_asset(root: Path, curriculum: Curriculum, spec: FigureSpec, *
             real_render = False
             placeholder_or_fail(temp_path, spec.title, "Figure renderer produced an invalid or missing asset; generated deterministic fallback.", allow_placeholder_figures=allow_placeholder_figures)
             _normalize_png_canvas(temp_path, size=canvas_size)
-        _embed_png_metadata(temp_path, spec)
+        _embed_png_metadata(temp_path, spec, placeholder=not real_render)
         proof = _render_proof(render_input, _sha256(temp_path)) if real_render and cache_marker is not None else None
         temp_path.replace(final_path)
         if cache_marker is not None:

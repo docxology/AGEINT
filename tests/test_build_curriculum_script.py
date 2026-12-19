@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 import pytest
+import yaml
 
 import template_resolver
 from build_pipeline import BuildResult, generated_output_is_stale, read_build_stamp, run_build, write_build_stamp
@@ -15,6 +16,7 @@ from figures._01j_historical_spec import HISTORICAL_ASSETS
 from historical_cache import HISTORICAL_CACHE_DIR, seed_historical_cache
 from orchestration_contracts import output_build_sentinels, source_freshness_roots
 from test_build_stamp import seed_stampable_build
+from test_validate_declarative_yaml import RENDER_TABLES, seed_render_tables
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SOURCE_CONFIG = Path("docs/manuscript/config.yaml")
@@ -46,6 +48,7 @@ def _source_project(tmp_path: Path, *, full_data: bool = False) -> Path:
         (project / "data").mkdir()
         for relative in SOURCE_PACKS:
             shutil.copyfile(PROJECT_ROOT / relative, project / relative)
+        seed_render_tables(project)
     return project
 
 
@@ -197,6 +200,41 @@ def test_invalid_required_source_pack_fails_before_writing_output(tmp_path: Path
         run_build(project)
 
     assert str(registry) in str(exc.value)
+    assert not (project / "output").exists()
+
+
+@pytest.mark.parametrize("name", RENDER_TABLES)
+def test_invalid_alternate_table_fails_before_writing_output(tmp_path: Path, name: str) -> None:
+    project = _source_project(tmp_path)
+    table = project / "data" / name
+    table.write_text("invalid: [\n", encoding="utf-8")
+
+    with pytest.raises(ValueError) as exc:
+        run_build(project)
+
+    assert str(table) in str(exc.value)
+    assert not (project / "output").exists()
+
+
+@pytest.mark.parametrize(
+    ("name", "section", "field"),
+    [
+        ("coursebook_profiles.yaml", "profiles", "worked_input"),
+        ("topic_risk_routes.yaml", "topic_rules", "category"),
+        ("safety_artifact_tables.yaml", "SAFE_SUBSTITUTION_PATTERNS", "motif"),
+    ],
+)
+def test_build_rejects_different_render_tables_even_with_equal_counts(tmp_path: Path, name: str, section: str, field: str) -> None:
+    project = _source_project(tmp_path)
+    table = project / "data" / name
+    payload = yaml.safe_load(table.read_text(encoding="utf-8"))
+    payload[section][0][field] = "alternate"
+    table.write_text(yaml.safe_dump(payload), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="renderer") as exc:
+        run_build(project)
+
+    assert str(table) in str(exc.value)
     assert not (project / "output").exists()
 
 

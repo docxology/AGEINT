@@ -8,7 +8,7 @@ import shutil
 from PIL import Image
 
 from figures._01j_historical_spec import HISTORICAL_ASSETS
-from figures._02_part import _historical_cache_matches, _render_marker
+from figures._02_part import _historical_cache_matches, _historical_render_input, _render_marker
 from figures._04_part import _validate_png_asset
 
 HISTORICAL_CACHE_DIR = Path("output/figures/historical")
@@ -37,9 +37,8 @@ def seed_historical_cache(source_project: Path, project: Path) -> None:
         _copy_cache_file(source_png, png)
         _copy_cache_file(source_proof, proof)
 
-        render_input = f"{spec['asset_url']}\n{spec['source_sha256']}"
         try:
-            matches = _historical_cache_matches(png, proof, render_input)
+            matches = _historical_cache_matches(png, proof, _historical_render_input(spec), title=spec["title"])
             if matches:
                 # Cache reuse also decodes the PNG when embedding fresh metadata.
                 with Image.open(png) as image:
@@ -49,4 +48,4 @@ def seed_historical_cache(source_project: Path, project: Path) -> None:
         except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
             raise ValueError(f"Corrupt historical cache PNG {source_png}: {exc}. {_RECOVERY}") from exc
         if not matches:
-            raise ValueError(f"Historical cache proof mismatch: {source_proof} does not attest {source_png} for the current asset URL and pinned source SHA-256. {_RECOVERY}")
+            raise ValueError(f"Historical cache proof mismatch: {source_proof} does not attest {source_png} for the current asset URL, pinned source SHA-256, title and canvas. {_RECOVERY}")

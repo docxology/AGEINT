@@ -82,7 +82,8 @@ SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
 
 Ensure `mmdc` is on `PATH`. The renderer prefers that shell in the Puppeteer
 cache; set `CHROME_EXECUTABLE_PATH` if it is installed elsewhere. Strict mode
-fails rather than writing placeholder plates. Use
+fails rather than writing placeholder plates. A smoke build can still produce
+placeholders, but they fail the figure-quality evidence check. Use
 `AGEINT_REQUIRE_RENDERED_FIGURES=1 uv run python scripts/generate_figures.py`
 for a figures-only render.
 
@@ -116,6 +117,12 @@ any failing check by default, including PDF quality. Add `--write` to refresh
 the aggregate and its six component reports from those same observations.
 Use `--skip-parent-guard` only for a standalone checkout, not for release
 preflight inside the sibling template.
+
+A clean PDF text and link audit only describes the PDF on disk. Publication
+preflight also checks the external artifact manifest against the current
+manuscript, figures and PDF files. If they differ, refresh the render and
+manifest together in the template checkout. Skipping the parent guard does
+not waive the manifest check.
 
 With the sibling template checkout available, the project coverage gate is
 `uv run pytest tests/ --cov=src --cov-fail-under=90`. The standalone CI runs

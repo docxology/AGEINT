@@ -12,6 +12,7 @@ from typing import Any
 import pytest
 
 from artifact_evidence import ArtifactEvidence, _citation_counts, _figure_summary, _pdf_report_payload, _scan_generated_text, collect_artifact_evidence, render_artifact_evidence_markdown
+from audit_contracts import artifact_evidence_ok_allowing_pdf_findings
 from audit_fixtures import prepare_audit_pdf
 
 
@@ -99,6 +100,25 @@ def test_artifact_evidence_report_contract_for_current_outputs(audit_project: Pa
     assert "Source refresh due pass" in markdown
     assert "Claim calibration pass" in markdown
     assert "Reference quality pass" in markdown
+
+
+def test_registry_placeholder_blocks_evidence_even_with_a_passing_visual_audit(audit_project: Path, verification_instant: datetime, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", str(int(verification_instant.timestamp())))
+    prepare_audit_pdf(audit_project, stale_pdf=False)
+    path = audit_project / "output" / "figures" / "figure_registry.json"
+    registry = json.loads(path.read_text(encoding="utf-8"))
+    audit = json.loads((audit_project / registry["quality_audit_path"]).read_text(encoding="utf-8"))
+    assert audit["pass"] is True
+    # A stale passing audit must not override a smoke registry entry.
+    row = next(row for row in registry["figures"] if row["kind"] == "mermaid")
+    row["placeholder"] = True
+    path.write_text(json.dumps(registry), encoding="utf-8")
+
+    payload = collect_artifact_evidence(audit_project).payload
+
+    assert payload["figures"]["quality_pass"] is False
+    assert payload["checks"]["figure_quality_ok"] is False
+    assert artifact_evidence_ok_allowing_pdf_findings(payload) is False
 
 
 def test_audit_artifact_evidence_script_writes_json_contract(audit_project: Path, verification_instant: datetime, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -2,17 +2,27 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
-from typing import Any, Final
+from typing import Any, Final, TypeVar
 
 import yaml
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[1]
+_COURSEBOOK_PROFILES = Path("data/coursebook_profiles.yaml")
+_TOPIC_RISK_ROUTES = Path("data/topic_risk_routes.yaml")
+_SAFETY_ARTIFACT_TABLES = Path("data/safety_artifact_tables.yaml")
+_Table = TypeVar("_Table")
 
 
 def _load_yaml_mapping(path: Path) -> dict[str, Any]:
-    payload = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return _parse_yaml_mapping(path, path.read_text(encoding="utf-8"))
+
+
+def _parse_yaml_mapping(path: Path, text: str) -> dict[str, Any]:
+    payload = yaml.safe_load(text)
     if not isinstance(payload, dict):
         raise ValueError(f"Expected mapping in {path}")
     return payload
@@ -112,10 +122,16 @@ def source_support_expansion() -> dict[str, Any]:
 @lru_cache(maxsize=1)
 def topic_risk_routes_payload() -> dict[str, Any]:
     """Return ordered topic and chapter risk-category routing rules."""
-    payload = _load_yaml_mapping(_PROJECT_ROOT / "data" / "topic_risk_routes.yaml")
+    return _topic_risk_routes(_load_yaml_mapping(_PROJECT_ROOT / _TOPIC_RISK_ROUTES))
+
+
+def _topic_risk_routes(payload: dict[str, Any]) -> dict[str, Any]:
     for key in ("topic_rules", "chapter_context_rules"):
-        if key not in payload or not isinstance(payload[key], list):
+        rows = payload.get(key)
+        if not isinstance(rows, list):
             raise ValueError(f"Expected list {key!r} in topic_risk_routes.yaml")
+        if any(not isinstance(row, dict) or "category" not in row for row in rows):
+            raise ValueError(f"Expected mappings with a category in {key!r} in topic_risk_routes.yaml")
     return payload
 
 
@@ -251,8 +267,11 @@ SAFETY_ARTIFACT_TABLE_NAMES: Final[tuple[str, ...]] = (
 @lru_cache(maxsize=1)
 def coursebook_profiles_payload() -> list[dict[str, Any]]:
     """Return normalized coursebook profile rows from authoritative YAML."""
-    payload = _load_yaml_mapping(_PROJECT_ROOT / "data" / "coursebook_profiles.yaml")
-    profiles = payload.get("profiles", [])
+    return _coursebook_profiles(_load_yaml_mapping(_PROJECT_ROOT / _COURSEBOOK_PROFILES))
+
+
+def _coursebook_profiles(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    profiles = payload.get("profiles")
     if not isinstance(profiles, list):
         raise ValueError("Expected list profiles in coursebook_profiles.yaml")
     rendered: list[dict[str, Any]] = []
@@ -260,6 +279,8 @@ def coursebook_profiles_payload() -> list[dict[str, Any]]:
         if not isinstance(row, dict):
             raise ValueError("Expected mapping for each coursebook profile row")
         identifier = str(row["identifier"])
+        if not isinstance(row["vocabulary"], list):
+            raise ValueError(f"Expected vocabulary list for coursebook profile {identifier!r}")
         vocabulary = tuple((str(item["term"]), str(item["definition"])) for item in row["vocabulary"])
         rendered.append(
             {
@@ -278,8 +299,8 @@ def coursebook_profiles_payload() -> list[dict[str, Any]]:
     return rendered
 
 
-def validate_declarative_tables(project_root: Path = _PROJECT_ROOT) -> dict[str, int]:
-    """Validate required source YAML and return declarative table row counts."""
+def validate_manuscript_inputs(project_root: Path) -> None:
+    """Validate the checkout's manuscript configuration and source-pack routes."""
     config_path = project_root / "docs" / "manuscript" / "config.yaml"
     try:
         config = _load_yaml_mapping(config_path)
@@ -295,26 +316,23 @@ def validate_declarative_tables(project_root: Path = _PROJECT_ROOT) -> dict[str,
     for source_class in ("agency", "research"):
         source_pack_registry(source_class, project_root)
 
-    profile_count = len(coursebook_profiles_payload())
-    safety_payload = safety_artifact_tables_payload()
-    risk_payload = topic_risk_routes_payload()
-    counts = {name: len(safety_payload[name]) for name in SAFETY_ARTIFACT_TABLE_NAMES}
-    counts["coursebook_profiles"] = profile_count
-    counts["topic_risk_rules"] = len(risk_payload["topic_rules"])
-    counts["topic_risk_chapter_rules"] = len(risk_payload["chapter_context_rules"])
-    return counts
-
 
 @lru_cache(maxsize=1)
 def safety_artifact_tables_payload() -> dict[str, Any]:
     """Return safety and artifact table rows keyed by constant name."""
-    payload = _load_yaml_mapping(_PROJECT_ROOT / "data" / "safety_artifact_tables.yaml")
+    return _safety_artifact_tables(_load_yaml_mapping(_PROJECT_ROOT / _SAFETY_ARTIFACT_TABLES))
+
+
+def _safety_artifact_tables(payload: dict[str, Any]) -> dict[str, Any]:
     yaml_keys = set(payload)
     expected_keys = set(SAFETY_ARTIFACT_TABLE_NAMES)
     if yaml_keys != expected_keys:
         missing = expected_keys - yaml_keys
         extra = yaml_keys - expected_keys
         raise ValueError(f"safety_artifact_tables.yaml key drift: missing={sorted(missing)!r}; extra={sorted(extra)!r}")
+    for name, rows in payload.items():
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            raise ValueError(f"Expected list of mappings for safety artifact table {name!r}")
     return payload
 
 
@@ -323,7 +341,45 @@ def safety_artifact_table(name: str) -> tuple[dict[str, str], ...]:
     payload = safety_artifact_tables_payload()
     if name not in payload:
         raise KeyError(f"Unknown safety artifact table: {name}")
-    rows = payload[name]
-    if not isinstance(rows, list):
-        raise ValueError(f"Expected list for safety artifact table {name!r}")
-    return tuple(dict(row) for row in rows)
+    return tuple(dict(row) for row in payload[name])
+
+
+def _read_declarative_tables(project_root: Path, *, for_render: bool) -> tuple[dict[str, int], tuple[tuple[Path, bytes], ...]]:
+    digests: list[tuple[Path, bytes]] = []
+
+    def read(relative: Path, parse: Callable[[dict[str, Any]], _Table], rendered: Callable[[], _Table]) -> _Table:
+        path = project_root / relative
+        raw = path.read_bytes()
+        try:
+            table = parse(_parse_yaml_mapping(path, raw.decode("utf-8")))
+        except (yaml.YAMLError, ValueError, KeyError, TypeError) as exc:
+            raise ValueError(f"Invalid declarative table {path}: {exc}") from exc
+        if for_render:
+            # Profiles and safety rows are materialized at import, and risk rules
+            # are compiled once. Changing the loader root cannot rebind those.
+            if table != rendered():
+                raise ValueError(f"{path} differs from the loaded renderer tables. Run the build in a fresh process from the target checkout.")
+            digests.append((relative, sha256(raw).digest()))
+        return table
+
+    profiles = read(_COURSEBOOK_PROFILES, _coursebook_profiles, coursebook_profiles_payload)
+    safety = read(_SAFETY_ARTIFACT_TABLES, _safety_artifact_tables, safety_artifact_tables_payload)
+    risk = read(_TOPIC_RISK_ROUTES, _topic_risk_routes, topic_risk_routes_payload)
+    counts = {name: len(safety[name]) for name in SAFETY_ARTIFACT_TABLE_NAMES}
+    counts["coursebook_profiles"] = len(profiles)
+    counts["topic_risk_rules"] = len(risk["topic_rules"])
+    counts["topic_risk_chapter_rules"] = len(risk["chapter_context_rules"])
+    return counts, tuple(digests)
+
+
+def validate_declarative_tables(project_root: Path = _PROJECT_ROOT) -> dict[str, int]:
+    """Validate the requested checkout afresh, independently of renderer caches."""
+    validate_manuscript_inputs(project_root)
+    counts, _ = _read_declarative_tables(project_root, for_render=False)
+    return counts
+
+
+def validated_render_table_digests(project_root: Path) -> tuple[tuple[Path, bytes], ...]:
+    """Pin the exact checkout bytes after matching their rows to the renderer."""
+    _, digests = _read_declarative_tables(project_root, for_render=True)
+    return digests

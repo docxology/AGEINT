@@ -7,7 +7,7 @@ from typing import Any, Sequence
 
 from ._01_part import FigureSpec
 from ._02c_reader_text import MIN_ALT_TEXT_WORDS, MIN_LONG_DESCRIPTION_WORDS, MIN_READER_CAPTION_WORDS
-from ._04_part import _pil_modules, _validate_png_asset
+from ._04_part import _validate_png_asset
 
 PNG_METADATA_KEYS = (
     "AGEINT.Label",
@@ -32,6 +32,13 @@ PNG_METADATA_KEYS = (
 def write_visual_quality_audit(project_root: Path, specs: Sequence[FigureSpec], *, registry_schema: str) -> dict[str, Any]:
     """Write a machine-readable audit of rendered figure quality gates."""
     rows = [_audit_row(Path(project_root), spec) for spec in specs]
+    # Keep the strict audit unchanged and use the same check set for every
+    # row of a mixed smoke build, regardless of which renderer fell back.
+    has_placeholders = any(row.get("placeholder") for row in rows)
+    for row in rows:
+        if has_placeholders:
+            row["checks"]["not_placeholder"] = not row.get("placeholder", False)
+        row["pass"] = all(row["checks"].values())
     summary = _summary(rows, specs)
     audit = {
         "project": "AGEINT",
@@ -49,11 +56,9 @@ def write_visual_quality_audit(project_root: Path, specs: Sequence[FigureSpec], 
 
 def _audit_row(project_root: Path, spec: FigureSpec) -> dict[str, Any]:
     asset = project_root / spec.output_path
-    _validate_png_asset(asset, spec)
-    image_mod, _, _, _ = _pil_modules()
-    with image_mod.open(asset) as image:
-        width, height = image.size
-        info = dict(image.info)
+    png = _validate_png_asset(asset, spec)
+    width, height = png.size
+    info = png.info
     expected = {
         "AGEINT.Label": spec.label,
         "AGEINT.Title": spec.title,
@@ -91,7 +96,7 @@ def _audit_row(project_root: Path, spec: FigureSpec) -> dict[str, Any]:
         "quantitative_semantics_complete": (not spec.quantitative or (spec.unit != "not_applicable" and spec.denominator != "not_applicable" and spec.counting_rule != "not_applicable")),
         "conceptual_limit_present": (spec.quantitative or "not a measured" in spec.interpretation_limit.lower()),
     }
-    return {
+    row = {
         "label": spec.label,
         "kind": spec.kind.value,
         "output_path": spec.output_path,
@@ -113,8 +118,10 @@ def _audit_row(project_root: Path, spec: FigureSpec) -> dict[str, Any]:
         "long_description_words": long_description_words,
         "metadata_keys": sorted(key for key in info if key.startswith("AGEINT.")),
         "checks": checks,
-        "pass": all(checks.values()),
     }
+    if png.placeholder:
+        row["placeholder"] = True
+    return row
 
 
 def _summary(rows: Sequence[dict[str, Any]], specs: Sequence[FigureSpec]) -> dict[str, Any]:

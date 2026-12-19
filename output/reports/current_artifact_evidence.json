@@ -281,13 +281,14 @@
       },
       "disposition_counts": {
         "boundary_allowed": 482,
-        "pass": 3542,
-        "review": 5136
+        "pass": 3527,
+        "review": 5151
       },
       "hard_fail_rows": 0,
       "source_support_distribution": {
         "curated_context": 14,
         "law_policy_primary": 19,
+        "metadata_only_context": 2,
         "mirror_or_copy_context": 36,
         "official_primary": 1512,
         "practitioner_or_vendor_context": 59,
@@ -297,9 +298,9 @@
         "source_guide_context": 255,
         "source_guide_primary": 2208,
         "source_quality_anchor": 504,
-        "standard_primary": 954
+        "standard_primary": 952
       },
-      "warning_rows": 5136
+      "warning_rows": 5151
     },
     "thresholds": {
       "boundary_language_is_allowed": true,
@@ -307,7 +308,7 @@
       "headings_are_not_claim_rows": true,
       "strong_claims_require_direct_support": true
     },
-    "warning_row_count": 5136
+    "warning_row_count": 5151
   },
   "curriculum": {
     "appendices": 9,
@@ -504,7 +505,7 @@
     },
     "schema_version": "1.5"
   },
-  "generated_at": "2026-12-17T02:35:45+00:00",
+  "generated_at": "2026-12-19T01:25:05+00:00",
   "generated_output_scan": {
     "hit_count": 0,
     "hits": [],
@@ -525,10 +526,10 @@
       "skipped_reason": "",
       "uri_links": 6281
     },
-    "newest_manuscript_mtime": 1797459795.8089905,
+    "newest_manuscript_mtime": 1797642653.9443414,
     "ok": true,
     "page_count": 1863,
-    "pdf_mtime": 1797459795.7900116,
+    "pdf_mtime": 1797642653.924577,
     "pdf_path": "output/pdf/AGEINT_combined.pdf",
     "stale_pdf": false,
     "text_character_count": 12994141
@@ -652,6 +653,7 @@
       "source_family_file_counts": {
         "curated_anchor": 4,
         "law_policy": 9,
+        "metadata": 4,
         "official": 285,
         "practitioner_vendor": 32,
         "public_domain": 5,
@@ -662,12 +664,13 @@
       "source_family_mentions": {
         "curated_anchor": 32,
         "law_policy": 19,
+        "metadata": 4,
         "official": 3119,
         "practitioner_vendor": 110,
         "public_domain": 21,
         "scholarly": 694,
         "source_guide": 1502,
-        "standard": 886
+        "standard": 882
       },
       "thin_claim_bearing_files": 0,
       "uncited_claim_bearing_files": 0,
@@ -867,12 +870,13 @@
         "frontier_lab_research": 2,
         "international_standard": 20,
         "internet_standard": 3,
+        "metadata_only_context": 1,
         "official_alliance_guidance": 1,
         "official_declassified_primary": 1,
         "official_draft": 3,
         "official_law": 1,
         "official_policy_analysis": 1,
-        "official_primary": 259,
+        "official_primary": 258,
         "official_report": 3,
         "official_research_report": 1,
         "official_scientific_synthesis": 1,

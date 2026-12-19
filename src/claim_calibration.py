@@ -331,15 +331,15 @@ def _disposition(text: str, claim_class: str, citation_keys: tuple[str, ...], pr
     if _boundary_language(lowered):
         return ("boundary_allowed", "explicit boundary language keeps the claim calibrated")
     has_primary = any(profile.primary_support for profile in profiles)
-    if claim_class == "formalism_or_statistical_expression" and not citation_keys:
-        return "fail", _direct_support_hint("Add a citation and limitation language")
+    if claim_class == "formalism_or_statistical_expression" and not has_primary:
+        return "fail", _direct_support_hint("Add direct evidence and limitation language")
     if DIRECT_SUPPORT_REQUIRED_RE.search(text) and not has_primary:
         return "fail", _direct_support_hint("Narrow the empirical/statistical claim")
     if HARD_FAIL_RE.search(text) and not has_primary:
         return "fail", _direct_support_hint("Replace proof language or add direct support")
     if claim_class in {"governance_or_rights", "safety_or_assurance"} and citation_keys and not has_primary:
         return ("review", "review weak-context-only support before treating this as a governing constraint")
-    if not citation_keys and claim_class == "empirical_or_evaluation":
+    if not has_primary and claim_class == "empirical_or_evaluation":
         return ("review", "review empirical/evaluation vocabulary for direct support before reuse")
     if not citation_keys and claim_class in {"governance_or_rights", "safety_or_assurance"}:
         return ("review", "review governance or safety vocabulary before treating it as an authority-backed claim")

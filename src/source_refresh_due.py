@@ -265,6 +265,8 @@ def _read_refresh_report(path: Path) -> dict[str, Any]:
             raise ValueError("generated_at must be an ISO timestamp with a time zone")
         if not isinstance(report["rows"], list):
             raise ValueError("expected a rows array")
+        if not report["rows"]:
+            raise ValueError("empty source inventory")
 
         rows: list[SourceRefreshDueRow] = []
         blocking = []
@@ -292,7 +294,8 @@ def _read_refresh_report(path: Path) -> dict[str, Any]:
             if _is_blocking(row):
                 blocking.append(raw)
 
-        if report["ok"] is not (bool(rows) and not blocking) or not _same_json_value(report["issue_row_count"], len(blocking)) or not _same_json_value(report["issue_rows"], blocking):
+        expected_ok = not blocking
+        if report["ok"] is not expected_ok or not _same_json_value(report["issue_row_count"], len(blocking)) or not _same_json_value(report["issue_rows"], blocking):
             raise ValueError("inconsistent issue rows or readiness status")
         if not _same_json_value(report["summary"], _summary(rows)):
             raise ValueError("inconsistent summary counts")

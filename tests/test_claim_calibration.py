@@ -58,14 +58,21 @@ def test_claim_calibration_rejects_apparent_authority_without_primary_support(tm
     _write_jsonl(
         tmp_path / "data" / "research_anchors" / "scratch.jsonl",
         {"key": "official_vendor_standards_brief", "source_tier": context_tier, "source_type": "secondary_commentary", "source_lane": "standards", "title": "Vendor brief on official standards"},
+        {"key": "official_release", "source_tier": "metadata_only_context", "source_type": "official_announcement", "source_lane": "standards"},
     )
-    _write_jsonl(tmp_path / "data" / "curriculum" / "references" / "source-guide-scratch.jsonl", {"number": 1, "url": "https://www.iso.org/", "source_tier": context_tier})
+    _write_jsonl(
+        tmp_path / "data" / "curriculum" / "references" / "source-guide-scratch.jsonl",
+        {"number": 1, "url": "https://www.iso.org/", "source_tier": context_tier},
+        {"number": 2, "url": "https://www.iso.org/", "source_tier": "metadata_only_context"},
+    )
     expected = {
         "official_unregistered_result": "unknown",
         "scholarly_unregistered_result": "unknown",
         "standard_unregistered_result": "unknown",
         "official_vendor_standards_brief": context_tier,
+        "official_release": "metadata_only_context",
         "ageint001": context_tier,
+        "ageint002": "metadata_only_context",
     }
     manuscript = tmp_path / "manuscript"
     _write_markdown(manuscript / "chapter.md", "# Chapter\n\n" + "\n\n".join(f"A classroom note reports statistically significant capability improvement [@{key}]." for key in expected))
@@ -75,6 +82,42 @@ def test_claim_calibration_rejects_apparent_authority_without_primary_support(tm
     assert report.ok is False
     assert {row["citation_keys"][0]: row["source_support_profiles"][0]["strength"] for row in report.payload["hard_fail_rows"]} == expected
     assert all(row["source_support_profiles"][0]["weak_context"] for row in report.payload["hard_fail_rows"])
+
+
+def test_enisa_announcement_has_neither_issuer_nor_standards_lane_authority() -> None:
+    announcement, report, standard = support_profiles_for_keys(
+        ["official_enisa_protecting_ics_2011", "official_enisa_threat_landscape_2024", "official_nerc_cip_standards"], PROJECT_ROOT
+    )
+
+    assert announcement.source_tier == announcement.strength == "metadata_only_context"
+    assert announcement.family == "metadata"
+    assert announcement.weak_context and not announcement.primary_support
+    assert report.primary_support and report.strength == "official_primary"
+    assert standard.primary_support and standard.strength == "standard_primary"
+
+
+def test_claim_calibration_cannot_use_enisa_metadata_as_direct_evidence(tmp_path: Path) -> None:
+    key = "official_enisa_protecting_ics_2011"
+    _write_markdown(
+        tmp_path / "chapter.md",
+        f"The study proves measured performance [@{key}].\n\n"
+        f"The study defines the score as $s = a + b$ [@{key}].\n\n"
+        f"The method improves accuracy [@{key}].\n\n"
+        f"The study establishes a current standard [@{key}].\n\n"
+        f"Compare the historical announcement with the CIP standard [@{key}; @official_nerc_cip_standards].\n",
+    )
+
+    report = collect_claim_calibration(tmp_path, project_root=PROJECT_ROOT)
+
+    assert not report.ok
+    assert [(row["claim_class"], row["disposition"]) for row in report.payload["rows"]] == [
+        ("empirical_or_evaluation", "fail"),
+        ("formalism_or_statistical_expression", "fail"),
+        ("empirical_or_evaluation", "review"),
+        ("governance_or_rights", "review"),
+        ("governance_or_rights", "pass"),
+    ]
+    assert report.payload["summary"]["source_support_distribution"] == {"metadata_only_context": 5, "standard_primary": 1}
 
 
 def test_claim_calibration_rejects_weak_source_only_statistical_claim(tmp_path: Path) -> None:

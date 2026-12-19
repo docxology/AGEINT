@@ -31,13 +31,17 @@ workflow keeps a valid exit-`1` snapshot for comparison, upload, and issue
 reporting rather than aborting on the findings it is meant to detect. Changing
 timestamps and elapsed-day counters alone are not drift. Operational failures,
 unreadable snapshots, and invalid JSON do not count as valid findings.
+Both snapshots must contain source rows. An empty baseline or a run that
+examined no sources fails before upload or issue creation.
 
 ## External PDF boundary
 
 No workflow here runs the template repository's pandoc/xelatex PDF render.
 Poppler (`pdfinfo` and `pdftotext`) inspects the existing PDF. The dedicated
 PDF quality and publication-readiness reports are informational in both
-workflows.
+workflows. A readable PDF is not proof of a current render: publication
+preflight requires matching external manifest entries for the manuscript,
+figures and rendered files. A standalone rebuild cannot supply that evidence.
 
 Both workflows keep controlled PDF tests in the blocking suite
 (`pytest tests/ -m 'not external_pdf'` with the 84% standalone coverage floor).

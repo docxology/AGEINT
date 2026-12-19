@@ -3,7 +3,7 @@
 | Measure | Value |
 |---|---:|
 | OK | true |
-| Generated at | 2026-12-17T02:35:09+00:00 |
+| Generated at | 2026-12-19T01:25:05+00:00 |
 | Metadata records | 472 |
 | Intelligence anchors | 462 |
 | Source-quality support anchors | 10 |
@@ -176,12 +176,13 @@
 | frontier_lab_research | 2 |
 | international_standard | 20 |
 | internet_standard | 3 |
+| metadata_only_context | 1 |
 | official_alliance_guidance | 1 |
 | official_declassified_primary | 1 |
 | official_draft | 3 |
 | official_law | 1 |
 | official_policy_analysis | 1 |
-| official_primary | 259 |
+| official_primary | 258 |
 | official_report | 3 |
 | official_research_report | 1 |
 | official_scientific_synthesis | 1 |
