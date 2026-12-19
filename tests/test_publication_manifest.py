@@ -91,6 +91,29 @@ def test_obsolete_render_config_invalidates_external_manifest(tmp_path: Path, ma
     _assert_unverified(tmp_path)
 
 
+@pytest.mark.parametrize(("label", "time"), [("PDF Rendering", "00:06:01"), ("Project Tests", "00:06:00")])
+def test_inconsistent_input_in_pdf_stage_is_unverified(tmp_path: Path, manifest: dict[str, Any], label: str, time: str) -> None:
+    manifest["entries"][0].update(stage_num=6, stage_name=label, timestamp=f"2026-06-14T{time}+00:00")
+    _write_manifest(tmp_path, manifest)
+    _assert_unverified(tmp_path)
+
+
+@pytest.mark.parametrize("relative", ["web/archive/page.html", "pdf/archive/chapter.pdf"])
+def test_nested_render_files_need_matching_entries(tmp_path: Path, manifest: dict[str, Any], relative: str) -> None:
+    path = tmp_path / "output" / relative
+    path.parent.mkdir()
+    original = next(row for row in manifest["entries"] if row["path"] == "output/pdf/AGEINT_combined.pdf")
+    path.write_bytes((tmp_path / original["path"]).read_bytes())
+    _assert_unverified(tmp_path)
+    manifest["entries"].append(original | {"path": f"output/{relative}"})
+    _write_manifest(tmp_path, manifest)
+    assert artifact_manifest_status(tmp_path)["ok"] is True
+
+    moved = path.parent.rename(tmp_path / "private-case")
+    path.parent.symlink_to(moved, target_is_directory=True)
+    _assert_unverified(tmp_path)
+
+
 def test_later_source_stage_cannot_certify_an_earlier_pdf(tmp_path: Path, manifest: dict[str, Any]) -> None:
     manifest["entries"].append(manifest["entries"][0] | {"stage_num": 8, "stage_name": "Copy Outputs", "timestamp": "2026-06-14T00:08:00+00:00"})
     _write_manifest(tmp_path, manifest)

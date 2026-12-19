@@ -120,6 +120,19 @@ def test_claim_calibration_cannot_use_enisa_metadata_as_direct_evidence(tmp_path
     assert report.payload["summary"]["source_support_distribution"] == {"metadata_only_context": 5, "standard_primary": 1}
 
 
+def test_equation_citations_with_locators_still_require_primary_support(tmp_path: Path) -> None:
+    _write_markdown(
+        tmp_path / "chapter.md",
+        "The score is $s = a + b$ [@official_nerc_cip_standards, p. 4].\n\n"
+        "The score is $s = a + b$ [@official_enisa_protecting_ics_2011, p. 4].\n",
+    )
+    rows = collect_claim_calibration(tmp_path, project_root=PROJECT_ROOT).payload["rows"]
+    assert [(row["citation_keys"], row["disposition"]) for row in rows] == [
+        (["official_nerc_cip_standards"], "pass"),
+        (["official_enisa_protecting_ics_2011"], "fail"),
+    ]
+
+
 def test_claim_calibration_rejects_weak_source_only_statistical_claim(tmp_path: Path) -> None:
     _write_markdown(tmp_path / "chapter.md", "# Chapter\n\nA classroom note reports a p-value and statistically significant capability improvement [@ageint053].\n")
 
