@@ -52,8 +52,8 @@ uv sync --locked --extra dev
 ```
 
 [`.python-version`](.python-version) selects the primary runtime, and `--locked`
-fails rather than updating `uv.lock`. The Python 3.12 compatibility CI leg and
-the `requires-python = ">=3.11"` support contract are distinct from this pin.
+fails rather than updating `uv.lock`. CI also tests Python 3.12 and the
+minimum supported Python 3.11 (`requires-python = ">=3.11"`).
 For PDF-reading tests and audits, install Poppler so `pdfinfo` and `pdftotext`
 are on `PATH` (`brew install poppler` on macOS; `sudo apt-get install poppler-utils`
 on Debian/Ubuntu). Poppler inspects PDFs; it does not render them.

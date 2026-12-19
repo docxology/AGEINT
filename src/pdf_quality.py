@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 import errno
 import json
-from os import stat_result
+from os import scandir, stat_result
 from pathlib import Path
 import re
 import stat
@@ -311,8 +312,16 @@ def _regular_file_mtime(path: Path, info: stat_result) -> float:
     return info.st_mtime
 
 
-def _raise_walk_error(error: OSError) -> None:
-    raise error
+def _markdown_mtimes(root: Path) -> Iterator[float]:
+    # Path.walk requires Python 3.12. Propagate scan failures on every supported runtime.
+    pending = [root]
+    while pending:
+        with scandir(pending.pop()) as entries:
+            for entry in entries:
+                if entry.is_dir(follow_symlinks=False):
+                    pending.append(Path(entry.path))
+                elif entry.name.endswith(".md") and entry.name not in SUPPORT_DOC_NAMES:
+                    yield _regular_file_mtime(Path(entry.path), entry.stat())
 
 
 def _newest_markdown_mtime(manuscript_dir: Path | None) -> float:
@@ -324,8 +333,7 @@ def _newest_markdown_mtime(manuscript_dir: Path | None) -> float:
         return 0.0
     if not stat.S_ISDIR(info.st_mode):
         raise NotADirectoryError(errno.ENOTDIR, "Manuscript path is not a directory", root)
-    markdown = (directory / name for directory, _, names in root.walk(on_error=_raise_walk_error) for name in names if name.endswith(".md") and name not in SUPPORT_DOC_NAMES)
-    return max((_regular_file_mtime(path, path.stat()) for path in markdown), default=0.0)
+    return max(_markdown_mtimes(root), default=0.0)
 
 
 def _newest_pdf_source_mtime(pdf_path: Path, manuscript_dir: Path | None) -> float:

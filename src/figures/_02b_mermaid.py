@@ -326,5 +326,3 @@ for _row in _EXTRA_SYNTHESIS_DIAGRAMS:
 SYNTHESIS_MERMAID = SYNTHESIS_MERMAID + tuple(
     {key: row[key] for key in ("slug", "title", "caption", "alt_text", "diagram", "source_section", "diagram_type", "reader_detail") if key in row} for row in _EXTRA_SYNTHESIS_DIAGRAMS
 )
-
-

@@ -49,7 +49,7 @@ def test_manuscript_requires_rebuild_success_before_using_generated_output() -> 
     assert "scripts/build_curriculum.py" in rebuild["run"]
 
     # These steps must exist after the rebuild and inherit Actions' default success guard.
-    for token in ("pytest", "scripts/audit_", "git diff", "actions/upload-artifact@"):
+    for token in ("pytest", "scripts/audit_", "git status", "actions/upload-artifact@"):
         positions = [i for i, step in enumerate(steps) if token in step.get("run", "") or token in step.get("uses", "")]
         assert positions and min(positions) > rebuild_index, token
     for step in steps[rebuild_index + 1 :]:
@@ -162,6 +162,30 @@ def test_banned_phrase_shell_passes_only_clean_manuscript(tmp_path: Path, workfl
     assert result.returncode == expected_exit, result.stdout + result.stderr
 
 
+def test_manuscript_drift_reports_new_artifacts_only_in_scope(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent.resolve()))
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    step = next(step for step in _manuscript_job()["steps"] if step.get("name", "").startswith("Report drift"))
+    assert _run_shell_step(step, "", tmp_path).returncode != 0
+    subprocess.run(["git", "init", "--quiet"], cwd=tmp_path, check=True, timeout=10)
+    (tmp_path / ".gitignore").write_bytes((PROJECT_ROOT / ".gitignore").read_bytes())
+    (tmp_path / "unrelated.txt").touch()
+    clean = _run_shell_step(step, "", tmp_path)
+    assert clean.returncode == 0 and "No drift" in clean.stdout
+
+    paths = ["output/figures/new.png", "docs/manuscript/references-new.bib"]
+    for relative in paths:
+        path = tmp_path / relative
+        path.parent.mkdir(parents=True)
+        path.touch()
+    drift = _run_shell_step(step, "", tmp_path)
+    assert drift.returncode == 0 and "No drift" not in drift.stdout
+    assert all(relative in drift.stdout for relative in paths)
+    assert "unrelated.txt" not in drift.stdout
+
+
 def test_manuscript_push_covers_build_and_validation_inputs() -> None:
     paths = _workflow("manuscript.yml")["on"]["push"]["paths"]
     required = {
@@ -211,10 +235,10 @@ def test_manuscript_sync_uses_the_lockfile() -> None:
     assert "--locked" in shlex.split(command)
 
 
-def test_ci_runs_pinned_primary_and_python_312_compatibility() -> None:
+def test_ci_runs_pinned_primary_and_supported_compatibility_legs() -> None:
     pinned = (PROJECT_ROOT / ".python-version").read_text(encoding="utf-8").strip()
     assert pinned == "3.15.2"
     test_job = _workflow("ci.yml")["jobs"]["test"]
-    assert sorted(test_job["strategy"]["matrix"]["python-version"]) == ["3.12", pinned]
+    assert {"3.11", "3.12", pinned}.issubset(test_job["strategy"]["matrix"]["python-version"])
     setup = next(step for step in test_job["steps"] if step.get("uses", "").startswith("astral-sh/setup-uv@"))
     assert setup["with"]["python-version"] == "${{ matrix.python-version }}"
