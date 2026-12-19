@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from intelligence_content import current_source_update_rows, source_refresh_rows
 from source_metadata import SOURCE_METADATA_BASELINE, collect_source_metadata, render_source_metadata_markdown, source_metadata_figure_rows
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,15 @@ def test_source_metadata_current_rows_are_explicit() -> None:
     assert "Total blank rows closed" in markdown
     assert "Source-quality support anchors" in markdown
     assert "Fallback-dependent rows" in markdown
+
+
+def test_enisa_review_basis_and_full_text_limit_are_visible_in_both_ledgers() -> None:
+    for render in (source_refresh_rows, current_source_update_rows):
+        row = next(line for line in render().splitlines() if "[@official_enisa_protecting_ics_2011]" in line)
+        note = row.rsplit("|", 2)[1].lower()
+        assert "full text was not reviewed" in note
+        assert "19 december 2011" in note and "announcement" in note
+        assert "smart grid security" in note and "bibliography entry 9" in note
 
 
 def test_source_metadata_flags_blank_lane_or_tier_negative_control(tmp_path: Path) -> None:

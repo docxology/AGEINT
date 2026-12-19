@@ -366,6 +366,7 @@ def test_corrupt_renderer_output_falls_back_to_valid_placeholder(tmp_path: Path,
 
     with Image.open(asset) as image:
         assert image.size == (1400, 1400)
+        assert image.info["AGEINT.Placeholder"] == "true"
         image.verify()
 
 

@@ -4,9 +4,42 @@ from pathlib import Path
 
 import pytest
 
-from build_pipeline import generated_output_is_stale, read_build_stamp, write_build_stamp
+from _data_loaders import validated_render_table_digests
+from build_pipeline import _write_build_stamp, generated_output_is_stale, read_build_stamp, write_build_stamp
 from intelligence_content.source_packs import source_pack_snapshot
 from test_build_stamp import seed_stampable_build
+from test_validate_declarative_yaml import RENDER_TABLES
+
+
+@pytest.mark.parametrize("name", RENDER_TABLES)
+@pytest.mark.parametrize("change", ["edited", "removed"])
+def test_cannot_stamp_render_tables_changed_after_validation(tmp_path: Path, name: str, change: str) -> None:
+    output = seed_stampable_build(tmp_path)
+    table = tmp_path / "data" / name
+    digests = validated_render_table_digests(tmp_path)
+    if change == "removed":
+        table.unlink()
+        error = FileNotFoundError
+    else:
+        table.write_bytes(table.read_bytes() + b"\n")
+        error = ValueError
+
+    with pytest.raises(error, match=name):
+        _write_build_stamp(tmp_path, output, table_digests=digests)
+
+    assert read_build_stamp(output) is None
+    assert generated_output_is_stale(tmp_path, output)
+
+
+def test_direct_stamp_rejects_different_renderer_inputs(tmp_path: Path) -> None:
+    output = seed_stampable_build(tmp_path)
+    table = tmp_path / "data/topic_risk_routes.yaml"
+    table.write_text("topic_rules: [{category: alternate, title_any: [sample]}]\nchapter_context_rules: []\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match=table.name):
+        write_build_stamp(tmp_path, output)
+
+    assert read_build_stamp(output) is None
 
 
 def _seed_build_with_source_packs(root: Path) -> Path:

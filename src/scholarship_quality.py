@@ -13,7 +13,7 @@ from build_clock import build_timestamp
 from analysis_validation import analysis_validation_contract_terms, analysis_validation_family_lane_map
 from citation_workflow import CitationCountRow, generated_markdown_citation_inventory
 from intelligence_content import INTELLIGENCE_RESEARCH_ANCHORS
-from source_support_strength import PRACTITIONER_VENDOR_CONTEXT, source_support_strength, support_family_for_key
+from source_support_strength import CONTEXT_TIER_FAMILIES, source_support_strength, support_family_for_key
 
 
 SOURCE_GUIDE_KEY_RE = re.compile(r"^ageint\d{3}$")
@@ -258,8 +258,8 @@ def citation_source_family(key: str, anchor_map: dict[str, Any] | None = None) -
         return profile
     anchor = anchor_map.get(key) if anchor_map is not None else None
     source_tier = getattr(anchor, "source_tier", "") if anchor is not None else source_support_strength(key, PROJECT_ROOT).source_tier
-    if source_tier == PRACTITIONER_VENDOR_CONTEXT:
-        return "practitioner_vendor"
+    if family := CONTEXT_TIER_FAMILIES.get(str(source_tier).strip()):
+        return family
     if anchor is not None:
         source_text = " ".join(str(value) for value in (source_tier, getattr(anchor, "source_type", ""), getattr(anchor, "source_lane", ""), getattr(anchor, "domain", ""), key) if value).lower()
     else:

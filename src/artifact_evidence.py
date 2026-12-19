@@ -314,7 +314,7 @@ def _figure_summary(registry: dict[str, Any], visual_audit: dict[str, Any]) -> d
         "figure_count": registry.get("figure_count", len(rows)),
         "kind_counts": dict(sorted(kind_counts.items())),
         "quality_audit_path": registry.get("quality_audit_path", ""),
-        "quality_pass": visual_audit.get("pass") if visual_audit else False,
+        "quality_pass": visual_audit.get("pass") is True and not any(row.get("placeholder") for row in rows),
         "quality_summary": visual_audit.get("summary", {}),
     }
 

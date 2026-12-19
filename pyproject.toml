@@ -26,6 +26,7 @@ py-modules = [
     "_jsonl",
     "_markdown_split",
     "_paths",
+    "_publication_manifest",
     "_slug",
     "agency_source_coverage",
     "analysis_validation",

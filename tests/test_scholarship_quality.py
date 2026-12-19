@@ -93,6 +93,16 @@ def test_scholarship_quality_distinguishes_vendor_commentary_from_standards(tmp_
     assert citation_source_family(commentary_key) == "practitioner_vendor"
 
 
+def test_scholarship_quality_separates_announcement_metadata_from_standards(tmp_path: Path) -> None:
+    key = "official_enisa_protecting_ics_2011"
+    _write_overview(tmp_path, f"Compare the announcement [@{key}], report [@official_enisa_threat_landscape_2024] and standards [@official_nerc_cip_standards].\n")
+
+    report = collect_scholarship_quality(tmp_path)
+
+    assert report.payload["summary"]["source_family_mentions"] == {"metadata": 1, "official": 1, "standard": 1}
+    assert citation_source_family(key) == "metadata"
+
+
 def test_scholarship_quality_flags_broken_sat_method_contract(tmp_path: Path) -> None:
     (tmp_path / "abstract.md").write_text("# Abstract\n\nSynthetic framing without method figure.\n", encoding="utf-8")
     (tmp_path / "orientation.md").write_text(

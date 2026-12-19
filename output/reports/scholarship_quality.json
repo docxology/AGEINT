@@ -66,7 +66,7 @@
     "missing": [],
     "ok": true
   },
-  "generated_at": "2026-12-17T02:35:09+00:00",
+  "generated_at": "2026-12-19T01:25:05+00:00",
   "hard_fail_rows": [],
   "ok": true,
   "project": "AGEINT",
@@ -499,7 +499,8 @@
         "practitioner_vendor",
         "law_policy",
         "public_domain",
-        "curated_anchor"
+        "curated_anchor",
+        "metadata"
       ],
       "unique_citation_count": 347
     },
@@ -979,7 +980,8 @@
         "law_policy",
         "practitioner_vendor",
         "public_domain",
-        "curated_anchor"
+        "curated_anchor",
+        "metadata"
       ],
       "unique_citation_count": 462
     },
@@ -2224,7 +2226,8 @@
         "practitioner_vendor",
         "law_policy",
         "public_domain",
-        "curated_anchor"
+        "curated_anchor",
+        "metadata"
       ],
       "unique_citation_count": 290
     },
@@ -2964,7 +2967,8 @@
         "law_policy",
         "practitioner_vendor",
         "public_domain",
-        "curated_anchor"
+        "curated_anchor",
+        "metadata"
       ],
       "unique_citation_count": 462
     },
@@ -10882,6 +10886,7 @@
     "source_family_file_counts": {
       "curated_anchor": 4,
       "law_policy": 9,
+      "metadata": 4,
       "official": 285,
       "practitioner_vendor": 32,
       "public_domain": 5,
@@ -10892,12 +10897,13 @@
     "source_family_mentions": {
       "curated_anchor": 32,
       "law_policy": 19,
+      "metadata": 4,
       "official": 3119,
       "practitioner_vendor": 110,
       "public_domain": 21,
       "scholarly": 694,
       "source_guide": 1502,
-      "standard": 886
+      "standard": 882
     },
     "thin_claim_bearing_files": 0,
     "uncited_claim_bearing_files": 0,

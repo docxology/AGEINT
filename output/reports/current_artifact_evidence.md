@@ -3,7 +3,7 @@
 | Measure | Value |
 |---|---:|
 | OK | true |
-| Generated at | 2026-12-17T02:35:45+00:00 |
+| Generated at | 2026-12-19T01:25:05+00:00 |
 | Generated Markdown files | 330 |
 | Generated citation occurrences | 16662 |
 | Thin claim-bearing files | 0 |
@@ -27,7 +27,7 @@
 | Claim calibration pass | true |
 | Claim-calibration candidate rows | 9160 |
 | Claim-calibration hard fails | 0 |
-| Claim-calibration review warnings | 5136 |
+| Claim-calibration review warnings | 5151 |
 | Reference quality pass | true |
 | Reference-quality issue rows | 0 |
 | Generic detail-heading issues | 0 |

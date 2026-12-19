@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T02:35:10+00:00",
+  "generated_at": "2026-12-19T01:25:05+00:00",
   "hard_fail_rows": [],
   "ok": true,
   "project": "AGEINT",
@@ -6566,8 +6566,8 @@
         "official_enisa_protecting_ics_2011"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 298,
       "matched_terms": [
         "improve"
@@ -6575,15 +6575,15 @@
       "path": "appendices/bibliography-atlas/01-current-source-additions-and-refreshes-newly-checked-anchors-and-changed-caveats-sec-current-source-additions-and-refreshes.md",
       "source_support_profiles": [
         {
-          "family": "standard",
+          "family": "metadata",
           "key": "official_enisa_protecting_ics_2011",
-          "note": "direct support lane for bounded AGEINT claims",
-          "primary_support": true,
-          "source_tier": "official_primary",
+          "note": "context only; do not use alone for empirical, performance, governance, or safety claims",
+          "primary_support": false,
+          "source_tier": "metadata_only_context",
           "source_title": "Protecting Industrial Control Systems: Recommendations for Europe and Member States",
           "source_url": "https://www.enisa.europa.eu/news/enisa-news/industrial-control-systems-security-recommendations-for-europe-member-states",
-          "strength": "standard_primary",
-          "weak_context": false
+          "strength": "metadata_only_context",
+          "weak_context": true
         }
       ],
       "text": "/ [@official_enisa_protecting_ics_2011] / [Protecting Industrial Control Systems: Recommendations for Europe and Member States](https://www.enisa.europa.eu/news/enisa-news/industrial-control-systems-security-recommendations-for-europe-member-states) / ics_ot_security_standards / Supports study-level identification and historical context only: ENISA announced a 2011 study describing ICS security at the time and propos"
@@ -20937,8 +20937,8 @@
         "ageint139"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 405,
       "matched_terms": [
         "evaluation"
@@ -23240,8 +23240,8 @@
         "ageint199"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 167,
       "matched_terms": [
         "improves"
@@ -23937,8 +23937,8 @@
         "ageint217"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 231,
       "matched_terms": [
         "evaluation"
@@ -25803,8 +25803,8 @@
         "ageint162"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 166,
       "matched_terms": [
         "increases"
@@ -26019,8 +26019,8 @@
         "ageint199"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 203,
       "matched_terms": [
         "improves"
@@ -26100,8 +26100,8 @@
         "ageint217"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 221,
       "matched_terms": [
         "evaluation"
@@ -34860,8 +34860,8 @@
         "official_enisa_protecting_ics_2011"
       ],
       "claim_class": "safety_or_assurance",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review weak-context-only support before treating this as a governing constraint",
       "line": 234,
       "matched_terms": [
         "safety"
@@ -34869,18 +34869,18 @@
       "path": "appendices/bibliography-atlas/05-bibliography-atlas-rows-guide-keys-curated-anchors-and-support-source-roles-sec-bibliography-rows-02.md",
       "source_support_profiles": [
         {
-          "family": "standard",
+          "family": "metadata",
           "key": "official_enisa_protecting_ics_2011",
-          "note": "direct support lane for bounded AGEINT claims",
-          "primary_support": true,
-          "source_tier": "official_primary",
+          "note": "context only; do not use alone for empirical, performance, governance, or safety claims",
+          "primary_support": false,
+          "source_tier": "metadata_only_context",
           "source_title": "Protecting Industrial Control Systems: Recommendations for Europe and Member States",
           "source_url": "https://www.enisa.europa.eu/news/enisa-news/industrial-control-systems-security-recommendations-for-europe-member-states",
-          "strength": "standard_primary",
-          "weak_context": false
+          "strength": "metadata_only_context",
+          "weak_context": true
         }
       ],
-      "text": "/ [@official_enisa_protecting_ics_2011] / Protecting Industrial Control Systems: Recommendations for Europe and Member States / curriculum_anchor / ics_ot_security_standards / official_primary / 2026-12-17 / semiannual / instructor, analyst, reviewer, and curriculum maintainer / Checks that historical ICS security governance claims stay within the evidence in ENISA's release announcement. / public-source education, a"
+      "text": "/ [@official_enisa_protecting_ics_2011] / Protecting Industrial Control Systems: Recommendations for Europe and Member States / curriculum_anchor / ics_ot_security_standards / metadata_only_context / 2026-12-17 / semiannual / instructor, analyst, reviewer, and curriculum maintainer / Checks that historical ICS security governance claims stay within the evidence in ENISA's release announcement. / public-source educati"
     },
     {
       "citation_keys": [
@@ -38318,8 +38318,8 @@
         "ageint028"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 180,
       "matched_terms": [
         "evaluation"
@@ -77936,8 +77936,8 @@
         "ageint162"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 313,
       "matched_terms": [
         "increases"
@@ -79122,8 +79122,8 @@
         "ageint162"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 168,
       "matched_terms": [
         "increases"
@@ -112363,8 +112363,8 @@
         "ageint247"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 55,
       "matched_terms": [
         "evaluated"
@@ -144457,8 +144457,8 @@
         "ageint217"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 25,
       "matched_terms": [
         "evaluation"
@@ -145975,8 +145975,8 @@
         "ageint217"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 136,
       "matched_terms": [
         "evaluation"
@@ -171515,8 +171515,8 @@
         "ageint199"
       ],
       "claim_class": "empirical_or_evaluation",
-      "disposition": "pass",
-      "fix_hint": "claim language has citation support or remains bounded",
+      "disposition": "review",
+      "fix_hint": "review empirical/evaluation vocabulary for direct support before reuse",
       "line": 168,
       "matched_terms": [
         "improves"
@@ -200826,13 +200826,14 @@
     },
     "disposition_counts": {
       "boundary_allowed": 482,
-      "pass": 3542,
-      "review": 5136
+      "pass": 3527,
+      "review": 5151
     },
     "hard_fail_rows": 0,
     "source_support_distribution": {
       "curated_context": 14,
       "law_policy_primary": 19,
+      "metadata_only_context": 2,
       "mirror_or_copy_context": 36,
       "official_primary": 1512,
       "practitioner_or_vendor_context": 59,
@@ -200842,9 +200843,9 @@
       "source_guide_context": 255,
       "source_guide_primary": 2208,
       "source_quality_anchor": 504,
-      "standard_primary": 954
+      "standard_primary": 952
     },
-    "warning_rows": 5136
+    "warning_rows": 5151
   },
   "thresholds": {
     "boundary_language_is_allowed": true,
@@ -200852,7 +200853,7 @@
     "headings_are_not_claim_rows": true,
     "strong_claims_require_direct_support": true
   },
-  "warning_row_count": 5136,
+  "warning_row_count": 5151,
   "warning_rows": [
     {
       "citation_keys": [],

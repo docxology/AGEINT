@@ -3300,7 +3300,7 @@
     },
     {
       "alt_text": "Chart of AGEINT research-anchor counts by freshness bucket, evidence tier, and largest source lanes. Labeled content highlights source freshness coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the bibliography atlas.",
-      "bytes": 159341,
+      "bytes": 159654,
       "caption": "Evidence-derived chart summarizing curated research-anchor freshness, source lanes, and evidence tiers from local metadata; counts are audit coverage signals, not source-quality scores. In the bibliography atlas, it lets readers compare source freshness coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions so the visual functions as a traceable course aid rather than an unscoped assertion.",
       "counting_rule": "Renderer `source_freshness_coverage` counts local AGEINT records declared in its caption and provenance.",
       "denominator": "current generated AGEINT source, manuscript, figure, or report set",
@@ -3318,7 +3318,7 @@
       "quantitative": true,
       "section_label": "sec:bibliography_atlas",
       "semantic_role": "descriptive_audit_chart",
-      "sha256": "bb542b740f00d479d4ad7d90822ba8939dcdb2b73d602b942edb93323a84b831",
+      "sha256": "d537a45bda10ad06ba0abf9e094301344373326bedd5c97a544316a9fd66ea01",
       "source_artifact_path": "",
       "source_section": "bibliography-atlas.md",
       "title": "AGEINT Source Freshness and Coverage",

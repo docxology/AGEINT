@@ -20,10 +20,12 @@ from build_pipeline import BUILD_STAMP_PATH, generated_output_is_stale, read_bui
 from curriculum import write_compact_curriculum_payload, write_curriculum_shards
 from manuscript_manifest.types import ordering_config_yaml
 from orchestration_contracts import output_build_sentinels, source_freshness_roots
+from test_validate_declarative_yaml import seed_render_tables
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CONFIG = Path("manuscript/config.yaml")
 FRONT_MATTER = Path("manuscript/abstract.md")
+UNIT_INTRO = Path("manuscript/parts/sample/unit_intro.md")
 CHAPTER = Path("manuscript/parts/sample/module/overview.md")
 APPENDIX = Path("manuscript/appendices/exercises.md")
 REFERENCES = Path("manuscript/references.md")
@@ -52,6 +54,7 @@ def seed_stampable_build(root: Path) -> Path:
     for tree in (root, output):
         write_curriculum_shards(payload, tree / "data/curriculum")
     write_compact_curriculum_payload(payload, output / "data/curriculum_outline.json")
+    seed_render_tables(root)
 
     for relative in (*output_build_sentinels(), FIGURE, HISTORICAL_FIGURE):
         path = output / relative
@@ -81,6 +84,7 @@ def seed_stampable_build(root: Path) -> Path:
     for relative, content in (
         (CONFIG, "paper: {title: Sample curriculum}\n" + ordering),
         (FRONT_MATTER, "# Abstract\n"),
+        (UNIT_INTRO, "# Sample unit\n"),
         (CHAPTER, "# Generated lesson\n"),
         (APPENDIX, "# Exercises\n"),
         (REFERENCES, "# References\n"),
@@ -304,13 +308,14 @@ def test_stamped_tree_ignores_output_docs_scratch_and_separate_reports(tmp_path:
 
 @pytest.mark.parametrize(
     "relative",
-    [output_build_sentinels()[0], FIGURE, MERMAID_SOURCE, CONFIG, FRONT_MATTER, CHAPTER, APPENDIX, REFERENCES, SHARD, SECTION_SHARD, COVER_SIDECAR, TRANSIT_SIDECAR],
+    [output_build_sentinels()[0], FIGURE, MERMAID_SOURCE, CONFIG, FRONT_MATTER, UNIT_INTRO, CHAPTER, APPENDIX, REFERENCES, SHARD, SECTION_SHARD, COVER_SIDECAR, TRANSIT_SIDECAR],
     ids=[
         "build-sentinel",
         "registered-png",
         "registered-mermaid-source",
         "manuscript-config",
         "front-matter",
+        "unit-intro",
         "ordered-chapter",
         "appendix",
         "references",

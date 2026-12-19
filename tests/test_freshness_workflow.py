@@ -313,6 +313,26 @@ def test_comparison_rejects_invalid_shard_identity(workflow: _Workflow, target: 
     assert not outputs
 
 
+@pytest.mark.parametrize("empty", ["baseline", "latest", "both"])
+def test_comparison_rejects_empty_source_inventories(workflow: _Workflow, empty: str) -> None:
+    anchors = workflow.project / ANCHORS
+    record = anchors.read_bytes()
+    if empty in {"baseline", "both"}:
+        anchors.write_bytes(b"")
+    workflow.write_baseline()
+    if empty == "baseline":
+        anchors.write_bytes(record)
+    else:
+        anchors.unlink()
+    assert workflow.audit(1) == ("0" if empty == "baseline" else "1")
+
+    result, outputs = workflow.run("diff")
+
+    assert result.returncode != 0
+    assert "empty source inventory" in result.stderr
+    assert not outputs
+
+
 @pytest.mark.parametrize("age", [0, 365])
 def test_comparison_rejects_audit_exit_mismatch(workflow: _Workflow, age: int) -> None:
     workflow.write_baseline()

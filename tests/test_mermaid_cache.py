@@ -16,6 +16,7 @@ from PIL import Image
 
 from curriculum import Curriculum, parse_curriculum_guide
 from figures import FigureKind, FigureSpec, _02_part, _02b_mermaid, load_figure_registry, render_figures
+from figures._02c_reader_text import _with_informative_reader_text
 
 
 @pytest.fixture
@@ -58,7 +59,7 @@ def verified_mermaid(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, small_curr
     spec = FigureSpec(
         label="fig:ageint-curriculum-map",
         title="Fixture curriculum map",
-        caption="Map of the local fixture curriculum.",
+        caption="Map of the local fixture curriculum showing how the source review chapter fits into its part.",
         alt_text="Fixture learning sequence.",
         kind=FigureKind.MERMAID,
         output_path="output/figures/mermaid/ageint-curriculum-map.png",
@@ -67,6 +68,7 @@ def verified_mermaid(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, small_curr
         section_label="sec:curriculum_orientation",
         provenance={"renderer": "mmdc", "diagram_type": "flowchart", "canvas_size": "220"},
     )
+    spec = _with_informative_reader_text(spec, small_curriculum)
     # Limit the inventory only; rendering, source generation and registry I/O are real.
     monkeypatch.setattr(_02_part, "build_figure_specs", lambda _curriculum, _manifest: [spec])
     registry = render_figures(project, small_curriculum, manifest=object())
@@ -180,6 +182,8 @@ def test_incomplete_mermaid_cache_requires_a_renderer(verified_mermaid: tuple[Pa
 def test_mermaid_fallback_does_not_certify_placeholder(verified_mermaid: tuple[Path, Path, Path, Path], small_curriculum: Curriculum) -> None:
     project, tools, png, registry = verified_mermaid
     old_png = png.read_bytes()
+    audit_path = project / load_figure_registry(registry)["quality_audit_path"]
+    assert json.loads(audit_path.read_text(encoding="utf-8"))["pass"] is True
     marker = png.with_suffix(".mmd.rendered")
     old_marker = marker.read_bytes()
     sentinel = tools / "proof-sentinel"
@@ -196,7 +200,18 @@ def test_mermaid_fallback_does_not_certify_placeholder(verified_mermaid: tuple[P
     _assert_temp_config_removed(project, tools)
     smoke_png = png.read_bytes()
     assert smoke_png != old_png
-    assert load_figure_registry(registry)["figures"][0]["sha256"] == hashlib.sha256(smoke_png).hexdigest()
+    smoke_registry = load_figure_registry(registry)
+    row = smoke_registry["figures"][0]
+    assert row["sha256"] == hashlib.sha256(smoke_png).hexdigest()
+    assert row["placeholder"] is True
+    with Image.open(png) as image:
+        assert image.info["AGEINT.Placeholder"] == "true"
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    assert audit["pass"] is False
+    assert audit["summary"] == smoke_registry["quality_summary"]
+    assert audit["summary"]["passing_figures"] == 0
+    assert audit["figures"][0]["placeholder"] is True
+    assert {key for key, passed in audit["figures"][0]["checks"].items() if not passed} == {"not_placeholder"}
     assert not marker.exists()
     assert not marker.is_symlink()
     assert sentinel.read_bytes() == old_marker
@@ -282,6 +297,7 @@ def test_historical_fallback_is_not_reused_in_strict_mode(tmp_path: Path, small_
     assert not published.exists()
 
     _02_part._render_figure_asset(tmp_path, small_curriculum, spec, allow_placeholder_figures=True)
+    assert spec.registry_entry(tmp_path)["placeholder"] is True
     with Image.open(published) as image:
         image.verify()
     assert not published.with_suffix(".png.rendered").exists()
@@ -296,11 +312,25 @@ def test_historical_fallback_is_not_reused_in_strict_mode(tmp_path: Path, small_
     real_png = published.read_bytes()
     _02_part._render_figure_asset(tmp_path, small_curriculum, pinned_spec)
     assert published.read_bytes() == real_png
+    assert not pinned_spec.registry_entry(tmp_path).get("placeholder")
     with Image.open(published) as image:
         assert image.getpixel((image.width // 2, image.height // 2)) == (0, 128, 0)
 
 
-@pytest.mark.parametrize("damage", ("stale-url", "stale-source-digest", "replaced-png", "missing-marker", "url-only-marker"))
+def test_historical_cache_allows_caption_only_update(tmp_path: Path, small_curriculum: Curriculum, pinned_historical: tuple[Path, FigureSpec]) -> None:
+    source, spec = pinned_historical
+    _02_part._render_figure_asset(tmp_path, small_curriculum, spec)
+    source.unlink()
+    revised = replace(spec, caption="A revised explanation for the same historical plate.")
+
+    _02_part._render_figure_asset(tmp_path, small_curriculum, revised)
+
+    with Image.open(tmp_path / spec.output_path) as image:
+        assert image.info["AGEINT.Caption"] == revised.caption
+        assert image.info["AGEINT.Title"] == spec.title
+
+
+@pytest.mark.parametrize("damage", ("stale-url", "stale-source-digest", "stale-title", "stale-canvas", "replaced-png", "missing-marker", "url-only-marker"))
 def test_historical_cache_requires_current_proof(tmp_path: Path, small_curriculum: Curriculum, pinned_historical: tuple[Path, FigureSpec], damage: str) -> None:
     source, spec = pinned_historical
     _02_part._render_figure_asset(tmp_path, small_curriculum, spec)
@@ -312,6 +342,10 @@ def test_historical_cache_requires_current_proof(tmp_path: Path, small_curriculu
         spec = replace(spec, provenance={**spec.provenance, "asset_url": (tmp_path / "other.png").as_uri()})
     elif damage == "stale-source-digest":
         spec = replace(spec, provenance={**spec.provenance, "source_sha256": "0" * 64})
+    elif damage == "stale-title":
+        spec = replace(spec, title="Revised title painted on the historical plate")
+    elif damage == "stale-canvas":
+        spec = replace(spec, provenance={**spec.provenance, "canvas_size": "260"})
     elif damage == "replaced-png":
         Image.new("RGB", (220, 220), "red").save(published)
     elif damage == "missing-marker":
