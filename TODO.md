@@ -260,4 +260,3 @@ introduced (each under 300 lines): `src/intelligence_content/_04c_part.py`,
 `src/manuscript_manifest/_chapter_governance.py`,
 `src/manuscript_manifest/_chapter_practice_pathways.py`,
 `src/manuscript_variables/_bibtex_helpers.py`.
-

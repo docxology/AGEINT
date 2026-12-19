@@ -193,6 +193,23 @@ def test_pdf_quality_propagates_invalid_manuscript_root(tmp_path: Path, subpath:
         audit_pdf_quality(tmp_path / "missing.pdf", manuscript_dir=not_a_directory / subpath)
 
 
+def test_pdf_freshness_ignores_linked_manuscript_directories(tmp_path: Path) -> None:
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
+    lesson = manuscript / "lesson.md"
+    lesson.touch()
+    os.utime(lesson, (FIXTURE_MTIME, FIXTURE_MTIME))
+    outside = tmp_path / "other"
+    outside.mkdir()
+    newer = outside / "other.md"
+    newer.touch()
+    os.utime(newer, (FIXTURE_MTIME + 60, FIXTURE_MTIME + 60))
+    (manuscript / "linked").symlink_to(outside, target_is_directory=True)
+
+    report = audit_pdf_quality(tmp_path / "missing.pdf", manuscript_dir=manuscript)
+    assert report.newest_manuscript_mtime == FIXTURE_MTIME
+
+
 def test_pdf_quality_propagates_markdown_source_stat_failure(tmp_path: Path) -> None:
     manuscript = tmp_path / "manuscript"
     chapter = manuscript / "chapter"

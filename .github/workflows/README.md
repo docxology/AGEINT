@@ -6,11 +6,15 @@ Mermaid render tools.
 
 | Workflow | What it checks |
 | --- | --- |
-| [CI](ci.yml) | Runs locked Ruff lint. Tests run on Python 3.15.2 and the Python 3.12 compatibility leg (84% coverage floor without the sibling checkout). Content gates inspect checked-in output; this is not a rebuild. |
+| [CI](ci.yml) | Runs locked Ruff lint. Tests run on Python 3.15.2, 3.12 and 3.11 (84% coverage floor without the sibling checkout). Content gates inspect checked-in output; this is not a rebuild. |
 | [Manuscript Build & Validate](manuscript.yml) | Rebuilds the manuscript, figures, and data with real Mermaid PNGs (`AGEINT_REQUIRE_RENDERED_FIGURES=1`). The standalone injector handles Markdown when the sibling template cannot be imported. A failed rebuild blocks downstream tests and audits; committed output is not restored as a substitute. |
 | [Source-refresh freshness](source-freshness.yml) | Checks source age at real UTC time on the weekly schedule or manual dispatch. Compares report findings to the [committed baseline](../../output/reports/source_refresh_due.json), uploads the snapshot, and opens a drift issue only if one is not already open. |
 
 ## Build clock and freshness clock
+
+On pull requests to `main`, the manuscript workflow checks out the proposed
+head commit, not GitHub's temporary merge commit. Its drift report includes
+new, modified and deleted files under `output/` and the source bibliography.
 
 The manuscript workflow pins `SOURCE_DATE_EPOCH` to the checked-out commit's
 timestamp for the rebuild. With Node selected from `.node-version`,

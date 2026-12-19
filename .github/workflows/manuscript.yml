@@ -8,6 +8,8 @@ name: Manuscript Build & Validate
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -46,6 +48,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # astral-sh/setup-uv@v10.4.2
         with:
@@ -167,11 +172,12 @@ jobs:
       # Visibility only: report differences for maintainers to review.
       - name: Report drift against the committed output/ tree (informational)
         run: |
-          if git diff --quiet -- output/ docs/manuscript/references-*.bib; then
+          changes="$(git status --porcelain=v1 --untracked-files=all -- output/ 'docs/manuscript/references-*.bib')"
+          if [ -z "$changes" ]; then
             echo "No drift: fresh build matches the committed output/ tree."
           else
             echo "::notice::Fresh strict rebuild differs from the committed output/ tree — review before refreshing."
-            git diff --stat -- output/ docs/manuscript/references-*.bib
+            printf '%s\n' "$changes"
           fi
 
       - name: Upload rebuilt manuscript + figure registry
