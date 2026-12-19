@@ -97,13 +97,20 @@ def _release_files(output: Path) -> Iterator[Path]:
             build._require_output_directory(directory)
         except FileNotFoundError:
             continue
-        with os.scandir(directory) as files:
-            for file in files:
-                relative = Path(tree, file.name)
-                if _release_path(relative):
-                    if not file.is_file(follow_symlinks=False):
-                        raise OSError("not a regular release file")
-                    yield relative
+        pending = [Path(tree)]
+        while pending:
+            parent = pending.pop()
+            with os.scandir(output / parent) as files:
+                for file in files:
+                    relative = parent / file.name
+                    if file.is_symlink():
+                        raise OSError("linked release entry")
+                    if file.is_dir(follow_symlinks=False):
+                        pending.append(relative)
+                    elif _release_path(relative):
+                        if not file.is_file(follow_symlinks=False):
+                            raise OSError("not a regular release file")
+                        yield relative
 
 
 def _matches(path: Path, entry: _Entry) -> bool:
@@ -131,9 +138,11 @@ def _binding_issues(output: Path, entries: dict[Path, _Entry]) -> list[str]:
         entry = entries.pop(relative, None)
         if entry is None:
             issues[f"{tree}: file without a manifest entry"] += 1
-        elif tree in {"pdf", "web"} and (entry.stage != pdf.stage or entry.stage_name != pdf.stage_name):
+        elif entry.stage == pdf.stage and entry.stage_name != pdf.stage_name:
+            issues[f"{tree}: inconsistent PDF rendering stage name"] += 1
+        elif tree in {"pdf", "web"} and entry.stage != pdf.stage:
             issues[f"{tree}: not bound to the PDF rendering stage"] += 1
-        elif entry.stage > pdf.stage or (entry.stage < pdf.stage and entry.timestamp > pdf.timestamp):
+        elif entry.stage > pdf.stage or entry.timestamp > pdf.timestamp:
             issues[f"{tree}: input recorded after PDF rendering"] += 1
         elif not _matches(output / relative, entry):
             issues[f"{tree}: size or SHA-256 mismatch"] += 1

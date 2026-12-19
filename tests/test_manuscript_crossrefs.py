@@ -274,12 +274,12 @@ def test_rendered_reference_audit_flags_unresolved_citation_key(tmp_path: Path) 
     parts.mkdir(parents=True)
     (manuscript / "references-source-guide-001-050.bib").write_text("@misc{ageint001,\n  title = {Real entry},\n}\n", encoding="utf-8")
     (parts / "01-practice-studio.md").write_text(
-        "Topic rests on [@ageint001] and [@ageint999].\nCross-refs [@sec:foo] and [@fig:bar] are fine.\nA URL like medium.com/@anil.jain.baba is not a citation.\n", encoding="utf-8"
+        "Topic rests on [@ageint001, p. 4; @ageint999, pp. 8, 12].\nCross-refs [@sec:foo] and [@fig:bar] are fine.\nA URL like medium.com/@anil.jain.baba is not a citation.\n", encoding="utf-8"
     )
 
     violations = audit_rendered_references(tmp_path)
     reasons = {(v.reason, v.title) for v in violations}
-    assert ("unresolved citation key", "@ageint999") in reasons
+    assert {title for reason, title in reasons if reason == "unresolved citation key"} == {"@ageint999"}
     # Defined key, crossref namespaces, and the bare @user in a URL must not flag.
     assert ("unresolved citation key", "@ageint001") not in reasons
     assert not any(v.reason == "unresolved citation key" and "anil" in v.title for v in violations)

@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from typing import Any
 from build_clock import build_timestamp
+from markdown_refs import iter_citation_keys
 
 try:
     from .source_support_strength import SourceSupportProfile, support_profiles_for_keys
@@ -18,8 +19,6 @@ except ImportError:  # pragma: no cover - direct script imports
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SUPPORT_DOC_NAMES = {"AGENTS.md", "README.md", "references.md"}
-CITATION_RE = re.compile(r"(?<!`)\[@([^\]]+)\]")
-CROSSREF_PREFIXES = ("fig:", "sec:", "eq:", "tbl:")
 TABLE_SEPARATOR_RE = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$")
 
 CLAIM_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
@@ -279,7 +278,7 @@ def _scan_claim_rows(manuscript_dir: Path, project_root: Path) -> list[ClaimCali
             claim_class, matched_terms = _claim_class(stripped)
             if not claim_class:
                 continue
-            citation_keys = tuple(_citation_keys(stripped))
+            citation_keys = tuple(dict.fromkeys(iter_citation_keys(stripped)))
             profiles = tuple(support_profiles_for_keys(citation_keys, project_root))
             disposition, fix_hint = _disposition(stripped, claim_class, citation_keys, profiles)
             rows.append(
@@ -352,16 +351,6 @@ def _direct_support_hint(prefix: str) -> str:
 
 def _boundary_language(lowered: str) -> bool:
     return any(phrase in lowered for phrase in BOUNDARY_PHRASES) or bool(NEGATED_HIGH_RISK_BOUNDARY_RE.search(lowered))
-
-
-def _citation_keys(text: str) -> list[str]:
-    keys: list[str] = []
-    for match in CITATION_RE.finditer(text):
-        for raw in re.split(r"\s*;\s*", match.group(1)):
-            key = raw.strip().split()[0].lstrip("@")
-            if key and not key.startswith(CROSSREF_PREFIXES):
-                keys.append(key)
-    return list(dict.fromkeys(keys))
 
 
 def _iter_markdown(root: Path) -> list[Path]:

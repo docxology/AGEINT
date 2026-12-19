@@ -92,6 +92,14 @@ def test_source_section_rows_use_linked_pdf_friendly_columns() -> None:
     assert "[@ageint238]; [@ageint237]; [@ageint270]" in rendered
 
 
+def test_ledger_counts_keys_not_page_locators_or_crossrefs(tmp_path: Path) -> None:
+    text = "[@ageint001, pp. 4, 7; @ageint002, ch. 2] [@sec:topic] [@ageint001, p. 8] `[@example]`"
+    (tmp_path / "lesson.md").write_text(text, encoding="utf-8")
+    [row] = generated_markdown_citation_inventory(tmp_path)
+    assert row.citation_keys == ("ageint001", "ageint002")
+    assert row.citation_count == 3
+
+
 def test_generated_markdown_inventory_reports_topic_lesson_citations(built_output: Path) -> None:
     rows = generated_markdown_citation_inventory(manuscript_dir(built_output))
     topic_rows = [row for row in rows if row.family == "practice-studio"]

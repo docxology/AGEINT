@@ -8,7 +8,18 @@ from typing import Any, Mapping
 
 _CROSSREF_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9][A-Za-z0-9_-]*$")
 _CITATION_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
-_CROSSREF_PREFIXES = ("fig:", "sec:", "eq:", "tbl:")
+_CROSSREF_PREFIXES = ("fig:", "sec:", "eq:", "tbl:", "lst:")
+_CITATION_GROUP = re.compile(r"(?<!`)\[(@[^\]]+)\]")
+_CITATION_ITEM = re.compile(r"(?:^|[;,])\s*@([^;,\s]+)")
+
+
+def iter_citation_keys(text: str) -> Iterable[str]:
+    """Yield each bracketed bibliography key, excluding locators and cross-references."""
+    for group in _CITATION_GROUP.finditer(text):
+        for item in _CITATION_ITEM.finditer(group[1]):
+            key = item[1]
+            if not key.lower().startswith(_CROSSREF_PREFIXES):
+                yield key
 
 
 def _validate_crossref(label: str, prefix: str) -> str:
@@ -110,6 +121,7 @@ __all__ = [
     "equation_ref",
     "figure_ref",
     "figure_ref_list",
+    "iter_citation_keys",
     "lesson_educational_crossrefs",
     "part_module_map_figure_label",
     "section_ref",

@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from typing import Iterable, Sequence
 
+from markdown_refs import iter_citation_keys
 from rendered_reference_emphasis import authored_emphasis_ranges
 
 
@@ -20,8 +21,6 @@ HARD_CODED_REFERENCE_RE = re.compile(
 RAW_LATEX_REF_RE = re.compile(r"\\(?:ref|autoref|cref|Cref|eqref)\{")
 UNRESOLVED_TEMPLATE_RE = re.compile(r"\{\{[A-Z][A-Z0-9_]*\}\}|\[\[(?:SEC|FIG|REF):")
 
-BRACKET_CITATION_RE = re.compile(r"\[@([^\]]+)\]")
-_CROSSREF_PREFIXES = ("sec:", "fig:", "tbl:", "eq:", "lst:")
 _BIB_ENTRY_RE = re.compile(r"^@\w+\{([^,]+),", re.MULTILINE)
 _BOLD_SPAN_RE = re.compile(r"\*\*(.+?)\*\*|__(.+?)__")
 _TEX_HEADING_COMMAND_RE = re.compile(r"\\(?:part|chapter|section|subsection|subsubsection|paragraph)\*?\{")
@@ -166,17 +165,7 @@ def _unresolved_citation_keys(line: str, defined: frozenset[str]) -> list[str]:
     """
     if not defined:
         return []
-    unresolved: list[str] = []
-    for group in BRACKET_CITATION_RE.findall(line):
-        for token in re.split(r"[;,]", group):
-            key = token.strip().lstrip("@").strip()
-            if not key or key.lower().startswith(_CROSSREF_PREFIXES):
-                continue
-            # Ignore locator suffixes (``[@key, p. 4]`` → key already isolated).
-            key = key.split()[0]
-            if key and key not in defined:
-                unresolved.append(key)
-    return unresolved
+    return [key for key in iter_citation_keys(line) if key not in defined]
 
 
 def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolation]:
