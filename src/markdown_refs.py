@@ -9,12 +9,16 @@ from typing import Any, Mapping
 _CROSSREF_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9][A-Za-z0-9_-]*$")
 _CITATION_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 _CROSSREF_PREFIXES = ("fig:", "sec:", "eq:", "tbl:", "lst:")
-_CITATION_GROUP = re.compile(r"(?<!`)\[(@[^\]]+)\]")
-_CITATION_ITEM = re.compile(r"(?:^|[;,])\s*@([^;,\s]+)")
+_CITATION_GROUP = re.compile(r"\[(-?@[^\]]+)\]")
+_CITATION_ITEM = re.compile(r"(?:^|[;,])\s*-?@([^;,\s]+)")
+_INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)")
+_LINK_REFERENCE_DEFINITION = re.compile(r"^[ \t]*\[(?!\^)[^\]\n]+\]:[^\n]*", re.MULTILINE)
 
 
 def iter_citation_keys(text: str) -> Iterable[str]:
-    """Yield each bracketed bibliography key, excluding locators and cross-references."""
+    """Yield bracketed bibliography keys outside inline code and link definitions."""
+    text = _LINK_REFERENCE_DEFINITION.sub("", text)
+    text = _INLINE_CODE.sub(" ", text)
     for group in _CITATION_GROUP.finditer(text):
         for item in _CITATION_ITEM.finditer(group[1]):
             key = item[1]

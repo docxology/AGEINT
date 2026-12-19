@@ -24,6 +24,7 @@ UNRESOLVED_TEMPLATE_RE = re.compile(r"\{\{[A-Z][A-Z0-9_]*\}\}|\[\[(?:SEC|FIG|REF
 _BIB_ENTRY_RE = re.compile(r"^@\w+\{([^,]+),", re.MULTILINE)
 _BOLD_SPAN_RE = re.compile(r"\*\*(.+?)\*\*|__(.+?)__")
 _TEX_HEADING_COMMAND_RE = re.compile(r"\\(?:part|chapter|section|subsection|subsubsection|paragraph)\*?\{")
+_MARKDOWN_FENCE_RE = re.compile(r"^(`{3,}|~{3,})(.*)$")
 
 
 @dataclass(frozen=True)
@@ -180,7 +181,7 @@ def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolat
         if not path.is_file():
             continue
         suffix = path.suffix.lower()
-        in_code = False
+        fence = ""
         in_html_figure = False
         in_html_heading = False
         in_html_emphasis = False
@@ -191,9 +192,14 @@ def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolat
         in_tex_emphasis = False
         for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             stripped = line.strip()
-            if suffix == ".md" and stripped.startswith("```"):
-                in_code = not in_code
-                continue
+            if suffix == ".md":
+                next_fence = _markdown_fence(stripped, fence)
+                in_code = bool(fence or next_fence)
+                fence = next_fence
+                if in_code:
+                    continue
+                for key in _unresolved_citation_keys(line, bib_keys):
+                    violations.append(RenderedReferenceViolation(path, line_number, "unresolved citation key", f"@{key}", line))
             if suffix == ".html":
                 if re.search(r"<nav\b", stripped):
                     in_html_nav = True
@@ -213,7 +219,6 @@ def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolat
             if _line_allows_titles(
                 path,
                 stripped,
-                in_code=in_code,
                 in_html_figure=in_html_figure,
                 in_html_heading=in_html_heading,
                 in_html_nav=in_html_nav,
@@ -239,9 +244,6 @@ def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolat
                 violations.append(RenderedReferenceViolation(path, line_number, "raw LaTeX reference", match.group(0), line))
             if match := UNRESOLVED_TEMPLATE_RE.search(line):
                 violations.append(RenderedReferenceViolation(path, line_number, "unresolved reference token", match.group(0), line))
-            if suffix == ".md":
-                for key in _unresolved_citation_keys(line, bib_keys):
-                    violations.append(RenderedReferenceViolation(path, line_number, "unresolved citation key", f"@{key}", line))
             protected, in_html_emphasis, in_tex_emphasis = authored_emphasis_ranges(line, known_titles, suffix, in_html_emphasis, in_tex_emphasis)
             for title, pattern in title_patterns:
                 if any(not _within_ranges(m.start(), protected) for m in pattern.finditer(line)):
@@ -338,15 +340,22 @@ def _is_support_or_reference_doc(path: Path) -> bool:
     return path.name in SUPPORT_DOC_NAMES or path.name in REFERENCE_DOC_NAMES
 
 
+def _markdown_fence(stripped: str, current: str) -> str:
+    if not (match := _MARKDOWN_FENCE_RE.match(stripped)):
+        return current
+    marker, info = match.groups()
+    if current:
+        return "" if marker.startswith(current) and not info else current
+    return marker if marker[0] == "~" or "`" not in info else ""
+
+
 def _is_markdown_structural_line(stripped: str) -> bool:
-    return not stripped or stripped.startswith("#") or stripped.startswith("|") or re.fullmatch(r"\[@[^\]]+\](?:,\s*\[@[^\]]+\]|\s*)*", stripped) is not None
+    return not stripped or stripped.startswith("#") or stripped.startswith("|") or re.fullmatch(r"\[-?@[^\]]+\](?:\s*,\s*\[-?@[^\]]+\])*", stripped) is not None
 
 
 def _line_allows_titles(
-    path: Path, stripped: str, *, in_code: bool, in_html_figure: bool, in_html_heading: bool, in_html_nav: bool, in_html_table: bool, in_tex_table: bool, in_tex_heading: bool
+    path: Path, stripped: str, *, in_html_figure: bool, in_html_heading: bool, in_html_nav: bool, in_html_table: bool, in_tex_table: bool, in_tex_heading: bool
 ) -> bool:
-    if in_code:
-        return True
     suffix = path.suffix.lower()
     if suffix == ".md":
         return _is_markdown_structural_line(stripped)
