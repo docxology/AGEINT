@@ -39,7 +39,11 @@ def clean_bibtex_text(value: object) -> str:
 
 def reference_author(ref: dict[str, Any]) -> str:
     if ref.get("author"):
-        return clean_bibtex_text(ref["author"])
+        # Anchor authors are display credits, including organizations and
+        # bylines in several citation styles. Protect punctuation and "and"
+        # from BibTeX name parsing only after stripping source delimiters.
+        credit = str(ref["author"]).replace("Ł", "L").replace("ł", "l")
+        return "{" + clean_bibtex_text(credit) + "}"
     number = ref.get("number")
     if isinstance(number, int):
         return f"SIST Guide Reference {number:03d}"
