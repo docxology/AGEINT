@@ -2,8 +2,9 @@
 
 AGEINT builds semantic Markdown, references, and figures without the template
 checkout. It does not use numbered source chapters in `docs/manuscript/`.
-The separate template PDF pipeline prefers generated Markdown under
-`output/manuscript/` and refreshes its config and BibTeX from `docs/manuscript/`.
+The separate template PDF pipeline reads generated Markdown and the resolved
+config under `output/manuscript/`. It refreshes the preamble and bibliography
+from `docs/manuscript/` before rendering.
 
 ## Build before render: refresh manuscript and figures once
 
@@ -15,21 +16,47 @@ the template's all-stage pipeline before rendering the PDF.
 
 ## Pre-flight validation: markdown and prerender checks before PDF work
 
-From the sibling template root with AGEINT linked at `projects/working/AGEINT`,
-validate the generated manuscript, then run the PDF stage and verify its PDF:
+For a publication candidate, [capture the inventory](#recording-the-release-inventory)
+across the render. Run these commands from the sibling template root with
+AGEINT linked at `projects/working/AGEINT`. The strict build already hydrated
+the manuscript, so stage 03 can use the validated inputs directly.
 
 ```bash
 uv run python -m infrastructure.validation.cli markdown projects/working/AGEINT/output/manuscript --repo-root .
 uv run python -m infrastructure.validation.cli prerender projects/working/AGEINT/output/manuscript --repo-root .
-uv run python scripts/03_render_pdf.py --project working/AGEINT
-uv run python -m infrastructure.validation.cli pdf projects/working/AGEINT/output/pdf/AGEINT_combined.pdf
+uv run --locked python scripts/pipeline/stage_03_render.py --project AGEINT --skip-manuscript-hydration
+uv run --locked python -m infrastructure.validation.cli pdf projects/working/AGEINT/output/pdf/AGEINT_combined.pdf
 ```
 
-Run `uv run python scripts/05_copy_outputs.py --project working/AGEINT` only
+Run `uv run --locked python scripts/pipeline/stage_05_copy.py --project AGEINT` only
 when the template-side copied package is needed. The local render lives at
 `output/pdf/AGEINT_combined.pdf` in AGEINT. AGEINT CI does not rerender it;
 PDF-only findings are informational there, not a substitute for the blocking
 manuscript rebuild and non-PDF checks.
+
+## Recording the release inventory
+
+The template 5.3 render command produces the reader files. Its default stable
+inventory omits combined sources and reference shards needed for AGEINT's
+publication check. The external runner must record the following evidence
+during the same run.
+
+1. In a disposable AGEINT worktree, set prior PDF and web outputs, root
+   mirror and manifest aside outside the checkout. Keep the directory guides.
+   Record the template commit, strict build stamp, and the paths, sizes and
+   SHA-256 digests of all managed data, manuscript and figure inputs.
+2. Run stage 03 once. Stop on any failed stage, changed input or stale stamp.
+   Check for one HTML page per section, the web index and its assets. Verify
+   the PDF and mirror its exact bytes to the repository root.
+3. Save and validate the template SDK's stage inventory separately. Cross-check
+   every shared file against it. Include the combined Markdown, TeX, bibliography
+   and reference shards in the AGEINT inventory using the actual stage outputs.
+   Record the input entries before the PDF stage and bind all PDF and web
+   entries to the same `PDF Rendering` stage. Preserve stage times and errors.
+4. Save the staged entries and issues in `output/reports/artifact_manifest.json`.
+   The [local publication preflight](publication_readiness.md) independently
+   compares the manifest with the files on disk, including the root mirror.
+   Replacing hashes in an old manifest loses the evidence of the render.
 
 ## Mermaid figures: strict diagram rendering, hashes, and placeholder policy
 
