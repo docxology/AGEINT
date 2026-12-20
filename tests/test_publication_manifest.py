@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -162,4 +163,42 @@ def test_equal_bytes_through_a_symlink_cannot_bind_a_release(tmp_path: Path, man
     moved = path.rename(tmp_path / "private-case")
     path.symlink_to(moved, target_is_directory=moved.is_dir())
 
+    _assert_unverified(tmp_path)
+
+
+def _add_page(root: Path, manifest: dict[str, Any], name: str) -> Path:
+    page = root / "output" / name
+    page.parent.mkdir(exist_ok=True)
+    page.write_bytes(b"<p>Introduction</p>")
+    original = next(row for row in manifest["entries"] if row["path"] == "output/web/_combined_manuscript.md")
+    manifest["entries"].append(original | {
+        "path": page.relative_to(root).as_posix(),
+        "sha256": sha256(page.read_bytes()).hexdigest(),
+        "size_bytes": page.stat().st_size,
+    })
+    _write_manifest(root, manifest)
+    return page
+
+
+def test_template_nested_html_is_bound_to_its_rendered_bytes(tmp_path: Path, manifest: dict[str, Any]) -> None:
+    digest = sha256(b"orientation/introduction.md").hexdigest()
+    page = _add_page(tmp_path, manifest, f"web/orientation__introduction~{digest}.html")
+    assert artifact_manifest_status(tmp_path)["ok"] is True
+    page.write_bytes(b"<p>Other text!!</p>")
+    _assert_unverified(tmp_path)
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "web/nested/page~" + "a" * 64 + ".html",
+        "web/page~" + "a" * 63 + ".html",
+        "web/page~" + "A" * 64 + ".html",
+        "web/page~" + "a" * 64 + ".md",
+        "web/" + "x" * 161 + "~" + "a" * 64 + ".html",
+        "pdf/page~" + "a" * 64 + ".html",
+    ],
+)
+def test_renderer_suffix_only_allowed_on_template_section_names(tmp_path: Path, manifest: dict[str, Any], bad: str) -> None:
+    _add_page(tmp_path, manifest, bad)
     _assert_unverified(tmp_path)

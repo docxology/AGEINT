@@ -1,0 +1,1993 @@
+{
+  "algorithm": "web-renderer-source-context-v2",
+  "binding_sha256": "22b273ba1450bead9568aa4fc983517de17dbb342b9e15f5764d3534323d0308",
+  "combined_path": "output/web/_combined_manuscript.md",
+  "combined_sha256": "150540a2a8c153a578bcabe0a708e385b05f7aad7a658f198483aa7445c51e3f",
+  "combined_size_bytes": 6670278,
+  "input_root_kind": "hydrated",
+  "ordered_inputs": [
+    {
+      "ordinal": 1,
+      "path": "output/manuscript/abstract.md",
+      "sha256": "6de487b577dc3095771754f1351198facbb9082ec2576802c6828734d4b77ca1",
+      "size_bytes": 9351
+    },
+    {
+      "ordinal": 2,
+      "path": "output/manuscript/orientation/00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas.md",
+      "sha256": "48e6f37d22bbabe641e7e117ef45a10f67d78e34ed8eb6625e924dffc7cca795",
+      "size_bytes": 4703
+    },
+    {
+      "ordinal": 3,
+      "path": "output/manuscript/orientation/01-synthetic-analytic-tradecraft-thesis-synthetic-fixtures-source-discipline-and-reviewable-claims-sec-synthetic-analytic-tradecraft-thesis.md",
+      "sha256": "cd808ec774c6151e0abf303fc369d22b085fd2203346085ca7cb85e69dfa8522",
+      "size_bytes": 5335
+    },
+    {
+      "ordinal": 4,
+      "path": "output/manuscript/orientation/02-reader-paths-instructor-learner-reviewer-and-maintainer-handoffs-sec-reader-paths.md",
+      "sha256": "9669dc2a2989084adf1295f7a45e766a96dc35bf0e684bd7bc1830f84c3ae866",
+      "size_bytes": 1445
+    },
+    {
+      "ordinal": 5,
+      "path": "output/manuscript/orientation/03-curriculum-map-parts-modules-and-source-backed-route-choices-sec-curriculum-map.md",
+      "sha256": "0863706f1459f3cf3ac6f7754c8fb92c93760d304e34b9f773684b5717d9d8ae",
+      "size_bytes": 3058
+    },
+    {
+      "ordinal": 6,
+      "path": "output/manuscript/orientation/04-runtime-inventory-generated-counts-anchors-and-method-appendices-sec-runtime-inventory.md",
+      "sha256": "b8c45f3ae858dce51ee3f4f50206f66de27108594d9abbe9a09a9d78ea8f04ca",
+      "size_bytes": 1379
+    },
+    {
+      "ordinal": 7,
+      "path": "output/manuscript/orientation/05-related-work-and-contribution-boundary-adjacent-literatures-and-ageint-limits-sec-related-work-and-contribution-boundary.md",
+      "sha256": "ec441707edc3e5aa507269b982528a8f6bb0d4df05e3c8e9670cdf85ca46479b",
+      "size_bytes": 2026
+    },
+    {
+      "ordinal": 8,
+      "path": "output/manuscript/orientation/06-analysis-validation-protocol-claim-classes-evidence-packets-and-failure-modes-sec-analysis-validation-protocol.md",
+      "sha256": "a920caf753b1fd0f9d457591d0c01e498497681fa9f6f5c7c853f76af1464bbd",
+      "size_bytes": 3800
+    },
+    {
+      "ordinal": 9,
+      "path": "output/manuscript/orientation/07-consolidated-glossary-and-index-terms-audit-surfaces-and-reader-routing-sec-consolidated-glossary-and-index.md",
+      "sha256": "fe3a0a6e97c1709c5441d37212972faadc9011bed4f3c17cd17bf35e5e7306c6",
+      "size_bytes": 1852
+    },
+    {
+      "ordinal": 10,
+      "path": "output/manuscript/orientation/08-intelligence-research-profiles-domain-lanes-source-roles-and-profile-routing-sec-intelligence-research-profiles.md",
+      "sha256": "613b2f853edf961e9380d82db1514e44a03da9035ee55d3e9e337fd539ed01c8",
+      "size_bytes": 3075
+    },
+    {
+      "ordinal": 11,
+      "path": "output/manuscript/orientation/09-intelligence-practice-lenses-artifact-expectations-safety-checks-and-review-questions-sec-intelligence-practice-lenses.md",
+      "sha256": "b55193f64e7c36f19c59338b45d6b8373cdb3ee3a57a7dd7d4e6c3820b0164c6",
+      "size_bytes": 5467
+    },
+    {
+      "ordinal": 12,
+      "path": "output/manuscript/orientation/10-research-anchor-atlas-curated-sources-lanes-tiers-and-claim-scope-sec-research-anchor-atlas.md",
+      "sha256": "82583fe3b9df09b7524c9d3107ab63fa9df57618296a2ee4650c4dacb6473dd6",
+      "size_bytes": 145716
+    },
+    {
+      "ordinal": 13,
+      "path": "output/manuscript/orientation/11-source-lane-map-provenance-lanes-support-strength-and-refresh-context-sec-source-lane-map.md",
+      "sha256": "da253a41ed9e5740bf65d730ab910e42b0e385ea1a4c4fbc0c6a6b05d76ad75a",
+      "size_bytes": 25545
+    },
+    {
+      "ordinal": 14,
+      "path": "output/manuscript/orientation/12-safe-substitution-matrix-defensive-artifacts-for-risky-inherited-motifs-sec-safe-substitution-matrix.md",
+      "sha256": "7f1fea721bb2a0f3a47ce0034eb8e180a5002fa434b41cce225a542bab07a703",
+      "size_bytes": 2011
+    },
+    {
+      "ordinal": 15,
+      "path": "output/manuscript/orientation/13-capstone-workflow-phase-sequence-artifacts-and-reviewer-gates-sec-capstone-workflow.md",
+      "sha256": "59207f8b32cd0dbb7aa8010f3a4304daf495a20203167d436b30ad595c57cc9b",
+      "size_bytes": 1036
+    },
+    {
+      "ordinal": 16,
+      "path": "output/manuscript/orientation/14-capstone-model-answer-exemplars-strong-evidence-packets-and-revision-triggers-sec-capstone-model-answer-exemplars.md",
+      "sha256": "43afbfd8ddeac187b1c159d81a5d1c1fd02b5abf1f2e71ab587f9b25b14487d5",
+      "size_bytes": 995
+    },
+    {
+      "ordinal": 17,
+      "path": "output/manuscript/orientation/15-accessibility-and-udl-review-learner-access-modality-checks-and-accommodation-evidence-sec-accessibility-and-udl-review.md",
+      "sha256": "623bfc1b46c82de8c041dc0ec9899233ff852ab6cea25d646b8e176e1fc42c86",
+      "size_bytes": 1029
+    },
+    {
+      "ordinal": 18,
+      "path": "output/manuscript/orientation/16-procurement-and-vendor-oversight-tool-governance-revocation-and-vendor-evidence-sec-procurement-and-vendor-oversight.md",
+      "sha256": "18aefd3c799d0eebc1c7670f5da6ff939bdf4217426fce0fc4799092d4ad4d1e",
+      "size_bytes": 1098
+    },
+    {
+      "ordinal": 19,
+      "path": "output/manuscript/orientation/17-hria-and-dpia-worksheet-rights-impact-privacy-review-and-residual-risk-sec-hria-and-dpia-worksheet.md",
+      "sha256": "0091d02a210a8994ae6d698248b3a5aed116abe7b27dde63e5ff0c209fb816f0",
+      "size_bytes": 1079
+    },
+    {
+      "ordinal": 20,
+      "path": "output/manuscript/orientation/18-data-lineage-registry-source-identity-transformations-retention-and-review-sec-data-lineage-registry.md",
+      "sha256": "1ca30d47527b0f8d26885fe55ec72dffc9c2389eb92a458d00140c8ebbbb8e2b",
+      "size_bytes": 1017
+    },
+    {
+      "ordinal": 21,
+      "path": "output/manuscript/orientation/19-assessment-integrity-protocol-declared-agent-use-grading-evidence-and-human-judgment-sec-assessment-integrity-protocol.md",
+      "sha256": "148189df25cdd9cdad2c8a6a581c89627b20c34ba9f8b3ee6724a42e95f97230",
+      "size_bytes": 946
+    },
+    {
+      "ordinal": 22,
+      "path": "output/manuscript/orientation/20-agent-incident-response-drill-pause-revoke-preserve-recover-and-debrief-sec-agent-incident-response-drill.md",
+      "sha256": "ad418499ece3c83d4c5ee9232b1a1d4b3fc311d18a28860108d961c69e6075d1",
+      "size_bytes": 870
+    },
+    {
+      "ordinal": 23,
+      "path": "output/manuscript/orientation/21-role-based-competency-map-responsibilities-evidence-owners-and-assurance-roles-sec-role-based-competency-map.md",
+      "sha256": "147e71f394c912ca5f72ff2275ad5f92bda8dd084353090190d7b95756860acd",
+      "size_bytes": 917
+    },
+    {
+      "ordinal": 24,
+      "path": "output/manuscript/orientation/22-adversarial-assurance-cycle-challenge-rows-remediation-owners-and-retest-evidence-sec-adversarial-assurance-cycle.md",
+      "sha256": "1835e292445fc3613cbf6c4e8db5739094a13e12fb1f6e36f09f7dab660f597d",
+      "size_bytes": 913
+    },
+    {
+      "ordinal": 25,
+      "path": "output/manuscript/orientation/23-model-and-dataset-documentation-card-intended-use-provenance-caveats-and-lifecycle-sec-model-and-dataset-documentation-card.md",
+      "sha256": "30c2acdd216f0f1f4ca772e84fdc12ef5eda0ee3d90ed020e289f0559e9e10f6",
+      "size_bytes": 1942
+    },
+    {
+      "ordinal": 26,
+      "path": "output/manuscript/orientation/24-transparency-and-communication-notice-purpose-safeguards-human-review-and-limits-sec-transparency-and-communication-notice.md",
+      "sha256": "1045b97b641ee6f97962a8d800122bd32df5476dc78e0539050b11431af415e2",
+      "size_bytes": 857
+    },
+    {
+      "ordinal": 27,
+      "path": "output/manuscript/orientation/25-records-retention-and-audit-trail-owners-retention-rules-and-deletion-conditions-sec-records-retention-and-audit-trail.md",
+      "sha256": "0f11d49097ed534af5c0e2d31122ce16a736aa548b58f497dd223f2a502ee726",
+      "size_bytes": 950
+    },
+    {
+      "ordinal": 28,
+      "path": "output/manuscript/orientation/26-release-and-change-control-gate-reuse-approval-rollback-and-change-evidence-sec-release-and-change-control-gate.md",
+      "sha256": "a8bb47a1883b218f559dc72f4ef9c2ff977a5726f52cbece884bb37ce102bcf4",
+      "size_bytes": 825
+    },
+    {
+      "ordinal": 29,
+      "path": "output/manuscript/orientation/27-risk-exception-and-acceptance-memo-residual-risk-owner-approval-and-review-clock-sec-risk-exception-and-acceptance-memo.md",
+      "sha256": "56a5c5c44a9758e2f02a2692c5440c9cb01d63b78c33f625564b991e0e848c92",
+      "size_bytes": 833
+    },
+    {
+      "ordinal": 30,
+      "path": "output/manuscript/orientation/28-learner-support-and-accommodation-plan-support-rows-access-barriers-and-escalation-sec-learner-support-and-accommodation-plan.md",
+      "sha256": "6c1a0b464ba8a05e26749e343f8df0046986db2dcdc15504850ebb982e352cdb",
+      "size_bytes": 830
+    },
+    {
+      "ordinal": 31,
+      "path": "output/manuscript/orientation/29-instructor-question-bank-prompts-evidence-checks-and-misconception-probes-sec-instructor-question-bank.md",
+      "sha256": "3664af964d72bf1314874b8a1f14052e86d459c8cc7c81154ed8ccb093bd5de8",
+      "size_bytes": 805
+    },
+    {
+      "ordinal": 32,
+      "path": "output/manuscript/orientation/30-remediation-backlog-issue-owners-retest-evidence-and-closure-boundaries-sec-remediation-backlog.md",
+      "sha256": "0d42fe19cb78740ba3670cd8eeafe96455e3493d233ba61107f0aef031916571",
+      "size_bytes": 801
+    },
+    {
+      "ordinal": 33,
+      "path": "output/manuscript/orientation/31-scholarship-and-governance-stance-source-posture-claim-limits-and-public-readiness-boundary-sec-scholarship-and-governance-stance.md",
+      "sha256": "3b79dcffbbcd1182f139e66fe401aa1eb8d06336c55299690e1b1f9ced27d3e6",
+      "size_bytes": 3302
+    },
+    {
+      "ordinal": 34,
+      "path": "output/manuscript/orientation/32-verifier-first-artifact-evidence-build-freshness-audits-and-negative-controls-sec-verifier-first-artifact-evidence.md",
+      "sha256": "75bcf7440f52ce8b7e5858418ef41b3de81d20b907f1634535480fe5ecbfc34a",
+      "size_bytes": 1135
+    },
+    {
+      "ordinal": 35,
+      "path": "output/manuscript/orientation/33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links.md",
+      "sha256": "67a49bbbbc6edbeaf467a1b8970d29734f8e78da76dc27c79d36225b6187d5b1",
+      "size_bytes": 15118
+    },
+    {
+      "ordinal": 36,
+      "path": "output/manuscript/orientation/34-ageint-pattern-library-design-pattern-rows-safe-substitutions-and-source-identity-sec-ageint-pattern-library.md",
+      "sha256": "57e5d286e2a694701d85f241b720c59a09d9d90063066e769d7d471ae66bec76",
+      "size_bytes": 7001
+    },
+    {
+      "ordinal": 37,
+      "path": "output/manuscript/orientation/35-safety-rail-accountable-synthetic-defensive-and-evidence-bounded-boundaries-sec-safety-rail.md",
+      "sha256": "7c69c3a45292a91cd2877a27c02b9ff8111cd8a9f0e6bcf8338601a17e91aa49",
+      "size_bytes": 459
+    },
+    {
+      "ordinal": 38,
+      "path": "output/manuscript/method-assurance-reference.md",
+      "sha256": "3fa01ae9359c05eecf83c38b2124fa43493e82cdd0e3ac7047789fbd7cdabe29",
+      "size_bytes": 10069
+    },
+    {
+      "ordinal": 39,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/unit_intro.md",
+      "sha256": "4d4f6e6a58323a51082aba892f91d8eea663f249419ee7e92d1f9a37448e7776",
+      "size_bytes": 8008
+    },
+    {
+      "ordinal": 40,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/the-nature-of-intelligence/00-overview.md",
+      "sha256": "d2d98b8d985f4012f1ab1b976344e5736acba3f07778c5a2e846063c984e8254",
+      "size_bytes": 5878
+    },
+    {
+      "ordinal": 41,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/the-nature-of-intelligence/01-practice-studio.md",
+      "sha256": "44a0ca6088a5a75b2f267de77a56a207b76347c462be71ad0ca0968721a31995",
+      "size_bytes": 36733
+    },
+    {
+      "ordinal": 42,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/the-nature-of-intelligence/02-evidence-contract.md",
+      "sha256": "bb385057d004092da301f3a801dd372cedc8adb147760e5fa5e574b1af3c25d8",
+      "size_bytes": 24584
+    },
+    {
+      "ordinal": 43,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/the-nature-of-intelligence/03-governance-boundary.md",
+      "sha256": "e2ffa224ca45db27919a46cddc0bd9e582d3e976dd44203afc9214ebbf979709",
+      "size_bytes": 11742
+    },
+    {
+      "ordinal": 44,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/the-nature-of-intelligence/04-assessment-route.md",
+      "sha256": "ec63cf385caadf1f8b17e95cc19e34610f7d749d16468c7458a689fabebdcb06",
+      "size_bytes": 7287
+    },
+    {
+      "ordinal": 45,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/intelligence-community-architectures/00-overview.md",
+      "sha256": "1dd30fa3d40af7960160f27f34b1c27d1646080306f8856d8609d3963965488f",
+      "size_bytes": 5698
+    },
+    {
+      "ordinal": 46,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/intelligence-community-architectures/01-practice-studio.md",
+      "sha256": "69d997ddb357380c19993f09f4686a490e21ff9b4dd427e08af1f46efac17db8",
+      "size_bytes": 36072
+    },
+    {
+      "ordinal": 47,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/intelligence-community-architectures/02-evidence-contract.md",
+      "sha256": "ea27aa866e92e4f35d469da252b540201ff9c018f5ece50a9667269f6927fef8",
+      "size_bytes": 25901
+    },
+    {
+      "ordinal": 48,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/intelligence-community-architectures/03-governance-boundary.md",
+      "sha256": "296f67850870ebd6f7280fb6d4a182aa043f713b7d937e2f041f99a0a748cc14",
+      "size_bytes": 12093
+    },
+    {
+      "ordinal": 49,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/intelligence-community-architectures/04-assessment-route.md",
+      "sha256": "950ab195431c98b9f8531fd09b0565b49d6a15cf1e967e19a65f147dcee492e7",
+      "size_bytes": 7928
+    },
+    {
+      "ordinal": 50,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/tradecraft-core-principles/00-overview.md",
+      "sha256": "9ec41d77f922c27622a9b5d2c6568825ebbc45179f136ae7615d89bf461795e6",
+      "size_bytes": 5436
+    },
+    {
+      "ordinal": 51,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/tradecraft-core-principles/01-practice-studio.md",
+      "sha256": "eed1902af38352b36165ecf714377a5d281878250f507ae2ade8747e7aa57f3d",
+      "size_bytes": 35963
+    },
+    {
+      "ordinal": 52,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/tradecraft-core-principles/02-evidence-contract.md",
+      "sha256": "4010a185157bfc3283c31f3ae7e56c90aead4b36d57c4b11442fe44033ea3415",
+      "size_bytes": 25449
+    },
+    {
+      "ordinal": 53,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/tradecraft-core-principles/03-governance-boundary.md",
+      "sha256": "a4b3d7255eb68142467c2275e3d154f16a5bbe7312c53a991b05f17db7b956f0",
+      "size_bytes": 11401
+    },
+    {
+      "ordinal": 54,
+      "path": "output/manuscript/parts/foundations-of-intelligence-tradecraft/tradecraft-core-principles/04-assessment-route.md",
+      "sha256": "22c99bca15e4844affc1f7785df1707a97a65ece70afd91792500c5de9dc049e",
+      "size_bytes": 7223
+    },
+    {
+      "ordinal": 55,
+      "path": "output/manuscript/parts/human-intelligence-humint/unit_intro.md",
+      "sha256": "7dbb6bd9de0bbfcbd6c8e7b65c5b90f7c727f92e31ce1eb33d4079bb314bc6da",
+      "size_bytes": 7267
+    },
+    {
+      "ordinal": 56,
+      "path": "output/manuscript/parts/human-intelligence-humint/agent-recruitment/00-overview.md",
+      "sha256": "9bd471c6321d893a042b75f76b0e191e541e36dd220020313650fbac832845cb",
+      "size_bytes": 5554
+    },
+    {
+      "ordinal": 57,
+      "path": "output/manuscript/parts/human-intelligence-humint/agent-recruitment/01-practice-studio.md",
+      "sha256": "28d419b10050ca525cc685631cd153eea1c3d49d734bcfeea22b3e6edc6f0830",
+      "size_bytes": 38864
+    },
+    {
+      "ordinal": 58,
+      "path": "output/manuscript/parts/human-intelligence-humint/agent-recruitment/02-evidence-contract.md",
+      "sha256": "0842b7b09a9ea0535f1bf5d5e450c13d53f01e04090d8412b783077bc732e17e",
+      "size_bytes": 24779
+    },
+    {
+      "ordinal": 59,
+      "path": "output/manuscript/parts/human-intelligence-humint/agent-recruitment/03-governance-boundary.md",
+      "sha256": "6f7ada8169c67f941c1cb9f2855495e1e2d5494ee84b62c0fb75fbf0352ae68a",
+      "size_bytes": 11506
+    },
+    {
+      "ordinal": 60,
+      "path": "output/manuscript/parts/human-intelligence-humint/agent-recruitment/04-assessment-route.md",
+      "sha256": "71740ef7a65856fe4bbef8a89081669c9dc869c4a3a1554be39654f377d9cd93",
+      "size_bytes": 7231
+    },
+    {
+      "ordinal": 61,
+      "path": "output/manuscript/parts/human-intelligence-humint/agent-handling-and-management/00-overview.md",
+      "sha256": "69757833723a5a4f1e6fd34d085ff1d22c21b24b241b64cfd21d2b2d4da47f5d",
+      "size_bytes": 5777
+    },
+    {
+      "ordinal": 62,
+      "path": "output/manuscript/parts/human-intelligence-humint/agent-handling-and-management/01-practice-studio.md",
+      "sha256": "54be9a0617dd4c48a62de684927ee4136656a8ef7b563dba4859e00dfc9318ac",
+      "size_bytes": 46013
+    },
+    {
+      "ordinal": 63,
+      "path": "output/manuscript/parts/human-intelligence-humint/agent-handling-and-management/02-evidence-contract.md",
+      "sha256": "0fa0dbcc86c69c52d566436c278d33ffe0eb9fdd6627733453016e23ee50a429",
+      "size_bytes": 26301
+    },
+    {
+      "ordinal": 64,
+      "path": "output/manuscript/parts/human-intelligence-humint/agent-handling-and-management/03-governance-boundary.md",
+      "sha256": "430c4b33af2dcc16111acf73ffdc826deda30da4513b0cf6c0aceedfcd35b034",
+      "size_bytes": 11790
+    },
+    {
+      "ordinal": 65,
+      "path": "output/manuscript/parts/human-intelligence-humint/agent-handling-and-management/04-assessment-route.md",
+      "sha256": "89f1e3182027d2045993c06d23e9fa16dede67dc852c1e5905af9f5ba783e871",
+      "size_bytes": 7494
+    },
+    {
+      "ordinal": 66,
+      "path": "output/manuscript/parts/human-intelligence-humint/source-protection-and-ci-integration/00-overview.md",
+      "sha256": "91d6108fe41d6189d596db1019a6762fff10b5f6380884b1868ed07904b522cb",
+      "size_bytes": 5738
+    },
+    {
+      "ordinal": 67,
+      "path": "output/manuscript/parts/human-intelligence-humint/source-protection-and-ci-integration/01-practice-studio.md",
+      "sha256": "ed2e4a91dd826cf8fb936147286e1b1db07f13b6ff643b08abc1a028b5e8ded1",
+      "size_bytes": 27567
+    },
+    {
+      "ordinal": 68,
+      "path": "output/manuscript/parts/human-intelligence-humint/source-protection-and-ci-integration/02-evidence-contract.md",
+      "sha256": "f73eb7a6cc9ce8c29e50bfcb24139bbf716b185f6fbd84e31b328506b6f363c9",
+      "size_bytes": 21186
+    },
+    {
+      "ordinal": 69,
+      "path": "output/manuscript/parts/human-intelligence-humint/source-protection-and-ci-integration/03-governance-boundary.md",
+      "sha256": "76ea55e35571a7aa08514aad67fdae9d27e6a7d8266073078d48d76f1a6d14e2",
+      "size_bytes": 11621
+    },
+    {
+      "ordinal": 70,
+      "path": "output/manuscript/parts/human-intelligence-humint/source-protection-and-ci-integration/04-assessment-route.md",
+      "sha256": "0b199b30105b02451bda8318dfd8294678dd0172850923f3dae12efd90766dcc",
+      "size_bytes": 7341
+    },
+    {
+      "ordinal": 71,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/unit_intro.md",
+      "sha256": "8fb58a8c2b94e79efa744c64bcd864fd3d973f3dd7ae2320421c03cb45db401c",
+      "size_bytes": 6927
+    },
+    {
+      "ordinal": 72,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/sigint-fundamentals/00-overview.md",
+      "sha256": "76cd9ebf84274e2c45fae82ad634ba3bbfa537fad16208337f3a3778f00dbcdf",
+      "size_bytes": 5760
+    },
+    {
+      "ordinal": 73,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/sigint-fundamentals/01-practice-studio.md",
+      "sha256": "950c7171377ab63d2648196442054d64b19447909b8a10820a79a36a7b8f21dd",
+      "size_bytes": 24285
+    },
+    {
+      "ordinal": 74,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/sigint-fundamentals/02-evidence-contract.md",
+      "sha256": "8bb86c66f0bc458afd45ed756a124d406cfd419e72a86a6f0d7a9562ef22b5de",
+      "size_bytes": 21526
+    },
+    {
+      "ordinal": 75,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/sigint-fundamentals/03-governance-boundary.md",
+      "sha256": "0b6f500bc928dc919da161ac693418c670b5cc4a904df6b2d5158e3b4300219c",
+      "size_bytes": 12296
+    },
+    {
+      "ordinal": 76,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/sigint-fundamentals/04-assessment-route.md",
+      "sha256": "2262226682d3d1d13c9f5fb0b951ec5e16284db84f81537cccd21e8e6c2c65b2",
+      "size_bytes": 7903
+    },
+    {
+      "ordinal": 77,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/modern-sigint-and-cryptography/00-overview.md",
+      "sha256": "04d6d47706ea1481f406619f0dfa7817d1ee3305ed1528fefe5483bb4458f4a8",
+      "size_bytes": 5579
+    },
+    {
+      "ordinal": 78,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/modern-sigint-and-cryptography/01-practice-studio.md",
+      "sha256": "b90f0fd46643bb0d05da2c6c04feac1facf458b7b809abaca5962476dec173cd",
+      "size_bytes": 36101
+    },
+    {
+      "ordinal": 79,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/modern-sigint-and-cryptography/02-evidence-contract.md",
+      "sha256": "fe5904ffa99cba2fd306918a61bb1d6e1868496b3460df27776c41c79bc81f8e",
+      "size_bytes": 27283
+    },
+    {
+      "ordinal": 80,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/modern-sigint-and-cryptography/03-governance-boundary.md",
+      "sha256": "2b023003dfe737e9ede1793f2bf815a60db2ac382761ed639e39684d0a8e0563",
+      "size_bytes": 11375
+    },
+    {
+      "ordinal": 81,
+      "path": "output/manuscript/parts/signals-intelligence-sigint/modern-sigint-and-cryptography/04-assessment-route.md",
+      "sha256": "7770ac9ec3e798f542e46cb5d1789c924dd1b3f87dd6e005fe92b7107ae3f9b7",
+      "size_bytes": 7135
+    },
+    {
+      "ordinal": 82,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/unit_intro.md",
+      "sha256": "4715ac6a155aa512103bb708eded49630b85012afa5af3d7382ec5d721a745ff",
+      "size_bytes": 7141
+    },
+    {
+      "ordinal": 83,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/osint-foundations/00-overview.md",
+      "sha256": "980c6402e2ea29c52e525172e524946dcda83cb3dcefaef57697ef709779eb84",
+      "size_bytes": 5299
+    },
+    {
+      "ordinal": 84,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/osint-foundations/01-practice-studio.md",
+      "sha256": "82ea52fba5e84d73ab0ef5b85df66ec56926ec40f31cacb09e074afd0aa963f7",
+      "size_bytes": 24992
+    },
+    {
+      "ordinal": 85,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/osint-foundations/02-evidence-contract.md",
+      "sha256": "8e42825a72b735d14126109778ee42de920c46d35ef4706fc9e1429885a101a5",
+      "size_bytes": 20184
+    },
+    {
+      "ordinal": 86,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/osint-foundations/03-governance-boundary.md",
+      "sha256": "93f087739832f9579596777946c98621869bdafdaf0f80eadbff38e4b1d732fa",
+      "size_bytes": 10898
+    },
+    {
+      "ordinal": 87,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/osint-foundations/04-assessment-route.md",
+      "sha256": "5826fbe77190b154eef30bf3f80b3b0337886073465f49a487067c0c65f125ed",
+      "size_bytes": 7047
+    },
+    {
+      "ordinal": 88,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/osint-techniques-and-tools/00-overview.md",
+      "sha256": "01966d0eae046b1b40398713f55c117e7ec90143df894663bcd461b2b68c6371",
+      "size_bytes": 5675
+    },
+    {
+      "ordinal": 89,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/osint-techniques-and-tools/01-practice-studio.md",
+      "sha256": "0e8eb3bba70be35f83439e16ca2029a7596e78945f22af450a63989f0b8a2efb",
+      "size_bytes": 34995
+    },
+    {
+      "ordinal": 90,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/osint-techniques-and-tools/02-evidence-contract.md",
+      "sha256": "cd9214d1aa9fb0aacf4554ea07b2eadb185067dc7de3fb2c09ae24caa783053f",
+      "size_bytes": 22931
+    },
+    {
+      "ordinal": 91,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/osint-techniques-and-tools/03-governance-boundary.md",
+      "sha256": "d1de2cff66ff2a8fbfbecb438caa4609c50ebad25fd963d531358a6a82b2deb1",
+      "size_bytes": 11689
+    },
+    {
+      "ordinal": 92,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/osint-techniques-and-tools/04-assessment-route.md",
+      "sha256": "e7aabc3236a7392b9470e03e4b21c82801b8493381b21ba8d51e9de6fd6d0c43",
+      "size_bytes": 7743
+    },
+    {
+      "ordinal": 93,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/geoint-and-imagery-intelligence/00-overview.md",
+      "sha256": "83ad32afbf2a18df6fd10eee29c66bb28f8da92963d986d6d629e1c01f260dbf",
+      "size_bytes": 6934
+    },
+    {
+      "ordinal": 94,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/geoint-and-imagery-intelligence/01-practice-studio.md",
+      "sha256": "e441e00e748014127b9d1b2d447a98db896060a50c6968e6a6e58a0bc1be47a8",
+      "size_bytes": 38020
+    },
+    {
+      "ordinal": 95,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/geoint-and-imagery-intelligence/02-evidence-contract.md",
+      "sha256": "5a31c4dd50e6e121ce48da122a4e9fbfde3877e4573b3c75f6034f51c912654d",
+      "size_bytes": 25516
+    },
+    {
+      "ordinal": 96,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/geoint-and-imagery-intelligence/03-governance-boundary.md",
+      "sha256": "3a2a3a4f25d7ea415b2b98b9cb7bbb312d8385fc905294df92ee494be805d69e",
+      "size_bytes": 12228
+    },
+    {
+      "ordinal": 97,
+      "path": "output/manuscript/parts/open-source-intelligence-osint/geoint-and-imagery-intelligence/04-assessment-route.md",
+      "sha256": "c5d4bc7092701f16e6f94f02bc5a8a2d97e6b296625e552b365d93a1e268d303",
+      "size_bytes": 8210
+    },
+    {
+      "ordinal": 98,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/unit_intro.md",
+      "sha256": "66431333178ab19dd96e68637de8a30f508ba751dacae59ae667fccf1f87b04b",
+      "size_bytes": 7946
+    },
+    {
+      "ordinal": 99,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/cyber-intelligence-fundamentals/00-overview.md",
+      "sha256": "397408b84c208940e343f54a928e6b937d4274c795c308596f6e55239873992f",
+      "size_bytes": 5940
+    },
+    {
+      "ordinal": 100,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/cyber-intelligence-fundamentals/01-practice-studio.md",
+      "sha256": "7c9f899c36200ea5dde1a323e4b07636357896555cdeb228fc878739691bc00f",
+      "size_bytes": 51083
+    },
+    {
+      "ordinal": 101,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/cyber-intelligence-fundamentals/02-evidence-contract.md",
+      "sha256": "c840b6042ccf0d0ae0551558a5f7e2eb1e5c2f01a101342c74d5110279bf2118",
+      "size_bytes": 33350
+    },
+    {
+      "ordinal": 102,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/cyber-intelligence-fundamentals/03-governance-boundary.md",
+      "sha256": "c202767b9b7c1611e3e2857a4be36b8754ebf9ba0d2c174f41f04b14804f3b37",
+      "size_bytes": 12975
+    },
+    {
+      "ordinal": 103,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/cyber-intelligence-fundamentals/04-assessment-route.md",
+      "sha256": "5d9d7f569f6ae7ff3188e1fe3218c128b71ac74ee1252b41515cb125e05d996c",
+      "size_bytes": 8438
+    },
+    {
+      "ordinal": 104,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/advanced-persistent-threats-apts/00-overview.md",
+      "sha256": "131c8babf6a92e2296554e8f84133367c8a824aad74f7450c87bcebe1a4eac07",
+      "size_bytes": 5690
+    },
+    {
+      "ordinal": 105,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/advanced-persistent-threats-apts/01-practice-studio.md",
+      "sha256": "f4fabad8f496ff2f9f792104abc8298e95e90cea8f9e95783198170b601b944a",
+      "size_bytes": 31101
+    },
+    {
+      "ordinal": 106,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/advanced-persistent-threats-apts/02-evidence-contract.md",
+      "sha256": "e4ff1ddc898508cccb950c8c50c1635a19d9fadbecc43b6fed9b5842d2a3d4d5",
+      "size_bytes": 23450
+    },
+    {
+      "ordinal": 107,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/advanced-persistent-threats-apts/03-governance-boundary.md",
+      "sha256": "18434c005fac12683065241fa5916322cac59c7bf1dc078985436be0963c08b5",
+      "size_bytes": 11834
+    },
+    {
+      "ordinal": 108,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/advanced-persistent-threats-apts/04-assessment-route.md",
+      "sha256": "d1f5f04615a9176f9f4d7d4359b3afa29ec656bae1f49df3d470c1d26ae450f1",
+      "size_bytes": 7512
+    },
+    {
+      "ordinal": 109,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/supply-chain-intelligence-attacks/00-overview.md",
+      "sha256": "20865deb7228fcce9d9f8a24997b54702e2517493eaac708bbb87aee290c5ee3",
+      "size_bytes": 5823
+    },
+    {
+      "ordinal": 110,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/supply-chain-intelligence-attacks/01-practice-studio.md",
+      "sha256": "398f3c5dee0196af155c91678279824c1187a510f9d8034db66eff3013877608",
+      "size_bytes": 39944
+    },
+    {
+      "ordinal": 111,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/supply-chain-intelligence-attacks/02-evidence-contract.md",
+      "sha256": "857164bf243a1380484eb734490360e4d636733d58250b69c604a4742669f84d",
+      "size_bytes": 28312
+    },
+    {
+      "ordinal": 112,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/supply-chain-intelligence-attacks/03-governance-boundary.md",
+      "sha256": "ed91e9ad4ebd667e655bcf5368231cdaafe13506dfd7e711e48214dd5f87c6d5",
+      "size_bytes": 12174
+    },
+    {
+      "ordinal": 113,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/supply-chain-intelligence-attacks/04-assessment-route.md",
+      "sha256": "0f5aa55d7b5ee7af604c42002c458025761a1b4705db9b1b511867589acdb847",
+      "size_bytes": 7791
+    },
+    {
+      "ordinal": 114,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/electronic-and-emanations-intelligence/00-overview.md",
+      "sha256": "7ba0c3cf2f9a95f466699247f6e73b018b74b469736a4cb6b393d07eb74e2874",
+      "size_bytes": 6133
+    },
+    {
+      "ordinal": 115,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/electronic-and-emanations-intelligence/01-practice-studio.md",
+      "sha256": "eb2bdca56081277006a55fe594e80001e80d7e5acde222102679704e6f3734ef",
+      "size_bytes": 26014
+    },
+    {
+      "ordinal": 116,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/electronic-and-emanations-intelligence/02-evidence-contract.md",
+      "sha256": "0c1ace3479ce4e27671c72c58f5cbb2f4bdc7a9d3942ccfcb0db4d6e83d43989",
+      "size_bytes": 22796
+    },
+    {
+      "ordinal": 117,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/electronic-and-emanations-intelligence/03-governance-boundary.md",
+      "sha256": "5b833e24e33b93aa9f0be0edeca1874289b46a89b3ffe7816925b66566bfe6e3",
+      "size_bytes": 12506
+    },
+    {
+      "ordinal": 118,
+      "path": "output/manuscript/parts/technical-intelligence-and-cyber-operations/electronic-and-emanations-intelligence/04-assessment-route.md",
+      "sha256": "148ece06aa37c49729527114c637406f7bdf94a6073cab4b459a5af01fda3170",
+      "size_bytes": 8099
+    },
+    {
+      "ordinal": 119,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/unit_intro.md",
+      "sha256": "d7fcd302e63e137496e912793b220912c054cb54e285d8af46e0753412b76a46",
+      "size_bytes": 6894
+    },
+    {
+      "ordinal": 120,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/imagery-intelligence-imint/00-overview.md",
+      "sha256": "7d2301d201ff811ad31515d13f9a23c54a61c8d2fa4f120e6b5ba75450e58980",
+      "size_bytes": 6571
+    },
+    {
+      "ordinal": 121,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/imagery-intelligence-imint/01-practice-studio.md",
+      "sha256": "f73239d9e4c605b277addae24aa9bfb1f37c2ccfdfbcef9e8e99ba36c94358e9",
+      "size_bytes": 25479
+    },
+    {
+      "ordinal": 122,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/imagery-intelligence-imint/02-evidence-contract.md",
+      "sha256": "bedeeaabcafdcac0e41bc47090ee7e419e6d66c6251ba566874b6789a6bd5a4a",
+      "size_bytes": 20871
+    },
+    {
+      "ordinal": 123,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/imagery-intelligence-imint/03-governance-boundary.md",
+      "sha256": "0410bb69d92f12e2aed157990e06121813f86576fdfe68ce753e17fb8035488a",
+      "size_bytes": 11669
+    },
+    {
+      "ordinal": 124,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/imagery-intelligence-imint/04-assessment-route.md",
+      "sha256": "c48eb0a0bbf50c93cdd5708c2ac732d8c6719a3c8249e73f9a643773049fb7ac",
+      "size_bytes": 7684
+    },
+    {
+      "ordinal": 125,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/financial-intelligence-finint/00-overview.md",
+      "sha256": "0c7bbac78d1e8ba4cadd99753df7ff3642cc5dc6577d43ffd5764d626363236c",
+      "size_bytes": 6127
+    },
+    {
+      "ordinal": 126,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/financial-intelligence-finint/01-practice-studio.md",
+      "sha256": "8c31c78ae0c9006d279a3991e8b483a020afa79e34c8f89d11e844d2e6d60a27",
+      "size_bytes": 35388
+    },
+    {
+      "ordinal": 127,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/financial-intelligence-finint/02-evidence-contract.md",
+      "sha256": "380a6f4ede67a29ed3cdd7b1ce8c02678ed96c752f05fc099e8e5baee3781481",
+      "size_bytes": 24435
+    },
+    {
+      "ordinal": 128,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/financial-intelligence-finint/03-governance-boundary.md",
+      "sha256": "c7d96d85b2ee4eadc8ae305ff9851dbc988c9428efd097d38f7adb4f2b93a266",
+      "size_bytes": 12863
+    },
+    {
+      "ordinal": 129,
+      "path": "output/manuscript/parts/imagery-and-financial-intelligence/financial-intelligence-finint/04-assessment-route.md",
+      "sha256": "179b55f6e8d3f7db0b38c78e361df124e4ef195993206e35f6715539ec3cbe32",
+      "size_bytes": 8095
+    },
+    {
+      "ordinal": 130,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/unit_intro.md",
+      "sha256": "46f4ce5f6dfc705cea4d5b77b57ed2ec46f6673a3790759fb37c4ff38f6bf9ca",
+      "size_bytes": 7778
+    },
+    {
+      "ordinal": 131,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/psyop-and-miso-doctrine/00-overview.md",
+      "sha256": "9ce0b91f310da3cfb039365603d056cb1674c40d082e3c5f90fbd5d7923a5dc1",
+      "size_bytes": 5660
+    },
+    {
+      "ordinal": 132,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/psyop-and-miso-doctrine/01-practice-studio.md",
+      "sha256": "27f211ecaa6a4a7c6c65b9c2ab48dcebe83d035f028e514c2783527afb2d0892",
+      "size_bytes": 30984
+    },
+    {
+      "ordinal": 133,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/psyop-and-miso-doctrine/02-evidence-contract.md",
+      "sha256": "b262f0f5f4ce043f37558c5d175a685289ba09d0a91e02e6052c76a7679aeea9",
+      "size_bytes": 23416
+    },
+    {
+      "ordinal": 134,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/psyop-and-miso-doctrine/03-governance-boundary.md",
+      "sha256": "2b2d11e1f6228fe02f69b7433067b4d4a4149095d49498ca68dfb27c9c3a28f6",
+      "size_bytes": 11519
+    },
+    {
+      "ordinal": 135,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/psyop-and-miso-doctrine/04-assessment-route.md",
+      "sha256": "78514a59bffd4028320def12d2d522baa1d72fd2d1cbb8c4c8625c4dff4d1d8b",
+      "size_bytes": 7533
+    },
+    {
+      "ordinal": 136,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/active-measures-and-disinformation/00-overview.md",
+      "sha256": "cb97a68d40343392dffff22839c48b2566791e97e6d09451aaf2cb57177f54ec",
+      "size_bytes": 5806
+    },
+    {
+      "ordinal": 137,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/active-measures-and-disinformation/01-practice-studio.md",
+      "sha256": "530b411bf0247e46714ed4362c63dc1ecb51a4af910f48285c1138b04c5b36e6",
+      "size_bytes": 39993
+    },
+    {
+      "ordinal": 138,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/active-measures-and-disinformation/02-evidence-contract.md",
+      "sha256": "be698300cc3afb10db182ba2197dd109a05126a0b79c0e38eca5a065f6cfb4d8",
+      "size_bytes": 27189
+    },
+    {
+      "ordinal": 139,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/active-measures-and-disinformation/03-governance-boundary.md",
+      "sha256": "350dcec527d2bd987308120ea74f46daeb30ca776a7ea087172710f569539ac2",
+      "size_bytes": 11853
+    },
+    {
+      "ordinal": 140,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/active-measures-and-disinformation/04-assessment-route.md",
+      "sha256": "29390629a8b9b6c4dad22b694060fc7fc76712abcef7483525a29d6d7118fdb4",
+      "size_bytes": 7831
+    },
+    {
+      "ordinal": 141,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/social-engineering/00-overview.md",
+      "sha256": "e4b8e484d2b47e8aafe90d04e99b0578e9325a37a74d2b6ddd18e46ae5cc776f",
+      "size_bytes": 5423
+    },
+    {
+      "ordinal": 142,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/social-engineering/01-practice-studio.md",
+      "sha256": "8c394cc3afc74aa3c291fe82f32344e70c43e5e267ce95bd8c1807290573e520",
+      "size_bytes": 34239
+    },
+    {
+      "ordinal": 143,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/social-engineering/02-evidence-contract.md",
+      "sha256": "e14423bbb81b1d032890f7560835827eeabce9aa5b8d8208a3758b2c33651344",
+      "size_bytes": 23705
+    },
+    {
+      "ordinal": 144,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/social-engineering/03-governance-boundary.md",
+      "sha256": "66a8c3ccaca3060a40ea2f47c21e10b73427859694082da091a762a00d810794",
+      "size_bytes": 11035
+    },
+    {
+      "ordinal": 145,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/social-engineering/04-assessment-route.md",
+      "sha256": "8867fd93cd7f1b19538663d26ff9764fe6c94b31494eb19b0af98277989cebc3",
+      "size_bytes": 7198
+    },
+    {
+      "ordinal": 146,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/information-warfare-and-cognitive-security/00-overview.md",
+      "sha256": "0a939b65a65ae841c1a7b59ca121d6c0d01077b525773158e1d8fb4a0fe6fc69",
+      "size_bytes": 5999
+    },
+    {
+      "ordinal": 147,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/information-warfare-and-cognitive-security/01-practice-studio.md",
+      "sha256": "63cb158db0cb3b2a456c2dcba00c8c79f73403d1d1575b3bb26f872c1d53a243",
+      "size_bytes": 30874
+    },
+    {
+      "ordinal": 148,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/information-warfare-and-cognitive-security/02-evidence-contract.md",
+      "sha256": "eccec536f9584515622dbc555f6aa9b3c69aee1117e2379760d8e532f696a7ca",
+      "size_bytes": 24501
+    },
+    {
+      "ordinal": 149,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/information-warfare-and-cognitive-security/03-governance-boundary.md",
+      "sha256": "b5104f3c350d4d128fb14b9d1a66b4e7c801e092f2034c32c3167fdab1dfe6f1",
+      "size_bytes": 11996
+    },
+    {
+      "ordinal": 150,
+      "path": "output/manuscript/parts/psychological-operations-and-influence/information-warfare-and-cognitive-security/04-assessment-route.md",
+      "sha256": "d48a575d18066c9f5b5bec112d7a91173bd285b98cd310ffd4989029256ce294",
+      "size_bytes": 7931
+    },
+    {
+      "ordinal": 151,
+      "path": "output/manuscript/parts/counterintelligence/unit_intro.md",
+      "sha256": "5dd19f1ae4312760a5968ca397c523ebb470c1738645951175fadeea10ed3240",
+      "size_bytes": 6646
+    },
+    {
+      "ordinal": 152,
+      "path": "output/manuscript/parts/counterintelligence/counterintelligence-fundamentals/00-overview.md",
+      "sha256": "d512201d20d2e640e542169e37731571e2676c5d3494ee38ee2b019706b1d740",
+      "size_bytes": 5815
+    },
+    {
+      "ordinal": 153,
+      "path": "output/manuscript/parts/counterintelligence/counterintelligence-fundamentals/01-practice-studio.md",
+      "sha256": "0e85121d37ab684552982ab6ffdc98d77bef2684c3bf3e60aa4c03aa5c85fb93",
+      "size_bytes": 34997
+    },
+    {
+      "ordinal": 154,
+      "path": "output/manuscript/parts/counterintelligence/counterintelligence-fundamentals/02-evidence-contract.md",
+      "sha256": "451b70cf4d94d0232dce3faa669a7d766cc354f50e39e72baa2737b8c86d6807",
+      "size_bytes": 23245
+    },
+    {
+      "ordinal": 155,
+      "path": "output/manuscript/parts/counterintelligence/counterintelligence-fundamentals/03-governance-boundary.md",
+      "sha256": "24621d30207bfcaf430554d39e3c95706efe89c78fda18807296745886a78bbf",
+      "size_bytes": 12914
+    },
+    {
+      "ordinal": 156,
+      "path": "output/manuscript/parts/counterintelligence/counterintelligence-fundamentals/04-assessment-route.md",
+      "sha256": "9de7933173b7eb38feb8deb1a094d10a7296ffff6e2df7069c22791c7e78516a",
+      "size_bytes": 8372
+    },
+    {
+      "ordinal": 157,
+      "path": "output/manuscript/parts/counterintelligence/counterintelligence-against-non-state-actors/00-overview.md",
+      "sha256": "2c4d38981045dc2c92f600a3f81e2c07618d74e5670e3d8eaecf6c664cb97570",
+      "size_bytes": 5944
+    },
+    {
+      "ordinal": 158,
+      "path": "output/manuscript/parts/counterintelligence/counterintelligence-against-non-state-actors/01-practice-studio.md",
+      "sha256": "fa32a590ade4f79ff57b14449b9e91e260bb440b1a0522f736fce43349530c50",
+      "size_bytes": 25174
+    },
+    {
+      "ordinal": 159,
+      "path": "output/manuscript/parts/counterintelligence/counterintelligence-against-non-state-actors/02-evidence-contract.md",
+      "sha256": "b7120f43454c2ac5e33524c93a6f5138240503b8d6c923c29c02d1bd44171908",
+      "size_bytes": 21184
+    },
+    {
+      "ordinal": 160,
+      "path": "output/manuscript/parts/counterintelligence/counterintelligence-against-non-state-actors/03-governance-boundary.md",
+      "sha256": "dbd7872bcaeaab57e0e4ea900b94f648484578fb6d772f62288fabcb8402fe60",
+      "size_bytes": 12699
+    },
+    {
+      "ordinal": 161,
+      "path": "output/manuscript/parts/counterintelligence/counterintelligence-against-non-state-actors/04-assessment-route.md",
+      "sha256": "d3b9fd5cb9b01a510550f61d164f9bbd2755ad6d92f7dbffaff71103a9d2a8d0",
+      "size_bytes": 8220
+    },
+    {
+      "ordinal": 162,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/unit_intro.md",
+      "sha256": "6d499ac0c8ff6f5638f2fcc71d130243c298412b3dd607e048f2e59d8b2e397c",
+      "size_bytes": 7434
+    },
+    {
+      "ordinal": 163,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/gray-zone-warfare/00-overview.md",
+      "sha256": "b7fa1802fbb8f78e9c113a1435c560eaad878c7ad6bd380dc783a379733000ad",
+      "size_bytes": 5591
+    },
+    {
+      "ordinal": 164,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/gray-zone-warfare/01-practice-studio.md",
+      "sha256": "a91db1232390341fef700b4f5bd310997040877cfcbd7acb09359629c2b6dcce",
+      "size_bytes": 29376
+    },
+    {
+      "ordinal": 165,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/gray-zone-warfare/02-evidence-contract.md",
+      "sha256": "4dd6947cb555cbea3215388d88543451b9927bc4db5d0135053d9f75406fe91c",
+      "size_bytes": 22351
+    },
+    {
+      "ordinal": 166,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/gray-zone-warfare/03-governance-boundary.md",
+      "sha256": "b26fd22582b438c63c94e8b4a58ad79ece1906f87e0922d6c8caa9007c09d73e",
+      "size_bytes": 12497
+    },
+    {
+      "ordinal": 167,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/gray-zone-warfare/04-assessment-route.md",
+      "sha256": "c905c1e0fc9c9f7246fb8d5a13beed64b5fc17747cb0c99ea9aea90cba0168db",
+      "size_bytes": 8031
+    },
+    {
+      "ordinal": 168,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/non-state-actor-intelligence/00-overview.md",
+      "sha256": "0aadd1bb901f75d96541aa074faa9047766f892492d2c1968847e09ecea73222",
+      "size_bytes": 5933
+    },
+    {
+      "ordinal": 169,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/non-state-actor-intelligence/01-practice-studio.md",
+      "sha256": "dd70666c31b5d0f2c29657c80c3310db16e1abc28747126d47d62840529f85a1",
+      "size_bytes": 27006
+    },
+    {
+      "ordinal": 170,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/non-state-actor-intelligence/02-evidence-contract.md",
+      "sha256": "3d753380314d82d50f26a996189b7269b18f8ae05b64aadd070ad8609d33213c",
+      "size_bytes": 23000
+    },
+    {
+      "ordinal": 171,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/non-state-actor-intelligence/03-governance-boundary.md",
+      "sha256": "8adab51315762f4112c5e2d7d14713682f0c8c2197e28e55288654d1322bed1c",
+      "size_bytes": 12662
+    },
+    {
+      "ordinal": 172,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/non-state-actor-intelligence/04-assessment-route.md",
+      "sha256": "b3226931c95af08e1e422e3cee88296bc08f6ace236e9fab1b270e929b9f30f2",
+      "size_bytes": 8204
+    },
+    {
+      "ordinal": 173,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/irregular-warfare-and-special-operations/00-overview.md",
+      "sha256": "b027270e416cea68edfc72a38db723c79da09e6a8bee59aa5d72460d5cea6a44",
+      "size_bytes": 5996
+    },
+    {
+      "ordinal": 174,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/irregular-warfare-and-special-operations/01-practice-studio.md",
+      "sha256": "c2e9eb60846909a02a6f9e7e4431ddc77dcb83846a3dd34546aec7695f741a19",
+      "size_bytes": 36871
+    },
+    {
+      "ordinal": 175,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/irregular-warfare-and-special-operations/02-evidence-contract.md",
+      "sha256": "e292e6b02d60f37d1af29a1253091b08c3f3d6cf14bf56a201ec725464de257c",
+      "size_bytes": 27915
+    },
+    {
+      "ordinal": 176,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/irregular-warfare-and-special-operations/03-governance-boundary.md",
+      "sha256": "490aa7f0124de9a577d1789d9adaa35f82fbdf53183bffea976993f5016192c9",
+      "size_bytes": 12781
+    },
+    {
+      "ordinal": 177,
+      "path": "output/manuscript/parts/gray-zone-hybrid-warfare-and-non-state-actors/irregular-warfare-and-special-operations/04-assessment-route.md",
+      "sha256": "80660fa6df6c64e3c6ac2020064785b41f686820c64f4ca3f772b8940def51b4",
+      "size_bytes": 8281
+    },
+    {
+      "ordinal": 178,
+      "path": "output/manuscript/parts/historical-intelligence-services/unit_intro.md",
+      "sha256": "4d5abfa39218deeca8dc7ab2ca5ac11df62d7810ba03842b9413acc3418bec1e",
+      "size_bytes": 7895
+    },
+    {
+      "ordinal": 179,
+      "path": "output/manuscript/parts/historical-intelligence-services/soviet-and-russian-intelligence/00-overview.md",
+      "sha256": "354341621449fa68bd85d954f8bb3f16fcf98b86dd05b6e8021b228d0a7a818a",
+      "size_bytes": 5891
+    },
+    {
+      "ordinal": 180,
+      "path": "output/manuscript/parts/historical-intelligence-services/soviet-and-russian-intelligence/01-practice-studio.md",
+      "sha256": "2e76afa40a3b1ff84b2c0e3866dbf86f6389134c1bc64c60dad9a14be30d92b2",
+      "size_bytes": 51951
+    },
+    {
+      "ordinal": 181,
+      "path": "output/manuscript/parts/historical-intelligence-services/soviet-and-russian-intelligence/02-evidence-contract.md",
+      "sha256": "12f827531bcdc5618ceb095770a3e3833e62629cefdecea4a996e60ab11a22e2",
+      "size_bytes": 31587
+    },
+    {
+      "ordinal": 182,
+      "path": "output/manuscript/parts/historical-intelligence-services/soviet-and-russian-intelligence/03-governance-boundary.md",
+      "sha256": "d7cdc522208980287c43a98092593689788edb15c5cd9ecdf67cd2eadcacccbd",
+      "size_bytes": 11995
+    },
+    {
+      "ordinal": 183,
+      "path": "output/manuscript/parts/historical-intelligence-services/soviet-and-russian-intelligence/04-assessment-route.md",
+      "sha256": "6cf2ea6fde9f37b595da662f593325cb1d86135ebec2e0678ce671778ae49a1b",
+      "size_bytes": 7532
+    },
+    {
+      "ordinal": 184,
+      "path": "output/manuscript/parts/historical-intelligence-services/american-intelligence-history/00-overview.md",
+      "sha256": "6b31162a2c9bd66c854c727867d7f73d0b83f87060f29e133bb37fe8ae68013e",
+      "size_bytes": 6188
+    },
+    {
+      "ordinal": 185,
+      "path": "output/manuscript/parts/historical-intelligence-services/american-intelligence-history/01-practice-studio.md",
+      "sha256": "7b71b51cee047cb393f8cd4be93a3e618a330e847a90268127c7691534053a98",
+      "size_bytes": 60238
+    },
+    {
+      "ordinal": 186,
+      "path": "output/manuscript/parts/historical-intelligence-services/american-intelligence-history/02-evidence-contract.md",
+      "sha256": "80ea6a13d21d1927f4b7e75151bf29a59e91572336fb1ac459a91a0abee38fc3",
+      "size_bytes": 39663
+    },
+    {
+      "ordinal": 187,
+      "path": "output/manuscript/parts/historical-intelligence-services/american-intelligence-history/03-governance-boundary.md",
+      "sha256": "121d27800f1e7d055fe5dec361076fd9d671a167c3c98c13a77a3c353a5bdd79",
+      "size_bytes": 12829
+    },
+    {
+      "ordinal": 188,
+      "path": "output/manuscript/parts/historical-intelligence-services/american-intelligence-history/04-assessment-route.md",
+      "sha256": "993807f8c720ab43aa4203a0c402875155b7e2321a7aacc9b7ba8345d62a462f",
+      "size_bytes": 8298
+    },
+    {
+      "ordinal": 189,
+      "path": "output/manuscript/parts/historical-intelligence-services/british-and-allied-intelligence/00-overview.md",
+      "sha256": "e8e13e6ab2ded389a1b480bcc91c570f3ef061099c700bcb2a3bdbc5717e2654",
+      "size_bytes": 6004
+    },
+    {
+      "ordinal": 190,
+      "path": "output/manuscript/parts/historical-intelligence-services/british-and-allied-intelligence/01-practice-studio.md",
+      "sha256": "2e7cae04841543305416403240f3e36f283c41c0a859c350535a33c8c2a4333f",
+      "size_bytes": 22514
+    },
+    {
+      "ordinal": 191,
+      "path": "output/manuscript/parts/historical-intelligence-services/british-and-allied-intelligence/02-evidence-contract.md",
+      "sha256": "43a5fd92707f7c5c1c1f790f192d59ab6943be29222c3f496ad23144cb929f35",
+      "size_bytes": 21785
+    },
+    {
+      "ordinal": 192,
+      "path": "output/manuscript/parts/historical-intelligence-services/british-and-allied-intelligence/03-governance-boundary.md",
+      "sha256": "3edc4850d9406a88983456fcb9ebb7ffbd1907a8d726ef9045a29e322ada931b",
+      "size_bytes": 12481
+    },
+    {
+      "ordinal": 193,
+      "path": "output/manuscript/parts/historical-intelligence-services/british-and-allied-intelligence/04-assessment-route.md",
+      "sha256": "7b9470720eb5c3a40f002711ce71587cb7562d4ad19c43212d2efd31f8a9461e",
+      "size_bytes": 7989
+    },
+    {
+      "ordinal": 194,
+      "path": "output/manuscript/parts/historical-intelligence-services/israeli-and-continental-services/00-overview.md",
+      "sha256": "96c23ac280ea065128f6ac0c56f470db7bd41b68feb340b652563c63aa80b631",
+      "size_bytes": 6075
+    },
+    {
+      "ordinal": 195,
+      "path": "output/manuscript/parts/historical-intelligence-services/israeli-and-continental-services/01-practice-studio.md",
+      "sha256": "3445ae54e09ec3e66be39a9f6d2d70a47bdf650292656765ba4e5daa09502469",
+      "size_bytes": 31738
+    },
+    {
+      "ordinal": 196,
+      "path": "output/manuscript/parts/historical-intelligence-services/israeli-and-continental-services/02-evidence-contract.md",
+      "sha256": "5b22244637f5d13953ac0a62e1cacd3b5ea8f6e2f476e32fcdb50b3c4d78c4c2",
+      "size_bytes": 22449
+    },
+    {
+      "ordinal": 197,
+      "path": "output/manuscript/parts/historical-intelligence-services/israeli-and-continental-services/03-governance-boundary.md",
+      "sha256": "bdea7b3868d2ed6377f919882675d19cff5264509323be22e58c0e99576b652c",
+      "size_bytes": 12252
+    },
+    {
+      "ordinal": 198,
+      "path": "output/manuscript/parts/historical-intelligence-services/israeli-and-continental-services/04-assessment-route.md",
+      "sha256": "8cc32ff2f3a2dbd37e2c2001e1912e400d04eb9c9ccaddc80268ba713976d514",
+      "size_bytes": 7792
+    },
+    {
+      "ordinal": 199,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/unit_intro.md",
+      "sha256": "5b2a3ba2b6742e7d340ca6e6e24732995cbb677b91adccea9365eb5346f1ab78",
+      "size_bytes": 9586
+    },
+    {
+      "ordinal": 200,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/foundations-of-ageint/00-overview.md",
+      "sha256": "050a19cf8d99038b5144d1aefa8ffb648b7d0fe613ec19c83999b167648e7af4",
+      "size_bytes": 5739
+    },
+    {
+      "ordinal": 201,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/foundations-of-ageint/01-practice-studio.md",
+      "sha256": "bd3b41a4140794d2e4050ef074c573e3ccde8dee50c576c77d08d2f2b476b2b1",
+      "size_bytes": 47179
+    },
+    {
+      "ordinal": 202,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/foundations-of-ageint/02-evidence-contract.md",
+      "sha256": "d48a415f7dbe6c7869e03aac12107dcee70555d76be1a1a466bce337bd153240",
+      "size_bytes": 30193
+    },
+    {
+      "ordinal": 203,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/foundations-of-ageint/03-governance-boundary.md",
+      "sha256": "d305c7b46c69b6317356b617afb8f4d7014f722e9cae70430efd2382d3a9c8db",
+      "size_bytes": 11288
+    },
+    {
+      "ordinal": 204,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/foundations-of-ageint/04-assessment-route.md",
+      "sha256": "f81cea9fb7da36f2201765674db5008ca482b3bcddbc7a765b9f6398de1eae36",
+      "size_bytes": 7549
+    },
+    {
+      "ordinal": 205,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-design-patterns-and-archetypes/00-overview.md",
+      "sha256": "fdac5a7a07a7bb614b9f08901971bc460f268de2800c21e85d2c1ce94ea5649b",
+      "size_bytes": 6986
+    },
+    {
+      "ordinal": 206,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-design-patterns-and-archetypes/01-practice-studio-01.md",
+      "sha256": "3b93a2996e09923e18cd652db80c4e2d05dde3f0112fdb1477962f21b844f55f",
+      "size_bytes": 104219
+    },
+    {
+      "ordinal": 207,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-design-patterns-and-archetypes/01-practice-studio-02.md",
+      "sha256": "83de101860c587bf5831995e5b211c142b8356b758231639d087116ef90f6491",
+      "size_bytes": 110088
+    },
+    {
+      "ordinal": 208,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-design-patterns-and-archetypes/01-practice-studio-03.md",
+      "sha256": "44d7c48d66cf47d79cdb603875eac661ef46e1c0fb4c4ec74f0225d1f6fa44e1",
+      "size_bytes": 74764
+    },
+    {
+      "ordinal": 209,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-design-patterns-and-archetypes/02-evidence-contract.md",
+      "sha256": "66f90d5746ad27b9d9267a6249b17e4737538a3da1e56bcd237d3b95f55cf968",
+      "size_bytes": 92625
+    },
+    {
+      "ordinal": 210,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-design-patterns-and-archetypes/03-governance-boundary.md",
+      "sha256": "ea2b3816d40f0569b9b3e281481faedcbd1991bb0224a4856e0413467b01b82a",
+      "size_bytes": 12270
+    },
+    {
+      "ordinal": 211,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-design-patterns-and-archetypes/04-assessment-route.md",
+      "sha256": "9ba3f835808c99adf158c4bef7e1d6b458d96bcbf6b214b04c5ab7ca652eadee",
+      "size_bytes": 8087
+    },
+    {
+      "ordinal": 212,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-frameworks-and-infrastructure/00-overview.md",
+      "sha256": "9640ee004284931a635752729bd32116dd441558e4b4c53b7374fcfcbfb2a117",
+      "size_bytes": 5854
+    },
+    {
+      "ordinal": 213,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-frameworks-and-infrastructure/01-practice-studio-01.md",
+      "sha256": "fcbd1b3546868133c7e8ef2ff776972d79bc7812d9905e55d63d33f8f335101f",
+      "size_bytes": 87014
+    },
+    {
+      "ordinal": 214,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-frameworks-and-infrastructure/01-practice-studio-02.md",
+      "sha256": "b8bbc5e02e1a1c7bf83c9be1a21d927a9d16f41a2b3edf0e5122ec31262feb7f",
+      "size_bytes": 4979
+    },
+    {
+      "ordinal": 215,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-frameworks-and-infrastructure/02-evidence-contract.md",
+      "sha256": "ba19998e0d559894297a3973d6f2f26a338d81729ce74d2704431b81db009d46",
+      "size_bytes": 41194
+    },
+    {
+      "ordinal": 216,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-frameworks-and-infrastructure/03-governance-boundary.md",
+      "sha256": "9ea755eb1fdd2015143f723a522c1598af92f54b48c1c5e06f080ba12e3b2e00",
+      "size_bytes": 11053
+    },
+    {
+      "ordinal": 217,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-frameworks-and-infrastructure/04-assessment-route.md",
+      "sha256": "7378cbdf3facefa2070348babd32ba7c377c025edfaabfa5f1d6e9c13577c945",
+      "size_bytes": 7385
+    },
+    {
+      "ordinal": 218,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-security-and-adversarial-considerations/00-overview.md",
+      "sha256": "360207d43389a8d5d168b05bd124f79c6d2d47b16e1399b247fb709bdc1286ae",
+      "size_bytes": 13566
+    },
+    {
+      "ordinal": 219,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-security-and-adversarial-considerations/01-practice-studio.md",
+      "sha256": "f2c72c1958a86ce06c57654eee7b848d526d92bc4645176aa2f067ea03463363",
+      "size_bytes": 70167
+    },
+    {
+      "ordinal": 220,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-security-and-adversarial-considerations/02-evidence-contract.md",
+      "sha256": "8a89fdfb1214bbeca96e44838192727bbb5fd8436344b80bc89c49f60f38f74c",
+      "size_bytes": 37352
+    },
+    {
+      "ordinal": 221,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-security-and-adversarial-considerations/03-governance-boundary.md",
+      "sha256": "2dfb5153ed21e746c523ee6a6ccbec0a086ee51ad39a0ae25a2e134e0b8e70fd",
+      "size_bytes": 13429
+    },
+    {
+      "ordinal": 222,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-security-and-adversarial-considerations/04-assessment-route.md",
+      "sha256": "bd6bf0a0315a979fb275276d6ad1f16177816ad1cb418221eb6bdc8257230a60",
+      "size_bytes": 7477
+    },
+    {
+      "ordinal": 223,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/active-inference-and-ageint/00-overview.md",
+      "sha256": "d09d89eb5b97b293dbce723ed65238cb3979d55c9227a087e68ff9759019bba7",
+      "size_bytes": 7054
+    },
+    {
+      "ordinal": 224,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/active-inference-and-ageint/01-practice-studio.md",
+      "sha256": "70636b3e3a572397bfc52c91a383206ecdc770eff26010a9b575cb3d710da753",
+      "size_bytes": 33428
+    },
+    {
+      "ordinal": 225,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/active-inference-and-ageint/02-evidence-contract.md",
+      "sha256": "34aa898be47c039023e211167442b102334e7528a918ef5f6d849fcb5314d67b",
+      "size_bytes": 26738
+    },
+    {
+      "ordinal": 226,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/active-inference-and-ageint/03-governance-boundary.md",
+      "sha256": "24754196d159ebd72eebd7bd665cba3837af00c3a9cedbb7b062fa8c96bce4a6",
+      "size_bytes": 12140
+    },
+    {
+      "ordinal": 227,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/active-inference-and-ageint/04-assessment-route.md",
+      "sha256": "e5b0a0276960f52d908ba0a8de9661a505c2a01363ac4b4821fb945c9e007ff0",
+      "size_bytes": 7746
+    },
+    {
+      "ordinal": 228,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-python-code-library/00-overview.md",
+      "sha256": "3c3d7206a0bb377f60271127776c51ea143294de8bbdb72430a1ea358c77f189",
+      "size_bytes": 5837
+    },
+    {
+      "ordinal": 229,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-python-code-library/01-practice-studio.md",
+      "sha256": "d65a77fa3bc19c8ff6449e0797c7dd18c00c1314d263f6706876cb1be9c9048c",
+      "size_bytes": 36050
+    },
+    {
+      "ordinal": 230,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-python-code-library/02-evidence-contract.md",
+      "sha256": "c866039589b5817c59dee339557f72a3e540f7c88cad21811269e5929b41e51d",
+      "size_bytes": 27725
+    },
+    {
+      "ordinal": 231,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-python-code-library/03-governance-boundary.md",
+      "sha256": "022ab45cb236fbe6c4da5dfe003fd2c5834cec512bca173689ea70ba432d6d0d",
+      "size_bytes": 11504
+    },
+    {
+      "ordinal": 232,
+      "path": "output/manuscript/parts/ageint-agentic-intelligence/ageint-python-code-library/04-assessment-route.md",
+      "sha256": "5ac3033d8abc418e714f4ca9c231e926514eccf6925844f78c7657713e22d08d",
+      "size_bytes": 7745
+    },
+    {
+      "ordinal": 233,
+      "path": "output/manuscript/parts/cognitive-security/unit_intro.md",
+      "sha256": "9197ff49571499fcb77d6229f735b5fce684b1871b96c876340959232a037145",
+      "size_bytes": 10102
+    },
+    {
+      "ordinal": 234,
+      "path": "output/manuscript/parts/cognitive-security/cognitive-security-foundations-and-definitions/00-overview.md",
+      "sha256": "c3cdcfac3ea1a0809138639aff9a38b18196bc70bd5afdd2941cbe175f423060",
+      "size_bytes": 5837
+    },
+    {
+      "ordinal": 235,
+      "path": "output/manuscript/parts/cognitive-security/cognitive-security-foundations-and-definitions/01-practice-studio.md",
+      "sha256": "212e370401c147037f12cc8b9f19ce586a62046fc5737f1001ce670c838950fe",
+      "size_bytes": 62192
+    },
+    {
+      "ordinal": 236,
+      "path": "output/manuscript/parts/cognitive-security/cognitive-security-foundations-and-definitions/02-evidence-contract.md",
+      "sha256": "c3f98823c2663490ab9e7ff29b97eac021c401d1cd7d1198407b0638e55aa654",
+      "size_bytes": 35678
+    },
+    {
+      "ordinal": 237,
+      "path": "output/manuscript/parts/cognitive-security/cognitive-security-foundations-and-definitions/03-governance-boundary.md",
+      "sha256": "d10162a2beff92627d5c9e450c373520a3522f4e47e80d51b3cebbc8538e8507",
+      "size_bytes": 11789
+    },
+    {
+      "ordinal": 238,
+      "path": "output/manuscript/parts/cognitive-security/cognitive-security-foundations-and-definitions/04-assessment-route.md",
+      "sha256": "cd9f3d2a929099a30310e49f142340842cef21361463537b23996438b4e4c2e6",
+      "size_bytes": 7741
+    },
+    {
+      "ordinal": 239,
+      "path": "output/manuscript/parts/cognitive-security/neurocognitive-mechanisms-of-cognitive-security/00-overview.md",
+      "sha256": "31ba3505caab0dc075af6222a48ae2d40d215cd69bb530259f21bbc23d60f289",
+      "size_bytes": 6054
+    },
+    {
+      "ordinal": 240,
+      "path": "output/manuscript/parts/cognitive-security/neurocognitive-mechanisms-of-cognitive-security/01-practice-studio.md",
+      "sha256": "442803cfc83f894bfafe444004765fed26dda82a2a0c77bff04bcba33bc20ff6",
+      "size_bytes": 46236
+    },
+    {
+      "ordinal": 241,
+      "path": "output/manuscript/parts/cognitive-security/neurocognitive-mechanisms-of-cognitive-security/02-evidence-contract.md",
+      "sha256": "ef17c2111c25e07ecf5bfa2bd9d48d3226c9befc02ed50fccca00af5ef9c80c5",
+      "size_bytes": 27198
+    },
+    {
+      "ordinal": 242,
+      "path": "output/manuscript/parts/cognitive-security/neurocognitive-mechanisms-of-cognitive-security/03-governance-boundary.md",
+      "sha256": "7217171cf8a27cdd208284bf1a83be73d26ef9528dbd524b724c6ebc5a82f5a0",
+      "size_bytes": 12147
+    },
+    {
+      "ordinal": 243,
+      "path": "output/manuscript/parts/cognitive-security/neurocognitive-mechanisms-of-cognitive-security/04-assessment-route.md",
+      "sha256": "806df9f470e8508a5bf3b63460a8b3f7f3e3cc5ad045709fb60af9d4ab4c51fe",
+      "size_bytes": 8027
+    },
+    {
+      "ordinal": 244,
+      "path": "output/manuscript/parts/cognitive-security/psychological-inoculation-and-prebunking/00-overview.md",
+      "sha256": "1e2afe4309ad0febd1d5bb2f847fa35701332fc90d16fa5b18475ceb81ef2665",
+      "size_bytes": 6758
+    },
+    {
+      "ordinal": 245,
+      "path": "output/manuscript/parts/cognitive-security/psychological-inoculation-and-prebunking/01-practice-studio.md",
+      "sha256": "8ded0b7d6303601ffc18b5d4a4042dc3adae0909076d8273bebcd9ffed343ef0",
+      "size_bytes": 52270
+    },
+    {
+      "ordinal": 246,
+      "path": "output/manuscript/parts/cognitive-security/psychological-inoculation-and-prebunking/02-evidence-contract.md",
+      "sha256": "8a4a4ec66e1c56e205e3273a90271a6fb98ca5e925ceb825b87fabb3fe6dc97a",
+      "size_bytes": 30257
+    },
+    {
+      "ordinal": 247,
+      "path": "output/manuscript/parts/cognitive-security/psychological-inoculation-and-prebunking/03-governance-boundary.md",
+      "sha256": "b7ea436f4dcb734f1cf46ca3f2919cbbb96b17a8ceaec75d0cd51b44617db68d",
+      "size_bytes": 12238
+    },
+    {
+      "ordinal": 248,
+      "path": "output/manuscript/parts/cognitive-security/psychological-inoculation-and-prebunking/04-assessment-route.md",
+      "sha256": "aa478bc4d5ec8e3567560767ac0abeb41fd47d2d4c8164e897eb172d79bbeb60",
+      "size_bytes": 8180
+    },
+    {
+      "ordinal": 249,
+      "path": "output/manuscript/parts/cognitive-security/cognitive-security-operations/00-overview.md",
+      "sha256": "439dcc1cb700cbc97da17de850ad38b06455adf30477658484086fbba72b26a4",
+      "size_bytes": 5721
+    },
+    {
+      "ordinal": 250,
+      "path": "output/manuscript/parts/cognitive-security/cognitive-security-operations/01-practice-studio.md",
+      "sha256": "4edbc121356eed57c622dbcccc4b9b1be409bf6ce70ca9e9ab3a60987da40f47",
+      "size_bytes": 33992
+    },
+    {
+      "ordinal": 251,
+      "path": "output/manuscript/parts/cognitive-security/cognitive-security-operations/02-evidence-contract.md",
+      "sha256": "89cb80a9d6e133fe45ab16b3053e1415c26c746468abcf83860ca6148f2777aa",
+      "size_bytes": 25076
+    },
+    {
+      "ordinal": 252,
+      "path": "output/manuscript/parts/cognitive-security/cognitive-security-operations/03-governance-boundary.md",
+      "sha256": "1b4be0ec8d3f3e8d58b866af076707f5df4982c37fc38a74f2ba33dbb61028f9",
+      "size_bytes": 11890
+    },
+    {
+      "ordinal": 253,
+      "path": "output/manuscript/parts/cognitive-security/cognitive-security-operations/04-assessment-route.md",
+      "sha256": "662af5bb1e52de6f5d3404607938997e7e8f78219cf0a7236c48b3e7decee7bb",
+      "size_bytes": 7896
+    },
+    {
+      "ordinal": 254,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/unit_intro.md",
+      "sha256": "f315471cdd1ccb6ce8fca4f4cd25c823f092f7636efa95ce259a35facf3738e6",
+      "size_bytes": 11372
+    },
+    {
+      "ordinal": 255,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/structured-analytic-techniques-sats/00-overview.md",
+      "sha256": "df4d49a444f7713f50f418f9e3c618a36fa06c7097924ff0a95885fcb96e839d",
+      "size_bytes": 8573
+    },
+    {
+      "ordinal": 256,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/structured-analytic-techniques-sats/01-practice-studio.md",
+      "sha256": "ae9c229965b192e7ffe5ed6a671206aa910b4e4bf3a13e3891076a141e42fcac",
+      "size_bytes": 63864
+    },
+    {
+      "ordinal": 257,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/structured-analytic-techniques-sats/02-evidence-contract.md",
+      "sha256": "8cb5525b5a13a2d1a1c843bf12dbbda7631f441d7249a2f0e3a1551b6cf99259",
+      "size_bytes": 32866
+    },
+    {
+      "ordinal": 258,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/structured-analytic-techniques-sats/03-governance-boundary.md",
+      "sha256": "2cd523729c8aad4a8beb87398c66581d4c96d047cd36e3e10162b7c3bb655e74",
+      "size_bytes": 11639
+    },
+    {
+      "ordinal": 259,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/structured-analytic-techniques-sats/04-assessment-route.md",
+      "sha256": "ac89013355aeec44043ab0564d55e24a3a79408dd708bc306c16383989c9fc35",
+      "size_bytes": 7536
+    },
+    {
+      "ordinal": 260,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/advanced-analysis-methods/00-overview.md",
+      "sha256": "358d3dbacdf303ecb7ec88a0b1644f0d4ffa9352b706495ce38b34923771e7a0",
+      "size_bytes": 7656
+    },
+    {
+      "ordinal": 261,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/advanced-analysis-methods/01-practice-studio.md",
+      "sha256": "eeaf18e0a03a4a2e8506f98991373a28da00f6defcb98c5f5fe169af1b817b04",
+      "size_bytes": 30653
+    },
+    {
+      "ordinal": 262,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/advanced-analysis-methods/02-evidence-contract.md",
+      "sha256": "8abde5fe10d7a4ed460e279dc1e23deda28fc4a54f6aae78d7ada6206ff85f05",
+      "size_bytes": 21942
+    },
+    {
+      "ordinal": 263,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/advanced-analysis-methods/03-governance-boundary.md",
+      "sha256": "aaa7ca1bde14ad3c55785839a541682aa757361508325793116d546691850db7",
+      "size_bytes": 11522
+    },
+    {
+      "ordinal": 264,
+      "path": "output/manuscript/parts/epistemic-rigor-and-analytic-tradecraft/advanced-analysis-methods/04-assessment-route.md",
+      "sha256": "ccdcec403cd1a012e99551364fe4dda3bca10c79ed8a43a3792c805468956f95",
+      "size_bytes": 7522
+    },
+    {
+      "ordinal": 265,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/unit_intro.md",
+      "sha256": "1889b9d3c1ab88216d3ef8798389ce87e6e62f7b4dbe77f46a9b357e05a851e5",
+      "size_bytes": 7390
+    },
+    {
+      "ordinal": 266,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/the-intelligent-operator-as-cognitive-athlete/00-overview.md",
+      "sha256": "ea52b52b283aa44575884d79fefb112577a8684e54273d232b7902eee19aff7b",
+      "size_bytes": 6112
+    },
+    {
+      "ordinal": 267,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/the-intelligent-operator-as-cognitive-athlete/01-practice-studio.md",
+      "sha256": "876d5b5f520a1f309919e091b45374da4e9972c306e189bb499bb1f6f080017e",
+      "size_bytes": 81459
+    },
+    {
+      "ordinal": 268,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/the-intelligent-operator-as-cognitive-athlete/02-evidence-contract.md",
+      "sha256": "93fcec7e58a81f23883db51a211e52031d5fb7db5a1f154e9554ae683aa4b50f",
+      "size_bytes": 43110
+    },
+    {
+      "ordinal": 269,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/the-intelligent-operator-as-cognitive-athlete/03-governance-boundary.md",
+      "sha256": "f830e0a2ac4ebc7236dfd1f99a590dd8e4f3b9a20531b84638a50da17c39b13e",
+      "size_bytes": 10762
+    },
+    {
+      "ordinal": 270,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/the-intelligent-operator-as-cognitive-athlete/04-assessment-route.md",
+      "sha256": "7b90798b22c5903f2d57776a54dec1167b9f8f7d45f8de94a811d463bc6b9243",
+      "size_bytes": 8063
+    },
+    {
+      "ordinal": 271,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/information-architecture-for-intelligence-work/00-overview.md",
+      "sha256": "f55ed66d91b0b86b7a73d8907fbf908f2e080d45224dc5e5ea025f84cfbfb8cb",
+      "size_bytes": 7019
+    },
+    {
+      "ordinal": 272,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/information-architecture-for-intelligence-work/01-practice-studio.md",
+      "sha256": "126934c1dd6bca1786424ec1f7c23cebc8370cae8bfdbd8625b53b60cf8b926b",
+      "size_bytes": 36806
+    },
+    {
+      "ordinal": 273,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/information-architecture-for-intelligence-work/02-evidence-contract.md",
+      "sha256": "8845b56af8c4e0d24c849a4a57d86f2821c3a3d6f3e53ff38bb63b64663f0944",
+      "size_bytes": 26719
+    },
+    {
+      "ordinal": 274,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/information-architecture-for-intelligence-work/03-governance-boundary.md",
+      "sha256": "2bf3436c9107a02ab850d3c471dc5e75216db276563bd0d035022bb83a0a4c5f",
+      "size_bytes": 12377
+    },
+    {
+      "ordinal": 275,
+      "path": "output/manuscript/parts/productivity-intelligence-and-cognitive-performance/information-architecture-for-intelligence-work/04-assessment-route.md",
+      "sha256": "147665d402b5c827a29680dcced42a8682667d02d58308770f5e2a03a06300df",
+      "size_bytes": 7912
+    },
+    {
+      "ordinal": 276,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/unit_intro.md",
+      "sha256": "e41124ecb186bbb5cb6845dfbd19579eb1f924e4786bb7006179186e1c7f2073",
+      "size_bytes": 7853
+    },
+    {
+      "ordinal": 277,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/industrial-control-systems-ics-and-operational-technology/00-overview.md",
+      "sha256": "c04c8f4c3e3d2e93a31a5accc4750a2ed3165ba3ac9d82aa69bdbb8a48030b10",
+      "size_bytes": 6690
+    },
+    {
+      "ordinal": 278,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/industrial-control-systems-ics-and-operational-technology/01-practice-studio.md",
+      "sha256": "9411aa62837e4995fcc4cb35e4637a924021f491f6cb16374bccc98e3e07eb8e",
+      "size_bytes": 39503
+    },
+    {
+      "ordinal": 279,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/industrial-control-systems-ics-and-operational-technology/02-evidence-contract.md",
+      "sha256": "6e6309306271b0ef4d2b1051856a1ebe79bb8c85d8d51118238ea8eae9d0f6e0",
+      "size_bytes": 25107
+    },
+    {
+      "ordinal": 280,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/industrial-control-systems-ics-and-operational-technology/03-governance-boundary.md",
+      "sha256": "dc7e18e379f63c0188cda8adeb6946099e6fdd6f7b02b2f5085538eaa70306ae",
+      "size_bytes": 11798
+    },
+    {
+      "ordinal": 281,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/industrial-control-systems-ics-and-operational-technology/04-assessment-route.md",
+      "sha256": "d129b22c4c99616657d9bca47f86bf0975701696b4e8cc582dcce59726bd80b0",
+      "size_bytes": 7697
+    },
+    {
+      "ordinal": 282,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/mitre-att-ck-for-ics/00-overview.md",
+      "sha256": "1bb1529ea3fbfad7937ede03e4580a6af76b6c44a4c693f36edf87f05e456aaa",
+      "size_bytes": 5551
+    },
+    {
+      "ordinal": 283,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/mitre-att-ck-for-ics/01-practice-studio.md",
+      "sha256": "1756f433601d169d550536f9f5ff9b69bc008a88633ffeca13d8be1c8599ab00",
+      "size_bytes": 52374
+    },
+    {
+      "ordinal": 284,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/mitre-att-ck-for-ics/02-evidence-contract.md",
+      "sha256": "8c2f55a072f1fd58bc4fbcc95eb6c36e627ca6e6c7140343dce01de4ba7346de",
+      "size_bytes": 28100
+    },
+    {
+      "ordinal": 285,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/mitre-att-ck-for-ics/03-governance-boundary.md",
+      "sha256": "8d4cf21b566155aafc405b7420540bd3f4ad619c26baea2a03d4782b2f7e0ef3",
+      "size_bytes": 11379
+    },
+    {
+      "ordinal": 286,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/mitre-att-ck-for-ics/04-assessment-route.md",
+      "sha256": "ddc7f004895f7e2837d966376c2da596a04546801fe4996b098a3083dd9c6592",
+      "size_bytes": 7588
+    },
+    {
+      "ordinal": 287,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/historical-ics-cyber-incidents-intelligence-analysis/00-overview.md",
+      "sha256": "911c793c0e3a9900d99193d88646f9331b285f7da8d1dcc09b553ecfa630cc57",
+      "size_bytes": 6063
+    },
+    {
+      "ordinal": 288,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/historical-ics-cyber-incidents-intelligence-analysis/01-practice-studio.md",
+      "sha256": "bb99711ff983754b3bec61d67f717ca2587a6ed798f7eb395797d72b0f1a18ea",
+      "size_bytes": 34839
+    },
+    {
+      "ordinal": 289,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/historical-ics-cyber-incidents-intelligence-analysis/02-evidence-contract.md",
+      "sha256": "b6d93c4afa195f98a2ff58200dbf3ab262fc21ce5d0c9f9dd353cd0abb9da4c3",
+      "size_bytes": 23911
+    },
+    {
+      "ordinal": 290,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/historical-ics-cyber-incidents-intelligence-analysis/03-governance-boundary.md",
+      "sha256": "90f31ecf6b3131824f3fc098f30016aa1e4527e0a94c56b663e0a47f136ccd5d",
+      "size_bytes": 12167
+    },
+    {
+      "ordinal": 291,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/historical-ics-cyber-incidents-intelligence-analysis/04-assessment-route.md",
+      "sha256": "b33c5b49266a083c3faa6dfa17ec198126e23d57a2fec3166f4a57a1ee010e8b",
+      "size_bytes": 8140
+    },
+    {
+      "ordinal": 292,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/threat-intelligence-sharing-for-critical-infrastructure/00-overview.md",
+      "sha256": "5c95ba8b06dab7e26ecba4b407697e677996f6f1fd3e17a359cfb1220911cad6",
+      "size_bytes": 6060
+    },
+    {
+      "ordinal": 293,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/threat-intelligence-sharing-for-critical-infrastructure/01-practice-studio.md",
+      "sha256": "68c2842b1fff931aac698325b36aa82210bb98a23d769d57a8900e4029f520ef",
+      "size_bytes": 29197
+    },
+    {
+      "ordinal": 294,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/threat-intelligence-sharing-for-critical-infrastructure/02-evidence-contract.md",
+      "sha256": "0b56c6f899d2dc1eb8983d4ca34e17907f4c10d420b831c548eae4f1b9ba727a",
+      "size_bytes": 22376
+    },
+    {
+      "ordinal": 295,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/threat-intelligence-sharing-for-critical-infrastructure/03-governance-boundary.md",
+      "sha256": "10427a654e332cbebf9a90e1895661a10e49bfbbb751d244684a22e77a09f458",
+      "size_bytes": 11731
+    },
+    {
+      "ordinal": 296,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/threat-intelligence-sharing-for-critical-infrastructure/04-assessment-route.md",
+      "sha256": "ab378cecc4cae12c959e5c6efe004a1a39e7986f3fb3a5251db4033c4921a795",
+      "size_bytes": 7804
+    },
+    {
+      "ordinal": 297,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/ageint-applied-to-ics-and-cyber-physical-intelligence/00-overview.md",
+      "sha256": "8f99a767d45426baaabf2ae635ea636724da3d934d8811028d3416499dede827",
+      "size_bytes": 6406
+    },
+    {
+      "ordinal": 298,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/ageint-applied-to-ics-and-cyber-physical-intelligence/01-practice-studio.md",
+      "sha256": "0a2fa310e212b9afe513f6816c240769457b4d1bb73d46bb62d187b2482c0e60",
+      "size_bytes": 29773
+    },
+    {
+      "ordinal": 299,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/ageint-applied-to-ics-and-cyber-physical-intelligence/02-evidence-contract.md",
+      "sha256": "ec5d888c73c0508d9f6cec850a70ad32e058d48e6015fa865fa3012b2cd7bdd8",
+      "size_bytes": 23242
+    },
+    {
+      "ordinal": 300,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/ageint-applied-to-ics-and-cyber-physical-intelligence/03-governance-boundary.md",
+      "sha256": "67a2bf9ea3d77cb9c80233908dd964dd39bb7ffb70b0b9537b84271761b9ae6c",
+      "size_bytes": 11704
+    },
+    {
+      "ordinal": 301,
+      "path": "output/manuscript/parts/industrial-and-cyber-physical-intelligence/ageint-applied-to-ics-and-cyber-physical-intelligence/04-assessment-route.md",
+      "sha256": "b48d71a461dc3f3f3e5a5301ccc743816f735b70c32e1aa46f9be8bc8a79c401",
+      "size_bytes": 7794
+    },
+    {
+      "ordinal": 302,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/unit_intro.md",
+      "sha256": "57f424c10b89e0af68698bbc240efb3fb9571f44134882ddc5c26870d039e4cb",
+      "size_bytes": 6830
+    },
+    {
+      "ordinal": 303,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/legal-authorities-and-constraints/00-overview.md",
+      "sha256": "804fd153db6930093e8f892af98a7047fc2b84c717c809102c57827eb8cea26c",
+      "size_bytes": 5476
+    },
+    {
+      "ordinal": 304,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/legal-authorities-and-constraints/01-practice-studio.md",
+      "sha256": "9eda0345cb6cc5fc48ce9736b4b791905bc321593d0187d6c9e16b4fb0919d35",
+      "size_bytes": 25253
+    },
+    {
+      "ordinal": 305,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/legal-authorities-and-constraints/02-evidence-contract.md",
+      "sha256": "3c05784feacf05272a4f74541d8e9798e6d4519d3682f7c45f3aeab430e6f15b",
+      "size_bytes": 20443
+    },
+    {
+      "ordinal": 306,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/legal-authorities-and-constraints/03-governance-boundary.md",
+      "sha256": "984ca30a477c5f3173f82f2706adb92a6eaa757ef14619e349bfdd3ee1d40a92",
+      "size_bytes": 11246
+    },
+    {
+      "ordinal": 307,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/legal-authorities-and-constraints/04-assessment-route.md",
+      "sha256": "11847f43eb4f698e576597b2112a3ecea0734481cfb74896e7d9b110229209bc",
+      "size_bytes": 7303
+    },
+    {
+      "ordinal": 308,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/ethics-of-intelligence-and-cognitive-security/00-overview.md",
+      "sha256": "ca0b1c4c1cffba6e976224924bc9080d91b8f4936bf7692f80f10daa82c21191",
+      "size_bytes": 5673
+    },
+    {
+      "ordinal": 309,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/ethics-of-intelligence-and-cognitive-security/01-practice-studio.md",
+      "sha256": "5bc876875f400f2208ddc8f931cc0780a2f5041eea92c5f335eb1205aa27c4b4",
+      "size_bytes": 24796
+    },
+    {
+      "ordinal": 310,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/ethics-of-intelligence-and-cognitive-security/02-evidence-contract.md",
+      "sha256": "fd85106ae96e7be4d9eb0c3eadaed70a72d715088da7a4b98775b6b3f79f27f8",
+      "size_bytes": 19501
+    },
+    {
+      "ordinal": 311,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/ethics-of-intelligence-and-cognitive-security/03-governance-boundary.md",
+      "sha256": "8e574e5c64029965d13b4f24a0ee6b0844660c252c3aa237b04ab9aedbac12ae",
+      "size_bytes": 11764
+    },
+    {
+      "ordinal": 312,
+      "path": "output/manuscript/parts/legal-ethical-and-oversight-frameworks/ethics-of-intelligence-and-cognitive-security/04-assessment-route.md",
+      "sha256": "b9acca86ad1258fea08dafbb111c8abad2c5b83686b0ee42021c630a8342ee61",
+      "size_bytes": 7713
+    },
+    {
+      "ordinal": 313,
+      "path": "output/manuscript/appendices/python-osint-library.md",
+      "sha256": "3fcb40be2756d4af60ad3cd55a9ae5e64ab300b441872113a039fe94b81eccfd",
+      "size_bytes": 18341
+    },
+    {
+      "ordinal": 314,
+      "path": "output/manuscript/appendices/langchain-langgraph-ageint-patterns.md",
+      "sha256": "5ad4be06fd8404a6d22cfc8b1b44b5193740e7901ec46b2fde6f4cab4191b36b",
+      "size_bytes": 18625
+    },
+    {
+      "ordinal": 315,
+      "path": "output/manuscript/appendices/crewai-multi-agent-operations.md",
+      "sha256": "d04d06193bca85003c6944435624fd7020f93773b7fad0636719ef5f225878ec",
+      "size_bytes": 17788
+    },
+    {
+      "ordinal": 316,
+      "path": "output/manuscript/appendices/autogen-and-mcp-patterns.md",
+      "sha256": "53eecd2c8fc2f3863e6459d7dd862b95d7b8116286619819f767235159f03a0c",
+      "size_bytes": 19262
+    },
+    {
+      "ordinal": 317,
+      "path": "output/manuscript/appendices/cryptographic-methods.md",
+      "sha256": "fe96146139f7db853f98c3f1273a56659d1f43fd60dc0db023ba9c2e598563c9",
+      "size_bytes": 18564
+    },
+    {
+      "ordinal": 318,
+      "path": "output/manuscript/appendices/att-ck-and-kill-chain-mapping-templates.md",
+      "sha256": "5a72820814f9c039cf5db1f7032ee4a3b0f42f1b293523ffed1729c3cdfb2d8a",
+      "size_bytes": 17848
+    },
+    {
+      "ordinal": 319,
+      "path": "output/manuscript/appendices/cognitive-security-and-inoculation-methods.md",
+      "sha256": "053dfbd7d4134a45d1201b64e8126bd7b401530d2e207071aff6326e843508b7",
+      "size_bytes": 22218
+    },
+    {
+      "ordinal": 320,
+      "path": "output/manuscript/appendices/source-verification-and-claim-ledger-workbook.md",
+      "sha256": "5e76b200bf66ab0228e7baa79a88e1eb681b610b4106f443a9b4db4594513b71",
+      "size_bytes": 51023
+    },
+    {
+      "ordinal": 321,
+      "path": "output/manuscript/appendices/instructor-capstone-rubric-and-red-team-review-pack.md",
+      "sha256": "e3a49a9a1ef45c1306ea1a106d5fdccba3e42d29953e0e5d1ffe80fb104fef76",
+      "size_bytes": 29318
+    },
+    {
+      "ordinal": 322,
+      "path": "output/manuscript/appendices/bibliography-atlas/00-bibliography-atlas-navigation-figures-and-source-links-visual-route-through-citation-evidence.md",
+      "sha256": "c1b6da344a23805645095ed8582db9ef20afb9d7064bb26ebb1985fff4e6641a",
+      "size_bytes": 4543
+    },
+    {
+      "ordinal": 323,
+      "path": "output/manuscript/appendices/bibliography-atlas/01-current-source-additions-and-refreshes-newly-checked-anchors-and-changed-caveats-sec-current-source-additions-and-refreshes.md",
+      "sha256": "26394c1b71ace4b26af950d896b3c28871a74be2e2e2b50058e48ba90dd6c810",
+      "size_bytes": 178322
+    },
+    {
+      "ordinal": 324,
+      "path": "output/manuscript/appendices/bibliography-atlas/02-source-refresh-ledger-cadence-checked-dates-and-due-status-evidence-sec-source-refresh-ledger.md",
+      "sha256": "b5bd110ac70cd1d9b074d0b1427f0e4c9be67030351ef4064fb3470d2dabf253",
+      "size_bytes": 221578
+    },
+    {
+      "ordinal": 325,
+      "path": "output/manuscript/appendices/bibliography-atlas/03-citation-workflow-and-source-section-coverage.md",
+      "sha256": "3ffd9ce128071c6014149e1644e5e09f33eb0d67a94a34671dbdc4766e808809",
+      "size_bytes": 1686
+    },
+    {
+      "ordinal": 326,
+      "path": "output/manuscript/appendices/bibliography-atlas/04-review-the-source-then-record-the-evidence-01.md",
+      "sha256": "66e93133b2c026752acb1f2c0eee2cab82e4ccd8f0d915f7ec1bf62a61b7767d",
+      "size_bytes": 84885
+    },
+    {
+      "ordinal": 327,
+      "path": "output/manuscript/appendices/bibliography-atlas/04-review-the-source-then-record-the-evidence-02.md",
+      "sha256": "fdb401a9f97ef0b1028eee0ed69e72f00aa2d5a0036fb3f7d10f1fcc786fc298",
+      "size_bytes": 51062
+    },
+    {
+      "ordinal": 328,
+      "path": "output/manuscript/appendices/bibliography-atlas/05-bibliography-atlas-rows-guide-keys-curated-anchors-and-support-source-roles-sec-bibliography-rows-01.md",
+      "sha256": "23cea2725e5dfbd02154e0c2e6236aeae8b0fe7ecb839d23c16b07b3f94c886a",
+      "size_bytes": 259816
+    },
+    {
+      "ordinal": 329,
+      "path": "output/manuscript/appendices/bibliography-atlas/05-bibliography-atlas-rows-guide-keys-curated-anchors-and-support-source-roles-sec-bibliography-rows-02.md",
+      "sha256": "8f0f6bebd62737caf2e5f373b753d4676720e7d03d34861148507c7bb2030b50",
+      "size_bytes": 187339
+    },
+    {
+      "ordinal": 330,
+      "path": "output/manuscript/references.md",
+      "sha256": "87e044aedb61868fcd37aecf3dae4a41bd5adcddb73bb150bc70ac254e7f6b05",
+      "size_bytes": 340
+    }
+  ],
+  "ordered_inputs_sha256": "b39772d8ec9408c1645b1d7f6c13777b7befa07952fcf5584efbc658b0c380df",
+  "project": "AGEINT",
+  "schema_version": "template-manuscript-composition-v1"
+}

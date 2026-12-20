@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
+  <title>AGEINT: Agentic Intelligence</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h3 data-number="11.3.4"
+id="source-protection-and-ci-integration-governance-boundary-synthesis-agent-assistance-rules-rights-and-assurance-gates"><span
+class="header-section-number">11.3.4</span> Source Protection and CI
+Integration governance boundary: synthesis, agent-assistance rules,
+rights, and assurance gates</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<h3 data-number="11.3.5"
+id="source-protection-and-ci-integration-analytic-synthesis-source-backed-claims-and-forbidden-leaps"><span
+class="header-section-number">11.3.5</span> Source Protection and CI
+Integration analytic synthesis: source-backed claims and forbidden
+leaps</h3>
+<p><strong>Triangulation anchors.</strong> In module 6’s
+governance-boundary section, directly verified anchors for the
+<strong>Collection Management and Multi-INT Requirements
+Discipline</strong> lane include <span class="citation"
+data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>; <span class="citation"
+data-cites="official_joint_pub_2_0">(<a
+href="index.html#ref-official_joint_pub_2_0" role="doc-biblioref">Joint Chiefs of
+Staff 2026</a>)</span>; <span class="citation"
+data-cites="official_ic_osint_strategy">(<a
+href="index.html#ref-official_ic_osint_strategy" role="doc-biblioref">Office of
+the Director of National Intelligence and Central Intelligence Agency
+2024</a>)</span>. Use them to test source-guide claims, method
+boundaries, governance constraints, and safety gates without replacing
+the module’s <code>ageintNNN</code> provenance.</p>
+<p>Research lane: <strong>Collection Management and Multi-INT
+Requirements Discipline</strong> for <strong>Identifying Penetration:
+Signs of Compromise; Compartmentation and need-to-know
+governance</strong>. <span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
+class="citation" data-cites="ageint241">(<a href="index.html#ref-ageint241"
+role="doc-biblioref">241 2026</a>)</span>.</p>
+<p><strong>Curriculum topic spine:</strong> <strong>Identifying
+Penetration: Signs of Compromise</strong>, <strong>Compartmentation and
+need-to-know governance</strong>, <strong>Lie Detection, Vetting,
+Polygraph, and Its Alternatives</strong>. <strong>Verified anchor
+cluster:</strong> <span class="citation"
+data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>; <span class="citation"
+data-cites="official_joint_pub_2_0">(<a
+href="index.html#ref-official_joint_pub_2_0" role="doc-biblioref">Joint Chiefs of
+Staff 2026</a>)</span>; <span class="citation"
+data-cites="official_ic_osint_strategy">(<a
+href="index.html#ref-official_ic_osint_strategy" role="doc-biblioref">Office of
+the Director of National Intelligence and Central Intelligence Agency
+2024</a>)</span>; <span class="citation"
+data-cites="official_odni_eo_12333">(<a
+href="index.html#ref-official_odni_eo_12333" role="doc-biblioref">National
+Archives and Records Administration 1981</a>)</span>; <span
+class="citation" data-cites="official_nsa_fisa">(<a
+href="index.html#ref-official_nsa_fisa" role="doc-biblioref">National Security
+Agency 2026b</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>.</p>
+<p><strong>Conceptual depth:</strong> requirements-driven,
+authority-bounded collection where priorities, legal basis,
+minimization, source protection, and evaluation are explicit.</p>
+<p><strong>Method stack:</strong> priority mapping, requirement
+decomposition, source-discipline fit, coverage-gap review,
+legal-authority check, and collection-feedback loop.</p>
+<p><strong>Composability contract:</strong> requirements, authorities,
+source disciplines, collection notes, retention limits, caveats, and
+evaluation metrics remain separable.</p>
+<p><strong>Known failure modes:</strong> opportunistic collection,
+priority drift, over-collection, weak minimization, source exposure, and
+confusing availability with authority.</p>
+<p><strong>Defensive boundary:</strong> collection material remains
+doctrinal and governance-oriented; it does not teach recruitment,
+interception, surveillance, or tasking procedures. Applied to
+<strong>Identifying Penetration: Signs of Compromise; Compartmentation
+and need-to-know governance</strong>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Anchor</th>
+<th>Why it matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="citation"
+data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span></td>
+<td>Official public explanation of the intelligence cycle, collection
+disciplines, dissemination, evaluation, oversight, and partners. Checked
+as of 2026-05-21; role: curriculum_anchor.</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="official_odni_icd_204">(<a
+href="index.html#ref-official_odni_icd_204" role="doc-biblioref">Office of the
+Director of National Intelligence 2026c</a>)</span></td>
+<td>Official prioritization directive for translating national
+intelligence priorities into collection, analysis, risk management, and
+responsiveness evaluation. Checked as of 2026-05-21; role:
+curriculum_anchor.</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="official_joint_pub_2_0">(<a
+href="index.html#ref-official_joint_pub_2_0" role="doc-biblioref">Joint Chiefs of
+Staff 2026</a>)</span></td>
+<td>Official joint-doctrine landing page for the keystone publication on
+joint intelligence principles, products, services, and assessments.
+Checked as of 2026-05-21; role: curriculum_anchor.</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="official_ic_osint_strategy">(<a
+href="index.html#ref-official_ic_osint_strategy" role="doc-biblioref">Office of
+the Director of National Intelligence and Central Intelligence Agency
+2024</a>)</span></td>
+<td>Official IC OSINT strategy for professionalizing OSINT, integrated
+collection management, open-source sharing, innovation, and tradecraft.
+Checked as of 2026-05-21; role: curriculum_anchor.</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="official_odni_eo_12333">(<a
+href="index.html#ref-official_odni_eo_12333" role="doc-biblioref">National
+Archives and Records Administration 1981</a>)</span></td>
+<td>Official legal anchor for intelligence authorities, rights-aware
+collection, analytic competition, oversight, and source-method
+protection. Checked as of 2026-05-21; role: curriculum_anchor.</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="official_nsa_fisa">(<a
+href="index.html#ref-official_nsa_fisa" role="doc-biblioref">National Security
+Agency 2026b</a>)</span></td>
+<td>Official NSA public explanation of FISA oversight for signals
+intelligence collection governed by statutory and court-authorized
+controls. Checked as of 2026-05-21; role: curriculum_anchor.</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span></td>
+<td>Official sourcing directive for traceability, citations, source
+descriptors, and source summaries. Checked as of 2026-05-21; role:
+curriculum_anchor.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 data-number="11.3.5.1"
+id="source-protection-and-ci-integration-evidence-standard-and-citation-floor-source-families-and-discovery-limits"><span
+class="header-section-number">11.3.5.1</span> Source Protection and CI
+Integration evidence standard and citation floor: source families and
+discovery limits</h4>
+<p>Official guidance supplies governance, safety, and legal constraints
+for the <strong>Collection Management and Multi-INT Requirements
+Discipline</strong> lane; scholarly or policy-scholarship sources supply
+explanatory frames; source-guide citations preserve the inherited AGEINT
+bibliography. Perplexity-assisted discovery is allowed during
+maintenance, but the manuscript citation itself must resolve to a direct
+source URL in <code>references-*.bib</code>. Local checks start with
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint241">(<a href="index.html#ref-ageint241"
+role="doc-biblioref">241 2026</a>)</span>.</p>
+<h3 data-number="11.3.6"
+id="source-protection-and-ci-integration-agentic-boundary-assist-approve-block-and-record"><span
+class="header-section-number">11.3.6</span> Source Protection and CI
+Integration agentic boundary: assist, approve, block, and record</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>AGEINT translation is bounded by the <strong>Collection Management
+and Multi-INT Requirements Discipline</strong> lane. Agents may organize
+sources, retrieve context, compare alternatives, draft checklists,
+summarize evidence, simulate benign scenarios, and audit reasoning. They
+do not initiate unauthorized collection, exploitation, covert targeting,
+manipulation, or cyber-physical action; examples stay tied to
+<strong>Identifying Penetration: Signs of Compromise; Compartmentation
+and need-to-know governance</strong>.</p>
+<h4 data-number="11.3.6.1"
+id="source-protection-and-ci-integration-permitted-defensive-utility-curriculum-uses-and-safe-outputs"><span
+class="header-section-number">11.3.6.1</span> Source Protection and CI
+Integration permitted defensive utility: curriculum uses and safe
+outputs</h4>
+<p><strong>Evidence anchor.</strong> <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>The defensive utility is curriculum design, tabletop preparation,
+risk assessment, governance review, source evaluation, and resilience
+planning. Work products fit the current unit’s education, policy review,
+lab exercises, and accountable defensive analysis for
+<strong>Identifying Penetration: Signs of Compromise; Compartmentation
+and need-to-know governance</strong>.</p>
+<h4 data-number="11.3.6.2"
+id="source-protection-and-ci-integration-excluded-operational-boundary-blocked-actions-and-stop-rules"><span
+class="header-section-number">11.3.6.2</span> Source Protection and CI
+Integration excluded operational boundary: blocked actions and stop
+rules</h4>
+<p>Keep all practice accountable, synthetic, defensive, logged,
+reversible, and evidence-bounded while working from <span
+class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint241">(<a href="index.html#ref-ageint241"
+role="doc-biblioref">241 2026</a>)</span> and <strong>Identifying
+Penetration: Signs of Compromise; Compartmentation and need-to-know
+governance</strong>. Do not convert it into live targeting, evasion,
+exploitation, covert collection, manipulation, or unsafe cyber-physical
+action.</p>
+<h3 data-number="11.3.7"
+id="source-protection-and-ci-integration-governance-assurance-authority-rights-evidence-and-human-review"><span
+class="header-section-number">11.3.7</span> Source Protection and CI
+Integration governance assurance: authority, rights, evidence, and human
+review</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>Governance is practiced as a gate on the <strong>Collection
+Management and Multi-INT Requirements Discipline</strong> lane. Learners
+use the <strong>Requirements-to-Evidence Lens</strong> to decide who is
+accountable for the exercise, which evidence is sufficient, what rights
+and access issues remain, and when an agent-assisted artifact must stop
+for human review while using <strong>Identifying Penetration: Signs of
+Compromise; Compartmentation and need-to-know governance</strong>.</p>
+<h4 data-number="11.3.7.1"
+id="source-protection-and-ci-integration-governance-card-gates-retained-evidence-and-review-owner"><span
+class="header-section-number">11.3.7.1</span> Source Protection and CI
+Integration governance card: gates, retained evidence, and review
+owner</h4>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Coursebook check</th>
+<th>Evidence retained</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authority</td>
+<td>The exercise has a lawful, educational, or defensive purpose and
+named reviewer.</td>
+<td>scope card, excluded-action list, and reviewer initials</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Claims in this module remain tied to guide citations or verified
+anchors starting with <span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
+class="citation" data-cites="ageint241">(<a href="index.html#ref-ageint241"
+role="doc-biblioref">241 2026</a>)</span>.</td>
+<td>claim ledger, source descriptors, caveats, and confidence
+language</td>
+</tr>
+<tr>
+<td>Rights and access</td>
+<td>Privacy, accessibility, learner support, and affected-group impacts
+are considered before reuse.</td>
+<td>rights note, accommodation path, and unresolved-risk owner</td>
+</tr>
+<tr>
+<td>Agent control</td>
+<td>Any agent assistance stays bounded to retrieval, comparison,
+drafting, simulation, critique, or audit.</td>
+<td>tool allowlist, prompt/output record, stop condition, and rollback
+note</td>
+</tr>
+<tr>
+<td>Assurance</td>
+<td>The artifact is challenged against <strong>Collection Management and
+Multi-INT Requirements Discipline</strong> failure modes and the
+<strong>Requirements-to-Evidence Lens</strong> safety check.</td>
+<td>failure-mode note, remediation item, retest result, and refresh
+trigger</td>
+</tr>
+</tbody>
+</table></div>
+<h4 data-number="11.3.7.2"
+id="source-protection-and-ci-integration-evidence-package-handoff-appendices-records-and-reuse"><span
+class="header-section-number">11.3.7.2</span> Source Protection and CI
+Integration evidence package handoff: appendices, records, and
+reuse</h4>
+<p><strong>Evidence anchor.</strong> <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>Detailed model/data cards, transparency notices, retention rows,
+release gates, risk exceptions, incident drills, procurement checks, and
+learner-support workflows live in the generated appendices and
+source-support docs. The local <strong>Requirements-to-Evidence
+Lens</strong> evidence gate stays compact enough to apply during
+reading, practice, and revision for <strong>Identifying Penetration:
+Signs of Compromise; Compartmentation and need-to-know
+governance</strong>.</p>
+<h4 data-number="11.3.7.3"
+id="source-protection-and-ci-integration-current-source-assurance-verified-anchors-and-local-artifact-fit"><span
+class="header-section-number">11.3.7.3</span> Source Protection and CI
+Integration current-source assurance: verified anchors and local
+artifact fit</h4>
+<p>The source assurance check ties the current verified anchor set to
+the local chapter artifact instead of relying on discovery summaries,
+here covering <strong>Identifying Penetration: Signs of Compromise;
+Compartmentation and need-to-know governance</strong>. <span
+class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint241">(<a href="index.html#ref-ageint241"
+role="doc-biblioref">241 2026</a>)</span>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Assurance question</th>
+<th>Direct source evidence</th>
+<th>Chapter artifact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What does the module inherit from
+<code>official_intelligence_gov_how_ic_works</code> for
+<strong>Identifying Penetration: Signs of Compromise; Compartmentation
+and need-to-know governance</strong>?</td>
+<td>How the IC Works; lane <code>governed_intelligence_cycle</code>;
+checked 2026-05-21.</td>
+<td>requirements matrix with source descriptors, caveats, and collection
+limits; Official public explanation of the intelligence cycle,
+collection disciplines, dissemination, evaluation, oversight, and
+partners.</td>
+</tr>
+<tr>
+<td>What does the module inherit from <code>official_odni_icd_204</code>
+for <strong>Identifying Penetration: Signs of Compromise;
+Compartmentation and need-to-know governance</strong>?</td>
+<td>Intelligence Community Directive 204: National Intelligence
+Priorities Framework; lane <code>collection_management</code>; checked
+2026-05-21.</td>
+<td>requirements matrix with source descriptors, caveats, and collection
+limits; Official prioritization directive for translating national
+intelligence priorities into collection, analysis, risk management, and
+responsiveness evaluation.</td>
+</tr>
+<tr>
+<td>What does the module inherit from
+<code>official_joint_pub_2_0</code> for <strong>Identifying Penetration:
+Signs of Compromise; Compartmentation and need-to-know
+governance</strong>?</td>
+<td>JP 2-0: Joint Intelligence; lane <code>collection_management</code>;
+checked 2026-05-21.</td>
+<td>requirements matrix with source descriptors, caveats, and collection
+limits; Official joint-doctrine landing page for the keystone
+publication on joint intelligence principles, products, services, and
+assessments.</td>
+</tr>
+<tr>
+<td>What does the module inherit from
+<code>official_ic_osint_strategy</code> for <strong>Identifying
+Penetration: Signs of Compromise; Compartmentation and need-to-know
+governance</strong>?</td>
+<td>The INT of First Resort: The IC OSINT Strategy 2024-2026; lane
+<code>osint_geoint</code>; checked 2026-05-21.</td>
+<td>requirements matrix with source descriptors, caveats, and collection
+limits; Official IC OSINT strategy for professionalizing OSINT,
+integrated collection management, open-source sharing, innovation, and
+tradecraft.</td>
+</tr>
+<tr>
+<td>How is Perplexity handled here?</td>
+<td>Discovery and second-opinion notes are not citable authority unless
+converted into direct official, standards-body, public-domain, or
+scholarly anchors.</td>
+<td>Claim ledger records the direct URL, checked date, source lane,
+refresh trigger, and reviewer.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Where this sits.</strong> This module’s overview is <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+return to the curriculum atlas <a
+href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a> for the reader paths,
+evidence map, and safety gates that govern this module.</p>
+</main>
+</body>
+</html>

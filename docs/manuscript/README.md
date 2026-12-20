@@ -57,12 +57,13 @@ uv run python scripts/build_curriculum.py
 AGEINT_REQUIRE_RENDERED_FIGURES=1 uv run python scripts/build_curriculum.py
 ```
 
-Then, from the pinned template checkout with this repository linked under
+For publication, [record the inventory](../rendering_pipeline.md#recording-the-release-inventory)
+across the run. From the pinned template checkout with this repository linked under
 `projects/working/AGEINT`, run the shared render and validation stages:
 
 ```bash
-uv run python scripts/03_render_pdf.py --project working/AGEINT
-uv run python -m infrastructure.validation.cli pdf projects/working/AGEINT/output/pdf/AGEINT_combined.pdf
+uv run --locked python scripts/pipeline/stage_03_render.py --project AGEINT --skip-manuscript-hydration
+uv run --locked python -m infrastructure.validation.cli pdf projects/working/AGEINT/output/pdf/AGEINT_combined.pdf
 ```
 
 Generated sections appear only under `output/manuscript/`; the PDF lands at

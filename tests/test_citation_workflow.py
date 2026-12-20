@@ -68,6 +68,10 @@ def test_rendered_workflow_markdown_has_portable_authoring_surfaces() -> None:
     assert "`data/research_anchors/`" in recipe
     assert "`src/intelligence_content/`" in recipe
     assert "never hand-edit `output/manuscript/`" in recipe
+    # The recipe is also printed in the atlas. Keep examples resolvable.
+    assert "`[@" not in recipe
+    assert "[@sec:curriculum_orientation]" in recipe
+    assert "[@fig:ageint-curriculum-map]" in recipe
 
     local_targets = []
     for target in re.findall(r"\]\(\s*<?([^\s>)]+)", recipe):

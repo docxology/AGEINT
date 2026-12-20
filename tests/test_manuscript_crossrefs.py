@@ -455,3 +455,34 @@ def test_every_generated_manuscript_file_has_resolved_tokens_and_figure_links(bu
             continue
         if "Figures and course links" in text:
             assert list(FIGURE_REF_RE.finditer(text)), path
+
+
+def test_reader_titles_are_structural_only_in_figure_descriptions_and_known_bibliography_entries(tmp_path: Path) -> None:
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
+    (manuscript / "chapter.md").write_text("# Evidence Review\n", encoding="utf-8")
+    (manuscript / "references-test.bib").write_text("@misc{source1, title = {History of Evidence Review}}\n", encoding="utf-8")
+    web = tmp_path / "web"
+    web.mkdir()
+    details = (
+        '<details id="fig-map-long-description" class="figure-long-description" data-figure-label="fig:map">'
+        '<summary>Detailed description of figure map</summary><p>Evidence Review map</p></details></figure>'
+    )
+    entry = '<div id="ref-source1" class="csl-entry"\nrole="listitem">\nAuthor, 2026. <em>History of\nEvidence Review</em>.\n</div>'
+    page = web / "index.html"
+    page.write_text(f'<figure id="fig:map">\n<figcaption>Map</figcaption>\n{details}\n{entry}', encoding="utf-8")
+    assert audit_rendered_references(tmp_path) == []
+
+    # The same words in prose, generic disclosures or unknown entries still fail.
+    for fragment in (
+        details + "<p>See Evidence Review.</p>",
+        details.replace('data-figure-label="fig:map"', 'data-figure-label="fig:other"'),
+        "<details><p>Evidence Review</p></details>",
+        entry.replace("ref-source1", "ref-unknown"),
+        entry.replace("Author,", "Evidence Review,"),
+        "<em>History of Evidence Review</em>",
+    ):
+        page.write_text(fragment, encoding="utf-8")
+        assert [v.reason for v in audit_rendered_references(tmp_path)] == ["generated title in prose"]
+    page.write_text(details.replace("map</p>", "map [[FIG:missing]]</p>"), encoding="utf-8")
+    assert [v.reason for v in audit_rendered_references(tmp_path)] == ["unresolved reference token"]

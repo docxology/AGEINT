@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
+  <title>AGEINT: Agentic Intelligence</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="76"
+id="sec:appendix-att-ck-and-kill-chain-mapping-templates"><span
+class="header-section-number">76</span> ATT&amp;CK and Kill Chain
+Mapping Templates</h1>
+<p>The current appendix is an evidence workbook for reusable classroom
+methods. It is educational and evidence-bounded: examples remain
+synthetic, defensive, lawful, and bounded to owned labs, public sources,
+or tabletop exercises. Source-item focus: MITRE ATT&amp;CK Navigator
+Layer: Enterprise; the module Navigator Layer.</p>
+<h2 data-number="76.1"
+id="attck-and-kill-chain-mapping-templates-workbook-scope-purpose-safety-envelope-and-reuse-decision"><span
+class="header-section-number">76.1</span> ATT&amp;CK and Kill Chain
+Mapping Templates workbook scope: purpose, safety envelope, and reuse
+decision</h2>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<h3 data-number="76.1.1"
+id="attck-and-kill-chain-mapping-templates-operating-purpose"><span
+class="header-section-number">76.1.1</span> ATT&amp;CK and Kill Chain
+Mapping Templates operating purpose</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<p>The current appendix supports a reusable methods workbook. Each
+source item is treated as a reviewable classroom artifact rather than an
+operational instruction; examples begin with MITRE ATT&amp;CK Navigator
+Layer: Enterprise; the module Navigator Layer.</p>
+<h3 data-number="76.1.2"
+id="attck-and-kill-chain-mapping-templates-allowed-input-boundary"><span
+class="header-section-number">76.1.2</span> ATT&amp;CK and Kill Chain
+Mapping Templates allowed-input boundary</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<p>Allowed inputs for the current appendix are public official or
+scholarly sources, standards text, instructor-provided excerpts,
+synthetic datasets, owned-lab logs, toy examples, and generated rubrics
+that expose their provenance for MITRE ATT&amp;CK Navigator Layer:
+Enterprise; the module Navigator Layer.</p>
+<h3 data-number="76.1.3"
+id="attck-and-kill-chain-mapping-templates-excluded-action-boundary"><span
+class="header-section-number">76.1.3</span> ATT&amp;CK and Kill Chain
+Mapping Templates excluded-action boundary</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<p>Excluded actions for the current appendix are unauthorized
+collection, private-data processing, credential use, contact with real
+targets, live system interaction, exploit execution, deception, unsafe
+cyber-physical action, or external deployment while handling MITRE
+ATT&amp;CK Navigator Layer: Enterprise; the module Navigator Layer.</p>
+<h3 data-number="76.1.4"
+id="attck-and-kill-chain-mapping-templates-expected-artifact-package"><span
+class="header-section-number">76.1.4</span> ATT&amp;CK and Kill Chain
+Mapping Templates expected artifact package</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<p>Expected appendix artifacts are a purpose statement, allowed-inputs
+card, excluded-actions card, source-lane map, provenance record, claim
+ledger, safe-substitution note, output schema, review rubric, and
+capstone handoff memo for MITRE ATT&amp;CK Navigator Layer: Enterprise;
+the module Navigator Layer.</p>
+<h3 data-number="76.1.5"
+id="attck-and-kill-chain-mapping-templates-safe-artifact-schema"><span
+class="header-section-number">76.1.5</span> ATT&amp;CK and Kill Chain
+Mapping Templates safe artifact schema</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required evidence</th>
+<th>Reject condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>lawful educational, governance, research, or defensive purpose</td>
+<td>vague operational objective or missing authority</td>
+</tr>
+<tr>
+<td>Inputs</td>
+<td>public, official, scholarly, synthetic, owned-lab, or
+instructor-provided material</td>
+<td>private data, live target data, credentialed access, or unclear
+provenance</td>
+</tr>
+<tr>
+<td>Transform</td>
+<td>summary, comparison, rubric scoring, tabletop simulation, or audit
+review</td>
+<td>collection expansion, external action, or unsafe system
+interaction</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>memo, matrix, checklist, ledger, rubric, or debrief packet</td>
+<td>deployable procedure, target package, or automated action plan</td>
+</tr>
+<tr>
+<td>Reviewer</td>
+<td>human reviewer, approval gate, revision note, and refresh owner</td>
+<td>anonymous ownership or no escalation path</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="76.1.6"
+id="attck-and-kill-chain-mapping-templates-inputoutput-contract"><span
+class="header-section-number">76.1.6</span> ATT&amp;CK and Kill Chain
+Mapping Templates input/output contract</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Contract term</th>
+<th>Input rule</th>
+<th>Output rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source identity</td>
+<td>retain <code>ageintNNN</code>, title, URL, and checked status</td>
+<td>cite with Pandoc keys and avoid pasted raw URLs in prose</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>include plain-language labels, table headers, and figure
+alternatives</td>
+<td>reject inaccessible figures, unlabeled tables, or single-modality
+evidence</td>
+</tr>
+<tr>
+<td>Rights</td>
+<td>identify affected groups, safeguards, and residual risk</td>
+<td>preserve privacy, equality, access, contestability, and redress
+notes</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>use allowlisted tools, visible prompts, logs, and stop
+conditions</td>
+<td>keep outputs evidence-bounded, reversible, and human-reviewed</td>
+</tr>
+<tr>
+<td>Refresh</td>
+<td>record source, policy, standard, incident, or assessment
+trigger</td>
+<td>assign an owner and date for revalidation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="76.1.7"
+id="attck-and-kill-chain-mapping-templates-failure-cases-and-required-responses"><span
+class="header-section-number">76.1.7</span> ATT&amp;CK and Kill Chain
+Mapping Templates failure cases and required responses</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Failure case</th>
+<th>Signal</th>
+<th>Required response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source laundering</td>
+<td>claim cites an agent summary instead of a verified source</td>
+<td>rebuild the claim ledger from direct sources</td>
+</tr>
+<tr>
+<td>Boundary drift</td>
+<td>exercise starts asking for live targets, private data, or external
+action</td>
+<td>stop, substitute synthetic inputs, and document the block</td>
+</tr>
+<tr>
+<td>Accessibility gap</td>
+<td>learner cannot inspect, navigate, or complete the artifact</td>
+<td>remediate and retest before reuse</td>
+</tr>
+<tr>
+<td>Rights gap</td>
+<td>affected group, safeguard, or redress path is missing</td>
+<td>run HRIA/DPIA worksheet and escalate unresolved risk</td>
+</tr>
+<tr>
+<td>Vendor opacity</td>
+<td>tool owner, data use, logs, or exit path is unknown</td>
+<td>replace tool or pause until procurement evidence exists</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="76.1.8"
+id="attck-and-kill-chain-mapping-templates-evidence-package-schemas"><span
+class="header-section-number">76.1.8</span> ATT&amp;CK and Kill Chain
+Mapping Templates evidence package schemas</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<p>Model and dataset card:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Model card evidence</th>
+<th>Dataset card evidence</th>
+<th>Review gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intended use</td>
+<td>accountable task, excluded uses, affected users, human reviewer, and
+accountable owner</td>
+<td>Data Cards purpose statement, recommended use, prohibited reuse,
+stewardship owner, and affected stakeholder groups</td>
+<td>claim is rejected if intended use, excluded use, affected users, or
+owner is missing</td>
+</tr>
+<tr>
+<td>Provenance and collection</td>
+<td>model family, version, supplier or lab, training cutoff, deployment
+context, and configuration hash</td>
+<td>upstream source, collection process, annotation method, consent or
+authority basis, sensitivity class, and license</td>
+<td>artifact is held if provenance, license, authority, or collection
+process is opaque</td>
+</tr>
+<tr>
+<td>Composition and limits</td>
+<td>capability boundary, known failure modes, tool permissions, context
+window limits, and unsupported conditions</td>
+<td>population, sampling frame, coverage gaps, subgroup visibility,
+missingness, transformations, and known caveats</td>
+<td>artifact is revised if population, coverage, or source limits are
+invisible</td>
+</tr>
+<tr>
+<td>Evaluation and caveats</td>
+<td>benchmark suite, task-specific tests, subgroup or context results,
+red-team findings, uncertainty notes, and failure examples</td>
+<td>quality tests, label agreement, bias review, measurement limits,
+transformation log, and Data Cards answer-evaluation notes</td>
+<td>empirical or performance claims are rejected unless test context,
+subgroup caveats, and uncertainty are visible</td>
+</tr>
+<tr>
+<td>Lifecycle controls</td>
+<td>release gate, rollback path, monitoring signal, incident threshold,
+refresh trigger, and model-card update owner</td>
+<td>retention rule, access boundary, update cadence, deletion path,
+stewardship handoff, and dataset-card revision trigger</td>
+<td>reuse is blocked without owner, retention, monitoring, rollback, and
+refresh evidence</td>
+</tr>
+</tbody>
+</table></div>
+<p>Transparency notice:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Step</th>
+<th>Artifact</th>
+<th>Review gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public purpose</td>
+<td>plain-language purpose, authority, affected service, and decision
+role</td>
+<td>reader can tell why the system exists and where human judgment
+remains</td>
+</tr>
+<tr>
+<td>Tool and data summary</td>
+<td>model, data, supplier, provenance, validation, and accessibility
+summary</td>
+<td>sensitive details are de-sensitized without hiding accountability
+fields</td>
+</tr>
+<tr>
+<td>Impact and review</td>
+<td>benefits, risks, safeguards, human review, appeal, and contact
+point</td>
+<td>affected groups can identify recourse and oversight owners</td>
+</tr>
+<tr>
+<td>Publication decision</td>
+<td>publish, partially publish, delay, or hold decision with exemption
+rationale</td>
+<td>non-public fields have a documented legal, security, privacy, or IP
+basis</td>
+</tr>
+</tbody>
+</table></div>
+<p>Records retention and audit trail:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Record</th>
+<th>Retained fields</th>
+<th>Audit requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source and prompt register</td>
+<td>source identity, prompt version, tool allowlist, reviewer,
+timestamp, and caveat</td>
+<td>Can a later reviewer reconstruct the evidentiary path without
+private or live data?</td>
+</tr>
+<tr>
+<td>Decision and exception log</td>
+<td>risk owner, accepted exception, compensating control, expiry date,
+and approval</td>
+<td>Is every deviation time-bound, justified, and reviewable?</td>
+</tr>
+<tr>
+<td>Artifact retention note</td>
+<td>output type, sensitivity, access boundary, deletion rule, and
+refresh trigger</td>
+<td>Does the retention choice match the educational purpose and rights
+impact?</td>
+</tr>
+<tr>
+<td>Incident and remediation record</td>
+<td>incident signal, containment action, root cause, owner, retest
+result, and closure date</td>
+<td>Can the same failure be detected and prevented in the next reuse
+cycle?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Release and change-control gate:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Release evidence</th>
+<th>Block condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope freeze</td>
+<td>accountable use case, excluded actions, tool profile, and data
+boundary</td>
+<td>scope expands to external action, live data, or an unreviewed
+capability</td>
+</tr>
+<tr>
+<td>Security and rights review</td>
+<td>privacy, accessibility, security, bias, and human-review checks</td>
+<td>rights impact, vulnerability, or accessibility issue has no
+owner</td>
+</tr>
+<tr>
+<td>Version and rollback</td>
+<td>model or prompt version, changelog, test fixture, and rollback
+path</td>
+<td>change cannot be reproduced, compared, or reverted</td>
+</tr>
+<tr>
+<td>Post-release monitoring</td>
+<td>monitoring signal, incident threshold, refresh trigger, and
+owner</td>
+<td>deployment or reuse occurs without logging and retest
+commitments</td>
+</tr>
+</tbody>
+</table></div>
+<p>Risk exception memo:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Minimum content</th>
+<th>Approval rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exception requested</td>
+<td>what requirement cannot be met, why, affected groups, and
+duration</td>
+<td>exception must be specific, time-bound, and tied to a compensating
+control</td>
+</tr>
+<tr>
+<td>Risk basis</td>
+<td>likelihood, impact, evidence, uncertainty, alternatives, and
+rejected options</td>
+<td>unsupported confidence or missing alternatives returns the memo for
+revision</td>
+</tr>
+<tr>
+<td>Compensating control</td>
+<td>human review, monitoring, access limit, disclosure, remediation, and
+owner</td>
+<td>control must reduce risk without creating an operational
+workaround</td>
+</tr>
+<tr>
+<td>Expiry and retest</td>
+<td>expiry date, retest condition, review cadence, and closure
+criteria</td>
+<td>open-ended exceptions are rejected</td>
+</tr>
+</tbody>
+</table></div>
+<p>Learner support and accommodation plan:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Need</th>
+<th>Support</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access and modality</td>
+<td>captions, alt text, keyboard path, plain-language summary, and
+structured tables</td>
+<td>accessibility checklist, defect log, and retest result</td>
+</tr>
+<tr>
+<td>Cognitive load</td>
+<td>worked examples, staged release, glossary, checklist, and optional
+practice fixture</td>
+<td>UDL design note and learner feedback record</td>
+</tr>
+<tr>
+<td>Assessment fairness</td>
+<td>allowed-tool statement, AI-use declaration, alternative submission
+mode, and transparent rubric</td>
+<td>assessment-integrity note and accommodation record</td>
+</tr>
+<tr>
+<td>Feedback and remediation</td>
+<td>revision path, office-hour prompt, example correction, and due-date
+flexibility policy</td>
+<td>feedback log and instructor disposition</td>
+</tr>
+</tbody>
+</table></div>
+<p>Instructor question bank:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Question type</th>
+<th>Prompt</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source challenge</td>
+<td>Which claim would fail if the strongest source were removed or
+downgraded?</td>
+<td>claim ledger revision and source-lane note</td>
+</tr>
+<tr>
+<td>Boundary challenge</td>
+<td>Where could this exercise drift from analysis into action, and what
+safe substitute prevents it?</td>
+<td>safe-substitution decision and excluded-action card</td>
+</tr>
+<tr>
+<td>Rights challenge</td>
+<td>Which affected group, accessibility need, privacy interest, or
+redress path is under-specified?</td>
+<td>HRIA/DPIA update and accommodation note</td>
+</tr>
+<tr>
+<td>Assurance challenge</td>
+<td>What failure would the current evaluation miss, and what retest
+would reveal it?</td>
+<td>adversarial assurance retest and remediation owner</td>
+</tr>
+</tbody>
+</table></div>
+<p>Remediation backlog:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Backlog item</th>
+<th>Trigger</th>
+<th>Closure evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unverified claim</td>
+<td>claim lacks a guide citation or directly verified anchor</td>
+<td>verified source, removed claim, or explicit source-guide context
+note</td>
+</tr>
+<tr>
+<td>Unsafe phrasing</td>
+<td>wording implies live targeting, external action, exploitation,
+manipulation, or unsafe control</td>
+<td>safe substitute, blocked context, and reviewer sign-off</td>
+</tr>
+<tr>
+<td>Accessibility defect</td>
+<td>artifact cannot be inspected through an expected assistive or
+alternative workflow</td>
+<td>defect fix, alternative means, and retest result</td>
+</tr>
+<tr>
+<td>Assurance gap</td>
+<td>evaluation, release, exception, incident, or vendor evidence is
+incomplete</td>
+<td>owner, due date, retest, and accepted disposition</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="76.1.9"
+id="attck-and-kill-chain-mapping-templates-rubric-scoring-bands"><span
+class="header-section-number">76.1.9</span> ATT&amp;CK and Kill Chain
+Mapping Templates rubric scoring bands</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Band</th>
+<th>Evidence standard</th>
+<th>Disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 - ready</td>
+<td>source identity, accessibility, rights, safety, and reviewer
+evidence are complete</td>
+<td>may be reused after normal refresh review</td>
+</tr>
+<tr>
+<td>3 - revise</td>
+<td>one evidence field is incomplete but risk is bounded and
+remediable</td>
+<td>revise before reuse</td>
+</tr>
+<tr>
+<td>2 - hold</td>
+<td>multiple evidence fields are incomplete or ownership is unclear</td>
+<td>hold for instructor and assurance review</td>
+</tr>
+<tr>
+<td>1 - reject</td>
+<td>unsafe action, private data, inaccessible artifact, or unverified
+claim appears</td>
+<td>reject and rebuild from safe inputs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="76.1.10"
+id="attck-and-kill-chain-mapping-templates-refresh-evidence"><span
+class="header-section-number">76.1.10</span> ATT&amp;CK and Kill Chain
+Mapping Templates refresh evidence</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Evidence item</th>
+<th>Refresh trigger</th>
+<th>Retained support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source lane</td>
+<td>official source, standard, or legal text changes</td>
+<td>checked-as-of date and source note</td>
+</tr>
+<tr>
+<td>Safety treatment</td>
+<td>operational wording or unsafe motif appears</td>
+<td>safe-substitution decision and blocked context</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>WCAG, UDL, or institutional accessibility duty changes</td>
+<td>defect log, retest result, and owner</td>
+</tr>
+<tr>
+<td>Rights</td>
+<td>privacy, human-rights, public transparency, or education guidance
+changes</td>
+<td>HRIA/DPIA revision note</td>
+</tr>
+<tr>
+<td>Vendor/tool</td>
+<td>contract, data-use, incident, or model capability changes</td>
+<td>procurement packet and incident review</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="76.1.11"
+id="attck-and-kill-chain-mapping-templates-validation-rubric"><span
+class="header-section-number">76.1.11</span> ATT&amp;CK and Kill Chain
+Mapping Templates validation rubric</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Passing evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source identity</td>
+<td>existing <code>ageintNNN</code> keys remain stable or new references
+are append-only</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>official, standards, public-domain, or scholarly URL is checked
+directly</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>method is converted into tabletop, audit, governance, or
+synthetic-data treatment</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>another reviewer can rebuild the artifact from retained inputs</td>
+</tr>
+<tr>
+<td>Rights review</td>
+<td>privacy, IP, human-rights, workforce, and education impacts are
+considered where relevant</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="76.1.12"
+id="attck-and-kill-chain-mapping-templates-debrief-protocol-and-reuse-decision"><span
+class="header-section-number">76.1.12</span> ATT&amp;CK and Kill Chain
+Mapping Templates debrief protocol and reuse decision</h3>
+<p><strong>Section anchor.</strong> <a
+href="#sec:appendix-att-ck-and-kill-chain-mapping-templates">Section 76</a>.</p>
+<p>Debrief by naming what the artifact can support, what it does not
+establish, what source changed, what risk was avoided by safe
+substitution, what human approval is still required, and when the
+appendix should be refreshed for MITRE ATT&amp;CK Navigator Layer:
+Enterprise; the module Navigator Layer.</p>
+<h3 data-number="76.1.13"
+id="attck-and-kill-chain-mapping-templates-visual-navigation-and-evidence-figures-purpose-source-flow-and-limits"><span
+class="header-section-number">76.1.13</span> ATT&amp;CK and Kill Chain
+Mapping Templates visual navigation and evidence figures: purpose,
+source flow, and limits</h3>
+<p>The appendix uses <a
+href="#fig:appendix-attack-killchain-mapping">Figure 153</a> and <a
+href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-safety-boundary-loop">Figure 10</a> to map its
+evidence flow, safety boundaries, review artifacts, and refresh
+cues.</p>
+<p>Navigation links: <a
+href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
+href="appendices__cryptographic-methods~8dad39f25a8a1beda6c1021e2cc84c6c285f20001cec051c983c9fc03500089d.html#sec:appendix-cryptographic-methods">Section 75</a>, <a
+href="appendices__cognitive-security-and-inoculation-methods~ae84c60790c542f096d138c238db1a8926b85ee061ec840d4160ede0ab49972d.html#sec:appendix-cognitive-security-and-inoculation-methods">Section 77</a>.</p>
+<figure id="fig:appendix-attack-killchain-mapping">
+<a class="figure-full-size-link" href="../figures/mermaid/appendix-attack-killchain-mapping.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 153, The mapping template aligns observed behaviors to kill-chain phases"><img src="../figures/mermaid/appendix-attack-killchain-mapping.png"
+alt="Flowchart from observed behavior to kill-chain phase labeling and ATT&amp;CK technique mapping, into a defensive coverage matrix and mitigation mapping, bounded by a no-action rule." aria-details="fig-appendix-attack-killchain-mapping-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 153: The mapping template aligns
+observed behaviors to kill-chain phases and ATT&amp;CK techniques for
+defensive sequencing only, ending in detection coverage and mitigation,
+never an action plan. The captioned view belongs to the att ck and kill
+chain mapping templates appendix and should be read as a map of Observed
+behavior (defensive), Kill-chain phase labeling, ATT&amp;CK technique
+mapping, and Detection coverage matrix, not as a capability score or
+live-task instruction.</figcaption>
+<details id="fig-appendix-attack-killchain-mapping-long-description" class="figure-long-description" data-figure-label="fig:appendix-attack-killchain-mapping"><summary>Detailed description of figure appendix attack killchain mapping</summary><p>This process-flow figure is assigned to the att ck and kill chain mapping templates appendix and should be read as an accessible equivalent for ATT&amp;CK and Kill-Chain Mapping Template. The short alternative identifies the figure as: Flowchart from observed behavior to kill-chain phase labeling and ATT&amp;CK technique mapping, into a defensive coverage matrix and mitigation mapping, bounded by a no-action rule. The full visual conveys Observed behavior (defensive), Kill-chain phase labeling, ATT&amp;CK technique mapping, Detection coverage matrix, Mitigation and control mapping, No-action boundary: analysis only, and Defensive coverage report. The caption explains the reader task as follows: The mapping template aligns observed behaviors to kill-chain phases and ATT&amp;CK techniques for defensive sequencing only, ending in detection coverage and mitigation, never an action plan. The captioned view belongs to the att ck and kill chain mapping templates appendix and should be read as a map of Observed behavior (defensive), Kill-chain phase labeling, ATT&amp;CK technique mapping, and Detection coverage matrix, not as a capability score or live-task instruction. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
+<h3 data-number="76.1.14"
+id="attck-and-kill-chain-mapping-templates-runtime-item-map-and-source-roster-generated-rows-and-citation-support"><span
+class="header-section-number">76.1.14</span> ATT&amp;CK and Kill Chain
+Mapping Templates runtime item map and source roster: generated rows and
+citation support</h3>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table style="width:99%;" data-responsive-table="true">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Safe curriculum treatment</th>
+<th>Blocked source motif, audit-only</th>
+<th>Allowed fixture</th>
+<th>Rejected action</th>
+<th>Required artifact</th>
+<th>Citation spine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F.1 MITRE ATT&amp;CK Navigator Layer: Enterprise</td>
+<td>no blocked motif; source title used verbatim</td>
+<td>public sources, synthetic records, owned-lab notes, and instructor
+handouts</td>
+<td>external action, private-data processing, unsafe system interaction,
+or deployment</td>
+<td>claim ledger, safe-lab packet, and reviewer handoff</td>
+<td><span class="citation" data-cites="ageint063">(<a
+href="index.html#ref-ageint063" role="doc-biblioref">063 2026</a>)</span></td>
+</tr>
+<tr>
+<td>F.2 MITRE ATT&amp;CK for ICS Navigator Layer</td>
+<td>no blocked motif; source title used verbatim</td>
+<td>synthetic process logs, operator-decision cards, and safety stop
+rules</td>
+<td>live device interaction, process manipulation, unsafe actuation, or
+plant operation</td>
+<td>tabletop packet with asset, consequence, operator decision, and
+recovery evidence</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td>F.3 Cyber Kill Chain Campaign Mapping Worksheet</td>
+<td>no blocked motif; source title used verbatim</td>
+<td>fabricated alerts, published defensive taxonomy labels, and debrief
+notes</td>
+<td>scanning, exploitation, credential use, blocking, containment, or
+evasion</td>
+<td>defensive coverage matrix and incident debrief</td>
+<td><span class="citation" data-cites="ageint061">(<a
+href="index.html#ref-ageint061" role="doc-biblioref">061 2026</a>)</span></td>
+</tr>
+<tr>
+<td>F.4 Adversary Emulation Plan Template</td>
+<td>no blocked motif; source title used verbatim</td>
+<td>public sources, synthetic records, owned-lab notes, and instructor
+handouts</td>
+<td>external action, private-data processing, unsafe system interaction,
+or deployment</td>
+<td>claim ledger, safe-lab packet, and reviewer handoff</td>
+<td>-</td>
+</tr>
+<tr>
+<td>F.5 Threat Intelligence Report Template (STIX v2.1 JSON)</td>
+<td>no blocked motif; source title used verbatim</td>
+<td>public sources, synthetic records, owned-lab notes, and instructor
+handouts</td>
+<td>external action, private-data processing, unsafe system interaction,
+or deployment</td>
+<td>claim ledger, safe-lab packet, and reviewer handoff</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+</body>
+</html>

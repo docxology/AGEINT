@@ -19,6 +19,9 @@ MANIFEST_PATH = Path("output/reports/artifact_manifest.json")
 _PDF = Path("pdf/AGEINT_combined.pdf")
 _REQUIRED = {_PDF, Path("pdf/_combined_manuscript.md"), Path("pdf/_combined_manuscript.tex"), Path("figures/figure_registry.json")}
 _ENTRY_PATH = re.compile(r"output/(?:[\w-][\w.-]*/)*[\w-][\w.-]*", re.ASCII)
+# The template suffix binds a nested section name to its source path.
+# Byte integrity is checked separately against the digest in the entry.
+_WEB_SECTION = re.compile(r"output/web/[A-Za-z0-9][\w.-]{0,159}~[0-9a-f]{64}\.html", re.ASCII)
 _SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -61,7 +64,7 @@ def _release_entries(rows: list[Any]) -> dict[Path, _Entry]:
         stage, label, timestamp = row.get("stage_num"), row.get("stage_name"), row.get("timestamp")
         if (
             not isinstance(name, str)
-            or not _ENTRY_PATH.fullmatch(name)
+            or not (_ENTRY_PATH.fullmatch(name) or _WEB_SECTION.fullmatch(name))
             or not isinstance(digest, str)
             or not _SHA256.fullmatch(digest)
             or type(size) is not int

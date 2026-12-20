@@ -10,8 +10,17 @@
 \renewcommand{\arraystretch}{0.88}
 \setlength{\LTpre}{2pt}
 \setlength{\LTpost}{2pt}
-% Keep the literal underscore visible and let narrow table cells wrap IDs.
+% Break identifiers at their separators without replacing printed characters.
+% Keep the slash catcode intact so hyperlinks and file paths still parse.
+\ifdefined\XeTeXinterchartoks
+  \newXeTeXintercharclass\ageintTableSlash
+\fi
 \AtBeginEnvironment{longtable}{%
+  \ifdefined\XeTeXinterchartoks
+    \XeTeXinterchartokenstate=1\relax
+    \XeTeXcharclass 47=\ageintTableSlash
+    \XeTeXinterchartoks \ageintTableSlash 0={\allowbreak}%
+  \fi
   \let\ageintTableUnderscore\_
   \renewcommand{\_}{\ageintTableUnderscore\allowbreak}%
 }
