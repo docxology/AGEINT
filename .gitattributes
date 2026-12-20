@@ -1,0 +1,3 @@
+output/figures/mermaid/*.mmd text eol=lf
+output/figures/mermaid/*.mmd.rendered text eol=lf
+output/figures/historical/*.png.rendered text eol=lf

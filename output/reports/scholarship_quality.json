@@ -66,7 +66,7 @@
     "missing": [],
     "ok": true
   },
-  "generated_at": "2026-09-07T19:50:53+00:00",
+  "generated_at": "2026-12-19T01:25:05+00:00",
   "hard_fail_rows": [],
   "ok": true,
   "project": "AGEINT",
@@ -139,7 +139,7 @@
       "unique_citation_count": 0
     },
     {
-      "citation_count": 314,
+      "citation_count": 347,
       "citation_keys": [
         "scholarly_heuer_psychology_intelligence_analysis",
         "official_nist_ai_agent_standards_initiative",
@@ -148,37 +148,70 @@
         "official_ec_ai_office",
         "official_ec_gpai_code_practice",
         "official_ec_ai_act_framework",
+        "official_iso_iec_42005_ai_impact_assessment",
+        "official_ohchr_digital_space_human_rights",
+        "official_ohchr_privacy_digital_age",
         "official_unesco_ai_competency_frameworks",
+        "official_unesco_gem_ai_education",
+        "official_oecd_ai_education",
+        "official_ec_digital_education_action_plan",
         "official_oecd_public_sector_ai",
+        "official_world_bank_govtech_ai_working_group",
+        "official_world_bank_govtech_program",
         "official_gsa_ai_guide_for_government",
+        "official_ec_data_governance_act",
+        "official_ec_data_act_explained",
+        "official_ec_common_data_spaces",
+        "official_ec_data_strategy",
+        "official_openapi_specification",
+        "official_ilo_artificial_intelligence",
         "official_oecd_ai_work",
         "official_nist_big_data_interoperability_framework",
         "official_c2pa_specifications",
+        "official_w3c_wcag_22",
         "official_doj_ada_title_ii_web_rule",
+        "official_edpb_dpia_faq",
+        "official_edpb_endorsed_dpia_guidelines",
+        "official_nist_sp_800_61r3_incident_response",
         "official_nist_ai_security_resilience",
         "official_nist_ai_resource_center_tev",
+        "official_w3c_vc_data_integrity",
         "official_uk_algorithmic_transparency_hub",
         "official_uk_algorithmic_transparency_guidance",
+        "official_nist_sp_800_218a_ai_ssdf",
+        "official_us_access_board_revised_508_standards",
         "official_nist_aria_pilot_evaluation_report",
         "official_nara_ai_use_case_inventory",
         "official_omb_m_25_21_federal_ai_governance",
         "official_omb_m_25_22_federal_ai_acquisition",
         "official_nist_ai_600_1_generative_ai_profile",
+        "official_cisa_ai_red_teaming_tev",
         "official_cisa_ai_data_security_best_practices",
         "official_nist_ai_rmf_critical_infrastructure_profile_concept",
+        "official_oecd_governing_with_ai_public_sector",
+        "official_nara_2025_ai_compliance_plan",
         "official_canada_agentic_ai_guide",
         "official_canada_algorithmic_impact_assessment",
         "official_canada_ai_register",
         "official_canada_ai_strategy_2025_2027",
         "official_oecd_ai_risks_incidents",
         "official_oecd_ai_incident_reporting_framework",
+        "official_un_global_digital_compact",
         "official_nist_dioptra",
+        "official_cisa_deploying_ai_systems_securely",
+        "official_cisa_secure_by_demand_ot_procurement",
+        "official_cisa_ot_asset_inventory_guidance",
+        "official_cisa_ot_definitive_architecture",
+        "scholarly_ccdcoe_cognitive_warfare_reconception",
+        "official_darpa_intrinsic_cognitive_security",
         "official_csa_cdr_framework",
         "official_csa_maestro_threat_modeling",
         "scholarly_agentic_ai_security_survey",
+        "scholarly_anthropic_building_effective_agents",
         "official_owasp_agentic_ai_threats_mitigations",
         "official_csa_securing_autonomous_ai_agents",
         "official_csa_nist_ai_agent_red_teaming_standards",
+        "official_unu_macau_agentic_ai_boundaries",
         "official_nist_ai_100_4_synthetic_content",
         "official_nist_ai_100_5_global_ai_standards",
         "official_us_aisi_nist_ai_800_1_misuse_risk",
@@ -463,11 +496,13 @@
         "scholarly",
         "standard",
         "official",
+        "practitioner_vendor",
         "law_policy",
         "public_domain",
-        "curated_anchor"
+        "curated_anchor",
+        "metadata"
       ],
-      "unique_citation_count": 314
+      "unique_citation_count": 347
     },
     {
       "citation_count": 462,
@@ -943,8 +978,10 @@
         "scholarly",
         "standard",
         "law_policy",
+        "practitioner_vendor",
         "public_domain",
-        "curated_anchor"
+        "curated_anchor",
+        "metadata"
       ],
       "unique_citation_count": 462
     },
@@ -958,7 +995,7 @@
       "unique_citation_count": 0
     },
     {
-      "citation_count": 981,
+      "citation_count": 949,
       "citation_keys": [
         "ageint238",
         "ageint237",
@@ -1182,16 +1219,11 @@
         "ageint151",
         "ageint152",
         "ageint153",
-        "ageint154",
-        "ageint155",
-        "ageint156",
-        "ageint157",
-        "ageint158",
-        "ageint159"
+        "ageint154"
       ],
       "family": "appendices",
       "flags": [],
-      "path": "appendices/bibliography-atlas/04-add-or-extend-a-citation-preserve-identity-and-record-metadata-01.md",
+      "path": "appendices/bibliography-atlas/04-review-the-source-then-record-the-evidence-01.md",
       "source_families": [
         "source_guide",
         "official",
@@ -1199,11 +1231,21 @@
         "scholarly",
         "practitioner_vendor"
       ],
-      "unique_citation_count": 228
+      "unique_citation_count": 223
     },
     {
-      "citation_count": 487,
+      "citation_count": 519,
       "citation_keys": [
+        "ageint299",
+        "ageint306",
+        "ageint312",
+        "ageint155",
+        "ageint156",
+        "ageint157",
+        "ageint158",
+        "ageint159",
+        "ageint137",
+        "ageint153",
         "ageint146",
         "ageint234",
         "ageint235",
@@ -1215,12 +1257,6 @@
         "ageint289",
         "ageint293",
         "ageint147",
-        "ageint299",
-        "ageint306",
-        "ageint312",
-        "ageint155",
-        "ageint159",
-        "ageint137",
         "ageint160",
         "ageint161",
         "ageint100",
@@ -1365,15 +1401,15 @@
       ],
       "family": "appendices",
       "flags": [],
-      "path": "appendices/bibliography-atlas/04-add-or-extend-a-citation-preserve-identity-and-record-metadata-02.md",
+      "path": "appendices/bibliography-atlas/04-review-the-source-then-record-the-evidence-02.md",
       "source_families": [
         "source_guide",
         "official",
-        "standard",
         "practitioner_vendor",
-        "scholarly"
+        "scholarly",
+        "standard"
       ],
-      "unique_citation_count": 158
+      "unique_citation_count": 162
     },
     {
       "citation_count": 494,
@@ -2187,9 +2223,11 @@
         "scholarly",
         "official",
         "standard",
+        "practitioner_vendor",
         "law_policy",
         "public_domain",
-        "curated_anchor"
+        "curated_anchor",
+        "metadata"
       ],
       "unique_citation_count": 290
     },
@@ -2927,8 +2965,10 @@
         "scholarly",
         "standard",
         "law_policy",
+        "practitioner_vendor",
         "public_domain",
-        "curated_anchor"
+        "curated_anchor",
+        "metadata"
       ],
       "unique_citation_count": 462
     },
@@ -5432,6 +5472,7 @@
         "official",
         "standard",
         "scholarly",
+        "practitioner_vendor",
         "source_guide"
       ],
       "unique_citation_count": 42
@@ -10845,8 +10886,9 @@
     "source_family_file_counts": {
       "curated_anchor": 4,
       "law_policy": 9,
+      "metadata": 4,
       "official": 285,
-      "practitioner_vendor": 27,
+      "practitioner_vendor": 32,
       "public_domain": 5,
       "scholarly": 98,
       "source_guide": 216,
@@ -10855,12 +10897,13 @@
     "source_family_mentions": {
       "curated_anchor": 32,
       "law_policy": 19,
-      "official": 3096,
-      "practitioner_vendor": 105,
+      "metadata": 4,
+      "official": 3119,
+      "practitioner_vendor": 110,
       "public_domain": 21,
-      "scholarly": 693,
+      "scholarly": 694,
       "source_guide": 1502,
-      "standard": 883
+      "standard": 882
     },
     "thin_claim_bearing_files": 0,
     "uncited_claim_bearing_files": 0,

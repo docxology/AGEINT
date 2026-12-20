@@ -10,19 +10,19 @@ import re
 from typing import Any
 
 from build_clock import build_timestamp
-from agency_source_coverage import collect_agency_source_coverage, write_agency_source_coverage
+from agency_source_coverage import AgencySourceCoverageReport, collect_agency_source_coverage, write_agency_source_coverage
 from audit_contracts import audit_contract_report, audit_contracts, false_certification_control
 from build_pipeline import generated_output_is_stale
-from claim_calibration import collect_claim_calibration, write_claim_calibration
+from claim_calibration import ClaimCalibrationReport, collect_claim_calibration, write_claim_calibration
 from citation_workflow import generated_markdown_citation_inventory, source_citation_coverage_summary
 from curriculum import load_curriculum
 from pdf_quality import audit_pdf_quality
-from reference_quality import collect_reference_quality, write_reference_quality
+from reference_quality import ReferenceQualityReport, collect_reference_quality, write_reference_quality
 from rendered_reference_audit import audit_rendered_references
-from scholarship_quality import collect_scholarship_quality, write_scholarship_quality
+from scholarship_quality import ScholarshipQualityReport, collect_scholarship_quality, write_scholarship_quality
 from schema_gate import load_json_with_schema
-from source_metadata import collect_source_metadata, write_source_metadata
-from source_refresh_due import collect_source_refresh_due, write_source_refresh_due
+from source_metadata import SourceMetadataReport, collect_source_metadata, write_source_metadata
+from source_refresh_due import SourceRefreshDueReport, collect_source_refresh_due, write_source_refresh_due
 
 STALE_OUTPUT_PATTERNS: tuple[str, ...] = (
     r"Evidence link.*scholarly_heuer_psychology_intelligence_analysis",
@@ -47,6 +47,29 @@ class ArtifactEvidence:
 def collect_artifact_evidence(project_root: Path) -> ArtifactEvidence:
     """Collect current generated-output evidence without mutating outputs."""
     root = Path(project_root)
+    manuscript = root / "output" / "manuscript"
+    return _collect_artifact_evidence(
+        root,
+        scholarship_report=collect_scholarship_quality(manuscript),
+        source_metadata_report=collect_source_metadata(root),
+        source_refresh_due_report=collect_source_refresh_due(root),
+        agency_source_coverage_report=collect_agency_source_coverage(root),
+        claim_calibration_report=collect_claim_calibration(manuscript, project_root=root),
+        reference_quality_report=collect_reference_quality(root),
+    )
+
+
+def _collect_artifact_evidence(
+    root: Path,
+    *,
+    scholarship_report: ScholarshipQualityReport,
+    source_metadata_report: SourceMetadataReport,
+    source_refresh_due_report: SourceRefreshDueReport,
+    agency_source_coverage_report: AgencySourceCoverageReport,
+    claim_calibration_report: ClaimCalibrationReport,
+    reference_quality_report: ReferenceQualityReport,
+) -> ArtifactEvidence:
+    """Combine component observations with the remaining generated-output evidence."""
     output = root / "output"
     manuscript = output / "manuscript"
     pdf = output / "pdf" / "AGEINT_combined.pdf"
@@ -60,12 +83,6 @@ def collect_artifact_evidence(project_root: Path) -> ArtifactEvidence:
     scan_hits = _scan_generated_text(root)
     figure_summary = _figure_summary(figure_registry, visual_audit)
     citation_counts = _citation_counts(source_summary, generated_rows)
-    scholarship_report = collect_scholarship_quality(manuscript)
-    source_metadata_report = collect_source_metadata(root)
-    source_refresh_due_report = collect_source_refresh_due(root)
-    agency_source_coverage_report = collect_agency_source_coverage(root)
-    claim_calibration_report = collect_claim_calibration(manuscript, project_root=root)
-    reference_quality_report = collect_reference_quality(root)
     raw_checks = {
         "generated_output_fresh": not generated_output_is_stale(root, output),
         "rendered_references_resolve": not rendered_reference_violations,
@@ -152,13 +169,21 @@ def collect_artifact_evidence(project_root: Path) -> ArtifactEvidence:
 def write_artifact_evidence(project_root: Path) -> tuple[Path, Path, ArtifactEvidence]:
     """Write JSON and Markdown evidence reports under ``output/reports``."""
     root = Path(project_root)
-    write_scholarship_quality(root)
-    write_source_metadata(root)
-    write_source_refresh_due(root)
-    write_agency_source_coverage(root)
-    write_claim_calibration(root)
-    write_reference_quality(root)
-    evidence = collect_artifact_evidence(root)
+    _, _, scholarship_report = write_scholarship_quality(root)
+    _, _, source_metadata_report = write_source_metadata(root)
+    _, _, source_refresh_due_report = write_source_refresh_due(root)
+    _, _, agency_source_coverage_report = write_agency_source_coverage(root)
+    _, _, claim_calibration_report = write_claim_calibration(root)
+    _, _, reference_quality_report = write_reference_quality(root)
+    evidence = _collect_artifact_evidence(
+        root,
+        scholarship_report=scholarship_report,
+        source_metadata_report=source_metadata_report,
+        source_refresh_due_report=source_refresh_due_report,
+        agency_source_coverage_report=agency_source_coverage_report,
+        claim_calibration_report=claim_calibration_report,
+        reference_quality_report=reference_quality_report,
+    )
     reports = root / "output" / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     json_path = reports / "current_artifact_evidence.json"
@@ -289,7 +314,7 @@ def _figure_summary(registry: dict[str, Any], visual_audit: dict[str, Any]) -> d
         "figure_count": registry.get("figure_count", len(rows)),
         "kind_counts": dict(sorted(kind_counts.items())),
         "quality_audit_path": registry.get("quality_audit_path", ""),
-        "quality_pass": visual_audit.get("pass") if visual_audit else False,
+        "quality_pass": visual_audit.get("pass") is True and not any(row.get("placeholder") for row in rows),
         "quality_summary": visual_audit.get("summary", {}),
     }
 

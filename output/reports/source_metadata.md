@@ -3,12 +3,17 @@
 | Measure | Value |
 |---|---:|
 | OK | true |
-| Generated at | 2026-09-07T19:52:22+00:00 |
+| Generated at | 2026-12-19T01:25:05+00:00 |
 | Metadata records | 472 |
 | Intelligence anchors | 462 |
 | Source-quality support anchors | 10 |
+| Missing citation keys | 0 |
+| Non-string citation keys | 0 |
+| Rows with duplicate citation keys | 0 |
 | Blank source lanes | 0 |
+| Non-string source lanes | 0 |
 | Blank source tiers | 0 |
+| Non-string source tiers | 0 |
 | Fallback-dependent rows | 0 |
 | Source-quality semantic issues | 0 |
 
@@ -171,17 +176,19 @@
 | frontier_lab_research | 2 |
 | international_standard | 20 |
 | internet_standard | 3 |
+| metadata_only_context | 1 |
 | official_alliance_guidance | 1 |
 | official_declassified_primary | 1 |
 | official_draft | 3 |
 | official_law | 1 |
 | official_policy_analysis | 1 |
-| official_primary | 260 |
+| official_primary | 258 |
 | official_report | 3 |
 | official_research_report | 1 |
 | official_scientific_synthesis | 1 |
 | open_standard | 1 |
 | policy_research_report | 1 |
+| practitioner_or_vendor_context | 1 |
 | professional_documentation | 8 |
 | professional_practice | 1 |
 | public_domain_primary | 9 |

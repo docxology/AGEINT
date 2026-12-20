@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -10,9 +11,10 @@ from source_metadata import collect_source_metadata
 from source_refresh_due import collect_source_refresh_due
 
 from ._04_part import _font, _pil_modules, _validate_png_asset
-from ._05_visual_style import INK, MUTED, PALETTE, SOFT_PALETTE, draw_wrapped_text
+from ._05_visual_style import INK, MUTED, PALETTE, SOFT_PALETTE
 
 FRONTMATTER_OUTPUT_PATH = Path("output/figures/frontmatter/ageint-evidence-transit-map.png")
+_STATUS_COLORS = {"pass": ("#3f6212", "#ecfccb"), "fail": ("#991b1b", "#fee2e2"), "count": (MUTED, "#f1f5f9")}
 
 
 def render_evidence_transit_map(project_root: Path, curriculum: Curriculum, *, figure_count: int, generated_markdown_files: int) -> Path:
@@ -62,41 +64,53 @@ def _collect_telemetry(project_root: Path, curriculum: Curriculum, *, figure_cou
     source_metadata = collect_source_metadata(project_root).payload
     source_refresh = collect_source_refresh_due(project_root).payload
     agency_coverage = collect_agency_source_coverage(project_root).payload
+    stats = curriculum.stats
     metadata_summary = source_metadata["summary"]
     refresh_summary = source_refresh["summary"]
     agency_summary = agency_coverage["summary"]
     return {
         "curriculum": {
-            "parts": curriculum.stats["parts"],
-            "modules": curriculum.stats["chapters"],
-            "appendices": curriculum.stats["appendices"],
-            "patterns": curriculum.stats["patterns"],
-            "references": curriculum.stats["references"],
+            "parts": stats["parts"],
+            "modules": stats["chapters"],
+            "appendices": stats["appendices"],
+            "patterns": stats["patterns"],
+            "references": stats["references"],
         },
         "source_metadata": {
+            **_gate_verdict(source_metadata),
             "records": metadata_summary["metadata_records"],
             "intelligence_anchors": metadata_summary["intelligence_anchor_count"],
             "support_anchors": metadata_summary["source_quality_anchor_count"],
             "blank_lanes": metadata_summary["blank_source_lane_count"],
             "blank_tiers": metadata_summary["blank_source_tier_count"],
             "fallback_rows": metadata_summary["fallback_dependent_row_count"],
+            "support_semantic_issues": metadata_summary["source_quality_semantic_issue_count"],
         },
         "source_freshness": {
+            **_gate_verdict(source_refresh),
             "as_of": source_refresh["as_of"],
             "rows": refresh_summary["row_count"],
             "due_or_stale": refresh_summary["due_or_stale_count"],
             "due_soon": refresh_summary["due_soon_count"],
             "missing_dates": refresh_summary["missing_checked_as_of_count"],
+            "future_dates": refresh_summary["flag_counts"].get("future_checked_as_of", 0),
             "unknown_cadence": refresh_summary["unknown_cadence_count"],
         },
         "agency_source_routing": {
+            **_gate_verdict(agency_coverage),
             "new_official_us_ic_anchors": agency_summary["new_official_us_ic_anchor_count"],
             "routed": agency_summary["profile_routed_new_anchor_count"],
             "unrouted": agency_summary["unrouted_new_anchor_count"],
             "missing_metadata": agency_summary["missing_required_metadata_count"],
+            "global_issues": agency_coverage["global_issue_count"],
         },
-        "outputs": {"registered_figures": figure_count, "generated_markdown_files": generated_markdown_files},
+        "outputs": {"registered_figures": figure_count, "generated_markdown_files": generated_markdown_files, "status": "count"},
     }
+
+
+def _gate_verdict(report: dict[str, Any]) -> dict[str, Any]:
+    ok = report["ok"]
+    return {"ok": ok, "status": "pass" if ok else "fail", "issue_rows": report["issue_row_count"]}
 
 
 def _frontmatter_metadata(telemetry: dict[str, Any]) -> dict[str, Any]:
@@ -130,14 +144,14 @@ def _draw_map_background(draw: Any, size: int) -> None:
 
 def _draw_header(draw: Any, font_mod: Any) -> None:
     draw.rounded_rectangle((150, 135, 2050, 330), radius=44, fill="#0f172a", outline="#334155", width=5)
-    draw.text((215, 180), "AGEINT EVIDENCE TRANSIT MAP", fill="#f8fafc", font=_font(font_mod, 58))
-    draw.text((218, 255), "source reservoirs -> claim packet station -> verifier gates -> generated artifacts", fill="#cbd5e1", font=_font(font_mod, 29))
+    draw.text((215, 180), "AGEINT EVIDENCE TRANSIT MAP", fill="#f8fafc", font=_transit_font(font_mod, 58))
+    draw.text((218, 255), "source reservoirs -> claim packet station -> verifier gates -> generated artifacts", fill="#cbd5e1", font=_transit_font(font_mod, 29))
 
 
 def _draw_column_labels(draw: Any, font_mod: Any) -> None:
     labels = [(235, "SOURCE RESERVOIRS", PALETTE[0]), (760, "CLAIM SWITCHYARD", PALETTE[3]), (1275, "VERIFIER GATES", PALETTE[1]), (1770, "OUTPUT ARTIFACTS", PALETTE[2])]
     for x, label, color in labels:
-        draw.text((x, 390), label, fill=color, font=_font(font_mod, 27))
+        draw.text((x, 390), label, fill=color, font=_transit_font(font_mod, 27))
         draw.line((x, 428, x + 310, 428), fill=color, width=6)
 
 
@@ -150,19 +164,30 @@ def _draw_rails(draw: Any) -> None:
 def _draw_source_reservoirs(draw: Any, font_mod: Any, telemetry: dict[str, Any]) -> None:
     curriculum = telemetry["curriculum"]
     metadata = telemetry["source_metadata"]
-    freshness = telemetry["source_freshness"]
     agency = telemetry["agency_source_routing"]
     cards = [
         (
             "Curriculum spine",
             f"{curriculum['parts']} parts | {curriculum['modules']} modules",
-            f"{curriculum['appendices']} appendices and {curriculum['patterns']} governed patterns",
+            (f"{curriculum['appendices']} appendices | {curriculum['patterns']} governed patterns",),
             PALETTE[0],
             480,
         ),
-        ("Source anchors", f"{metadata['records']} rows | {metadata['intelligence_anchors']} intelligence", f"{metadata['support_anchors']} source-quality support anchors", PALETTE[1], 645),
-        ("Guide references", f"{curriculum['references']} parsed references", "source identity lock preserves ageint keys", PALETTE[2], 810),
-        ("Agency source packs", f"{agency['new_official_us_ic_anchors']} new official US IC anchors", f"{agency['routed']} routed profiles | as-of {freshness['as_of']}", PALETTE[3], 975),
+        (
+            "Source anchors",
+            f"{metadata['records']} anchor metadata records",
+            (f"{metadata['intelligence_anchors']} intelligence anchors", f"{metadata['support_anchors']} source-quality support anchors"),
+            PALETTE[1],
+            645,
+        ),
+        ("Guide references", f"{curriculum['references']} parsed references", ("Source identity lock preserves AGEINT keys",), PALETTE[2], 810),
+        (
+            "Agency source packs",
+            f"{agency['new_official_us_ic_anchors']} US IC expansion anchors",
+            (f"{agency['routed']} anchors routed to profiles",),
+            PALETTE[3],
+            975,
+        ),
     ]
     for title, value, body, color, y in cards:
         _draw_station_card(draw, font_mod, (170, y, 570, y + 128), title, value, body, color)
@@ -171,17 +196,29 @@ def _draw_source_reservoirs(draw: Any, font_mod: Any, telemetry: dict[str, Any])
 def _draw_switchyard(draw: Any, font_mod: Any) -> None:
     box = (735, 550, 1145, 1510)
     draw.rounded_rectangle(box, radius=54, fill="#ffffff", outline="#7c3aed", width=6)
-    draw.text((815, 615), "CLAIM", fill="#4c1d95", font=_font(font_mod, 48))
-    draw.text((795, 670), "PACKET", fill="#4c1d95", font=_font(font_mod, 48))
-    draw.text((770, 725), "SWITCHYARD", fill="#4c1d95", font=_font(font_mod, 38))
-    packets = [("source key", "#ede9fe"), ("claim scope", "#dbeafe"), ("caveat", "#fef3c7"), ("reviewer", "#ccfbf1"), ("refresh trigger", "#ffe4e6"), ("output route", "#e0f2fe")]
-    for index, (label, fill) in enumerate(packets):
+    draw.text((815, 615), "CLAIM", fill="#4c1d95", font=_transit_font(font_mod, 48))
+    draw.text((795, 670), "PACKET", fill="#4c1d95", font=_transit_font(font_mod, 48))
+    draw.text((770, 725), "SWITCHYARD", fill="#4c1d95", font=_transit_font(font_mod, 38))
+    packets = [
+        (("source key",), "#ede9fe"),
+        (("claim scope",), "#dbeafe"),
+        (("caveat",), "#fef3c7"),
+        (("reviewer",), "#ccfbf1"),
+        (("refresh", "trigger"), "#ffe4e6"),
+        (("output route",), "#e0f2fe"),
+    ]
+    for index, (labels, fill) in enumerate(packets):
         x0 = 790 + (index % 2) * 170
         y0 = 850 + (index // 2) * 142
         draw.rounded_rectangle((x0, y0, x0 + 145, y0 + 92), radius=22, fill=fill, outline="#94a3b8", width=3)
-        draw_wrapped_text(draw, (x0 + 17, y0 + 23), label, _font(font_mod, 24), fill=INK, width=11, max_lines=2, line_height=28)
+        first_y = y0 + (92 - 26 * len(labels)) // 2
+        for label_index, label in enumerate(labels):
+            y = first_y + 26 * label_index
+            _draw_fitted_line(draw, font_mod, (x0 + 12, y, x0 + 133, y + 26), label, size=24, fill=INK, centered=True)
     draw.rounded_rectangle((780, 1295, 1100, 1415), radius=30, fill="#f8fafc", outline="#7c3aed", width=4)
-    draw_wrapped_text(draw, (812, 1320), "Only bounded, cited, reviewable packets can leave the yard.", _font(font_mod, 25), fill=MUTED, width=25, max_lines=3, line_height=31)
+    for index, line in enumerate(("Only bounded, cited,", "reviewable packets", "can leave the yard.")):
+        y = 1310 + index * 30
+        _draw_fitted_line(draw, font_mod, (800, y, 1080, y + 30), line, size=25, fill=MUTED, centered=True)
 
 
 def _draw_verifier_gates(draw: Any, font_mod: Any, telemetry: dict[str, Any]) -> None:
@@ -190,29 +227,56 @@ def _draw_verifier_gates(draw: Any, font_mod: Any, telemetry: dict[str, Any]) ->
     agency = telemetry["agency_source_routing"]
     outputs = telemetry["outputs"]
     gates = [
-        ("metadata gate", "PASS", f"{metadata['blank_lanes']} blank lanes | {metadata['blank_tiers']} blank tiers", f"{metadata['fallback_rows']} fallback rows", PALETTE[1], 965),
         (
-            "freshness gate",
-            "PASS",
-            f"{freshness['due_or_stale']} due/stale | {freshness['due_soon']} due soon",
-            f"{freshness['missing_dates']} missing dates | {freshness['unknown_cadence']} unknown cadence",
-            PALETTE[0],
-            1115,
+            "Metadata gate",
+            metadata["status"],
+            (
+                f"{metadata['records']} anchor records | {metadata['issue_rows']} issue rows",
+                f"{metadata['blank_lanes']} blank lanes | {metadata['blank_tiers']} blank tiers",
+                f"{metadata['fallback_rows']} fallback rows | {metadata['support_semantic_issues']} support issues",
+            ),
+            PALETTE[1],
         ),
-        ("agency routing", "PASS", f"{agency['unrouted']} unrouted | {agency['missing_metadata']} missing metadata", f"{agency['routed']} profile routes checked", PALETTE[3], 1265),
-        ("artifact registry", "PASS", f"{outputs['registered_figures']} registered figures", f"{outputs['generated_markdown_files']} generated manuscript files", PALETTE[2], 1415),
+        (
+            "Freshness gate",
+            freshness["status"],
+            (
+                f"As of {freshness['as_of']} | {freshness['rows']} source rows",
+                f"{freshness['due_or_stale']} due or stale | {freshness['due_soon']} due soon",
+                f"{freshness['missing_dates']} missing/invalid dates | {freshness['future_dates']} future dates",
+                f"{freshness['unknown_cadence']} unknown cadence | {freshness['issue_rows']} blocking rows",
+            ),
+            PALETTE[0],
+        ),
+        (
+            "Agency coverage",
+            agency["status"],
+            (
+                f"{agency['routed']} anchors routed to profiles",
+                f"{agency['unrouted']} unrouted | {agency['missing_metadata']} missing fields",
+                f"{agency['issue_rows']} issue rows | {agency['global_issues']} audit-wide issues",
+            ),
+            PALETTE[3],
+        ),
+        (
+            "Artifact counts",
+            outputs["status"],
+            (f"{outputs['registered_figures']} registered figures", f"{outputs['generated_markdown_files']} generated Markdown files"),
+            MUTED,
+        ),
     ]
-    for title, status, value, body, color, y in gates:
-        _draw_gate_card(draw, font_mod, (1225, y, 1588, y + 122), title, status, value, body, color)
+    for index, (title, status, lines, color) in enumerate(gates):
+        y = 956 + index * 150
+        _draw_gate_card(draw, font_mod, (1195, y, 1595, y + 140), title, status, lines, color)
 
 
 def _draw_output_artifacts(draw: Any, font_mod: Any, telemetry: dict[str, Any]) -> None:
     outputs = telemetry["outputs"]
     artifacts = [
-        ("Semantic manuscript", f"{outputs['generated_markdown_files']} generated Markdown files", "labels, citations, and reader routes", PALETTE[0], 1026),
-        ("Figure system", f"{outputs['registered_figures']} numbered registry figures", "front-matter furniture is non-numbered", PALETTE[1], 1176),
-        ("Evidence reports", "metadata, refresh, agency routing, quality", "fail-closed audits before trust claims", PALETTE[3], 1326),
-        ("PDF front matter", "cover refreshed | page-two telemetry visual", "publishing info carries telemetry caveat", PALETTE[2], 1476),
+        ("Semantic manuscript", f"{outputs['generated_markdown_files']} generated Markdown files", "Labels, citations, and reader routes", PALETTE[0], 1026),
+        ("Figure system", f"{outputs['registered_figures']} numbered registry figures", "Front-matter visuals are not numbered", PALETTE[1], 1176),
+        ("Evidence reports", "Source and build audits", "Metadata, freshness, agency coverage, and quality", PALETTE[3], 1326),
+        ("PDF front matter", "Cover and page-two map", "Publishing information includes a telemetry caveat", PALETTE[2], 1476),
     ]
     for title, value, body, color, y in artifacts:
         _draw_terminal_card(draw, font_mod, (1615, y - 62, 2045, y + 60), title, value, body, color)
@@ -220,44 +284,70 @@ def _draw_output_artifacts(draw: Any, font_mod: Any, telemetry: dict[str, Any]) 
 
 def _draw_boundary_footer(draw: Any, font_mod: Any) -> None:
     draw.rounded_rectangle((155, 2055, 2045, 2130), radius=28, fill="#fff1f2", outline="#be123c", width=4)
-    draw.text((195, 2078), "INTERPRETATION LIMIT", fill="#9f1239", font=_font(font_mod, 23))
-    draw_wrapped_text(
+    _draw_fitted_line(draw, font_mod, (195, 2072, 495, 2113), "INTERPRETATION LIMIT", size=23, fill="#9f1239")
+    _draw_fitted_line(
         draw,
-        (515, 2071),
-        "artifact telemetry only; no model performance, learning-outcome, public-release, or publication certification claim.",
-        font=_font(font_mod, 25),
+        font_mod,
+        (515, 2072, 2005, 2113),
+        "Artifact telemetry only; no model performance, learning-outcome, public-release, or publication certification claim.",
+        size=25,
         fill="#9f1239",
-        width=83,
-        max_lines=2,
-        line_height=29,
     )
 
 
-def _draw_station_card(draw: Any, font_mod: Any, box: tuple[int, int, int, int], title: str, value: str, body: str, color: str) -> None:
-    x0, y0, x1, y1 = box
+def _draw_station_card(draw: Any, font_mod: Any, box: tuple[int, int, int, int], title: str, value: str, body: tuple[str, ...], color: str) -> None:
+    x0, y0, x1, _ = box
     draw.rounded_rectangle(box, radius=26, fill="#ffffff", outline=color, width=5)
-    draw.ellipse((x1 - 56, y0 + 36, x1 - 20, y0 + 72), fill=color, outline=color)
-    draw.text((x0 + 25, y0 + 18), title.upper(), fill=color, font=_font(font_mod, 23))
-    draw_wrapped_text(draw, (x0 + 25, y0 + 53), value, _font(font_mod, 27), fill=INK, width=28, max_lines=1)
-    draw_wrapped_text(draw, (x0 + 25, y0 + 84), body, _font(font_mod, 18), fill=MUTED, width=39, max_lines=2, line_height=22)
+    draw.ellipse((x1 - 50, y0 + 16, x1 - 22, y0 + 44), fill=color)
+    _draw_fitted_line(draw, font_mod, (x0 + 25, y0 + 16, x1 - 62, y0 + 44), title.upper(), size=23, fill=color)
+    _draw_fitted_line(draw, font_mod, (x0 + 25, y0 + 46, x1 - 23, y0 + 78), value, size=27, fill=INK)
+    for index, line in enumerate(body):
+        y = y0 + 79 + index * 20
+        _draw_fitted_line(draw, font_mod, (x0 + 25, y, x1 - 23, y + 20), line, size=19, fill=MUTED)
 
 
-def _draw_gate_card(draw: Any, font_mod: Any, box: tuple[int, int, int, int], title: str, status: str, value: str, body: str, color: str) -> None:
-    x0, y0, x1, y1 = box
-    draw.rounded_rectangle(box, radius=24, fill="#ffffff", outline=color, width=5)
-    draw.rounded_rectangle((x1 - 95, y0 + 16, x1 - 24, y0 + 50), radius=14, fill="#ecfccb", outline="#4d7c0f", width=2)
-    draw.text((x1 - 80, y0 + 23), status, fill="#3f6212", font=_font(font_mod, 17))
-    draw.text((x0 + 22, y0 + 17), title.upper(), fill=color, font=_font(font_mod, 21))
-    draw_wrapped_text(draw, (x0 + 22, y0 + 50), value, _font(font_mod, 23), fill=INK, width=29, max_lines=1)
-    draw_wrapped_text(draw, (x0 + 22, y0 + 82), body, _font(font_mod, 19), fill=MUTED, width=32, max_lines=1)
+def _draw_gate_card(draw: Any, font_mod: Any, box: tuple[int, int, int, int], title: str, status: str, lines: tuple[str, ...], color: str) -> None:
+    x0, y0, x1, _ = box
+    foreground, badge_fill = _STATUS_COLORS[status]
+    accent = color if status == "pass" else foreground
+    draw.rounded_rectangle(box, radius=24, fill="#fff7f7" if status == "fail" else "#ffffff", outline=accent, width=5)
+    badge = (x1 - 101, y0 + 13, x1 - 22, y0 + 44)
+    draw.rounded_rectangle(badge, radius=14, fill=badge_fill, outline=foreground, width=2)
+    _draw_fitted_line(draw, font_mod, badge, status.upper(), size=19, fill=foreground, centered=True)
+    _draw_fitted_line(draw, font_mod, (x0 + 22, y0 + 12, x1 - 113, y0 + 44), title.upper(), size=23, fill=accent)
+    for index, line in enumerate(lines):
+        y = y0 + 47 + index * 20
+        _draw_fitted_line(draw, font_mod, (x0 + 22, y, x1 - 22, y + 20), line, size=20, fill=INK if index == 0 else MUTED)
 
 
 def _draw_terminal_card(draw: Any, font_mod: Any, box: tuple[int, int, int, int], title: str, value: str, body: str, color: str) -> None:
-    x0, y0, x1, y1 = box
+    x0, y0, x1, _ = box
     draw.rounded_rectangle(box, radius=24, fill=SOFT_PALETTE[PALETTE.index(color) % len(SOFT_PALETTE)], outline=color, width=4)
-    draw.text((x0 + 22, y0 + 15), title.upper(), fill=color, font=_font(font_mod, 20))
-    draw_wrapped_text(draw, (x0 + 22, y0 + 45), value, _font(font_mod, 22), fill=INK, width=36, max_lines=1)
-    draw_wrapped_text(draw, (x0 + 22, y0 + 75), body, _font(font_mod, 17), fill=MUTED, width=41, max_lines=1)
+    _draw_fitted_line(draw, font_mod, (x0 + 22, y0 + 13, x1 - 22, y0 + 41), title.upper(), size=21, fill=color)
+    _draw_fitted_line(draw, font_mod, (x0 + 22, y0 + 43, x1 - 22, y0 + 73), value, size=24, fill=INK)
+    _draw_fitted_line(draw, font_mod, (x0 + 22, y0 + 76, x1 - 22, y0 + 104), body, size=18, fill=MUTED)
+
+
+@cache
+def _transit_font(font_mod: Any, size: int) -> Any:
+    font = _font(font_mod, size)
+    return font if getattr(font, "size", None) == size else font_mod.load_default(size=size)
+
+
+def _draw_fitted_line(
+    draw: Any, font_mod: Any, box: tuple[int, int, int, int], text: str, *, size: int, fill: str, centered: bool = False
+) -> None:
+    """Draw the complete line, fitting actual glyph bounds rather than cutting characters."""
+    x0, y0, x1, y1 = box
+    for point_size in range(size, 15, -1):
+        font = _transit_font(font_mod, point_size)
+        left, top, right, bottom = draw.textbbox((0, 0), text, font=font)
+        spare_x = x1 - x0 - (right - left)
+        spare_y = y1 - y0 - (bottom - top)
+        if spare_x >= 0 and spare_y >= 0:
+            draw.text((x0 - left + (spare_x // 2 if centered else 0), y0 - top + spare_y // 2), text, font=font, fill=fill)
+            return
+    raise ValueError(f"Transit map text does not fit: {text!r}")
 
 
 def _draw_polyline(draw: Any, points: tuple[tuple[int, int], ...], color: str) -> None:

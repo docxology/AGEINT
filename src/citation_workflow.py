@@ -6,17 +6,16 @@ from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
-import re
 
 try:
     from ._slug import curriculum_sections_jsonl_path
     from .curriculum import Curriculum
-    from .markdown_refs import citation_ref_list
+    from .markdown_refs import citation_ref_list, iter_citation_keys
     from .prose_policy import reader_source_title
 except ImportError:  # pragma: no cover - exercised by script-level imports
     from _slug import curriculum_sections_jsonl_path  # type: ignore[no-redef]
     from curriculum import Curriculum  # type: ignore[no-redef]
-    from markdown_refs import citation_ref_list  # type: ignore[no-redef]
+    from markdown_refs import citation_ref_list, iter_citation_keys  # type: ignore[no-redef]
     from prose_policy import reader_source_title  # type: ignore[no-redef]
 
 
@@ -39,8 +38,6 @@ _PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 DEFAULT_SOURCE_FALLBACK = "No direct source-guide citation is attached to this item; use the surrounding part bibliography and source-guide context."
 SUPPORT_DOC_NAMES = {"AGENTS.md", "README.md", "references.md"}
-CITATION_REF_RE = re.compile(r"(?<!`)\[@([^\]]+)\]")
-CROSSREF_PREFIXES = ("fig:", "sec:", "eq:", "tbl:")
 
 
 @dataclass(frozen=True)
@@ -234,7 +231,7 @@ def generated_markdown_citation_inventory(manuscript_dir: Path) -> list[Citation
         if path.name in SUPPORT_DOC_NAMES:
             continue
         text = path.read_text(encoding="utf-8")
-        keys = tuple(_citation_keys(text))
+        keys = tuple(iter_citation_keys(text))
         rows.append(
             CitationCountRow(
                 scope="generated-markdown",
@@ -247,16 +244,6 @@ def generated_markdown_citation_inventory(manuscript_dir: Path) -> list[Citation
             )
         )
     return rows
-
-
-def _citation_keys(text: str) -> list[str]:
-    keys: list[str] = []
-    for match in CITATION_REF_RE.finditer(text):
-        for raw in re.split(r"\s*;\s*", match.group(1)):
-            key = raw.strip().split()[0].lstrip("@")
-            if key and not key.startswith(CROSSREF_PREFIXES):
-                keys.append(key)
-    return keys
 
 
 def _generated_family(path: Path) -> str:

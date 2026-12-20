@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import shutil
 import subprocess  # nosec B404 - fixed argv, no shell, local renderer.
+import tempfile
 from pathlib import Path
 
 from ._03s_drawers import _draw_text_plate
@@ -56,37 +56,35 @@ def placeholder_or_fail(output_path: Path, title: str, message: str, *, allow_pl
     _normalize_png_canvas(output_path)
 
 
-def render_mermaid_figure(root: Path, curriculum: Curriculum, spec: FigureSpec, output_path: Path, *, allow_placeholder_figures: bool = False) -> bool:
-    """Render ``spec`` to ``output_path`` via mmdc.
+def render_mermaid_figure(source_path: Path, source: bytes, output_path: Path, title: str, *, allow_placeholder_figures: bool = False) -> bool:
+    """Render the prepared Mermaid source to ``output_path`` via mmdc.
 
     Returns ``True`` only when mmdc produced a real, valid PNG; returns ``False``
     when a placeholder plate was substituted (mmdc missing, or a failed/invalid
     render). The caller uses this to decide whether the content cache may record
     this render — a placeholder must never be cached as a current diagram.
     """
-    source_path = root / spec.source_artifact_path
     source_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    source = mermaid_source(curriculum, spec)
-    if not source_path.is_file() or source_path.read_text(encoding="utf-8") != source:
-        source_path.write_text(source, encoding="utf-8")
+    if not source_path.is_file() or source_path.read_bytes() != source:
+        source_path.write_bytes(source)
     mmdc = shutil.which("mmdc")
     if mmdc is None:
-        placeholder_or_fail(output_path, spec.title, "Mermaid CLI unavailable; source saved locally.", allow_placeholder_figures=allow_placeholder_figures)
+        placeholder_or_fail(output_path, title, "Mermaid CLI unavailable; source saved locally.", allow_placeholder_figures=allow_placeholder_figures)
         return False
-    puppeteer = source_path.parent / "puppeteer-config.json"
     puppeteer_config: dict[str, object] = {"args": ["--no-sandbox", "--disable-setuid-sandbox"], "defaultViewport": {"width": 1400, "height": 1400, "deviceScaleFactor": 1}}
     chrome_executable = _discover_chrome_executable()
     if chrome_executable:
         puppeteer_config["executablePath"] = chrome_executable
-    puppeteer.write_text(json.dumps(puppeteer_config, indent=2, sort_keys=True), encoding="utf-8")
-    cmd = [mmdc, "-i", str(source_path), "-o", str(output_path), "-p", str(puppeteer), "-b", "transparent", "-q"]
-    proc = subprocess.run(  # nosec B603 - fixed argv, no shell.
-        cmd, check=False, capture_output=True, text=True, timeout=120
-    )
+    with tempfile.TemporaryDirectory(prefix="ageint-puppeteer-") as config_dir:
+        puppeteer = Path(config_dir) / "puppeteer-config.json"
+        puppeteer.write_text(json.dumps(puppeteer_config, indent=2, sort_keys=True), encoding="utf-8")
+        cmd = [mmdc, "-i", str(source_path), "-o", str(output_path), "-p", str(puppeteer), "-b", "transparent", "-q"]
+        proc = subprocess.run(  # nosec B603 - fixed argv, no shell.
+            cmd, check=False, capture_output=True, text=True, timeout=120
+        )
     if proc.returncode != 0 or not _png_asset_is_valid(output_path):
         message = (proc.stderr or proc.stdout or "mmdc did not create output").strip()
-        placeholder_or_fail(output_path, spec.title, f"Mermaid fallback render\n{message[:220]}", allow_placeholder_figures=allow_placeholder_figures)
+        placeholder_or_fail(output_path, title, f"Mermaid fallback render\n{message[:220]}", allow_placeholder_figures=allow_placeholder_figures)
         return False
     return True
 
@@ -328,22 +326,3 @@ for _row in _EXTRA_SYNTHESIS_DIAGRAMS:
 SYNTHESIS_MERMAID = SYNTHESIS_MERMAID + tuple(
     {key: row[key] for key in ("slug", "title", "caption", "alt_text", "diagram", "source_section", "diagram_type", "reader_detail") if key in row} for row in _EXTRA_SYNTHESIS_DIAGRAMS
 )
-
-
-def _mermaid_cache_marker(root: Path, spec: FigureSpec) -> Path:
-    """Sidecar path that records the source hash of the last real mermaid render."""
-    return root / (spec.source_artifact_path + ".rendered")
-
-
-def _mermaid_source_hash(curriculum: Curriculum, spec: FigureSpec) -> str | None:
-    """SHA-256 of the themed mermaid source for ``spec`` (None if unavailable).
-
-    The source text — theme header included — fully determines the rendered PNG
-    (mmdc args and the square-canvas normalization are fixed), so it is a sound
-    content-cache key: unchanged source means an unchanged diagram.
-    """
-    try:
-        source = mermaid_source(curriculum, spec)
-    except Exception:  # pragma: no cover - defensive; falls back to re-render
-        return None
-    return hashlib.sha256(source.encode("utf-8")).hexdigest()

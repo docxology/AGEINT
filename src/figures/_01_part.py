@@ -59,8 +59,10 @@ class FigureSpec:
         from ._04_part import _validate_png_asset
 
         asset = project_root / self.output_path
-        _validate_png_asset(asset, self)
+        png = _validate_png_asset(asset, self)
         payload = asdict(self)
+        if png.placeholder:
+            payload["placeholder"] = True
         payload["kind"] = self.kind.value
         payload["sha256"] = _sha256(asset)
         payload["bytes"] = asset.stat().st_size

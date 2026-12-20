@@ -8,9 +8,10 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
+from curriculum import Curriculum, load_curriculum
 from figures import _02_part as figure_rendering
 from figures import _02b_mermaid as mermaid_rendering
-from curriculum import load_curriculum
+from figures import _03b_asset_renderers as asset_rendering
 from figures import FigureKind, FigureSpec, build_figure_specs, figure_markdown, figures_for_section, load_figure_registry, render_figures
 from figures.mermaid_contracts import mermaid_type_contracts
 from manuscript_manifest import build_manuscript_manifest
@@ -20,6 +21,36 @@ DATA = PROJECT_ROOT / "data" / "curriculum"
 MIN_READER_CAPTION_WORDS = 40
 MIN_ALT_TEXT_WORDS = 24
 MIN_LONG_DESCRIPTION_WORDS = 70
+HAS_STRICT_MERMAID = shutil.which("mmdc") is not None and mermaid_rendering._discover_chrome_executable() is not None
+
+
+def _copy_figure_project(project_root: Path, built_output: Path) -> None:
+    shutil.copytree(PROJECT_ROOT / "data", project_root / "data")
+    # The registry hashes attest the cached Mermaid PNGs, so copy it with them.
+    shutil.copytree(built_output / "figures", project_root / "output" / "figures")
+
+
+def _render_project_figures(project_root: Path, curriculum: Curriculum, *, allow_placeholder_figures: bool) -> Path:
+    def reject_historical_download(url: str) -> bytes:
+        pytest.fail(f"Figure tests require prepared local historical images; unexpected download: {url}")
+
+    manifest = build_manuscript_manifest(curriculum)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(asset_rendering, "_download_bytes", reject_historical_download)
+        return render_figures(project_root, curriculum, manifest, allow_placeholder_figures=allow_placeholder_figures)
+
+
+@pytest.fixture(scope="module")
+def rendered_figures(tmp_path_factory: pytest.TempPathFactory, built_output: Path) -> tuple[Path, Path]:
+    project_root = tmp_path_factory.mktemp("figure-project")
+    _copy_figure_project(project_root, built_output)
+    curriculum = load_curriculum(project_root / "data" / "curriculum")
+    empty_path = project_root / "empty-path"
+    empty_path.mkdir()
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("PATH", str(empty_path))
+        registry_path = _render_project_figures(project_root, curriculum, allow_placeholder_figures=True)
+    return project_root, registry_path
 
 
 def _assert_mermaid_png_is_diagram(path: Path) -> None:
@@ -240,13 +271,11 @@ def test_mermaid_sources_use_reader_task_specific_chart_types() -> None:
         assert "The full visual conveys" in spec.long_description
 
 
-def test_render_figures_writes_registry_assets_and_mermaid_sources() -> None:
-    curriculum = load_curriculum(DATA)
-    manifest = build_manuscript_manifest(curriculum)
-    registry_path = render_figures(PROJECT_ROOT, curriculum, manifest, allow_placeholder_figures=True)
+def test_render_figures_writes_registry_assets_and_mermaid_sources(rendered_figures: tuple[Path, Path]) -> None:
+    project_root, registry_path = rendered_figures
     registry = load_figure_registry(registry_path)
 
-    assert registry_path == PROJECT_ROOT / "output" / "figures" / "figure_registry.json"
+    assert registry_path == project_root / "output" / "figures" / "figure_registry.json"
     assert registry["project"] == "AGEINT"
     assert registry["schema_version"] == "1.5"
     assert registry["figure_count"] == len(registry["figures"])
@@ -264,9 +293,10 @@ def test_render_figures_writes_registry_assets_and_mermaid_sources() -> None:
     } <= guidance_urls
 
     for entry in registry["figures"]:
-        asset = PROJECT_ROOT / entry["output_path"]
+        asset = project_root / entry["output_path"]
         assert asset.is_file(), entry
-        assert asset.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), entry["output_path"]
+        with asset.open("rb") as png:
+            assert png.read(8) == b"\x89PNG\r\n\x1a\n", entry["output_path"]
         _assert_informative_reader_text(entry)
         assert len(entry["sha256"]) == 64
         with Image.open(asset) as image:
@@ -290,24 +320,22 @@ def test_render_figures_writes_registry_assets_and_mermaid_sources() -> None:
             assert info["AGEINT.Quantitative"] == str(entry["quantitative"]).lower()
         if entry["kind"] == FigureKind.MERMAID.value:
             assert entry["provenance"]["diagram_type"]
-            mermaid_source = PROJECT_ROOT / entry["source_artifact_path"]
+            mermaid_source = project_root / entry["source_artifact_path"]
             assert mermaid_source.is_file()
             assert mermaid_source.suffix == ".mmd"
             assert mermaid_source.with_suffix(".png").is_file()
     atlas = next(entry for entry in registry["figures"] if entry["label"] == "fig:ageint-graphical-abstract")
-    with Image.open(PROJECT_ROOT / atlas["output_path"]) as image:
+    with Image.open(project_root / atlas["output_path"]) as image:
         assert image.size == (2400, 2400)
     assert atlas["kind"] == FigureKind.PYTHON.value
 
 
-def test_rendered_figure_assets_are_readable_and_square_normalized() -> None:
-    curriculum = load_curriculum(DATA)
-    manifest = build_manuscript_manifest(curriculum)
-    registry_path = render_figures(PROJECT_ROOT, curriculum, manifest, allow_placeholder_figures=True)
+def test_rendered_figure_assets_are_readable_and_square_normalized(rendered_figures: tuple[Path, Path]) -> None:
+    project_root, registry_path = rendered_figures
     registry = load_figure_registry(registry_path)
 
     for entry in registry["figures"]:
-        asset = PROJECT_ROOT / entry["output_path"]
+        asset = project_root / entry["output_path"]
         with Image.open(asset) as image:
             width, height = image.size
             image.verify()
@@ -338,15 +366,12 @@ def test_corrupt_renderer_output_falls_back_to_valid_placeholder(tmp_path: Path,
 
     with Image.open(asset) as image:
         assert image.size == (1400, 1400)
+        assert image.info["AGEINT.Placeholder"] == "true"
         image.verify()
 
 
-def test_historical_and_ai_figures_carry_local_provenance() -> None:
-    registry_path = PROJECT_ROOT / "output" / "figures" / "figure_registry.json"
-    if not registry_path.is_file():
-        curriculum = load_curriculum(DATA)
-        manifest = build_manuscript_manifest(curriculum)
-        render_figures(PROJECT_ROOT, curriculum, manifest, allow_placeholder_figures=True)
+def test_historical_and_ai_figures_carry_local_provenance(rendered_figures: tuple[Path, Path]) -> None:
+    project_root, registry_path = rendered_figures
     registry = load_figure_registry(registry_path)
 
     historical = [entry for entry in registry["figures"] if entry["kind"] == FigureKind.HISTORICAL.value]
@@ -356,7 +381,7 @@ def test_historical_and_ai_figures_carry_local_provenance() -> None:
     for entry in historical:
         assert entry["provenance"]["usage"] == "Public Domain"
         assert entry["provenance"]["source_url"].startswith("https://www.usgs.gov/")
-        assert (PROJECT_ROOT / entry["output_path"]).is_file()
+        assert (project_root / entry["output_path"]).is_file()
     for entry in ai_generated:
         assert entry["provenance"]["prompt"]
         assert "no real target" in entry["provenance"]["prompt"].lower()
@@ -368,10 +393,8 @@ def test_historical_and_ai_figures_carry_local_provenance() -> None:
         assert entry["provenance"]["model"] == "local deterministic conceptual renderer"
 
 
-def test_figures_for_section_filters_by_source_section() -> None:
-    curriculum = load_curriculum(DATA)
-    manifest = build_manuscript_manifest(curriculum)
-    registry_path = render_figures(PROJECT_ROOT, curriculum, manifest, allow_placeholder_figures=True)
+def test_figures_for_section_filters_by_source_section(rendered_figures: tuple[Path, Path]) -> None:
+    _, registry_path = rendered_figures
     registry = load_figure_registry(registry_path)
     figures = registry["figures"]
     orientation = figures_for_section(figures, "orientation.md")
@@ -381,21 +404,33 @@ def test_figures_for_section_filters_by_source_section() -> None:
 
 
 @pytest.mark.requires_mermaid
-def test_render_figures_strict_mode_produces_real_mermaid_diagrams() -> None:
-    if shutil.which("mmdc") is None:
-        pytest.skip("mmdc not on PATH")
-    if mermaid_rendering._discover_chrome_executable() is None:
-        pytest.skip("chrome-headless-shell not available for mmdc")
+@pytest.mark.skipif(not HAS_STRICT_MERMAID, reason="strict rendering needs mmdc and Chrome headless shell")
+def test_render_figures_strict_mode_produces_real_mermaid_diagrams(
+    tmp_path: Path, built_output: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    project_root = tmp_path / "strict-figure-project"
+    _copy_figure_project(project_root, built_output)
+    map_source = project_root / "output" / "figures" / "mermaid" / "ageint-curriculum-map.mmd"
+    map_source.with_suffix(".png").unlink()
+    real_render = figure_rendering.render_mermaid_figure
+    rendered = False
 
-    curriculum = load_curriculum(DATA)
-    manifest = build_manuscript_manifest(curriculum)
-    registry_path = render_figures(PROJECT_ROOT, curriculum, manifest, allow_placeholder_figures=False)
+    def render_map_only(source_path: Path, source: bytes, output_path: Path, title: str, *, allow_placeholder_figures: bool) -> bool:
+        nonlocal rendered
+        assert source_path == map_source and not rendered, f"Unexpected Mermaid cache miss: {source_path}"
+        rendered = real_render(source_path, source, output_path, title, allow_placeholder_figures=allow_placeholder_figures)
+        return rendered
+
+    monkeypatch.setattr(figure_rendering, "render_mermaid_figure", render_map_only)
+    curriculum = load_curriculum(project_root / "data" / "curriculum")
+    registry_path = _render_project_figures(project_root, curriculum, allow_placeholder_figures=False)
+    assert rendered, "Strict fixture must regenerate the missing curriculum map with mmdc"
     registry = load_figure_registry(registry_path)
     mermaid_entries = [entry for entry in registry["figures"] if entry["kind"] == FigureKind.MERMAID.value]
     assert len(mermaid_entries) == 115
     assert len(mermaid_entries) == curriculum.stats["parts"] + 1 + len(mermaid_rendering.SYNTHESIS_MERMAID)
     for entry in mermaid_entries:
-        asset = PROJECT_ROOT / entry["output_path"]
+        asset = project_root / entry["output_path"]
         assert asset.is_file(), entry["label"]
         assert entry["provenance"].get("renderer") == "mmdc", entry["label"]
         _assert_mermaid_png_is_diagram(asset)
@@ -407,19 +442,17 @@ def test_built_mermaid_figures_are_not_placeholder_plates(built_output: Path) ->
     for entry in registry["figures"]:
         if entry["kind"] != FigureKind.MERMAID.value:
             continue
-        asset = PROJECT_ROOT / entry["output_path"]
+        asset = built_output.parent / entry["output_path"]
         assert asset.is_file(), entry["label"]
         _assert_mermaid_png_is_diagram(asset)
 
 
-def test_figure_markdown_renders_label_path_and_escaped_caption() -> None:
-    curriculum = load_curriculum(DATA)
-    manifest = build_manuscript_manifest(curriculum)
-    registry_path = render_figures(PROJECT_ROOT, curriculum, manifest, allow_placeholder_figures=True)
+def test_figure_markdown_renders_label_path_and_escaped_caption(rendered_figures: tuple[Path, Path]) -> None:
+    project_root, registry_path = rendered_figures
     registry = load_figure_registry(registry_path)
     entry = next(item for item in registry["figures"] if item["label"] == "fig:ageint-curriculum-map")
-    output_manuscript = PROJECT_ROOT / "output" / "manuscript"
-    markdown = figure_markdown(entry, project_root=PROJECT_ROOT, manuscript_output_dir=output_manuscript, section_relative_path="orientation.md")
+    output_manuscript = project_root / "output" / "manuscript"
+    markdown = figure_markdown(entry, project_root=project_root, manuscript_output_dir=output_manuscript, section_relative_path="orientation.md")
     assert "{#fig:ageint-curriculum-map}" in markdown
     assert "output/figures/" in markdown or "../figures/" in markdown
     assert "[" in markdown and "](" in markdown

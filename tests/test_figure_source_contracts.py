@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from curriculum import load_curriculum
-from figures import FigureKind, build_figure_specs
+from figures import FigureKind, FigureSpec, build_figure_specs
 from intelligence_content import INTELLIGENCE_PROFILES, INTELLIGENCE_RESEARCH_ANCHORS, expanded_profile_anchor_keys, research_source_pack_payload
 from manuscript_manifest import build_manuscript_manifest
 
@@ -64,13 +64,13 @@ def _citation_expansion_rows() -> list[dict[str, object]]:
     return rows
 
 
-def _figure_specs_by_label() -> dict[str, object]:
+def _figure_specs_by_label() -> dict[str, FigureSpec]:
     curriculum = load_curriculum(DATA)
     manifest = build_manuscript_manifest(curriculum)
     return {spec.label: spec for spec in build_figure_specs(curriculum, manifest)}
 
 
-def test_literature_integration_shard_is_metadata_complete_unique_and_routed() -> None:
+def test_literature_integration_shard_is_metadata_complete_unique_and_routed(verification_instant: datetime) -> None:
     rows = _literature_rows()
     required_fields = {
         "key",
@@ -106,14 +106,14 @@ def test_literature_integration_shard_is_metadata_complete_unique_and_routed() -
     assert set(keys) <= routed
     for row in rows:
         assert required_fields <= set(row), row
-        assert str(row["checked_as_of"]) == "2026-06-15"
+        assert date(2026, 6, 15) <= date.fromisoformat(str(row["checked_as_of"])) <= verification_instant.date()
         assert str(row["citation_role"]) == "curriculum_anchor"
         assert str(row["url"]).startswith("https://")
         for field in required_fields:
             assert str(row[field]).strip(), (row["key"], field)
 
 
-def test_sat_literature_shard_is_verified_deduped_complete_and_routed() -> None:
+def test_sat_literature_shard_is_verified_deduped_complete_and_routed(verification_instant: datetime) -> None:
     rows = _sat_literature_rows()
     required_fields = {
         "key",
@@ -157,7 +157,7 @@ def test_sat_literature_shard_is_verified_deduped_complete_and_routed() -> None:
     assert anchors["scholarly_ard_2023_sat_pragmatic"].title == ("Structured Analytic Techniques: A Pragmatic Approach")
     for row in rows:
         assert required_fields <= set(row), row
-        assert str(row["checked_as_of"]) == "2026-06-15"
+        assert date(2026, 6, 15) <= date.fromisoformat(str(row["checked_as_of"])) <= verification_instant.date()
         assert str(row["citation_role"]) == "curriculum_anchor"
         assert str(row["url"]).startswith("https://")
         assert str(row["claim_scope"]).startswith("Supports bounded")
@@ -165,7 +165,7 @@ def test_sat_literature_shard_is_verified_deduped_complete_and_routed() -> None:
             assert str(row[field]).strip(), (row["key"], field)
 
 
-def test_citation_expansion_import_is_verified_bounded_deduped_and_routed() -> None:
+def test_citation_expansion_import_is_verified_bounded_deduped_and_routed(verification_instant: datetime) -> None:
     rows = _citation_expansion_rows()
     report = json.loads(CITATION_EXPANSION_REPORT.read_text(encoding="utf-8"))
     required_fields = {
@@ -231,7 +231,7 @@ def test_citation_expansion_import_is_verified_bounded_deduped_and_routed() -> N
     weak_hosts = ("wikipedia.org", "amazon.", "goodreads.", "scribd.", "blogspot.", "weebly.com")
     for row in rows:
         assert required_fields <= set(row), row
-        assert str(row["checked_as_of"]) == "2026-06-16"
+        assert date(2026, 6, 16) <= date.fromisoformat(str(row["checked_as_of"])) <= verification_instant.date()
         assert str(row["citation_role"]) == "curriculum_anchor"
         assert str(row["url"]).startswith("https://")
         assert not any(host in str(row["url"]).lower() for host in weak_hosts), row["url"]

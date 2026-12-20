@@ -1,41 +1,55 @@
 # Troubleshooting - AGEINT build, render, validation, and routing failures
 
-## Build import errors: package path and `uv` environment checks
+## Build import or Pillow errors: use the AGEINT environment
 
-Run from AGEINT root or ensure template repo is on path via `src/template_resolver.py`. Set `AGEINT_TEMPLATE_REPO` or `DOCXOLOGY_TEMPLATE_REPO` when running standalone outside the template checkout.
+Run from the AGEINT root. Install Python 3.15.2 from `.python-version` with
+`uv python install 3.15.2`, then `uv sync --locked --extra dev`. The manuscript
+uses local token substitution when the template injector is not importable.
+Set `AGEINT_TEMPLATE_REPO` only if you want to locate a non-discoverable
+template checkout for template-backed integration.
 
-Manuscript variable substitution goes through `src/manuscript_injection.py`, which calls `ensure_template_repo_on_path()` then delegates to `infrastructure.rendering.manuscript_injection`. Standalone AGEINT builds and template-linked `./run.sh --project AGEINT` runs share this adapter.
+## Preflight failures: check manuscript config and both routing packs
 
-## Missing `output/manuscript/`: rebuild the generated manuscript tree
+Run `uv run python scripts/validate_declarative_yaml.py` from the AGEINT root.
+Restore missing `docs/manuscript/config.yaml`, `data/agency_source_packs.yaml`,
+and `data/research_source_packs.yaml` from source. For a new fork, start
+`config.yaml` from [`config.yaml.example`](manuscript/config.yaml.example).
+Fix malformed YAML, empty config mappings, or invalid pack entries before
+rebuilding; don't edit `output/manuscript/config.yaml` to bypass the preflight.
 
-```bash
-uv run python scripts/build_curriculum.py
-```
+## Missing manuscript or unresolved references: rebuild and validate
 
-Or run tests (session `built_output` fixture triggers build).
+Run `uv run python scripts/build_curriculum.py` from the AGEINT root; it
+already regenerates the manuscript, BibTeX, and figures. Fix cross-refs in
+`src/manuscript_manifest/` or `src/markdown_refs.py`, not generated output.
+For [external Markdown, prerender, and PDF validation](rendering_pipeline.md#pre-flight-validation-markdown-and-prerender-checks-before-pdf-work),
+use the sibling template root. Install Poppler for PDF inspection, not rendering.
 
-## Pillow and figure render errors: use the project runtime and dependencies
+## Strict figure render failures: check Chrome, `mmdc`, and cache proof
 
-Root `pyproject.toml` includes `pillow` for pipeline Stage 02. Run `uv sync` at template repo root.
+Use the [strict tool setup](../README.md#strict-manuscript-rebuild): put `mmdc`
+on `PATH`, install the pinned Chrome shell, or set `CHROME_EXECUTABLE_PATH`
+to its executable. Strict reuse needs matching Mermaid source, render marker,
+and PNG hash from the prior registry. If any proof is missing or mismatched,
+the diagram must render again. Puppeteer uses a temporary config; don't
+restore or edit `output/figures/mermaid/puppeteer-config.json`. Placeholder
+plates are for smoke runs only.
 
-## Unresolved reference validation: labels, BibTeX, and generated config checks
+## Freshness failures: distinguish stale output from a due source
 
-Rebuild, then:
+Rebuild if generated output no longer matches source inputs. To check source
+age today, run `(unset SOURCE_DATE_EPOCH; uv run python scripts/audit_source_refresh_due.py --format json)`.
+A valid exit-`1` report identifies due, stale, or invalid source rows; a
+pinned or committed snapshot only describes its recorded `as_of` date. Verify
+sources before changing `checked_as_of` dates.
 
-```bash
-uv run python -m infrastructure.validation.cli markdown projects/working/AGEINT/output/manuscript --repo-root .
-uv run python -m infrastructure.validation.cli prerender projects/working/AGEINT/output/manuscript --repo-root .
-```
+## Slow test run: shared output and isolated subprocesses
 
-Fix cross-refs in `src/manuscript_manifest/` or `src/markdown_refs.py`, not in generated output.
-
-## PDF Mermaid failures: Chrome, `mmdc`, and strict render setup
-
-Install headless Chrome for `mmdc`, or use placeholder figures for smoke runs (`generate_figures.py --allow-placeholder-figures`).
-
-## Slow first test run: session fixture build and generated-output reuse
-
-Session fixture runs full `run_build()` once. Subsequent tests reuse `output/`.
+The session `built_output` fixture reads existing output without modifying it.
+If the manuscript or figure registry is missing, run the
+[strict build](../README.md#strict-manuscript-rebuild) before testing. Write-producing CLI and
+audit tests use [scratch project fixtures](../tests/PATTERNS.md#script-smoke-tests-and-audit-write-isolation),
+not the shared checkout.
 
 ## Evidence or artifact prompt parity failures: regenerate YAML parity fixtures
 

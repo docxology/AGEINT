@@ -1,46 +1,44 @@
 from __future__ import annotations
 
+import hashlib
 import io
 from pathlib import Path
 
 from curriculum import Curriculum
 
 from ._01_part import FigureSpec
-from ._03s_drawers import _draw_bar_chart, _draw_concept_plate, _draw_text_plate
-from ._04_part import _download_bytes, _font, _pil_modules, _png_asset_is_valid
+from ._02b_mermaid import placeholder_or_fail
+from ._03s_drawers import _draw_bar_chart, _draw_concept_plate
+from ._04_part import _download_bytes, _font, _pil_modules
 
 
-def _render_historical_figure(root: Path, spec: FigureSpec, output: Path | None = None) -> None:
-    if output is None:
-        output = root / spec.output_path
-    output.parent.mkdir(parents=True, exist_ok=True)
-    final_target = root / spec.output_path
-    if final_target.is_file() and _png_asset_is_valid(final_target):
-        if output != final_target:
-            output.write_bytes(final_target.read_bytes())
-        return
+def _render_historical_figure(spec: FigureSpec, output: Path, *, allow_placeholder_figures: bool) -> bool:
     data = _download_bytes(spec.provenance["asset_url"])
     if data is None:
-        _draw_text_plate(output, spec.title, "Official historical image could not be refreshed; provenance remains in registry.")
-        return
+        placeholder_or_fail(output, spec.title, "Official historical image could not be refreshed; provenance remains in registry.", allow_placeholder_figures=allow_placeholder_figures)
+        return False
+    if hashlib.sha256(data).hexdigest() != spec.provenance["source_sha256"]:
+        placeholder_or_fail(output, spec.title, "Official historical image SHA-256 did not match the pinned source; provenance remains in registry.", allow_placeholder_figures=allow_placeholder_figures)
+        return False
     image_mod, draw_mod, font_mod, ops_mod = _pil_modules()
     try:
-        img_context = image_mod.open(io.BytesIO(data))
-    except (OSError, ValueError):
-        _draw_text_plate(output, spec.title, "Official historical image response was unreadable; provenance remains in registry.")
-        return
-    with img_context as img:
-        canvas = image_mod.new("RGB", (1600, 1000), "#111827")
-        fitted = ops_mod.contain(img.convert("RGB"), (1520, 820))
-        x = (1600 - fitted.width) // 2
-        canvas.paste(fitted, (x, 40))
-        draw = draw_mod.Draw(canvas)
-        font = _font(font_mod, 34)
-        small = _font(font_mod, 24)
-        draw.rectangle((0, 870, 1600, 1000), fill="#f8fafc")
-        draw.text((42, 890), spec.title, fill="#111827", font=font)
-        draw.text((42, 940), "Source: USGS EROS | Usage: Public Domain", fill="#334155", font=small)
-        canvas.save(output, format="PNG", optimize=True)
+        with image_mod.open(io.BytesIO(data)) as img:
+            photo = img.convert("RGB")
+    except (OSError, SyntaxError, ValueError):
+        placeholder_or_fail(output, spec.title, "Official historical image response was unreadable; provenance remains in registry.", allow_placeholder_figures=allow_placeholder_figures)
+        return False
+    canvas = image_mod.new("RGB", (1600, 1000), "#111827")
+    fitted = ops_mod.contain(photo, (1520, 820))
+    x = (1600 - fitted.width) // 2
+    canvas.paste(fitted, (x, 40))
+    draw = draw_mod.Draw(canvas)
+    font = _font(font_mod, 34)
+    small = _font(font_mod, 24)
+    draw.rectangle((0, 870, 1600, 1000), fill="#f8fafc")
+    draw.text((42, 890), spec.title, fill="#111827", font=font)
+    draw.text((42, 940), "Source: USGS EROS | Usage: Public Domain", fill="#334155", font=small)
+    canvas.save(output, format="PNG", optimize=True)
+    return True
 
 
 def _render_ai_concept_figure(root: Path, spec: FigureSpec, output: Path | None = None) -> None:

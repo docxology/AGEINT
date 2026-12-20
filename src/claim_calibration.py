@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from typing import Any
 from build_clock import build_timestamp
+from markdown_refs import iter_citation_keys
 
 try:
     from .source_support_strength import SourceSupportProfile, support_profiles_for_keys
@@ -18,8 +19,6 @@ except ImportError:  # pragma: no cover - direct script imports
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SUPPORT_DOC_NAMES = {"AGENTS.md", "README.md", "references.md"}
-CITATION_RE = re.compile(r"(?<!`)\[@([^\]]+)\]")
-CROSSREF_PREFIXES = ("fig:", "sec:", "eq:", "tbl:")
 TABLE_SEPARATOR_RE = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$")
 
 CLAIM_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
@@ -279,7 +278,7 @@ def _scan_claim_rows(manuscript_dir: Path, project_root: Path) -> list[ClaimCali
             claim_class, matched_terms = _claim_class(stripped)
             if not claim_class:
                 continue
-            citation_keys = tuple(_citation_keys(stripped))
+            citation_keys = tuple(dict.fromkeys(iter_citation_keys(stripped)))
             profiles = tuple(support_profiles_for_keys(citation_keys, project_root))
             disposition, fix_hint = _disposition(stripped, claim_class, citation_keys, profiles)
             rows.append(
@@ -331,15 +330,15 @@ def _disposition(text: str, claim_class: str, citation_keys: tuple[str, ...], pr
     if _boundary_language(lowered):
         return ("boundary_allowed", "explicit boundary language keeps the claim calibrated")
     has_primary = any(profile.primary_support for profile in profiles)
-    if claim_class == "formalism_or_statistical_expression" and not citation_keys:
-        return "fail", _direct_support_hint("Add a citation and limitation language")
+    if claim_class == "formalism_or_statistical_expression" and not has_primary:
+        return "fail", _direct_support_hint("Add direct evidence and limitation language")
     if DIRECT_SUPPORT_REQUIRED_RE.search(text) and not has_primary:
         return "fail", _direct_support_hint("Narrow the empirical/statistical claim")
     if HARD_FAIL_RE.search(text) and not has_primary:
         return "fail", _direct_support_hint("Replace proof language or add direct support")
     if claim_class in {"governance_or_rights", "safety_or_assurance"} and citation_keys and not has_primary:
         return ("review", "review weak-context-only support before treating this as a governing constraint")
-    if not citation_keys and claim_class == "empirical_or_evaluation":
+    if not has_primary and claim_class == "empirical_or_evaluation":
         return ("review", "review empirical/evaluation vocabulary for direct support before reuse")
     if not citation_keys and claim_class in {"governance_or_rights", "safety_or_assurance"}:
         return ("review", "review governance or safety vocabulary before treating it as an authority-backed claim")
@@ -352,16 +351,6 @@ def _direct_support_hint(prefix: str) -> str:
 
 def _boundary_language(lowered: str) -> bool:
     return any(phrase in lowered for phrase in BOUNDARY_PHRASES) or bool(NEGATED_HIGH_RISK_BOUNDARY_RE.search(lowered))
-
-
-def _citation_keys(text: str) -> list[str]:
-    keys: list[str] = []
-    for match in CITATION_RE.finditer(text):
-        for raw in re.split(r"\s*;\s*", match.group(1)):
-            key = raw.strip().split()[0].lstrip("@")
-            if key and not key.startswith(CROSSREF_PREFIXES):
-                keys.append(key)
-    return list(dict.fromkeys(keys))
 
 
 def _iter_markdown(root: Path) -> list[Path]:

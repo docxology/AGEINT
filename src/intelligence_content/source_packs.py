@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
-from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -78,44 +81,78 @@ def _contract(project_root: Path | None, source_class: str) -> SourcePackContrac
 def agency_source_pack_payload(project_root: Path | None = None) -> dict[str, tuple[str, ...]]:
     """Return named agency source packs from ``data/agency_source_packs.yaml``."""
 
-    if project_root is None:
-        return _cached_source_pack_registry(_contract(None, "agency")).packs
     return source_pack_registry("agency", project_root).packs
 
 
 def research_source_pack_payload(project_root: Path | None = None) -> dict[str, tuple[str, ...]]:
     """Return named non-agency research packs from ``data/research_source_packs.yaml``."""
 
-    if project_root is None:
-        return _cached_source_pack_registry(_contract(None, "research")).packs
     return source_pack_registry("research", project_root).packs
 
 
 def research_source_profile_routes(project_root: Path | None = None) -> dict[str, tuple[str, ...]]:
     """Return profile-to-research-pack routes from ``data/research_source_packs.yaml``."""
 
-    if project_root is None:
-        return _cached_source_pack_registry(_contract(None, "research")).profile_routes
     return source_pack_registry("research", project_root).profile_routes
 
 
-@lru_cache(maxsize=1)
-def _cached_source_pack_registry(contract: SourcePackContract) -> SourcePackRegistry:
-    return _load_source_pack_registry(contract)
+@dataclass(frozen=True)
+class _SourcePackSnapshot:
+    root: Path
+    registries: dict[str, SourcePackRegistry]
+    digests: tuple[tuple[Path, bytes], ...]
+
+
+_SOURCE_PACK_CLASSES = ("agency", "research")
+_SOURCE_PACK_SNAPSHOT: ContextVar[_SourcePackSnapshot | None] = ContextVar("source_pack_snapshot", default=None)
+
+
+@contextmanager
+def source_pack_snapshot(project_root: Path) -> Iterator[None]:
+    """Pin both validated registries for one build, including implicit profile routes."""
+    root = Path(project_root).resolve()
+    registries: dict[str, SourcePackRegistry] = {}
+    digests: list[tuple[Path, bytes]] = []
+    for source_class in _SOURCE_PACK_CLASSES:
+        contract = _contract(root, source_class)
+        raw = contract.path.read_bytes()
+        registries[source_class] = _parse_source_pack_registry(contract, raw)
+        digests.append((contract.path.relative_to(root), sha256(raw).digest()))
+    token = _SOURCE_PACK_SNAPSHOT.set(_SourcePackSnapshot(root, registries, tuple(digests)))
+    try:
+        yield
+    finally:
+        _SOURCE_PACK_SNAPSHOT.reset(token)
+
+
+def _matching_snapshot(project_root: Path | None) -> _SourcePackSnapshot | None:
+    snapshot = _SOURCE_PACK_SNAPSHOT.get()
+    if snapshot is not None and (project_root is None or Path(project_root).resolve() == snapshot.root):
+        return snapshot
+    return None
+
+
+def _source_pack_snapshot_digests(project_root: Path) -> tuple[tuple[Path, bytes], ...]:
+    """Return checkout-relative paths and hashes of the bytes actually parsed."""
+    snapshot = _matching_snapshot(project_root)
+    return snapshot.digests if snapshot is not None else ()
 
 
 def source_pack_registry(source_class: str, project_root: Path | None = None) -> SourcePackRegistry:
-    """Return a validated registry for one source-pack class."""
+    """Return a build-scoped registry for matching inputs, or validate it afresh."""
+    snapshot = _matching_snapshot(project_root)
+    if snapshot is not None:
+        registry = snapshot.registries.get(source_class)
+        if registry is not None:
+            return registry
     contract = _contract(project_root, source_class)
-    if project_root is None:
-        return _cached_source_pack_registry(contract)
-    return _load_source_pack_registry(contract)
+    return _parse_source_pack_registry(contract, contract.path.read_bytes())
 
 
 def source_pack_contract_report(project_root: Path | None = None, *, known_source_keys: set[str] | None = None) -> dict[str, Any]:
     """Return machine-readable source-pack contract metadata and validation issues."""
-    root = Path(project_root) if project_root is not None else None
-    registries = [source_pack_registry("agency", project_root), source_pack_registry("research", project_root)]
+    root = Path(project_root).resolve() if project_root is not None else None
+    registries = [source_pack_registry(source_class, root) for source_class in _SOURCE_PACK_CLASSES]
     issues: list[dict[str, str]] = []
     if known_source_keys is not None:
         for registry in registries:
@@ -123,103 +160,94 @@ def source_pack_contract_report(project_root: Path | None = None, *, known_sourc
     return {"schema_version": "1.0", "registry_count": len(registries), "registries": [registry.as_dict(root) for registry in registries], "issue_count": len(issues), "issues": issues}
 
 
-def _load_source_pack_registry(contract: SourcePackContract) -> SourcePackRegistry:
-    packs = _load_pack_payload(contract)
-    routes = _load_profile_routes(contract, packs) if contract.supports_profile_routes else {}
+def _parse_source_pack_registry(contract: SourcePackContract, raw: bytes) -> SourcePackRegistry:
+    payload = yaml.safe_load(raw.decode("utf-8"))
+    raw_packs = payload.get("packs") if isinstance(payload, dict) else None
+    if not isinstance(raw_packs, dict) or not raw_packs:
+        raise ValueError(f"{contract.label} must define a non-empty 'packs' mapping: {contract.path}")
+    packs = _parse_packs(contract, raw_packs)
+    routes = _parse_profile_routes(contract, payload.get("profile_routes", {}), packs) if contract.supports_profile_routes else {}
     return SourcePackRegistry(contract=contract, packs=packs, profile_routes=routes)
 
 
-def _load_pack_payload(contract: SourcePackContract) -> dict[str, tuple[str, ...]]:
+def _identifier(value: object, label: str, path: Path) -> str:
+    if not isinstance(value, str) or not value or any(char.isspace() for char in value):
+        raise ValueError(f"{label} must be a non-empty string without whitespace: {value!r} ({path})")
+    return value
+
+
+def _parse_packs(contract: SourcePackContract, raw_packs: dict[Any, Any]) -> dict[str, tuple[str, ...]]:
     path = contract.path
-    if not path.is_file():
-        return {}
-    payload = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if not isinstance(payload, dict) or not isinstance(payload.get("packs"), dict):
-        raise ValueError(f"{contract.label} must define a 'packs' mapping: {path}")
+    label = contract.label
     packs: dict[str, tuple[str, ...]] = {}
-    for pack_id, raw_keys in payload["packs"].items():
-        if not isinstance(pack_id, str) or not pack_id:
-            raise ValueError(f"{contract.label} id must be a non-empty string: {pack_id!r}")
+    for raw_pack_id, raw_keys in raw_packs.items():
+        pack_id = _identifier(raw_pack_id, f"{label} id", path)
         if not isinstance(raw_keys, list) or not raw_keys:
-            raise ValueError(f"{contract.label} entry must contain at least one key: {pack_id}")
-        duplicates = _duplicates(str(key) for key in raw_keys)
+            raise ValueError(f"{label} entry must contain at least one key: {pack_id} ({path})")
+        key_label = f"{label} entry {pack_id} source key"
+        keys = tuple(_identifier(key, key_label, path) for key in raw_keys)
+        duplicates = _duplicates(keys)
         if duplicates:
-            raise ValueError(f"{contract.label} entry {pack_id} has duplicate source keys: {', '.join(duplicates)}")
-        keys = tuple(_dedupe(str(key) for key in raw_keys))
+            raise ValueError(f"{label} entry {pack_id} has duplicate source keys: {', '.join(duplicates)} ({path})")
         packs[pack_id] = keys
     return packs
 
 
-def _load_profile_routes(contract: SourcePackContract, packs: dict[str, tuple[str, ...]]) -> dict[str, tuple[str, ...]]:
+def _parse_profile_routes(contract: SourcePackContract, raw_routes: object, packs: dict[str, tuple[str, ...]]) -> dict[str, tuple[str, ...]]:
     path = contract.path
-    if not path.is_file():
-        return {}
-    payload = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if not isinstance(payload, dict):
-        raise ValueError(f"{contract.label} must define a mapping payload: {path}")
-    raw_routes = payload.get("profile_routes", {})
+    label = f"{contract.label} profile route"
     if not isinstance(raw_routes, dict):
         raise ValueError(f"{contract.label} profile_routes must be a mapping: {path}")
     routes: dict[str, tuple[str, ...]] = {}
-    for profile_id, raw_pack_ids in raw_routes.items():
-        if not isinstance(profile_id, str) or not profile_id:
-            raise ValueError(f"Profile route id must be a non-empty string: {profile_id!r}")
+    for raw_profile_id, raw_pack_ids in raw_routes.items():
+        profile_id = _identifier(raw_profile_id, f"{label} id", path)
         if not isinstance(raw_pack_ids, list) or not raw_pack_ids:
-            raise ValueError(f"Profile route must contain at least one pack id: {profile_id}")
-        duplicates = _duplicates(str(pack_id) for pack_id in raw_pack_ids)
+            raise ValueError(f"{label} must contain at least one pack id: {profile_id} ({path})")
+        pack_label = f"{label} {profile_id} pack id"
+        pack_ids = tuple(_identifier(pack_id, pack_label, path) for pack_id in raw_pack_ids)
+        duplicates = _duplicates(pack_ids)
         if duplicates:
-            raise ValueError(f"{contract.label} profile route {profile_id} has duplicate pack ids: {', '.join(duplicates)}")
-        pack_ids = tuple(_dedupe(str(pack_id) for pack_id in raw_pack_ids))
+            raise ValueError(f"{label} {profile_id} has duplicate pack ids: {', '.join(duplicates)} ({path})")
         missing = [pack_id for pack_id in pack_ids if pack_id not in packs]
         if missing:
-            raise KeyError(f"Unknown {contract.source_class} source packs for {profile_id}: {', '.join(missing)}")
+            raise KeyError(f"Unknown {contract.source_class} source packs for {profile_id}: {', '.join(missing)} ({path})")
         routes[profile_id] = pack_ids
     return routes
+
+
+def _pack_keys(registry: SourcePackRegistry, pack_id: str) -> tuple[str, ...]:
+    try:
+        return registry.packs[pack_id]
+    except KeyError as exc:
+        raise KeyError(f"Unknown AGEINT {registry.contract.source_class} source pack: {pack_id}") from exc
 
 
 def agency_source_pack_keys(pack_id: str, project_root: Path | None = None) -> tuple[str, ...]:
     """Return source keys for one named pack."""
 
-    packs = agency_source_pack_payload(project_root)
-    try:
-        return packs[pack_id]
-    except KeyError as exc:
-        raise KeyError(f"Unknown AGEINT agency source pack: {pack_id}") from exc
+    return _pack_keys(source_pack_registry("agency", project_root), pack_id)
 
 
 def research_source_pack_keys(pack_id: str, project_root: Path | None = None) -> tuple[str, ...]:
     """Return source keys for one named non-agency research pack."""
 
-    packs = research_source_pack_payload(project_root)
-    try:
-        return packs[pack_id]
-    except KeyError as exc:
-        raise KeyError(f"Unknown AGEINT research source pack: {pack_id}") from exc
+    return _pack_keys(source_pack_registry("research", project_root), pack_id)
 
 
 def expanded_profile_anchor_keys(profile: IntelligenceProfile, project_root: Path | None = None) -> tuple[str, ...]:
     """Return profile anchors plus deterministic source-pack expansion."""
 
-    keys: list[str] = list(profile.anchor_keys)
-    for pack_id in research_source_profile_routes(project_root).get(profile.identifier, ()):
-        keys.extend(research_source_pack_keys(pack_id, project_root))
+    research = source_pack_registry("research", project_root)
+    agency = source_pack_registry("agency", project_root)
+    keys = list(profile.anchor_keys)
+    for pack_id in research.profile_routes.get(profile.identifier, ()):
+        keys.extend(research.packs[pack_id])
     for pack_id in profile.source_pack_ids:
-        keys.extend(agency_source_pack_keys(pack_id, project_root))
-    return tuple(_dedupe(keys))
+        keys.extend(_pack_keys(agency, pack_id))
+    return tuple(dict.fromkeys(keys))
 
 
-def _dedupe(keys: Any) -> list[str]:
-    seen: set[str] = set()
-    result: list[str] = []
-    for key in keys:
-        if key in seen:
-            continue
-        seen.add(key)
-        result.append(key)
-    return result
-
-
-def _duplicates(keys: Any) -> list[str]:
+def _duplicates(keys: tuple[str, ...]) -> list[str]:
     seen: set[str] = set()
     duplicated: list[str] = []
     for key in keys:
@@ -240,4 +268,5 @@ __all__ = [
     "research_source_profile_routes",
     "source_pack_contract_report",
     "source_pack_registry",
+    "source_pack_snapshot",
 ]

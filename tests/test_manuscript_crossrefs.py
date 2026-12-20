@@ -272,18 +272,58 @@ def test_rendered_reference_audit_flags_unresolved_citation_key(tmp_path: Path) 
     manuscript = tmp_path / "manuscript"
     parts = manuscript / "parts" / "unit" / "chapter"
     parts.mkdir(parents=True)
-    (manuscript / "references-source-guide-001-050.bib").write_text("@misc{ageint001,\n  title = {Real entry},\n}\n", encoding="utf-8")
+    (manuscript / "references-source-guide-001-050.bib").write_text(
+        "@misc{ageint001,\n  title = {Real entry},\n}\n@misc{ageint002,\n  title = {Another real entry},\n}\n",
+        encoding="utf-8",
+    )
     (parts / "01-practice-studio.md").write_text(
-        "Topic rests on [@ageint001] and [@ageint999].\nCross-refs [@sec:foo] and [@fig:bar] are fine.\nA URL like medium.com/@anil.jain.baba is not a citation.\n", encoding="utf-8"
+        "Topic rests on [@ageint001, p. 4; @ageint999, pp. 8, 12].\n"
+        "A suppressed author still needs a source [-@ageint999].\n"
+        "So does a suppressed author in a group [@ageint001; -@ageint999].\n"
+        "Both sources are defined in [@ageint001; -@ageint002, pp. 8, 12].\n"
+        "Cross-refs [@sec:foo] and [@fig:bar] are fine.\n"
+        "Inline code `[-@ageint999]` and a URL like medium.com/@anil.jain.baba are not citations.\n"
+        "[-@ageint999]\n"
+        "[@ageint001; -@ageint999]\n"
+        "[-@ageint001; @ageint002, p. 3]\n"
+        "Use `literal [-@codeExample] here`, then cite [-@ageint999].\n"
+        "``literal ` [-@codeExample] here`` and ```use [-@codeExample] here``` are code.\n"
+        "```use [-@codeExample] here``` then cite [-@ageint999].\n"
+        "An empty marker [-@] and an unclosed group [-@ageint999 are not bracketed citations.\n"
+        "An unmatched backtick ` does not hide [-@ageint999].\n"
+        "[example]: <https://example.test/[-@codeExample]>\n"
+        "````markdown\n"
+        "[-@codeExample]\n"
+        "```\n"
+        "[@ageint001; -@codeExample]\n"
+        "````\n"
+        "[-@ageint999]\n"
+        "[^note]: A note with [-@ageint999].\n",
+        encoding="utf-8",
     )
 
     violations = audit_rendered_references(tmp_path)
-    reasons = {(v.reason, v.title) for v in violations}
-    assert ("unresolved citation key", "@ageint999") in reasons
-    # Defined key, crossref namespaces, and the bare @user in a URL must not flag.
-    assert ("unresolved citation key", "@ageint001") not in reasons
-    assert not any(v.reason == "unresolved citation key" and "anil" in v.title for v in violations)
-    assert not any(v.reason == "unresolved citation key" and v.title.startswith("@sec") for v in violations)
+    assert [(v.line_number, v.title) for v in violations if v.reason == "unresolved citation key"] == [
+        (line_number, "@ageint999") for line_number in (1, 2, 3, 7, 8, 10, 12, 14, 21, 22)
+    ]
+
+
+def test_rendered_reference_audit_checks_citation_only_lines_without_treating_locators_as_prose(tmp_path: Path) -> None:
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
+    (manuscript / "references-test.bib").write_text("@misc{ageint001,\n  title = {Real entry},\n}\n", encoding="utf-8")
+    (manuscript / "chapter.md").write_text(
+        "# Evidence Review\n\n"
+        "[-@ageint001, Evidence Review]\n"
+        "[@ageint001; -@ageint999, Evidence Review]\n"
+        "See Evidence Review for more.\n",
+        encoding="utf-8",
+    )
+
+    assert [(v.line_number, v.reason, v.title) for v in audit_rendered_references(tmp_path)] == [
+        (4, "unresolved citation key", "@ageint999"),
+        (5, "generated title in prose", "Evidence Review"),
+    ]
 
 
 def test_generated_equation_table_and_citation_references_resolve(built_output: Path) -> None:

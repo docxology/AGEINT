@@ -1,6 +1,19 @@
-## Add or extend a citation: preserve identity and record metadata (continued 2)
+## Review the source, then record the evidence (continued 2)
 | Section | Module and source section | Citations | Citation links |
 |---:|---|---:|---|
+| 33.5.1 | AGEINT Frameworks and Infrastructure - Basic Reasoning Agents | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
+| 33.5.2 | AGEINT Frameworks and Infrastructure - Tool-Based Agents (Function Calling and MCP Servers) | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
+| 33.5.3 | AGEINT Frameworks and Infrastructure - Computer-Use Agents | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
+| 33.5.4 | AGEINT Frameworks and Infrastructure - Coding Agents | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
+| 33.5.5 | AGEINT Frameworks and Infrastructure - Speech-to-Speech Agents | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
+| 33.5.6 | AGEINT Frameworks and Infrastructure - Orchestration Patterns: Supervisor, Parallel, Subgraph | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
+| 33.6 | AGEINT Frameworks and Infrastructure - Model Context Protocol (MCP): The USB Standard for Agentic AI | 4 | [@ageint155]; [@ageint156]; [@ageint157]; [@ageint158] |
+| 33.6.1 | AGEINT Frameworks and Infrastructure - MCP Architecture: Client, Server, Host | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
+| 33.6.2 | AGEINT Frameworks and Infrastructure - NSA Security Design Considerations for MCP | 1 | [@ageint155] |
+| 33.6.3 | AGEINT Frameworks and Infrastructure - MCP Security Risks: Tool Poisoning, Prompt Injection via Server | 1 | [@ageint159] |
+| 33.6.4 | AGEINT Frameworks and Infrastructure - MCP in Intelligence Workflows: Structured Tool Registration | 3 | [@ageint299]; [@ageint306]; [@ageint312] |
+| 33.7 | AGEINT Frameworks and Infrastructure - Agent-to-Agent (A2A) Protocols: Interoperability Between Frameworks | 1 | [@ageint137] |
+| 33.8 | AGEINT Frameworks and Infrastructure - n8n and Make.com: No-Code/Low-Code Agentic Intelligence Pipelines | 1 | [@ageint153] |
 | 33.9 | AGEINT Frameworks and Infrastructure - Top 8 Agentic AI Frameworks Comparison (2026) | 1 | [@ageint146] |
 | 34.99 | AGEINT Security and Adversarial Considerations - V2 source-lane extension: bind AGEINT Security and Adversarial Considerations to source-lane evidence, claim-ledger review, safe substitution, compliance/rights mapping, instructor deliverables, and explicit refresh triggers | 3 | [@ageint234]; [@ageint235]; [@ageint236] |
 | 34.100 | AGEINT Security and Adversarial Considerations - V2 AGEINT-depth extension: require compliance mapping, adversarial evaluation, impact assessment, trustworthiness review, and accountable remediation for agent security discussions | 3 | [@ageint234]; [@ageint235]; [@ageint236] |

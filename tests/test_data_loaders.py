@@ -2,6 +2,14 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
+from pathlib import Path
+from shutil import copyfile
+from textwrap import dedent
+
+import pytest
+
 from _data_loaders import (
     artifact_keyword_routes,
     artifact_risk_category_prompts,
@@ -20,6 +28,67 @@ from _data_loaders import (
     topic_risk_routes_payload,
     why_it_matters_templates,
 )
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_absent_concept_route_supplement_loads_and_validates(cli_project: Path) -> None:
+    (cli_project / "data" / "concept_routes_supplement.yaml").unlink(missing_ok=True)
+    loader_check = dedent("""\
+        import sys
+        from pathlib import Path
+
+        import yaml
+
+        sys.path.insert(0, "src")
+        from _data_loaders import (
+            category_concept_frames,
+            concept_keyword_routes,
+            concept_keyword_routes_b,
+            domain_concept_routes,
+            merged_concept_keyword_routes,
+        )
+
+        payload = yaml.safe_load(Path("data/concept_routes.yaml").read_text(encoding="utf-8"))
+        primary = tuple((tuple(row["keywords"]), row["frame"]) for row in payload["concept_keyword_routes"])
+        assert primary
+        assert concept_keyword_routes() == primary
+        assert merged_concept_keyword_routes() == primary
+        assert concept_keyword_routes_b() == ()
+        assert domain_concept_routes() == ()
+        assert category_concept_frames() == {}
+        """)
+    for command in (("-c", loader_check), ("scripts/validate_declarative_yaml.py",)):
+        result = subprocess.run([sys.executable, *command], cwd=cli_project, capture_output=True, text=True, timeout=60)
+        assert result.returncode == 0, result.stderr or result.stdout
+
+
+@pytest.mark.parametrize(
+    ("filename", "content", "error"),
+    [
+        ("concept_routes.yaml", None, "FileNotFoundError"),
+        ("concept_routes_supplement.yaml", "[]\n", "Expected mapping"),
+        ("concept_routes_supplement.yaml", "{}\n", "Missing concept-route section"),
+    ],
+    ids=["missing-primary", "invalid-supplement-mapping", "missing-supplement-sections"],
+)
+def test_concept_routes_reject_missing_primary_or_invalid_supplement(tmp_path: Path, filename: str, content: str | None, error: str) -> None:
+    (tmp_path / "src").mkdir()
+    copyfile(PROJECT_ROOT / "src" / "_data_loaders.py", tmp_path / "src" / "_data_loaders.py")
+    data = tmp_path / "data"
+    data.mkdir()
+    copyfile(PROJECT_ROOT / "data" / "concept_routes.yaml", data / "concept_routes.yaml")
+    path = data / filename
+    if content is None:
+        path.unlink()
+    else:
+        path.write_text(content, encoding="utf-8")
+
+    loader_check = "import sys; sys.path.insert(0, 'src'); from _data_loaders import merged_concept_keyword_routes; merged_concept_keyword_routes()"
+    result = subprocess.run([sys.executable, "-c", loader_check], cwd=tmp_path, capture_output=True, text=True, timeout=60)
+    assert result.returncode != 0
+    assert error in result.stderr
 
 
 def test_concept_route_loaders_return_non_empty_tuples() -> None:

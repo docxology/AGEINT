@@ -4,7 +4,7 @@
     "source_quality_blank_rows": 10,
     "total_blank_rows_closed": 119
   },
-  "generated_at": "2026-09-07T19:52:22+00:00",
+  "generated_at": "2026-12-19T01:25:05+00:00",
   "issue_row_count": 0,
   "issue_rows": [],
   "ok": true,
@@ -440,7 +440,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_nist_ai_agent_standards_initiative",
@@ -466,7 +466,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-11",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_owasp_agentic_top_10",
@@ -479,7 +479,7 @@
       "source_type": "security_standard"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_mitre_atlas",
@@ -1181,7 +1181,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "ai_conformity_compliance",
       "flags": [],
       "key": "official_ec_ai_office",
@@ -1194,7 +1194,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "ai_conformity_compliance",
       "flags": [],
       "key": "official_ec_gpai_code_practice",
@@ -1207,7 +1207,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "ai_conformity_compliance",
       "flags": [],
       "key": "official_ec_ai_act_framework",
@@ -1220,7 +1220,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "ai_conformity_compliance",
       "flags": [],
       "key": "official_iso_iec_42005_ai_impact_assessment",
@@ -1272,7 +1272,7 @@
       "source_type": "international_standard"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "human_rights_governance",
       "flags": [],
       "key": "official_ohchr_digital_space_human_rights",
@@ -1285,7 +1285,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "human_rights_governance",
       "flags": [],
       "key": "official_ohchr_privacy_digital_age",
@@ -1337,7 +1337,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "education_assessment",
       "flags": [],
       "key": "official_unesco_gem_ai_education",
@@ -1350,7 +1350,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "education_assessment",
       "flags": [],
       "key": "official_oecd_ai_education",
@@ -1363,7 +1363,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "education_assessment",
       "flags": [],
       "key": "official_ec_digital_education_action_plan",
@@ -1376,7 +1376,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-06",
+      "checked_as_of": "2026-12-16",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_oecd_public_sector_ai",
@@ -1389,7 +1389,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_world_bank_govtech_ai_working_group",
@@ -1402,7 +1402,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_world_bank_govtech_program",
@@ -1415,7 +1415,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_gsa_ai_guide_for_government",
@@ -1428,7 +1428,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "cross_border_data_spaces",
       "flags": [],
       "key": "official_ec_data_governance_act",
@@ -1441,7 +1441,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "cross_border_data_spaces",
       "flags": [],
       "key": "official_ec_data_act_explained",
@@ -1454,7 +1454,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "cross_border_data_spaces",
       "flags": [],
       "key": "official_ec_common_data_spaces",
@@ -1467,7 +1467,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "cross_border_data_spaces",
       "flags": [],
       "key": "official_ec_data_strategy",
@@ -1519,7 +1519,7 @@
       "source_type": "international_standard"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "agent_interoperability_standards",
       "flags": [],
       "key": "official_openapi_specification",
@@ -1571,7 +1571,7 @@
       "source_type": "internet_standard"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "workforce_governance",
       "flags": [],
       "key": "official_ilo_artificial_intelligence",
@@ -1610,7 +1610,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-06",
+      "checked_as_of": "2026-12-16",
       "domain": "workforce_governance",
       "flags": [],
       "key": "official_oecd_ai_work",
@@ -1701,7 +1701,7 @@
       "source_type": "research_standard"
     },
     {
-      "checked_as_of": "2026-06-06",
+      "checked_as_of": "2026-12-16",
       "domain": "model_data_provenance",
       "flags": [],
       "key": "official_c2pa_specifications",
@@ -1714,7 +1714,7 @@
       "source_type": "technical_standard"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "accessibility_digital_inclusion",
       "flags": [],
       "key": "official_w3c_wcag_22",
@@ -1740,7 +1740,7 @@
       "source_type": "education_standard"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "accessibility_digital_inclusion",
       "flags": [],
       "key": "official_doj_ada_title_ii_web_rule",
@@ -1753,7 +1753,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "human_rights_governance",
       "flags": [],
       "key": "official_edpb_dpia_faq",
@@ -1766,7 +1766,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "human_rights_governance",
       "flags": [],
       "key": "official_edpb_endorsed_dpia_guidelines",
@@ -1805,7 +1805,7 @@
       "source_type": "technical_standard"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_nist_sp_800_61r3_incident_response",
@@ -1831,7 +1831,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_nist_ai_security_resilience",
@@ -1844,7 +1844,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_nist_ai_resource_center_tev",
@@ -1870,7 +1870,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "model_data_provenance",
       "flags": [],
       "key": "official_w3c_vc_data_integrity",
@@ -1909,7 +1909,7 @@
       "source_type": "scholarly"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_uk_algorithmic_transparency_hub",
@@ -1922,7 +1922,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_uk_algorithmic_transparency_guidance",
@@ -1935,7 +1935,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_nist_sp_800_218a_ai_ssdf",
@@ -1948,7 +1948,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "accessibility_digital_inclusion",
       "flags": [],
       "key": "official_us_access_board_revised_508_standards",
@@ -1961,7 +1961,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_nist_aria_pilot_evaluation_report",
@@ -1974,7 +1974,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_nara_ai_use_case_inventory",
@@ -1987,7 +1987,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_omb_m_25_21_federal_ai_governance",
@@ -2000,7 +2000,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "procurement_vendor_governance",
       "flags": [],
       "key": "official_omb_m_25_22_federal_ai_acquisition",
@@ -2013,7 +2013,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-11",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_nist_ai_600_1_generative_ai_profile",
@@ -2026,7 +2026,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_cisa_ai_red_teaming_tev",
@@ -2039,7 +2039,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-11",
+      "checked_as_of": "2026-12-16",
       "domain": "model_data_provenance",
       "flags": [],
       "key": "official_cisa_ai_data_security_best_practices",
@@ -2052,7 +2052,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "official_nist_ai_rmf_critical_infrastructure_profile_concept",
@@ -2065,7 +2065,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_oecd_governing_with_ai_public_sector",
@@ -2078,7 +2078,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_nara_2025_ai_compliance_plan",
@@ -2091,7 +2091,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_canada_agentic_ai_guide",
@@ -2104,7 +2104,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "rights_impact_privacy",
       "flags": [],
       "key": "official_canada_algorithmic_impact_assessment",
@@ -2117,7 +2117,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_canada_ai_register",
@@ -2130,7 +2130,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "public_sector_agentic_ai",
       "flags": [],
       "key": "official_canada_ai_strategy_2025_2027",
@@ -2143,7 +2143,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_oecd_ai_risks_incidents",
@@ -2156,7 +2156,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_oecd_ai_incident_reporting_framework",
@@ -2169,7 +2169,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-24",
+      "checked_as_of": "2026-11-23",
       "domain": "human_rights_governance",
       "flags": [],
       "key": "official_un_global_digital_compact",
@@ -2182,7 +2182,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_nist_dioptra",
@@ -2195,7 +2195,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-24",
+      "checked_as_of": "2026-11-23",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_cisa_deploying_ai_systems_securely",
@@ -2208,7 +2208,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-24",
+      "checked_as_of": "2026-11-23",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "official_cisa_secure_by_demand_ot_procurement",
@@ -2221,7 +2221,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-24",
+      "checked_as_of": "2026-11-23",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "official_cisa_ot_asset_inventory_guidance",
@@ -2234,7 +2234,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-24",
+      "checked_as_of": "2026-11-23",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "official_cisa_ot_definitive_architecture",
@@ -2247,7 +2247,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "human_rights_governance",
       "flags": [],
       "key": "scholarly_ccdcoe_cognitive_warfare_reconception",
@@ -2260,7 +2260,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_darpa_intrinsic_cognitive_security",
@@ -2273,7 +2273,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_csa_cdr_framework",
@@ -2286,7 +2286,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_csa_maestro_threat_modeling",
@@ -2312,7 +2312,7 @@
       "source_type": "scholarly_peer_reviewed"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "scholarly_agentic_ai_security_survey",
@@ -2325,7 +2325,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "agent_interoperability_standards",
       "flags": [],
       "key": "scholarly_anthropic_building_effective_agents",
@@ -2377,7 +2377,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_owasp_agentic_ai_threats_mitigations",
@@ -2390,7 +2390,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_csa_securing_autonomous_ai_agents",
@@ -2403,7 +2403,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-08-30",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_csa_nist_ai_agent_red_teaming_standards",
@@ -2412,11 +2412,11 @@
       "refresh_cadence": "quarterly",
       "row_class": "intelligence",
       "source_lane": "ai_red_team_assurance",
-      "source_tier": "official_primary",
-      "source_type": "official_primary"
+      "source_tier": "practitioner_or_vendor_context",
+      "source_type": "secondary_commentary"
     },
     {
-      "checked_as_of": "2026-05-22",
+      "checked_as_of": "2026-11-23",
       "domain": "human_rights_governance",
       "flags": [],
       "key": "official_unu_macau_agentic_ai_boundaries",
@@ -2455,7 +2455,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-06",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_us_aisi_nist_ai_800_1_misuse_risk",
@@ -2481,7 +2481,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "agent_interoperability_standards",
       "flags": [],
       "key": "official_model_context_protocol_specification",
@@ -2494,7 +2494,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_model_context_protocol_security_best_practices",
@@ -2507,7 +2507,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-06",
+      "checked_as_of": "2026-12-16",
       "domain": "agent_interoperability_standards",
       "flags": [],
       "key": "official_agent2agent_protocol_specification",
@@ -2533,7 +2533,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-06",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_mitre_d3fend_knowledge_graph",
@@ -2559,7 +2559,7 @@
       "source_type": "technical_standard"
     },
     {
-      "checked_as_of": "2026-09-06",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_cyclonedx_bom_specification",
@@ -2585,7 +2585,7 @@
       "source_type": "technical_standard"
     },
     {
-      "checked_as_of": "2026-09-06",
+      "checked_as_of": "2026-12-16",
       "domain": "legal_oversight",
       "flags": [],
       "key": "official_nist_oscal",
@@ -2598,7 +2598,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-06",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_slsa_supply_chain_security_specification",
@@ -2611,7 +2611,7 @@
       "source_type": "security_standard_project"
     },
     {
-      "checked_as_of": "2026-09-06",
+      "checked_as_of": "2026-12-16",
       "domain": "model_data_provenance",
       "flags": [],
       "key": "official_in_toto_supply_chain_integrity",
@@ -2624,7 +2624,7 @@
       "source_type": "security_standard_project"
     },
     {
-      "checked_as_of": "2026-09-06",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_sigstore_software_signing",
@@ -2975,7 +2975,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_nist_ai_800_2_automated_benchmark_evaluations",
@@ -2988,7 +2988,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-11",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_oecd_agentic_ai_landscape",
@@ -3001,7 +3001,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_nsa_mcp_security_design_considerations",
@@ -3755,7 +3755,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "governed_intelligence_cycle",
       "flags": [],
       "key": "official_intelligence_gov_mission",
@@ -3768,7 +3768,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "legal_oversight",
       "flags": [],
       "key": "official_intelligence_gov_accountability",
@@ -3781,7 +3781,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "legal_oversight",
       "flags": [],
       "key": "official_intelligence_gov_transparency",
@@ -3794,7 +3794,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "governed_intelligence_cycle",
       "flags": [],
       "key": "official_intelligence_gov_about_site",
@@ -3807,7 +3807,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "governed_intelligence_cycle",
       "flags": [],
       "key": "official_intelligence_gov_collaboration",
@@ -3820,7 +3820,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_intelligence_gov_innovation",
@@ -3872,7 +3872,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_nsa_cybersecurity_advisories_guidance",
@@ -3885,7 +3885,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "governed_intelligence_cycle",
       "flags": [],
       "key": "official_nsa_about_mission",
@@ -3898,7 +3898,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "official_nsa_agentic_ai_services_guidance_2026",
@@ -3937,7 +3937,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-09-07",
+      "checked_as_of": "2026-12-16",
       "domain": "counterintelligence_source_integrity",
       "flags": [],
       "key": "official_fbi_counterintelligence_espionage",
@@ -3976,7 +3976,7 @@
       "source_type": "scholarly_peer_reviewed"
     },
     {
-      "checked_as_of": "2026-06-15",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_caballero_jenkins_2024_llm_national_security",
@@ -3989,7 +3989,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-15",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_mikhailov_2023_llm_national_security_strategy",
@@ -4002,7 +4002,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-15",
+      "checked_as_of": "2026-12-16",
       "domain": "analytic_tradecraft",
       "flags": [],
       "key": "scholarly_reddy_2023_smartbook_intelligence_reports",
@@ -4015,7 +4015,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-15",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_khlaaf_2024_foundation_models_military_istar",
@@ -4028,7 +4028,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-15",
+      "checked_as_of": "2026-12-16",
       "domain": "cognitive_influence_security",
       "flags": [],
       "key": "scholarly_cardenuto_2023_synthetic_realities",
@@ -4184,7 +4184,7 @@
       "source_type": "public_domain_primary"
     },
     {
-      "checked_as_of": "2026-06-15",
+      "checked_as_of": "2026-12-16",
       "domain": "cognitive_influence_security",
       "flags": [],
       "key": "official_nsa_cisa_contextualizing_deepfake_threats",
@@ -4405,7 +4405,7 @@
       "source_type": "scholarly_peer_reviewed"
     },
     {
-      "checked_as_of": "2026-06-15",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_wasil_2024_ai_emergency_preparedness",
@@ -4418,7 +4418,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-15",
+      "checked_as_of": "2026-12-16",
       "domain": "legal_oversight",
       "flags": [],
       "key": "scholarly_ortega_2025_ai_incident_regime",
@@ -4899,7 +4899,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_nist_fips_203_ml_kem",
@@ -4912,7 +4912,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_nist_fips_204_ml_dsa",
@@ -4925,7 +4925,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_nist_fips_205_slh_dsa",
@@ -5029,7 +5029,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "professional_hutchins_2011_kill_chain",
@@ -5042,7 +5042,7 @@
       "source_type": "professional_documentation"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "professional_caltagirone_2013_diamond_model",
@@ -5055,7 +5055,7 @@
       "source_type": "professional_documentation"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_cisa_aa24_038a_volt_typhoon",
@@ -5068,7 +5068,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_cisa_aa23_144a_volt_typhoon_lotl",
@@ -5081,7 +5081,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_cisa_aa22_103a_apt_ics_scada",
@@ -5094,7 +5094,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_cisa_aa20_352a_solarwinds",
@@ -5107,7 +5107,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "official_eisac_sans_ukraine_2016",
@@ -5120,7 +5120,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_enisa_threat_landscape_2024",
@@ -5133,7 +5133,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_nist_sp_800_161r1_scrm",
@@ -5146,7 +5146,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_whitehouse_eo_14028",
@@ -5159,7 +5159,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "cyber_threat_intelligence",
       "flags": [],
       "key": "official_first_tlp_v2",
@@ -5172,7 +5172,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "official_nerc_cip_standards",
@@ -5185,7 +5185,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "professional_eset_win32_industroyer_2017",
@@ -5198,7 +5198,7 @@
       "source_type": "professional_documentation"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "official_cisa_isc_cert_stuxnet_advisory",
@@ -5211,7 +5211,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "official_cisa_nsa_ics_know_opponent_2022",
@@ -5224,7 +5224,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "official_nerc_eisac_ukraine_duc6_2017",
@@ -5237,7 +5237,7 @@
       "source_type": "official_primary"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-17",
       "domain": "ics_ot_defense",
       "flags": [],
       "key": "official_enisa_protecting_ics_2011",
@@ -5246,8 +5246,8 @@
       "refresh_cadence": "semiannual",
       "row_class": "intelligence",
       "source_lane": "ics_ot_security_standards",
-      "source_tier": "official_primary",
-      "source_type": "official_primary"
+      "source_tier": "metadata_only_context",
+      "source_type": "official_announcement"
     },
     {
       "checked_as_of": "2026-06-16",
@@ -5757,7 +5757,7 @@
       "source_type": "scholarly_book_metadata"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_russell_norvig_2020_aima",
@@ -5770,7 +5770,7 @@
       "source_type": "scholarly_repository_record"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_rao_georgeff_1995_bdi",
@@ -5783,7 +5783,7 @@
       "source_type": "scholarly_repository_record"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_vaswani_2017_attention",
@@ -5796,7 +5796,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_yao_2023_tree_of_thoughts",
@@ -5809,7 +5809,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_lewis_2020_rag",
@@ -5822,7 +5822,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_patil_2023_gorilla",
@@ -5835,7 +5835,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_qin_2023_toolllm",
@@ -5848,7 +5848,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_wu_2023_autogen",
@@ -5861,7 +5861,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "professional_langchain_documentation",
@@ -5874,7 +5874,7 @@
       "source_type": "professional_documentation"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "professional_langgraph_documentation",
@@ -5887,7 +5887,7 @@
       "source_type": "professional_documentation"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "professional_crewai_documentation",
@@ -5900,7 +5900,7 @@
       "source_type": "professional_documentation"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_liang_2022_helm",
@@ -5913,7 +5913,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "scholarly_srivastava_2022_bigbench",
@@ -5926,7 +5926,7 @@
       "source_type": "scholarly_preprint"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "scholarly_perez_2022_prompt_injection",
@@ -5991,7 +5991,7 @@
       "source_type": "scholarly_book_metadata"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_security",
       "flags": [],
       "key": "official_nist_pqc_migration_ir8547",
@@ -6004,7 +6004,7 @@
       "source_type": "official_draft"
     },
     {
-      "checked_as_of": "2026-06-16",
+      "checked_as_of": "2026-12-16",
       "domain": "agentic_ai_governance",
       "flags": [],
       "key": "professional_weng_2023_agent_survey",
@@ -6017,7 +6017,7 @@
       "source_type": "professional_documentation"
     },
     {
-      "checked_as_of": "2026-05-21",
+      "checked_as_of": "2026-11-23",
       "domain": "source_quality_spine",
       "flags": [],
       "key": "official_oecd_agentic_ai",
@@ -6030,7 +6030,7 @@
       "source_type": "source_quality_anchor"
     },
     {
-      "checked_as_of": "2026-05-21",
+      "checked_as_of": "2026-11-23",
       "domain": "source_quality_spine",
       "flags": [],
       "key": "official_nist_ai_rmf",
@@ -6043,7 +6043,7 @@
       "source_type": "source_quality_anchor"
     },
     {
-      "checked_as_of": "2026-05-21",
+      "checked_as_of": "2026-11-23",
       "domain": "source_quality_spine",
       "flags": [],
       "key": "official_nist_ai_600_1",
@@ -6056,7 +6056,7 @@
       "source_type": "source_quality_anchor"
     },
     {
-      "checked_as_of": "2026-05-21",
+      "checked_as_of": "2026-11-23",
       "domain": "source_quality_spine",
       "flags": [],
       "key": "official_nsa_mcp_security",
@@ -6069,7 +6069,7 @@
       "source_type": "source_quality_anchor"
     },
     {
-      "checked_as_of": "2026-05-21",
+      "checked_as_of": "2026-11-23",
       "domain": "source_quality_spine",
       "flags": [],
       "key": "official_nist_sp_800_82r3",
@@ -6082,7 +6082,7 @@
       "source_type": "source_quality_anchor"
     },
     {
-      "checked_as_of": "2026-05-21",
+      "checked_as_of": "2026-11-23",
       "domain": "source_quality_spine",
       "flags": [],
       "key": "official_isa_iec_62443",
@@ -6095,7 +6095,7 @@
       "source_type": "source_quality_anchor"
     },
     {
-      "checked_as_of": "2026-05-21",
+      "checked_as_of": "2026-11-23",
       "domain": "source_quality_spine",
       "flags": [],
       "key": "official_odni_icd_203",
@@ -6108,7 +6108,7 @@
       "source_type": "source_quality_anchor"
     },
     {
-      "checked_as_of": "2026-05-21",
+      "checked_as_of": "2026-11-23",
       "domain": "source_quality_spine",
       "flags": [],
       "key": "official_eu_ai_act",
@@ -6121,7 +6121,7 @@
       "source_type": "source_quality_anchor"
     },
     {
-      "checked_as_of": "2026-05-21",
+      "checked_as_of": "2026-11-23",
       "domain": "source_quality_spine",
       "flags": [],
       "key": "official_cisa_foreign_influence",
@@ -6134,7 +6134,7 @@
       "source_type": "source_quality_anchor"
     },
     {
-      "checked_as_of": "2026-05-21",
+      "checked_as_of": "2026-11-23",
       "domain": "source_quality_spine",
       "flags": [],
       "key": "official_nato_counter_information_threats",
@@ -6152,25 +6152,29 @@
     "blank_source_lane_count": 0,
     "blank_source_tier_count": 0,
     "checked_as_of_distribution": {
-      "2026-05-21": 96,
-      "2026-05-22": 58,
-      "2026-05-24": 5,
-      "2026-06-06": 8,
+      "2026-05-21": 86,
+      "2026-05-22": 30,
+      "2026-06-06": 5,
       "2026-06-08": 22,
       "2026-06-09": 1,
       "2026-06-10": 3,
-      "2026-06-11": 20,
+      "2026-06-11": 16,
       "2026-06-12": 2,
       "2026-06-14": 45,
-      "2026-06-15": 66,
-      "2026-06-16": 95,
-      "2026-08-30": 27,
-      "2026-09-06": 8,
-      "2026-09-07": 16
+      "2026-06-15": 58,
+      "2026-06-16": 59,
+      "2026-11-23": 43,
+      "2026-12-16": 101,
+      "2026-12-17": 1
     },
+    "duplicate_key_count": 0,
     "fallback_dependent_row_count": 0,
     "intelligence_anchor_count": 462,
+    "invalid_key_count": 0,
+    "invalid_source_lane_count": 0,
+    "invalid_source_tier_count": 0,
     "metadata_records": 472,
+    "missing_key_count": 0,
     "refresh_cadence_distribution": {
       "annual": 322,
       "biennial": 5,
@@ -6324,17 +6328,19 @@
       "frontier_lab_research": 2,
       "international_standard": 20,
       "internet_standard": 3,
+      "metadata_only_context": 1,
       "official_alliance_guidance": 1,
       "official_declassified_primary": 1,
       "official_draft": 3,
       "official_law": 1,
       "official_policy_analysis": 1,
-      "official_primary": 260,
+      "official_primary": 258,
       "official_report": 3,
       "official_research_report": 1,
       "official_scientific_synthesis": 1,
       "open_standard": 1,
       "policy_research_report": 1,
+      "practitioner_or_vendor_context": 1,
       "professional_documentation": 8,
       "professional_practice": 1,
       "public_domain_primary": 9,

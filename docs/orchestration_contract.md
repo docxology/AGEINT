@@ -15,6 +15,12 @@ sentinels from that registry, so a new stage must declare source-owned inputs,
 generated outputs or report paths, upstream dependencies, the gate that proves
 the stage, and the false-certification failure mode.
 
+The standalone manuscript build validates `docs/manuscript/config.yaml` and
+both required routing pack files before writing generated output. Run
+`uv run python scripts/validate_declarative_yaml.py` for source preflight alone.
+The build stamp checks generated output against build inputs; it does not
+check source age or certify an externally rendered PDF.
+
 Run the contract audit after adding or moving a stage:
 
 ```bash
@@ -35,13 +41,19 @@ When adding an audit, add the contract first, connect its collector to
 publication readiness, and add a negative-control test that proves a known-wrong
 artifact fails.
 
+`SOURCE_DATE_EPOCH` sets the reproducible build and report clock. Use
+`(unset SOURCE_DATE_EPOCH; uv run python scripts/audit_source_refresh_due.py --format json)`
+for live source age; a valid report with blocking findings exits `1`. For the
+separate PDF stage and how to inspect artifact results, see the
+[rendering pipeline](rendering_pipeline.md).
+
 ## Source-pack registry for agency and research routing
 
 `src/intelligence_content/source_packs.py` exposes a shared
-`SourcePackRegistry` while preserving the current helper functions for agency
-and research packs. Agency packs remain in `data/agency_source_packs.yaml`;
-non-agency scholarly, professional, standards, and public-domain packs remain in
-`data/research_source_packs.yaml`.
+`SourcePackRegistry` for agency and research packs. Both
+`data/agency_source_packs.yaml` (agency) and `data/research_source_packs.yaml`
+(non-agency scholarly, professional, standards, and public-domain sources)
+are required; missing or malformed registries fail preflight.
 
 Every pack must have unique source keys, deterministic order, source-class
 specific error text, and keys that exist in the source-anchor universe. Research
@@ -56,7 +68,9 @@ because reader text cannot be safely inferred from flowchart node parsing.
 
 When adding a diagram type, add a contract with its source prefix, render init
 policy, reader-detail requirement, and a test that rejects a mismatched source
-prefix.
+prefix. [Strict figure reuse](rendering_pipeline.md#mermaid-figures-strict-diagram-rendering-hashes-and-placeholder-policy)
+requires matching source, render marker, and PNG evidence from the previous
+registry; browser config is temporary, not a generated output.
 
 ## Contract-audit report for operator handoff
 
