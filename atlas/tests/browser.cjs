@@ -57,11 +57,15 @@ async function plan(page) {
   await page.locator('[data-print]').waitFor();
 }
 
-async function exportProgress(page) {
+function exportProgress(page) {
+  return downloadJSON(page, '[data-export]', 'ageint-progress.json');
+}
+
+async function downloadJSON(page, selector, filename) {
   const downloading = page.waitForEvent('download');
-  await page.locator('[data-export]').click();
+  await page.locator(selector).click();
   const file = await downloading;
-  assert.equal(file.suggestedFilename(), 'ageint-progress.json');
+  assert.equal(file.suggestedFilename(), filename);
   const chunks = [];
   for await (const chunk of await file.createReadStream()) chunks.push(chunk);
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
@@ -240,7 +244,9 @@ test('the skip link keeps the active resource route and moves focus to the conte
 test('directory search preserves reader ordinals and includes every studio continuation', async t => {
   const page = await open(t, '#resources');
   assert.equal(await page.locator('#directory a').count(), 330);
-  assert.equal(await page.locator('#main .links a').count(), 10);
+  assert.equal(await page.locator('#main .links a[target="_blank"]').count(), 10);
+  const tools = await page.locator('#main .links a[href^="#"]').evaluateAll(links => links.map(a => a.hash));
+  assert.deepEqual(tools.sort(), ['#evidence', '#recall']);
   await page.keyboard.press('/');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'pageSearch');
   await page.locator('#pageSearch').fill('  practice STUDIO  ');
@@ -266,3 +272,116 @@ test('an unknown module hash cannot inject markup or alter the plan', async t =>
   await page.locator('details').nth(2).locator('summary').click();
   assert.ok(await page.locator('details[open] a[href$="#ref-ageint001"]').isVisible());
 });
+
+test('recall reveals on demand, requeues a missed card, completes and restarts without writing progress', async t => {
+  const page = await open(t, '#recall/1');
+  const module = await page.evaluate(() => window.AGEINT_ATLAS.modules[0]);
+  const first = module.vocabulary[0];
+  const term = page.locator('#recallTerm');
+  const progress = page.locator('#recall progress');
+  const storage = () => page.evaluate(() => JSON.stringify(localStorage));
+  const initial = await storage();
+  await term.waitFor();
+  assert.equal(await term.textContent(), first.term);
+  assert.equal(await progress.getAttribute('max'), String(module.vocabulary.length));
+  assert.equal(await page.locator('#recallDefinition').count(), 0);
+  assert.equal(await page.locator('#recall [data-recall="again"]').count(), 0);
+  await page.keyboard.press('2');
+  assert.equal(await term.textContent(), first.term);
+  await page.keyboard.press('Space');
+  assert.equal(await page.locator('#recallDefinition').textContent(), first.definition);
+  await page.keyboard.press('1');
+  assert.equal(await term.textContent(), module.vocabulary[1].term);
+  assert.equal(await progress.getAttribute('value'), '0');
+  for (let i = 1; i <= 3; i++) {
+    await page.keyboard.press('Space');
+    await page.keyboard.press('2');
+  }
+  assert.equal(await term.textContent(), first.term);
+  assert.equal(await progress.getAttribute('value'), '3');
+  assert.match(await page.locator('#recallCard').textContent(), /review/i);
+  for (let i = 3; i < module.vocabulary.length; i++) {
+    await page.keyboard.press('Space');
+    await page.keyboard.press('2');
+  }
+  await page.locator('#recallComplete').waitFor();
+  assert.equal(await progress.getAttribute('value'), String(module.vocabulary.length));
+  assert.equal(await storage(), initial);
+  await page.getByRole('button', {name:'Practice again'}).click();
+  assert.equal(await term.textContent(), first.term);
+  assert.equal(await progress.getAttribute('value'), '0');
+});
+
+test('recall uses ordered plan modules, opens reader context and keeps sessions local', async t => {
+  const page = await open(t, '#module/2');
+  await page.locator('[data-plan="2"]').click();
+  await page.locator('.pager a[href="#module/1"]').click();
+  await page.locator('[data-plan="1"]').click();
+  await plan(page);
+  await page.locator('main a[href="#recall/plan"]').first().click();
+  const [one, two] = await page.evaluate(() => window.AGEINT_ATLAS.modules);
+  const term = page.locator('#recallTerm');
+  await term.waitFor();
+  assert.equal(await term.textContent(), two.vocabulary[0].term);
+  assert.equal(await page.locator('#recall progress').getAttribute('max'), String(one.vocabulary.length + two.vocabulary.length));
+  assert.ok(await page.locator('#recall a[href="#module/2"]').isVisible());
+  assert.equal(await page.locator('#recall a[target="_blank"]').getAttribute('href'), two.href);
+  await page.locator('[data-recall="show"]').click();
+  await page.locator('[data-recall="known"]').click();
+  await page.reload();
+  assert.equal(await term.textContent(), two.vocabulary[0].term);
+  await plan(page);
+  assert.deepEqual((await exportProgress(page)).plan, [2,1]);
+  assert.deepEqual((await exportProgress(page)).done, []);
+});
+
+test('mobile recall offers an empty-plan exit, all cards and module decks without browser storage', async t => {
+  const page = await open(t, '#recall/plan', {mobile:true,noStorage:true});
+  await page.locator('#recallEmpty').waitFor();
+  assert.equal(await page.locator('#recall progress').count(),0);
+  await fits(page);
+  await page.locator('#recall a[href="#recall"]').tap();
+  const term = page.locator('#recallTerm');
+  await term.waitFor();
+  assert.equal(await page.locator('#recall progress').getAttribute('max'), '77');
+  assert.match(await page.locator('#recall').textContent(), /319 module entries/);
+  assert.ok(await page.locator('#recallDeck').evaluate(el => el.closest('label').offsetHeight <= el.offsetHeight + 2));
+  await page.locator('#recall summary').tap();
+  assert.ok(await page.locator('#recall a[href="#module/44"]').isVisible());
+  await fits(page);
+  await page.locator('#recallDeck').selectOption('32');
+  await page.waitForURL(entry.href + '#recall/32');
+  await page.locator('#recall a[href="#module/32"]').waitFor();
+  await fits(page);
+  await page.locator('[data-recall="show"]').tap();
+  await fits(page);
+  await page.locator('[data-recall="again"]').tap();
+  assert.equal(await page.locator('#recallDefinition').count(), 0);
+  await page.locator('#recall a[href="#module/32"]').tap();
+  await page.locator('[data-plan="32"]').waitFor();
+  await page.keyboard.press('2');
+  assert.equal(await page.locator('#recall').count(), 0);
+});
+
+test('course recall groups exact definitions, preserves distinct meanings and retains all module contexts', async t => {
+  const page = await open(t, '#recall');
+  const {expected, actual} = await page.evaluate(() => {
+    const expected = window.AGEINT_ATLAS.modules.flatMap(m => m.vocabulary.map(v => [m.id, v.term, v.definition]));
+    const actual = [];
+    const find = query => document.querySelector('#recall ' + query);
+    for (let i = 0; i < 77; i++) {
+      find('[data-recall="show"]').click();
+      const contexts = document.querySelectorAll('#recallCard a[href^="#module/"]');
+      for (const link of contexts) {
+        actual.push([Number(link.hash.split('/')[1]), find('#recallTerm').textContent, find('#recallDefinition').textContent]);
+      }
+      find('[data-recall="known"]').click();
+    }
+    return {expected, actual};
+  });
+  assert.equal(expected.length,319);
+  assert.deepEqual(actual.sort(),expected.sort());
+  assert.ok(await page.locator('#recallComplete').isVisible());
+});
+
+require('./evidence.cjs')({test, open, fits, plan, entry, downloadJSON, exportProgress});

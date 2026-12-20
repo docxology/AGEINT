@@ -120,6 +120,10 @@
             external(page.href,phase.pages.length===1?phase.title:page.title)).join('')}</div></div>`;
       }).join('')}
       </section>
+      <div class="module-tools">
+        <a href="#evidence/${m.id}">Explore citations <small>${m.anchors.length + m.guideCitations.length}</small></a>
+        <a href="#recall/${m.id}">Practice vocabulary <small>${m.vocabulary.length}</small></a>
+      </div>
       <details><summary>Learning outcomes <small>${m.outcomes.length}</small></summary>
         <ul>${m.outcomes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
       <details><summary>Core vocabulary <small>${m.vocabulary.length}</small></summary>
@@ -141,6 +145,7 @@
       <div class="controls"><button data-print class="action" ${state.plan.length?'':'disabled'}>Print worksheet</button>
         <button data-export>Export progress</button><button data-import>Import</button>
         <input id="file" type="file" hidden accept=".json"><button data-reset>Reset all</button></div>
+      ${state.plan.length ? '<div class="module-tools screen"><a href="#evidence/plan">Compare citations in my plan →</a><a href="#recall/plan">Practice vocabulary →</a></div>' : ''}
       <p class="small screen">Export to keep your plan and checkmarks when switching browsers or folders.
         A plan contains only module numbers, phase IDs and the reader fingerprint.</p>
       ${state.plan.length ? state.plan.map((id,i) => {
@@ -174,7 +179,7 @@
   function resources() {
     main.innerHTML = `<div class="tiny">Reader tools</div><h1>Resources</h1>
       <p>Open a section in the combined reader. Use only public, synthetic, defensive examples.</p>
-      <div class="links">${routes.map(r=>external(r.href,r.title,'card')).join('')}</div>
+      <div class="links"><a class="card" href="#recall">Practice vocabulary →</a><a class="card" href="#evidence">Explore citations →</a>${routes.map(r=>external(r.href,r.title,'card')).join('')}</div>
       <section class="card"><h2>Page directory</h2>
       <div class="controls"><label class="search"><input type="search" id="pageSearch"
         aria-label="Search reader pages" placeholder="Search page titles"><kbd>/</kbd></label>
@@ -201,13 +206,18 @@
   function render() {
     if (popup.open) popup.close();
     const hash = location.hash.slice(1);
-    const route = ['figures','plan','resources'].includes(hash) ? hash : 'module';
+    const [view, scope='all'] = hash.split('/');
+    const tool = {evidence:window.AtlasEvidence,recall:window.AtlasRecall};
+    const route = Object.hasOwn(tool,view) ? view :
+      ['figures','plan','resources'].includes(hash) ? hash : 'module';
     const requested = modules.find(m => hash === 'module/'+m.id);
     if (route === 'module') {
       current = requested || modules[0];
       $('#study').href = '#module/'+current.id;
       listing();
       moduleView(current);
+    } else if (Object.hasOwn(tool,route)) {
+      tool[route].mount({main,catalog,scope,plan:state.plan,esc,external});
     } else ({figures:gallery,plan:planView,resources})[route]();
     $('aside').hidden = route !== 'module';
     for (const a of document.querySelectorAll('nav a')) {
@@ -280,7 +290,7 @@
   search.oninput = part.onchange = $('#unfinished').onchange = listing;
   document.addEventListener('keydown', e => {
     if (popup.open || e.ctrlKey || e.altKey || e.metaKey) return;
-    const input = $('aside').hidden ? $('#find, #pageSearch') : search;
+    const input = $('aside').hidden ? $('#find, #pageSearch, #sourceSearch') : search;
     if (!input) return;
     if (e.key === '/' && !e.target.matches('input,select')) { e.preventDefault(); input.focus(); }
     if (e.key === 'Escape' && e.target === input) { input.value = ''; input.oninput(); }

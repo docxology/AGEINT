@@ -1,6 +1,6 @@
 # AGEINT Docs: local curriculum contracts and verification guides
 
-The [study atlas](reader_atlas.md) connects the offline module map, figures, sources and printable study plans.
+The [study atlas](reader_atlas.md) connects the offline module map, citation explorer, vocabulary practice, figures and printable study plans.
 
 The [citation provenance evidence guide](evidence/citation-provenance.md) verifies a pinned, retained citation audit offline.
 

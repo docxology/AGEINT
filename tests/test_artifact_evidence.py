@@ -234,3 +234,15 @@ def test_artifact_evidence_helpers_cover_pre_render_fixture_paths(tmp_path: Path
     hits = _scan_generated_text(tmp_path)
     assert hits[0]["path"] == "output/manuscript/fixture.md"
     assert hits[0]["pattern"] == r"\]\([^)]*\.md\)"
+
+
+def test_reference_failures_reach_both_checks_without_truncating_evidence(audit_project: Path) -> None:
+    prepare_audit_pdf(audit_project, stale_pdf=False)
+    relative = "output/web/reference-control.html"
+    line = "<p>" + "context " * 36 + "{{MISSING}}</p>"
+    (audit_project / relative).write_text("<h1>Fixture</h1>\n" + line, encoding="utf-8")
+    payload = collect_artifact_evidence(audit_project).payload
+    assert payload["checks"]["rendered_references_resolve"] is False
+    assert payload["checks"]["reference_quality_ok"] is False
+    assert payload["reference_quality"]["issue_rows"] == [{"path": relative, "line": 2, "issue": "rendered_reference:unresolved_reference_token", "snippet": line[:220]}]
+    assert payload["rendered_references"] == {"violation_count": 1, "violations": [f"{relative}:2: unresolved reference token [{{{{MISSING}}}}]: {line}"]}

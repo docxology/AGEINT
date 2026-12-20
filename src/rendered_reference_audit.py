@@ -21,6 +21,12 @@ HARD_CODED_REFERENCE_RE = re.compile(
 RAW_LATEX_REF_RE = re.compile(r"\\(?:ref|autoref|cref|Cref|eqref)\{")
 UNRESOLVED_TEMPLATE_RE = re.compile(r"\{\{[A-Z][A-Z0-9_]*\}\}|\[\[(?:SEC|FIG|REF):")
 
+_HTML_NAV_RE = re.compile(r"<nav\b")
+_HTML_HEADING_RE = re.compile(r"<h[1-6]\b")
+_HTML_HEADING_END_RE = re.compile(r"</h[1-6]>")
+_HTML_FIGURE_RE = re.compile(r"<(?:figure|figcaption)\b")
+_HTML_TABLE_RE = re.compile(r"<(?:table|thead|tbody|tr|td|th|colgroup|col)\b")
+_HTML_STRUCTURE_RE = re.compile(r"</?(?:h[1-6]|title|table|thead|tbody|tr|th|td|colgroup|col)\b")
 _BIB_ENTRY_RE = re.compile(r"^@\w+\{([^,]+),", re.MULTILINE)
 _BOLD_SPAN_RE = re.compile(r"\*\*(.+?)\*\*|__(.+?)__")
 _TEX_HEADING_COMMAND_RE = re.compile(r"\\(?:part|chapter|section|subsection|subsubsection|paragraph)\*?\{")
@@ -174,6 +180,10 @@ def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolat
 
     titles = collect_rendered_section_titles(output_root)
     title_patterns = [(title, _title_pattern(title)) for title in sorted(titles, key=len, reverse=True)]
+    # Every title pattern requires the exact literal. A single search can rule
+    # out most lines. Keep the ordered per-title checks for overlapping titles,
+    # ASCII word boundaries, protected spans and ties in discovery order.
+    candidate = re.compile("|".join(map(re.escape, titles))) if titles else None
     known_titles = frozenset(titles)
     bib_keys = load_bib_keys(output_root)
     violations: list[RenderedReferenceViolation] = []
@@ -202,24 +212,25 @@ def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolat
                     continue
                 for key in _unresolved_citation_keys(line, bib_keys):
                     violations.append(RenderedReferenceViolation(path, line_number, "unresolved citation key", f"@{key}", line))
-            if suffix == ".html":
-                if re.search(r"<nav\b", stripped):
+            if suffix == ".html" and "<" in stripped:
+                if _HTML_NAV_RE.search(stripped):
                     in_html_nav = True
-                if re.search(r"<h[1-6]\b", stripped):
+                if _HTML_HEADING_RE.search(stripped):
                     in_html_heading = True
-                if re.search(r"<(?:figure|figcaption)\b", stripped):
+                if _HTML_FIGURE_RE.search(stripped):
                     in_html_figure = True
-                if re.search(r"<(?:table|thead|tbody|tr|td|th|colgroup|col)\b", stripped):
+                if _HTML_TABLE_RE.search(stripped):
                     in_html_table = True
+            in_tex_heading = False
             if suffix == ".tex":
                 if re.match(r"\\begin\{(?:longtable|tabular|tabularx)\}", stripped):
                     in_tex_table = True
                 if re.match(r"\\end\{(?:longtable|tabular|tabularx)\}", stripped):
                     in_tex_table = False
                     continue
-            in_tex_heading, next_tex_heading_depth = _tex_heading_line_state(stripped, tex_heading_depth)
-            if _line_allows_titles(
-                path,
+                in_tex_heading, tex_heading_depth = _tex_heading_line_state(stripped, tex_heading_depth)
+            structural = _line_allows_titles(
+                suffix,
                 stripped,
                 in_html_figure=in_html_figure,
                 in_html_heading=in_html_heading,
@@ -227,18 +238,18 @@ def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolat
                 in_html_table=in_html_table,
                 in_tex_table=in_tex_table,
                 in_tex_heading=in_tex_heading,
-            ):
-                if suffix == ".html":
-                    if "</nav>" in stripped:
-                        in_html_nav = False
-                    if re.search(r"</h[1-6]>", stripped):
-                        in_html_heading = False
-                    if "</figure>" in stripped or "</figcaption>" in stripped:
-                        in_html_figure = False
-                    if "</table>" in stripped:
-                        in_html_table = False
-                if suffix == ".tex":
-                    tex_heading_depth = next_tex_heading_depth
+            )
+            # Closing tags affect the next line, even when this one is structural.
+            if suffix == ".html" and "</" in stripped:
+                if "</nav>" in stripped:
+                    in_html_nav = False
+                if _HTML_HEADING_END_RE.search(stripped):
+                    in_html_heading = False
+                if "</figure>" in stripped or "</figcaption>" in stripped:
+                    in_html_figure = False
+                if "</table>" in stripped:
+                    in_html_table = False
+            if structural:
                 continue
             if suffix != ".html" and (match := HARD_CODED_REFERENCE_RE.search(line)):
                 violations.append(RenderedReferenceViolation(path, line_number, "hard-coded numbered reference", match.group(0), line))
@@ -246,23 +257,15 @@ def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolat
                 violations.append(RenderedReferenceViolation(path, line_number, "raw LaTeX reference", match.group(0), line))
             if match := UNRESOLVED_TEMPLATE_RE.search(line):
                 violations.append(RenderedReferenceViolation(path, line_number, "unresolved reference token", match.group(0), line))
+            # Wrapped emphasis may start or end on a line without any title.
             protected, in_html_emphasis, in_tex_emphasis = authored_emphasis_ranges(line, known_titles, suffix, in_html_emphasis, in_tex_emphasis)
+            if candidate is None or not candidate.search(line):
+                continue
             protected.extend(metadata.get(line_number, ()))
             for title, pattern in title_patterns:
-                if any(not _within_ranges(m.start(), protected) for m in pattern.finditer(line)):
+                if title in line and any(not _within_ranges(m.start(), protected) for m in pattern.finditer(line)):
                     violations.append(RenderedReferenceViolation(path, line_number, "generated title in prose", title, line))
                     break
-            if suffix == ".html":
-                if "</nav>" in stripped:
-                    in_html_nav = False
-                if re.search(r"</h[1-6]>", stripped):
-                    in_html_heading = False
-                if "</figure>" in stripped or "</figcaption>" in stripped:
-                    in_html_figure = False
-                if "</table>" in stripped:
-                    in_html_table = False
-            if suffix == ".tex":
-                tex_heading_depth = next_tex_heading_depth
     return violations
 
 
@@ -357,9 +360,8 @@ def _is_markdown_structural_line(stripped: str) -> bool:
 
 
 def _line_allows_titles(
-    path: Path, stripped: str, *, in_html_figure: bool, in_html_heading: bool, in_html_nav: bool, in_html_table: bool, in_tex_table: bool, in_tex_heading: bool
+    suffix: str, stripped: str, *, in_html_figure: bool, in_html_heading: bool, in_html_nav: bool, in_html_table: bool, in_tex_table: bool, in_tex_heading: bool
 ) -> bool:
-    suffix = path.suffix.lower()
     if suffix == ".md":
         return _is_markdown_structural_line(stripped)
     if suffix == ".html":
@@ -372,17 +374,8 @@ def _line_allows_titles(
 def _is_html_structural_line(stripped: str) -> bool:
     return bool(
         not stripped
-        or re.match(r"</?(?:h[1-6]|title|table|thead|tbody|tr|th|td|colgroup|col)\b", stripped)
-        or stripped.startswith("<!DOCTYPE")
-        or stripped.startswith("<html")
-        or stripped.startswith("</html")
-        or stripped.startswith("<head")
-        or stripped.startswith("</head")
-        or stripped.startswith("<body")
-        or stripped.startswith("</body")
-        or stripped.startswith("<meta")
-        or stripped.startswith("<style")
-        or stripped.startswith("</style")
+        or _HTML_STRUCTURE_RE.match(stripped)
+        or stripped.startswith(("<!DOCTYPE", "<html", "</html", "<head", "</head", "<body", "</body", "<meta", "<style", "</style"))
     )
 
 
