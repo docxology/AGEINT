@@ -132,15 +132,17 @@ commands in [`scripts/README.md`](scripts/README.md).
 
 ### Validate or render the external PDF
 
-The combined PDF (`AGEINT.pdf`, mirrored at `output/pdf/AGEINT_combined.pdf`)
-is produced and copied by the template checkout's pandoc/xelatex pipeline.
-Its validation and render commands run **from the sibling template root**,
-with AGEINT linked at `projects/working/AGEINT`:
+The template writes `output/pdf/AGEINT_combined.pdf`. Mirror that exact file
+to `AGEINT.pdf` after validation. For publication preflight, start with the
+[render inventory procedure](docs/rendering_pipeline.md#recording-the-release-inventory)
+before running the commands below from the sibling template root with
+AGEINT linked at `projects/working/AGEINT`.
 
 ```bash
 uv run python -m infrastructure.validation.cli markdown projects/working/AGEINT/output/manuscript --repo-root .
 uv run python -m infrastructure.validation.cli prerender projects/working/AGEINT/output/manuscript --repo-root .
-uv run python scripts/maintenance/rerender_working_pdfs.py --project AGEINT
+uv run --locked python scripts/pipeline/stage_03_render.py --project AGEINT --skip-manuscript-hydration
+uv run --locked python -m infrastructure.validation.cli pdf projects/working/AGEINT/output/pdf/AGEINT_combined.pdf
 ```
 
 AGEINT CI does not render or refresh the PDF. The dedicated PDF and publication

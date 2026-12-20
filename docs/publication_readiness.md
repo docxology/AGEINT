@@ -47,8 +47,8 @@ To verify the final release candidate:
 1. Run the [strict manuscript rebuild](../README.md#strict-manuscript-rebuild)
    from the AGEINT root. It produces manuscript, data, and figures, not a PDF.
 2. From the sibling template root, run the parent Markdown and prerender
-   validators, render and validate the PDF, and refresh any copied output in
-   the candidate. See the [template render and validation steps](rendering_pipeline.md#pre-flight-validation-markdown-and-prerender-checks-before-pdf-work).
+   validators. [Capture the inventory](rendering_pipeline.md#recording-the-release-inventory)
+   across the render, validate the PDF and refresh the root mirror. See the [template render and validation steps](rendering_pipeline.md#pre-flight-validation-markdown-and-prerender-checks-before-pdf-work).
 3. Back at the AGEINT root, refresh the evidence with the live clock:
    ```bash
    (unset SOURCE_DATE_EPOCH; uv run python scripts/audit_source_refresh_due.py --format json)

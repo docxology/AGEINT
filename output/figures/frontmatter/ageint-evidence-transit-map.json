@@ -30,7 +30,7 @@
         "status": "count"
       },
       "source_freshness": {
-        "as_of": "2026-12-19",
+        "as_of": "2026-12-20",
         "due_or_stale": 0,
         "due_soon": 0,
         "future_dates": 0,
