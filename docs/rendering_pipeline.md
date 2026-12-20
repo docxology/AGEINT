@@ -58,6 +58,12 @@ during the same run.
    compares the manifest with the files on disk, including the root mirror.
    Replacing hashes in an old manifest loses the evidence of the render.
 
+The [template stage receipt](evidence/reader-template-stage.json) records the
+files present when rendering finished, before the live audits refreshed their
+reports. Its SHA-256 is stored in `producer.template_stage_sha256` in the
+[AGEINT manifest](../output/reports/artifact_manifest.json). Keep the original
+receipt with each render so the generated web assets can also be verified.
+
 ## Mermaid figures: strict diagram rendering, hashes, and placeholder policy
 
 The published inventory includes 115 Mermaid figures: 17 curriculum and part

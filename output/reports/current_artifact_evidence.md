@@ -3,7 +3,7 @@
 | Measure | Value |
 |---|---:|
 | OK | true |
-| Generated at | 2026-12-19T01:25:05+00:00 |
+| Generated at | 2026-12-20T03:47:00+00:00 |
 | Generated Markdown files | 330 |
 | Generated citation occurrences | 16662 |
 | Thin claim-bearing files | 0 |
@@ -36,8 +36,8 @@
 | Zero-citation source sections | 0 |
 | Registered figures | 177 |
 | Figure quality pass | true |
-| PDF pages | 1863 |
-| PDF URI links | 6281 |
+| PDF pages | 1877 |
+| PDF URI links | 6479 |
 | Bad PDF link targets | 0 |
 
 ## Checks

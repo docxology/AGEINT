@@ -2,13 +2,13 @@
 
 | Measure | Value |
 |---|---:|
-| OK | false |
-| Generated at | 2026-12-19T01:25:05+00:00 |
+| OK | true |
+| Generated at | 2026-12-20T03:48:22+00:00 |
 | Generated Markdown files | 330 |
 | Generated citation occurrences | 16662 |
 | Registered figures | 177 |
-| PDF pages | 1863 |
-| External render binding | unverified |
+| PDF pages | 1877 |
+| External render binding | verified |
 | Bad PDF link targets | 0 |
 | Claim hard-fail rows | 0 |
 | Scholarship hard-fail rows | 0 |
@@ -20,7 +20,7 @@
 | Citation-context issues | 0 |
 | Source refresh due/stale rows | 0 |
 | Release-surface issues | 0 |
-| Artifact-manifest issues | 13 |
+| Artifact-manifest issues | 0 |
 
 ## Checks
 
@@ -39,12 +39,12 @@
 | source refresh due ok | true |
 | agency source coverage ok | true |
 | claim calibration ok | true |
-| artifact manifest ok | false |
+| artifact manifest ok | true |
 | release surface scan ok | true |
 | source license posture ok | true |
 | task prerequisites done | true |
 | release milestone still todo | true |
-| parent confidentiality guard ok | false |
+| parent confidentiality guard ok | true |
 
 ## Blocking Issues
 
@@ -53,7 +53,7 @@
 | Release surface scan | 0 |
 | Source/license posture | 0 |
 | Source refresh | 0 |
-| Artifact manifest | 13 |
+| Artifact manifest | 0 |
 
 ## Release Decision
 

@@ -23,3 +23,11 @@ __pycache__/
 .venv/
 tmp/
 .DS_Store
+
+# TeX scratch files can contain local installation paths.
+output/pdf/_combined_manuscript.aux
+output/pdf/_combined_manuscript.blg
+output/pdf/_combined_manuscript.log
+output/pdf/_combined_manuscript.toc
+output/pdf/_latex_stdout.log
+output/pdf/_xelatex_stdout.log
