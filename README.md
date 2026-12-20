@@ -27,6 +27,14 @@ security, counterintelligence, cyber defense, and ICS/OT readiness, but all
 examples stay educational, synthetic, accountable, defensive, and bounded by
 legal and human oversight constraints.
 
+## Explore the curriculum offline
+
+Open [the study atlas](atlas/index.html) from your local checkout. Search by
+topic or source key, follow a module through all five learning phases, and
+inspect figures alongside their interpretation limits. Add modules to a plan
+to print a worksheet with the review rubric. The [atlas guide](docs/reader_atlas.md)
+covers keyboard navigation, progress export and catalog verification.
+
 ## Citation and DOI
 
 - **Repository:** <https://github.com/docxology/AGEINT>

@@ -116,6 +116,9 @@ jobs:
       - name: Artifact evidence manifest (non-PDF gate)
         run: uv run --no-sync python scripts/audit_artifact_evidence.py --format markdown --allow-pdf-findings
 
+      - name: Check the offline atlas against committed reader evidence
+        run: uv run --no-sync python scripts/build_atlas.py --check
+
       - name: Scholarship quality (uncited / thin-support sections)
         run: uv run --no-sync python scripts/audit_scholarship_quality.py --format markdown
 
