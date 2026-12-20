@@ -1,0 +1,35 @@
+#recall { max-width:49rem; margin:1rem auto }
+.recall-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem }
+.recall-heading h1 { margin:.5rem 0 }
+.recall-heading label { flex:0 1 19rem; min-width:0; white-space:nowrap; gap:.7rem; color:var(--quiet); font-size:.9rem }
+#recallDeck { flex:1; text-overflow:ellipsis; color:var(--ink) }
+#recall progress { display:block; appearance:none; border:0; height:.45rem; width:100%; margin:.55rem 0 1.5rem; border-radius:1rem; overflow:hidden; background:#dce6df }
+#recall progress::-webkit-progress-bar { background:#dce6df }
+#recall progress::-webkit-progress-value { background:var(--green) }
+#recall progress::-moz-progress-bar { background:var(--green) }
+#recallCard { border:1px solid #cfdcd4; border-radius:18px; background:#fffdf7; box-shadow:0 6px 24px #103f3e08; overflow:hidden }
+.recall-face { text-align:center; min-height:23rem; padding:clamp(1.5rem,5vw,4rem); display:flex; flex-direction:column; align-items:center; justify-content:center }
+.recall-face .tiny { color:var(--green) }
+.recall-face h2 { margin-top:1rem; font-size:clamp(2rem,4vw,3.5rem); line-height:1.1; text-wrap:balance }
+.recall-face p { max-width:34rem; text-wrap:pretty }
+#recallDefinition { font:normal clamp(1.16rem,2vw,1.5rem)/1.48 Georgia,serif }
+.recall-face .controls { justify-content:center; margin-bottom:0 }
+.recall-face button { padding:.8rem 1.2rem; gap:.75rem }
+.recall-face kbd { color:inherit; border-color:currentColor }
+.recall-face .recall-primary { background:var(--green); border-color:var(--green); color:white }
+.recall-face .recall-primary:hover { background:#103f3e }
+.recall-context { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1.5rem; border-top:1px solid var(--line); background:#eef4ef }
+.recall-context a:last-child { flex:none }
+#recallCard details { margin:0; padding:0; background:#eef4ef; border:0; border-radius:0; font-size:.88rem }
+#recallCard summary { padding:.8rem 1.5rem; border-top:1px solid var(--line); outline-offset:-4px }
+.recall-note { margin:1.2rem auto; text-align:center; max-width:35rem }
+@media (max-width:520px) {
+  #recall { margin-top:0 }
+  .recall-heading label { flex:1 1 100% }
+  .recall-face { min-height:20rem; padding:1.5rem 1rem }
+  .recall-context { flex-direction:column; text-align:center; gap:.6rem }
+  .recall-face button { padding:.8rem .9rem }
+}
+@media (pointer:coarse) {
+  .recall-face kbd { display:none }
+}

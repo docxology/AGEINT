@@ -17,6 +17,7 @@ from intelligence_content import INTELLIGENCE_PROFILES, PRACTICE_LENSES
 from intelligence_content.source_grounding import safe_source_title
 from safety_contract import text_is_operational
 
+from .evidence import EvidenceIndex
 from .study import chapter_phases, learning_aids, mastery_rubric, plain_text
 
 READER = "../output/web/index.html"
@@ -56,6 +57,7 @@ class ReaderPages:
     """Resolve only existing local reader pages, including split and nested sections."""
 
     def __init__(self, output: Path) -> None:
+        self.output = output
         web = output / "web"
         targets = _Targets()
         targets.feed((web / "index.html").read_text(encoding="utf-8"))
@@ -70,13 +72,19 @@ class ReaderPages:
             raise ValueError(f"missing reader anchor {label}")
         return f"{READER}#{label}"
 
-    def link(self, name: str) -> str:
+    def _page(self, name: str) -> Path:
         if name not in self.files:
             raise ValueError(f"unknown manuscript section {name}")
         page = _web_page(Path("manuscript") / name)
         if page not in self.html:
             raise ValueError(f"missing web page for {name}")
-        return "../output/" + page.as_posix()
+        return page
+
+    def link(self, name: str) -> str:
+        return "../output/" + self._page(name).as_posix()
+
+    def rendered(self, name: str) -> str:
+        return (self.output / self._page(name)).read_text(encoding="utf-8")
 
     def text(self, name: str) -> str:
         self.link(name)
@@ -178,6 +186,7 @@ def project_reader(output: Path) -> dict[str, Any]:
     outline = json.loads((output / "data" / "curriculum_outline.json").read_text(encoding="utf-8"))
     config = yaml.safe_load((reader.manuscript / "config.yaml").read_text(encoding="utf-8"))
     sources = _guide(outline["references"], reader)
+    evidence = EvidenceIndex(reader, {record["id"] for record in sources.values()})
     pages: list[dict] = []
     contexts: dict[str, str] = {}
 
@@ -203,7 +212,9 @@ def project_reader(output: Path) -> dict[str, Any]:
         files = (prefix + entry["file"] for entry in unit["chapters"])
         groups = groupby(files, key=lambda name: name.rsplit("/", 1)[0])
         for chapter, (_, pieces) in zip(part["chapters"], groups, strict=True):
-            module = _chapter(reader, part["number"], chapter, list(pieces), sources)
+            names = list(pieces)
+            module = _chapter(reader, part["number"], chapter, names, sources)
+            evidence.add_module(module, names)
             modules.append(module)
             contexts[module["href"].split("#")[1]] = module["title"]
             for phase in module["phases"]:
@@ -224,7 +235,7 @@ def project_reader(output: Path) -> dict[str, Any]:
         raise ValueError("unknown module figure")
     routes = [{"id": key, "title": title, "href": reader.anchor("sec:" + label)} for key, title, label in _ROUTE_LABELS]
     rubric = mastery_rubric(reader.text("method-assurance-reference.md"))
-    result = {"parts": parts, "modules": modules, "figures": figures, "sources": list(sources.values()), "routes": routes, "rubric": rubric, "pages": pages}
+    result = {"anchors": list(evidence.anchors.values()), "parts": parts, "modules": modules, "figures": figures, "sources": list(sources.values()), "routes": routes, "rubric": rubric, "pages": pages}
     if text_is_operational(json.dumps(result, ensure_ascii=False)):
         raise ValueError("unsafe reader text")
     return result

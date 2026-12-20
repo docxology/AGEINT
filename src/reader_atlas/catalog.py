@@ -11,6 +11,7 @@ from typing import Any
 import yaml
 
 from _publication_manifest import MANIFEST_PATH, release_manifest_issues
+from build_pipeline import read_build_stamp, source_content_digest
 from .reader import READER, project_reader
 
 
@@ -39,12 +40,22 @@ def publish_catalog(root: Path, script: str, *, check: bool) -> None:
         temporary.replace(path)
 
 
+def verified_source_digest(root: Path) -> str:
+    """The reader manifest alone does not bind the authored research metadata."""
+    stamp = read_build_stamp(root / "output")
+    digest = source_content_digest(root)
+    if not stamp or stamp["source_digest"] != digest:
+        raise ValueError("source inputs differ from the local build stamp, rebuild the manuscript before indexing")
+    return digest
+
+
 def build_atlas(project_root: Path, *, check: bool = False) -> dict[str, Any]:
     """Bind study links to the verified external reader, without updating its evidence."""
     root = Path(project_root)
     issues = release_manifest_issues(root)
     if issues:
         raise ValueError("reader manifest verification failed: " + ", ".join(issues))
+    sources = verified_source_digest(root)
     digest = hashlib.sha256((root / MANIFEST_PATH).read_bytes()).hexdigest()
     try:
         catalog = project_reader(root / "output")
@@ -53,7 +64,7 @@ def build_atlas(project_root: Path, *, check: bool = False) -> dict[str, Any]:
     catalog["version"] = 1
     catalog["provenance"] = {"manifest": "../" + MANIFEST_PATH.as_posix(), "manifestSha256": digest, "verified": True, "pages": len(catalog["pages"]), "reader": READER, "pdf": "../AGEINT.pdf"}
     # A concurrent render must not leave an index assembled from two releases.
-    if release_manifest_issues(root) or hashlib.sha256((root / MANIFEST_PATH).read_bytes()).hexdigest() != digest:
+    if release_manifest_issues(root) or verified_source_digest(root) != sources or hashlib.sha256((root / MANIFEST_PATH).read_bytes()).hexdigest() != digest:
         raise ValueError("reader changed during indexing")
     publish_catalog(root, catalog_script(catalog), check=check)
     return catalog

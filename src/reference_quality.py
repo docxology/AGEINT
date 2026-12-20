@@ -83,6 +83,8 @@ class ReferenceQualityReport:
     """Reference-quality audit snapshot."""
 
     payload: dict[str, Any]
+    # Keep full diagnostics for the aggregate alongside the short public snippets.
+    rendered_violations: tuple[str, ...] = ()
 
     @property
     def ok(self) -> bool:
@@ -102,10 +104,11 @@ def collect_reference_quality(project_root: Path) -> ReferenceQualityReport:
                 path=_relative(violation.path, root), line=violation.line_number, issue=f"rendered_reference:{violation.reason.replace(' ', '_')}", snippet=violation.line.strip()[:220]
             )
         )
-    for path in _pdf_bound_text_paths(root):
+    paths = _pdf_bound_text_paths(root)
+    for path in paths:
         _scan_text_file(path, root, issues)
     summary = {
-        "scanned_files": len(_pdf_bound_text_paths(root)),
+        "scanned_files": len(paths),
         "issue_count": len(issues),
         "rendered_reference_issues": sum(1 for issue in issues if issue.issue.startswith("rendered_reference:")),
         "markdown_file_link_issues": sum(1 for issue in issues if issue.issue == "markdown_file_link"),
@@ -127,7 +130,7 @@ def collect_reference_quality(project_root: Path) -> ReferenceQualityReport:
             "row that contains only citation keys must fail reference_quality_ok."
         ),
     }
-    return ReferenceQualityReport(payload)
+    return ReferenceQualityReport(payload, rendered_violations=tuple(violation.format(root) for violation in rendered_violations))
 
 
 def write_reference_quality(project_root: Path) -> tuple[Path, Path, ReferenceQualityReport]:
