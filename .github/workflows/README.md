@@ -6,8 +6,8 @@ Mermaid render tools.
 
 | Workflow | What it checks |
 | --- | --- |
-| [CI](ci.yml) | Runs locked Ruff lint. Tests run on Python 3.15.2, 3.12 and 3.11 (84% coverage floor without the sibling checkout). Content gates inspect checked-in output; this is not a rebuild. |
-| [Manuscript Build & Validate](manuscript.yml) | Rebuilds the manuscript, figures, and data with real Mermaid PNGs (`AGEINT_REQUIRE_RENDERED_FIGURES=1`). The standalone injector handles Markdown when the sibling template cannot be imported. A failed rebuild blocks downstream tests and audits; committed output is not restored as a substitute. |
+| [CI](ci.yml) | Runs locked Ruff lint. Tests run on Python 3.15.2, 3.12 and 3.11 (84% coverage floor without the sibling checkout). Content gates check the committed reader and verify the [atlas catalog](../../docs/reader_atlas.md) against it. |
+| [Manuscript Build & Validate](manuscript.yml) | Tests the offline atlas in the pinned Chrome shell before rebuilding the manuscript, figures, and data with real Mermaid PNGs (`AGEINT_REQUIRE_RENDERED_FIGURES=1`). The standalone injector handles Markdown when the sibling template cannot be imported. A failed rebuild blocks downstream tests and audits; committed output is not restored as a substitute. |
 | [Source-refresh freshness](source-freshness.yml) | Checks source age at real UTC time on the weekly schedule or manual dispatch. Compares report findings to the [committed baseline](../../output/reports/source_refresh_due.json), uploads the snapshot, and opens a drift issue only if one is not already open. |
 
 ## Build clock and freshness clock
