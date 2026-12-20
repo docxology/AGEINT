@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 import json
@@ -89,6 +90,31 @@ def test_agency_source_packs_are_deterministic_deduped_and_profile_routable() ->
     assert {str(row["key"]) for row in _new_rows()} & routed
 
 
+def test_explicit_profile_expansion_preserves_pack_order_and_reads_updated_registries(tmp_path: Path) -> None:
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    research = data_dir / "research_source_packs.yaml"
+    agency = data_dir / "agency_source_packs.yaml"
+    research_yaml = (
+        "packs:\n"
+        "  research_first: [shared, research_one]\n"
+        "  research_second: [research_two, research_one]\n"
+        "profile_routes:\n"
+        "  fixture_profile: [research_first, research_second]\n"
+    )
+    agency_yaml = "packs:\n  agency_first: [research_two, agency_one]\n  agency_second: [agency_two, agency_one]\n"
+    research.write_text(research_yaml, encoding="utf-8")
+    agency.write_text(agency_yaml, encoding="utf-8")
+    profile = replace(INTELLIGENCE_PROFILES[0], identifier="fixture_profile", anchor_keys=("direct", "shared"), source_pack_ids=("agency_first", "agency_second"))
+
+    assert expanded_profile_anchor_keys(profile, tmp_path) == ("direct", "shared", "research_one", "research_two", "agency_one", "agency_two")
+
+    research.write_text(research_yaml.replace("research_one", "research_new"), encoding="utf-8")
+    agency.write_text(agency_yaml.replace("agency_one", "agency_new"), encoding="utf-8")
+
+    assert expanded_profile_anchor_keys(profile, tmp_path) == ("direct", "shared", "research_new", "research_two", "agency_new", "agency_two")
+
+
 def test_agency_source_coverage_current_report_and_markdown() -> None:
     report = collect_agency_source_coverage(PROJECT_ROOT)
     payload = report.payload
@@ -132,7 +158,8 @@ def test_agency_source_coverage_fails_missing_source_pack_negative_control(tmp_p
         "source_pack": "",
     }
     (data_dir / "intelligence-anchors-249-304.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
-    (tmp_path / "data" / "agency_source_packs.yaml").write_text("packs:\n  fixture_pack:\n    - official_fixture_us_ic\n", encoding="utf-8")
+    (data_dir.parent / "agency_source_packs.yaml").write_text("packs:\n  fixture_pack:\n    - official_fixture_us_ic\n", encoding="utf-8")
+    (data_dir.parent / "research_source_packs.yaml").write_text("packs:\n  fixture_research: [fixture_key]\n", encoding="utf-8")
 
     report = collect_agency_source_coverage(tmp_path)
 
@@ -141,13 +168,21 @@ def test_agency_source_coverage_fails_missing_source_pack_negative_control(tmp_p
     assert "missing_source_pack" in report.payload["issue_rows"][0]["flags"]
 
 
-def test_audit_agency_source_coverage_script_writes_json_contract() -> None:
+def test_audit_agency_source_coverage_script_writes_json_contract(audit_project: Path) -> None:
+    reports = audit_project / "output" / "reports"
+    json_path = reports / "agency_source_coverage.json"
+    markdown_path = reports / "agency_source_coverage.md"
+    json_path.unlink(missing_ok=True)
+    markdown_path.unlink(missing_ok=True)
+
     result = subprocess.run(
-        [sys.executable, str(PROJECT_ROOT / "scripts" / "audit_agency_source_coverage.py"), "--format", "json", "--write"], cwd=PROJECT_ROOT, check=False, capture_output=True, text=True, timeout=180
+        [sys.executable, str(audit_project / "scripts" / "audit_agency_source_coverage.py"), "--format", "json", "--write"],
+        cwd=audit_project, check=False, capture_output=True, text=True, timeout=180,
     )
+
     assert result.returncode == 0, result.stdout + result.stderr
     payload = json.loads(result.stdout)
     assert payload["ok"] is True
     assert payload["summary"]["new_official_us_ic_anchor_count"] == 56
-    assert (PROJECT_ROOT / "output" / "reports" / "agency_source_coverage.json").is_file()
-    assert (PROJECT_ROOT / "output" / "reports" / "agency_source_coverage.md").is_file()
+    assert json.loads(json_path.read_text(encoding="utf-8")) == payload
+    assert "agency_source_coverage_ok" in markdown_path.read_text(encoding="utf-8")

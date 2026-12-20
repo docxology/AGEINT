@@ -33,11 +33,11 @@ jobs:
       # job was red for a linter upgrade, not for a code change. Installing the
       # locked version makes the result reproducible; [tool.ruff.lint] in
       # pyproject.toml pins the rule selection for the same reason.
-      - name: Sync dependencies (dev extra)
-        run: uv sync --extra dev
+      - name: Sync locked dependencies (dev extra)
+        run: uv sync --locked --extra dev
 
       - name: Ruff check
-        run: uv run ruff check src tests scripts
+        run: uv run --no-sync ruff check src tests scripts
 
   test:
     name: "Test (py${{ matrix.python-version }})"
@@ -51,7 +51,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [ "3.12", "3.15" ]
+        python-version: [ "3.11", "3.12", "3.15.2" ]
+    env:
+      # Override .python-version for both uv sync and uv run on each compatibility leg.
+      UV_PYTHON: ${{ matrix.python-version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
 
@@ -59,35 +62,34 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Sync dependencies (dev extra)
-        run: uv sync --extra dev
+      - name: Sync locked dependencies (dev extra)
+        run: uv sync --locked --extra dev
 
-      # Confirmed live: bare ubuntu-latest has no poppler-utils, so
-      # src/pdf_quality.py's `pdfinfo`/`pdftotext` subprocess calls raise
-      # FileNotFoundError — this was masked in every earlier CI attempt by
-      # other failures aborting the run before reaching these tests, and
-      # never caught locally since this session's dev machine already has
-      # poppler-utils installed.
+      - name: Verify matrix Python runtime
+        run: |
+          uv run --no-sync python - <<'PY'
+          import os
+          import sys
+
+          selected = os.environ["UV_PYTHON"]
+          expected = tuple(map(int, selected.split(".")))
+          if sys.version_info[:len(expected)] != expected or sys.version_info.releaselevel != "final":
+              sys.exit(f"Expected Python {selected}, got {sys.version}")
+          PY
+
+      # Tests that inspect PDFs use pdfinfo and pdftotext from poppler-utils.
       - name: Install poppler-utils (pdfinfo/pdftotext for PDF quality checks)
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
 
-      # pyproject.toml's [tool.coverage.report] fail_under=90 is the real
-      # project quality bar, meaningful when the sibling docxology/template
-      # repo is resolvable (local dev). GitHub Actions never checks that
-      # sibling repo out (see manuscript.yml's workflow-level scope note —
-      # wiring a cross-repo checkout is deferred, tracked work, not done
-      # here), so the 7 tests that need it skip and manuscript-render code
-      # paths (output_docs, rendered_heading_support, manuscript_manifest/_05,
-      # ...) never execute here. Confirmed live via a true git-clone (no
-      # template) isolated run: coverage lands at 85.66%, not a flaky
-      # near-miss — 90% is structurally unreachable in this job as configured
-      # today. 84 is a deliberate floor just under that measured number (not
-      # 0): it still fails this job on a real regression, calibrated to what
-      # this template-less environment can actually reach, while
-      # local/full-environment runs keep enforcing the real 90% floor from
-      # pyproject.toml.
-      - name: Test with coverage gate (84% floor — see comment above for why not 90%)
-        run: uv run pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=84
+      # Isolated build tests exercise manuscript injection with the standalone
+      # adapter; this job does not check out the sibling template repository.
+      # Keep the existing 84% CI floor and the 90% project default in pyproject.toml.
+      - name: Blocking test suite (84% coverage floor)
+        run: uv run --no-sync pytest tests/ -m 'not external_pdf' --cov=src --cov-report=term-missing --cov-fail-under=84
+
+      - name: External PDF content tests (informational)
+        continue-on-error: true
+        run: uv run --no-sync pytest tests/test_pdf_quality.py -m external_pdf
 
   content-gates:
     name: Content & Scholarship Gates
@@ -100,68 +102,52 @@ jobs:
         with:
           python-version-file: ".python-version"
 
-      - name: Sync dependencies (dev extra)
-        run: uv sync --extra dev
+      - name: Sync locked dependencies (dev extra)
+        run: uv sync --locked --extra dev
 
-      # See the test job's matching step: audit_artifact_evidence.py and
-      # audit_pdf_quality.py below both shell out to pdfinfo/pdftotext.
+      # The PDF audits use pdfinfo and pdftotext from poppler-utils.
       - name: Install poppler-utils (pdfinfo/pdftotext for PDF quality checks)
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
 
-      # Each audit script asserts one AGENTS.md ground-truth invariant against
-      # the checked-in output/ artifacts (see AGEINT/AGENTS.md "Ground truth").
-      # They read committed output, not a fresh build, so this job stays fast
-      # and does not need Mermaid/Chrome/pandoc/xelatex — see manuscript.yml
-      # for the strict-rebuild job that validates a FRESH build instead.
-
-      # Informational only: currently reports `ok: false` — its two failing
-      # sub-checks are `generated output fresh` and `pdf quality`, both
-      # downstream of the same root cause as the PDF-quality gap below (see
-      # that step's comment). `manuscript.yml`'s strict-rebuild job runs this
-      # same script against output IT just produced and enforces it as
-      # blocking there, since a fresh rebuild has no excuse to fail it.
-      - name: Artifact evidence manifest (informational — see manuscript.yml for the blocking, fresh-build version)
-        continue-on-error: true
-        run: uv run python scripts/audit_artifact_evidence.py --format markdown
+      # This job audits committed output; manuscript.yml separately rebuilds
+      # the manuscript and figures. Neither workflow renders the external PDF.
+      #
+      # Only external PDF findings are non-blocking; the manifest still reports them.
+      - name: Artifact evidence manifest (non-PDF gate)
+        run: uv run --no-sync python scripts/audit_artifact_evidence.py --format markdown --allow-pdf-findings
 
       - name: Scholarship quality (uncited / thin-support sections)
-        run: uv run python scripts/audit_scholarship_quality.py --format markdown
+        run: uv run --no-sync python scripts/audit_scholarship_quality.py --format markdown
 
       - name: Source-anchor metadata coverage (lane/tier)
-        run: uv run python scripts/audit_source_metadata.py --format markdown
+        run: uv run --no-sync python scripts/audit_source_metadata.py --format markdown
 
       - name: US IC agency-source coverage
-        run: uv run python scripts/audit_agency_source_coverage.py --format markdown
+        run: uv run --no-sync python scripts/audit_agency_source_coverage.py --format markdown
 
       - name: Claim calibration (empirical/statistical/safety language)
-        run: uv run python scripts/audit_claim_calibration.py --format markdown
+        run: uv run --no-sync python scripts/audit_claim_calibration.py --format markdown
 
       - name: Reference quality (links, headings, citation context)
-        run: uv run python scripts/audit_reference_quality.py --format markdown
+        run: uv run --no-sync python scripts/audit_reference_quality.py --format markdown
 
       - name: Heading reference support
-        run: uv run python scripts/audit_heading_support.py --format markdown
+        run: uv run --no-sync python scripts/audit_heading_support.py --format markdown
 
       - name: Orchestration / audit / source-pack / Mermaid contracts
-        run: uv run python scripts/audit_orchestration_contract.py --format markdown
+        run: uv run --no-sync python scripts/audit_orchestration_contract.py --format markdown
 
-      # --skip-parent-guard: this repo is the standalone published mirror, not
-      # a checkout nested under the sibling docxology/template repo (public;
-      # this comment previously mischaracterized it as private) — the parent
-      # confidentiality guard does not apply here. Informational only: this
-      # is a pre-release preflight report (see its own "Release Decision"
-      # text), not a per-PR merge gate, and it currently aggregates the two
-      # known pre-existing gaps above — its own "ok" only turns true once
-      # both are cleared and a release is actually being prepared.
+      # This release-prep report includes the PDF-dependent evidence aggregate.
+      # Skip the parent guard because this is a standalone public checkout.
       - name: Publication-readiness preflight (informational — release-prep report)
         continue-on-error: true
-        run: uv run python scripts/audit_publication_readiness.py --format markdown --skip-parent-guard
+        run: uv run --no-sync python scripts/audit_publication_readiness.py --format markdown --skip-parent-guard
 
       - name: Declarative YAML validation (topic/risk/rotation routes)
-        run: uv run python scripts/validate_declarative_yaml.py
+        run: uv run --no-sync python scripts/validate_declarative_yaml.py
 
       - name: Rendered hard-coded section-reference check
-        run: uv run python scripts/check_rendered_references.py
+        run: uv run --no-sync python scripts/check_rendered_references.py
 
       # AGENTS.md "Verification": these fallback phrases must stay absent from
       # the generated manuscript after any rebuild. Plain `grep -R`, not `rg`
@@ -169,26 +155,24 @@ jobs:
       # toolset (actions/runner-images), while grep always is.
       - name: Banned generic fallback phrases absent
         run: |
-          set +e
-          grep -R -E "defensible claim whose meaning|treats each source topic through|parsed AGEINT source spine" output/manuscript/
-          found=$?
-          set -e
-          if [ "$found" -eq 0 ]; then
-            echo "::error::Banned generic fallback phrase found in output/manuscript/"
-            exit 1
-          fi
-          echo "No banned fallback phrases found."
+          status=0
+          grep -R -E "defensible claim whose meaning|treats each source topic through|parsed AGEINT source spine" output/manuscript/ || status=$?
+          case "$status" in
+            0)
+              echo "::error::Banned generic fallback phrase found in output/manuscript/"
+              exit 1
+              ;;
+            1)
+              echo "No banned fallback phrases found."
+              ;;
+            *)
+              echo "::error::Could not scan output/manuscript/ for banned fallback phrases"
+              exit "$status"
+              ;;
+          esac
 
-      # Informational only, and permanently so (not a "promote later" item
-      # like the two checks above): the pandoc/xelatex driver that produces
-      # `output/pdf/AGEINT_combined.pdf` / `AGEINT.pdf` lives in the sibling
-      # docxology/template repo's `infrastructure` package (public, but not
-      # checked out by this repo's own CI), not in this standalone
-      # repo — confirmed by grepping this repo for any `pandoc`/`xelatex`
-      # invocation (none exists outside `audit_pdf_quality.py`'s own text-scan
-      # logic). This CI cannot regenerate the PDF, so a stale-PDF finding here
-      # is expected between releases and is not this job's signal to give;
-      # refreshing it is a manual, out-of-band release step.
+      # The sibling docxology/template pipeline renders the release PDF.
+      # Standalone CI reports PDF findings but cannot refresh the PDF.
       - name: PDF quality (informational — PDF rebuild is out of scope for this standalone repo)
         continue-on-error: true
-        run: uv run python scripts/audit_pdf_quality.py --format markdown
+        run: uv run --no-sync python scripts/audit_pdf_quality.py --format markdown

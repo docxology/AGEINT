@@ -27,8 +27,8 @@ contract and [`CONVENTIONS.md`](CONVENTIONS.md) for pipeline-stage rules.
 | `audit_reference_quality.py` | Generated-reference quality report | `src/reference_quality` | `uv run python scripts/audit_reference_quality.py [--write]` |
 | `audit_publication_readiness.py` | Publication-readiness preflight report | `src/publication_readiness` | `uv run python scripts/audit_publication_readiness.py [--write]` |
 | `audit_source_refresh_due.py` | Source-refresh due-date readiness report | `src/source_refresh_due` | `uv run python scripts/audit_source_refresh_due.py [--write]` |
-| `audit_artifact_evidence.py` | Artifact evidence manifest report | `src/artifact_evidence` | `uv run python scripts/audit_artifact_evidence.py [--write]` |
-| `audit_pdf_quality.py` | Rendered-PDF staleness and banned-phrase audit (informational; PDF rendered by the sibling template repo) | `src/pdf_quality` | `uv run python scripts/audit_pdf_quality.py` |
+| `audit_artifact_evidence.py` | Fresh artifact evidence manifest and aggregate verdict | `src/artifact_evidence` | `uv run python scripts/audit_artifact_evidence.py [--write] [--allow-pdf-findings]` |
+| `audit_pdf_quality.py` | Rendered-PDF staleness, banned phrases, and link checks (informational in CI; PDF rendered by the sibling template repo) | `src/pdf_quality` | `uv run python scripts/audit_pdf_quality.py` |
 | `audit_heading_support.py` | Heading reference-support audit | `src/rendered_heading_support` | `uv run python scripts/audit_heading_support.py` |
 | `check_rendered_references.py` | Hard-coded section-reference scan of rendered output | `src/rendered_reference_audit.audit_rendered_references` | `uv run python scripts/check_rendered_references.py [output_root]` |
 | `count_citations.py` | Source and generated-markdown citation counts | `src/citation_workflow`, `src/curriculum.load_curriculum` | `uv run python scripts/count_citations.py` |
@@ -45,6 +45,24 @@ and the semantic manuscript. The figure command is useful for focused visual che
 when source data already exists. `z_generate_manuscript_variables.py` exists for
 template compatibility and delegates to the full build rather than maintaining a
 parallel path.
+
+## Artifact evidence and CI exit status
+
+`audit_artifact_evidence.py` collects fresh observations rather than reusing
+saved verdicts. With `--write`, it refreshes `current_artifact_evidence.{json,md}`
+and six component report pairs under `output/reports/`: `agency_source_coverage`,
+`claim_calibration`, `reference_quality`, `scholarship_quality`, `source_metadata`,
+and `source_refresh_due`. The aggregate uses the same observations as those
+component reports. Without `--write`, it reports to stdout and leaves the saved
+reports unchanged.
+
+The default is strict: any failing aggregate check exits `1`. CI uses
+`--allow-pdf-findings` to exit `0` only when the otherwise failing aggregate
+has `pdf_quality_ok` as its sole failing check. That flag changes neither the
+checks nor the report verdict (`ok: false`). A failing non-PDF check still
+blocks, even if PDF quality also fails. The dedicated PDF quality and
+publication-readiness reports are informational in CI, not substitutes for
+the fresh aggregate or the strict local release preflight.
 
 One-time migration helpers live under [`archive/`](archive/README.md); normal builds
 do not invoke them.

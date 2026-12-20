@@ -9,31 +9,19 @@ import pytest
 
 from curriculum import load_curriculum
 from manuscript_manifest._heading_titles import chapter_scaffold_titles
-
-# Both packages live only in the sibling docxology/template checkout (see
-# src/template_resolver.py, which conftest.py uses to add it to sys.path when
-# found nearby). A bare top-level import here would turn "template repo not
-# available" into a hard pytest COLLECTION error that aborts the entire run
-# for every test file, not just this one's tests — pytest.importorskip
-# converts that into a graceful per-module skip instead, matching the
-# optional-dependency pattern the rest of this suite already uses for e.g.
-# Mermaid/Chrome (`requires_mermaid`). Confirmed live: this repo's own
-# standalone GitHub Actions CI has no template checkout on the runner.
-infrastructure_rendering = pytest.importorskip("infrastructure.rendering.manuscript_discovery")
-manuscript_quality_inventory = pytest.importorskip("manuscript_quality.inventory_helpers")
-discover_manuscript_files = infrastructure_rendering.discover_manuscript_files
-
-DATA = manuscript_quality_inventory.DATA
-MANUSCRIPT = manuscript_quality_inventory.MANUSCRIPT
-REMOVED_REPEATED_MODULE_SECTIONS = manuscript_quality_inventory.REMOVED_REPEATED_MODULE_SECTIONS
-RAW_PSEUDO_HEADING_PREFIXES = manuscript_quality_inventory.RAW_PSEUDO_HEADING_PREFIXES
-SOURCE_QUALITY_KEYS = manuscript_quality_inventory.SOURCE_QUALITY_KEYS
-TEMPLATES = manuscript_quality_inventory.TEMPLATES
-chapter_title_from_text = manuscript_quality_inventory.chapter_title_from_text
-chapter_text = manuscript_quality_inventory.chapter_text
-generated_chapter_files = manuscript_quality_inventory.generated_chapter_files
-manuscript_dir = manuscript_quality_inventory.manuscript_dir
-required_module_sections_for = manuscript_quality_inventory.required_module_sections_for
+from manuscript_quality.inventory_helpers import (
+    DATA,
+    MANUSCRIPT,
+    RAW_PSEUDO_HEADING_PREFIXES,
+    REMOVED_REPEATED_MODULE_SECTIONS,
+    SOURCE_QUALITY_KEYS,
+    TEMPLATES,
+    chapter_text,
+    chapter_title_from_text,
+    generated_chapter_files,
+    manuscript_dir,
+    required_module_sections_for,
+)
 
 
 RETIRED_TOC_SUFFIXES = (
@@ -43,10 +31,6 @@ RETIRED_TOC_SUFFIXES = (
     "synthesis, agent-assistance rules, rights, and assurance gates",
     "capstone artifacts, refresh duties, reviewer challenges, and handoff",
 )
-
-
-def _chapter_title(text: str) -> str:
-    return chapter_title_from_text(text)
 
 
 def test_source_uses_neutral_template_library_without_numbered_modules() -> None:
@@ -78,8 +62,9 @@ def test_generated_output_uses_semantic_paths_without_numbered_modules(built_out
 
 
 def test_generated_config_orders_semantic_files(built_output: Path) -> None:
+    discovery = pytest.importorskip("infrastructure.rendering.manuscript_discovery")
     output_manuscript = manuscript_dir(built_output)
-    ordered = [path.relative_to(output_manuscript).as_posix() for path in discover_manuscript_files(output_manuscript)]
+    ordered = [path.relative_to(output_manuscript).as_posix() for path in discovery.discover_manuscript_files(output_manuscript)]
     assert ordered[:2] == ["abstract.md", "orientation/00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas.md"]
     assert ordered[2] == "orientation/01-synthetic-analytic-tradecraft-thesis-synthetic-fixtures-source-discipline-and-reviewable-claims-sec-synthetic-analytic-tradecraft-thesis.md"
     assert "parts/ageint-agentic-intelligence/unit_intro.md" in ordered
@@ -105,7 +90,7 @@ def test_generated_chapter_modules_have_consistent_expansion_sections(built_outp
     for path in chapter_files:
         text = chapter_text(path)
         h2_headings = {line.removeprefix("## ").strip() for line in text.splitlines() if line.startswith("## ") and not line.startswith("### ")}
-        title = _chapter_title(text)
+        title = chapter_title_from_text(text)
         assert len(h2_headings) == 3, f"{path.name}: {sorted(h2_headings)}"
         assert any(heading.endswith(f" frame for {title}: source context, topic focus, and reader task") for heading in h2_headings), f"{path.name}: {sorted(h2_headings)}"
         assert any(heading.endswith(f" path for {title}: lesson cluster, safe artifact, and review") for heading in h2_headings), f"{path.name}: {sorted(h2_headings)}"

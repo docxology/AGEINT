@@ -1,18 +1,36 @@
 # AGEINT manuscript configuration template
-# Copy to config.yaml and customize. Generated prose lives under output/manuscript/ —
-# do not add numbered chapter files under manuscript/.
+# Copy to docs/manuscript/config.yaml and customize. Generated prose lives under
+# output/manuscript/; do not add numbered chapter files under docs/manuscript/.
 
 paper:
   title: "AGEINT: Agentic Intelligence"
   subtitle: "A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence"
   version: "0.1"
-  date: ""  # Auto-generated at render if empty
+  date: ""  # Set the manuscript date if needed
+
+# Image paths are relative to the generated config under output/manuscript/.
+book:
+  title: "AGEINT: Agentic Intelligence"
+  subtitle: "A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence"
+  edition: "0.1"
+  year: "2026"
+  license: "CC BY 4.0"
+  code_license: "Apache-2.0"
+  cover:
+    image: "../figures/cover/ageint-cover-synthesis.png"
+
+front_matter:
+  page_two_visual:
+    image: "../figures/frontmatter/ageint-evidence-transit-map.png"
+    title: "Evidence Transit Map"
+    caption: "Source telemetry from AGEINT curriculum counts, source metadata, source freshness, agency-source routing, figure registry, and generated manuscript files. This front-matter map is artifact telemetry only: it is not a benchmark, public-release certificate, publication claim, or learning-outcome result."
 
 authors:
   - name: "Author Name"
-    orcid: "0000-0000-0000-0000"
+    orcid: ""  # Add the author's ORCID if available
     email: "author@example.com"
-    affiliation: "Institution"
+    affiliations:
+      - "Institution"
     corresponding: true
 
 publication:
@@ -23,10 +41,20 @@ publication:
   volume: ""
   pages: ""
   year: "2026"
+  version_doi: ""  # Add for a version-specific deposit
+  version_record: ""  # Add the URL of the version-specific record
 
 keywords:
   - agentic intelligence
   - AGEINT
+  - AI agents
+  - intelligence tradecraft
+  - cognitive security
+  - structured analytic techniques
+  - active inference
+  - model context protocol
+  - multi-agent systems
+  - operational governance
 
 metadata:
   license: "CC-BY-4.0"

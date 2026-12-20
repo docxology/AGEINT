@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from yaml.tokens import AliasToken
 
 from curriculum import Curriculum
 from manuscript_injection import substitute_manuscript_text
@@ -121,53 +122,74 @@ def _write_generated_config(project_root: Path, out_dir: Path, front_matter_file
             f"Missing source manuscript config: {source_config.as_posix()}. "
             "The generated output config would silently lose book/paper metadata without it."
         )
-    base = source_config.read_text(encoding="utf-8").rstrip()
-    front_matter_options = _source_front_matter_options(base)
-    if front_matter_options:
-        base = _strip_top_level_yaml_block(base, "front_matter")
+    base, front_matter_options = _source_config_parts(source_config)
+    if isinstance(base, str):
+        ordering = _ordering_config_yaml(front_matter_files, units, appendix_files, front_matter_options=front_matter_options)
+    else:
+        # Dump both source sections together, placing the nonempty option mapping last.
+        base["front_matter"] = front_matter_options
+        source_yaml = yaml.safe_dump(base, sort_keys=False, allow_unicode=True)
+        metadata, _, options_yaml = ("\n" + source_yaml).rpartition("\nfront_matter:\n")
+        base = metadata.lstrip("\n")
+        heading, _, ordering_fields = _ordering_config_yaml(front_matter_files, units, appendix_files).partition("\n")
+        ordering = f"{heading}\n{options_yaml}{ordering_fields}"
+
     config = (
-        f"{base}\n\n"
-        "figures:\n"
+        (f"{base}\n\n" if base else "")
+        + "figures:\n"
         "  registry: ../figures/figure_registry.json\n\n"
         "# Generated manuscript ordering\n"
-        f"{_ordering_config_yaml(front_matter_files, units, appendix_files, front_matter_options=front_matter_options)}"
+        f"{ordering}"
     )
     out_dir.joinpath("config.yaml").write_text(config, encoding="utf-8")
 
 
-def _source_front_matter_options(config_text: str) -> dict[str, Any]:
-    """Return non-ordering front-matter options declared by the source config."""
-    if not config_text.strip():
-        return {}
-    payload = yaml.safe_load(config_text) or {}
-    if not isinstance(payload, dict):
-        return {}
-    front_matter = payload.get("front_matter", {})
+def _source_config_parts(source_config: Path) -> tuple[str | dict[str, Any], dict[str, Any]]:
+    """Separate source metadata and front-matter options, keeping aliased data together."""
+    text = source_config.read_text(encoding="utf-8")
+    loader = yaml.SafeLoader(text)
+    try:
+        document = loader.get_single_node()
+        if document is None:
+            return text.rstrip(), {}
+        if not isinstance(document, yaml.MappingNode):
+            raise ValueError(f"Source manuscript config must be a mapping: {source_config}")
+
+        # Capture the source span before constructing the mapping, which resolves YAML merges.
+        document_end = document.end_mark.index
+        front_matter_span = None
+        for index, (key, _) in enumerate(document.value):
+            if isinstance(key, yaml.ScalarNode) and key.value == "front_matter":
+                next_key = document.value[index + 1][0] if index + 1 < len(document.value) else None
+                front_matter_span = (key.start_mark.index, next_key.start_mark.index if next_key else document_end)
+                break
+        payload = loader.construct_document(document)
+    finally:
+        loader.dispose()
+
+    has_front_matter = "front_matter" in payload
+    front_matter = payload.pop("front_matter", {})
     if not isinstance(front_matter, dict):
-        return {}
-    generated_keys = {"include_front_matter", "files"}
-    return {key: value for key, value in front_matter.items() if key not in generated_keys}
+        raise ValueError(f"Source manuscript front_matter must be a mapping: {source_config}")
+    options = {key: value for key, value in front_matter.items() if key not in {"include_front_matter", "files"}}
 
+    if options and any(isinstance(token, AliasToken) for token in yaml.scan(text)):
+        return payload, options
 
-def _strip_top_level_yaml_block(config_text: str, key: str) -> str:
-    """Remove one top-level source block before appending generated ordering."""
-    lines = config_text.splitlines()
-    stripped: list[str] = []
-    index = 0
-    block_header = f"{key}:"
-    while index < len(lines):
-        line = lines[index]
-        if line.startswith(block_header):
-            index += 1
-            while index < len(lines):
-                candidate = lines[index]
-                if candidate and not candidate[0].isspace() and not candidate.lstrip().startswith("#"):
-                    break
-                index += 1
-            continue
-        stripped.append(line)
-        index += 1
-    return "\n".join(stripped).rstrip()
+    if not document.flow_style and document.start_mark.column == 0:
+        if not has_front_matter:
+            return text[:document_end].rstrip(), options
+        if front_matter_span is not None:
+            start, end = front_matter_span
+            base = text[:start] + text[end:document_end]
+            try:
+                if (yaml.safe_load(base) or {}) == payload:
+                    return base.rstrip(), options
+            except yaml.YAMLError:
+                pass  # Other sections can reference anchors in the removed block.
+
+    base = yaml.safe_dump(payload, sort_keys=False, allow_unicode=True).rstrip() if payload else ""
+    return base, options
 
 
 def render_manuscript(project_root: Path, curriculum: Curriculum, variables: dict[str, str], figure_registry: list[dict[str, Any]] | None = None) -> Path:

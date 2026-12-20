@@ -5,15 +5,11 @@ AGEINT is a published curriculum project: the repository is public at
 as public. The earlier "keep this local-only until parent confidentiality checks
 pass" posture described a pre-release state and no longer holds.
 
-Two facts from that lifecycle are still true and still matter:
-
-- **The PDF render lives elsewhere.** `AGEINT.pdf` and
-  `output/pdf/AGEINT_combined.pdf` are produced by the sibling template repo's
-  pandoc/xelatex pipeline, with AGEINT linked under its `projects/working/` — not
-  by any script in this repo. See the PDF note under Ground truth before assuming
-  a render step is missing here.
-- **A few tests need that sibling checkout** and skip without it, which is why CI
-  carries a lower coverage floor than `pyproject.toml` does.
+Start with the [checkout setup](README.md#run-a-checkout) and
+[workflow contracts](.github/workflows/README.md). The manuscript build is
+standalone; the template's token injector is used when importable and a local
+injector handles the standalone case. The sibling template still owns PDF
+rendering and is needed for some integration tests.
 
 What still needs an explicit ask from Daniel is any *release-class* outward
 action — cutting a release, minting a DOI, or publishing to an archive. Routine
@@ -59,22 +55,22 @@ flowchart LR
 - Generated manuscript: `output/manuscript/`.
 - Generated figures and registry: `output/figures/figure_registry.json`.
 - Bibliography surfaces: `docs/manuscript/references-*.bib` and `output/manuscript/references-*.bib`.
-- Measured scope (rebuild to refresh): 16 parts, 51 chapters, 9 appendices, 177 registered figures, 462 research anchors, 10 source-quality support anchors, 312 parsed guide references.
-- Source metadata is explicit in `data/research_anchors/`: the 2026-06-13 hardening pass closed 119 blank lane/tier rows (109 legacy intelligence anchors plus 10 source-quality support anchors). `scripts/audit_source_metadata.py` and `source_metadata_ok` in the artifact evidence manifest must fail on any new blank `source_lane` or `source_tier`.
-- Official US IC source-pack metadata is explicit for `data/research_anchors/intelligence-anchors-249-304.jsonl`: `source_agency` and `source_pack` are required, `data/agency_source_packs.yaml` controls deterministic profile routing, and `scripts/audit_agency_source_coverage.py` plus `agency_source_coverage_ok` must fail missing or unrouted new agency anchors.
-- Build mirror artifact: `output/data/curriculum_outline.json`.
-- Backlog and task state: [`TODO.md`](TODO.md) (forward-only, next actions in
-  its `Open` section) and `tasks.yaml` (taskboard source of truth). Do not
-  duplicate open work items anywhere else.
-- PDF render surface: `AGEINT.pdf` / `output/pdf/AGEINT_combined.pdf` is
-  rendered by the sibling template repo's pandoc/xelatex pipeline (its
-  `scripts/maintenance/rerender_working_pdfs.py`, run with AGEINT linked
-  under its `projects/working/`), not by any script in this repo — do not
-  add a pandoc/xelatex invocation here on the assumption one is missing.
-  `scripts/build_curriculum.py` / `scripts/generate_figures.py` produce
-  everything that render step consumes. `audit_pdf_quality.py` and the two
-  audits that aggregate it are informational in this repo's CI for that
-  reason (see `.github/workflows/ci.yml`, `.github/workflows/manuscript.yml`).
+- [Measured curriculum scope](README.md#measured-curriculum-scope): distinguish
+  the 462 research anchors from the source-quality support anchors. The
+  published-counts gate independently recounts the curriculum shards and
+  figure registry and fails on drift from the published build counts.
+- Source metadata is explicit in `data/research_anchors/`.
+  `scripts/audit_source_metadata.py` and `source_metadata_ok` in artifact
+  evidence must fail on any new blank `source_lane` or `source_tier`.
+- Both `data/agency_source_packs.yaml` and `data/research_source_packs.yaml`
+  are required routing inputs. For `data/research_anchors/intelligence-anchors-249-304.jsonl`,
+  `source_agency` and `source_pack` are required; the agency audit and
+  `agency_source_coverage_ok` must fail missing or unrouted agency anchors.
+- Backlog: [`TODO.md`](TODO.md#open) for next actions; `tasks.yaml` for taskboard
+  state. Do not duplicate open work items elsewhere.
+- PDF render: [external template pipeline](README.md#validate-or-render-the-external-pdf).
+  Do not add pandoc/xelatex to an AGEINT script. PDF-only findings remain
+  informational here; the strict manuscript rebuild itself is blocking.
 
 ## Editing rules
 
@@ -86,7 +82,9 @@ flowchart LR
   and make every rebuild differ, which is what stops the freshness gates from
   meaning anything. Pin a build with `SOURCE_DATE_EPOCH=<unix-seconds>` to get
   byte-comparable output.
-- Regenerate with `uv run python scripts/build_curriculum.py` from the AGEINT root after source-guide, source-anchor, template, figure, or renderer edits.
+- Regenerate from the AGEINT root after source-guide, source-anchor, template,
+  figure, or renderer edits. Use the [strict build](README.md#strict-manuscript-rebuild)
+  for maintained output; smoke runs may produce placeholders.
 - Keep concrete chapter titles, visible generated section titles, counts,
   citations, paths, figures, and cross-references generated from data and
   manifest code.
@@ -119,16 +117,17 @@ For documentation-only work on the synthetic assurance example, follow
 [the isolated verification guide](docs/offline_assurance.md). It produces its own
 receipt and leaves the native curriculum and published artifacts untouched.
 
-Run the project test suite before claiming completion:
+Use Python 3.15.2 from `.python-version` and `uv sync --locked --extra dev`.
+Install Poppler for `pdfinfo` and `pdftotext`; install `mmdc` and the pinned
+Chrome shell for real figure checks. Follow the [setup commands](README.md#run-a-checkout)
+and start with focused tests for the changed contracts. The full local gate
+with the template available is `uv run pytest tests/ --cov=src --cov-fail-under=90`.
+Standalone CI uses an 84% floor because some integration tests skip.
 
-```bash
-uv run pytest tests/ --cov=src --cov-fail-under=90
-```
-
-The suite includes source identity stability, source-lane metadata, generated
-reader-facing section architecture, figure-registry, topic-frame routing
-(`test_topic_frame_routing.py`), topic content quality caps
-(`test_topic_content_quality.py`), and safety-audit checks.
+Use a fixed `SOURCE_DATE_EPOCH` for comparing build snapshots. Unset it to
+check real source freshness. A valid due, stale, or invalid-row report exits `1`
+for direct callers; the scheduled workflow still compares and reports its
+findings. Do not use pinned results to claim current source or PDF readiness.
 
 Banned generic fallback phrases must stay absent from generated manuscript after rebuild:
 

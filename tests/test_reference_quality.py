@@ -94,17 +94,34 @@ def test_reference_quality_allows_contextual_citation_tables_and_linked_crossref
     assert report.payload["summary"]["issue_count"] == 0
 
 
-def test_reference_quality_writer_and_script_emit_json_contract(built_output: Path) -> None:
-    json_path, md_path, report = write_reference_quality(PROJECT_ROOT)
+def test_reference_quality_writer_and_script_emit_json_contract(audit_project: Path) -> None:
+    reports = audit_project / "output" / "reports"
+    json_path = reports / "reference_quality.json"
+    md_path = reports / "reference_quality.md"
+    json_path.unlink(missing_ok=True)
+    md_path.unlink(missing_ok=True)
+
+    written_json, written_md, report = write_reference_quality(audit_project)
 
     assert report.ok is True
+    assert written_json == json_path
+    assert written_md == md_path
     assert json_path.is_file()
     assert md_path.is_file()
 
+    json_path.unlink()
+    md_path.unlink()
     result = subprocess.run(
-        [sys.executable, str(PROJECT_ROOT / "scripts" / "audit_reference_quality.py"), "--format", "json", "--write"], cwd=PROJECT_ROOT, check=False, capture_output=True, text=True, timeout=180
+        [sys.executable, str(audit_project / "scripts" / "audit_reference_quality.py"), "--format", "json", "--write"],
+        cwd=audit_project,
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=180,
     )
     assert result.returncode == 0, result.stdout + result.stderr
     payload = json.loads(result.stdout)
     assert payload["ok"] is True
     assert payload["summary"]["issue_count"] == 0
+    assert json_path.is_file()
+    assert md_path.is_file()

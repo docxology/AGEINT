@@ -84,9 +84,9 @@
     {
       "check_id": "generated_output_fresh",
       "contract_id": "generated_output_freshness",
-      "negative_control": "Touch a source-owned route, template, or figure file after build; the evidence manifest must fail freshness.",
+      "negative_control": "Change the contents of a source-owned route, template, or figure file after a stamped build without rebuilding; the evidence manifest must fail freshness.",
       "publication_readiness_gate": true,
-      "purpose": "Prove source inputs are not newer than core generated output sentinels.",
+      "purpose": "Require core generated outputs to exist and the current source content to match the recorded build digest.",
       "report_paths": [
         "output/reports/current_artifact_evidence.json"
       ],
@@ -153,7 +153,7 @@
       "check_id": "citation_source_sections_covered",
       "contract_id": "citation_source_section_coverage",
       "negative_control": "Collapse a source section to zero citations while retaining claim-bearing text.",
-      "publication_readiness_gate": false,
+      "publication_readiness_gate": true,
       "purpose": "Require source sections to retain at least one supporting citation.",
       "report_paths": [
         "output/reports/current_artifact_evidence.json"
@@ -238,7 +238,7 @@
   "citations": {
     "generated_by_family": {
       "abstract.md": 3,
-      "appendices": 3083,
+      "appendices": 3116,
       "assessment-route": 1121,
       "evidence-contract": 4038,
       "governance-boundary": 1676,
@@ -249,7 +249,7 @@
       "practice-studio": 4412,
       "preamble.md": 0
     },
-    "generated_markdown_citation_occurrences": 16629,
+    "generated_markdown_citation_occurrences": 16662,
     "generated_markdown_files": 330,
     "source_citation_occurrences": 1468,
     "source_distribution": {
@@ -270,36 +270,37 @@
     ],
     "summary": {
       "boundary_allowed_rows": 482,
-      "candidate_rows": 9129,
+      "candidate_rows": 9160,
       "claim_class_counts": {
-        "artifact_readiness": 288,
-        "empirical_or_evaluation": 989,
-        "figure_or_visualization": 458,
+        "artifact_readiness": 292,
+        "empirical_or_evaluation": 997,
+        "figure_or_visualization": 461,
         "formalism_or_statistical_expression": 2,
-        "governance_or_rights": 3099,
-        "safety_or_assurance": 4293
+        "governance_or_rights": 3117,
+        "safety_or_assurance": 4291
       },
       "disposition_counts": {
         "boundary_allowed": 482,
-        "pass": 3515,
-        "review": 5132
+        "pass": 3527,
+        "review": 5151
       },
       "hard_fail_rows": 0,
       "source_support_distribution": {
-        "curated_context": 12,
+        "curated_context": 14,
         "law_policy_primary": 19,
+        "metadata_only_context": 2,
         "mirror_or_copy_context": 36,
-        "official_primary": 1492,
-        "practitioner_or_vendor_context": 54,
+        "official_primary": 1512,
+        "practitioner_or_vendor_context": 59,
         "public_domain_primary": 166,
-        "scholarly_primary": 372,
+        "scholarly_primary": 376,
         "social_or_video_context": 13,
         "source_guide_context": 255,
         "source_guide_primary": 2208,
         "source_quality_anchor": 504,
-        "standard_primary": 953
+        "standard_primary": 952
       },
-      "warning_rows": 5132
+      "warning_rows": 5151
     },
     "thresholds": {
       "boundary_language_is_allowed": true,
@@ -307,7 +308,7 @@
       "headings_are_not_claim_rows": true,
       "strong_claims_require_direct_support": true
     },
-    "warning_row_count": 5132
+    "warning_row_count": 5151
   },
   "curriculum": {
     "appendices": 9,
@@ -321,9 +322,9 @@
       {
         "check_id": "generated_output_fresh",
         "contract_id": "generated_output_freshness",
-        "negative_control": "Touch a source-owned route, template, or figure file after build; the evidence manifest must fail freshness.",
+        "negative_control": "Change the contents of a source-owned route, template, or figure file after a stamped build without rebuilding; the evidence manifest must fail freshness.",
         "publication_readiness_gate": true,
-        "purpose": "Prove source inputs are not newer than core generated output sentinels.",
+        "purpose": "Require core generated outputs to exist and the current source content to match the recorded build digest.",
         "report_paths": [
           "output/reports/current_artifact_evidence.json"
         ],
@@ -390,7 +391,7 @@
         "check_id": "citation_source_sections_covered",
         "contract_id": "citation_source_section_coverage",
         "negative_control": "Collapse a source section to zero citations while retaining claim-bearing text.",
-        "publication_readiness_gate": false,
+        "publication_readiness_gate": true,
         "purpose": "Require source sections to retain at least one supporting citation.",
         "report_paths": [
           "output/reports/current_artifact_evidence.json"
@@ -458,7 +459,7 @@
         "title": "Claim calibration"
       }
     ],
-    "negative_control": "Touch a source-owned route, template, or figure file after build; the evidence manifest must fail freshness. Insert a generated link to a local .md or .markdown target; rendered-reference evidence must fail. Restore a generic generated scaffold heading, incomplete lesson cross-link, or citation-only table row. Restore the old source-section coverage table header or stale scholarly source phrase. Make the PDF older than the combined manuscript or add a file: PDF target. Remove figure alt text, provenance, or readable PNG metadata from a registered figure. Collapse a source section to zero citations while retaining claim-bearing text. Remove the SAT figure reference, analysis-validation matrix reference, or one required claim class from orientation prose. Add one curated source-anchor row with an empty source_lane or source_tier. Set checked_as_of blank or past the allowed cadence for one source row. Add a new official US IC anchor without source_agency, source_pack, or pack routing. Add an unsupported measured-performance, p-value, or proof-language claim backed only by weak context.",
+    "negative_control": "Change the contents of a source-owned route, template, or figure file after a stamped build without rebuilding; the evidence manifest must fail freshness. Insert a generated link to a local .md or .markdown target; rendered-reference evidence must fail. Restore a generic generated scaffold heading, incomplete lesson cross-link, or citation-only table row. Restore the old source-section coverage table header or stale scholarly source phrase. Make the PDF older than the combined manuscript or add a file: PDF target. Remove figure alt text, provenance, or readable PNG metadata from a registered figure. Collapse a source section to zero citations while retaining claim-bearing text. Remove the SAT figure reference, analysis-validation matrix reference, or one required claim class from orientation prose. Add one curated source-anchor row with an empty source_lane or source_tier. Set checked_as_of blank or past the allowed cadence for one source row. Add a new official US IC anchor without source_agency, source_pack, or pack routing. Add an unsupported measured-performance, p-value, or proof-language claim backed only by weak context.",
     "scenario": "A reviewer trusts a copied PDF, citation count, current-evidence note, or green local report without proving that all registered audits passed against the same rebuilt artifact set."
   },
   "figures": {
@@ -504,7 +505,7 @@
     },
     "schema_version": "1.5"
   },
-  "generated_at": "2026-09-07T19:25:04+00:00",
+  "generated_at": "2026-12-19T01:25:05+00:00",
   "generated_output_scan": {
     "hit_count": 0,
     "hits": [],
@@ -525,10 +526,10 @@
       "skipped_reason": "",
       "uri_links": 6281
     },
-    "newest_manuscript_mtime": 1783735912.6288488,
+    "newest_manuscript_mtime": 1797642653.9443414,
     "ok": true,
     "page_count": 1863,
-    "pdf_mtime": 1783736242.9430568,
+    "pdf_mtime": 1797642653.924577,
     "pdf_path": "output/pdf/AGEINT_combined.pdf",
     "stale_pdf": false,
     "text_character_count": 12994141
@@ -652,8 +653,9 @@
       "source_family_file_counts": {
         "curated_anchor": 4,
         "law_policy": 9,
+        "metadata": 4,
         "official": 285,
-        "practitioner_vendor": 27,
+        "practitioner_vendor": 32,
         "public_domain": 5,
         "scholarly": 98,
         "source_guide": 216,
@@ -662,12 +664,13 @@
       "source_family_mentions": {
         "curated_anchor": 32,
         "law_policy": 19,
-        "official": 3096,
-        "practitioner_vendor": 105,
+        "metadata": 4,
+        "official": 3119,
+        "practitioner_vendor": 110,
         "public_domain": 21,
-        "scholarly": 693,
+        "scholarly": 694,
         "source_guide": 1502,
-        "standard": 883
+        "standard": 882
       },
       "thin_claim_bearing_files": 0,
       "uncited_claim_bearing_files": 0,
@@ -691,25 +694,29 @@
       "blank_source_lane_count": 0,
       "blank_source_tier_count": 0,
       "checked_as_of_distribution": {
-        "2026-05-21": 96,
-        "2026-05-22": 58,
-        "2026-05-24": 5,
-        "2026-06-06": 8,
+        "2026-05-21": 86,
+        "2026-05-22": 30,
+        "2026-06-06": 5,
         "2026-06-08": 22,
         "2026-06-09": 1,
         "2026-06-10": 3,
-        "2026-06-11": 20,
+        "2026-06-11": 16,
         "2026-06-12": 2,
         "2026-06-14": 45,
-        "2026-06-15": 66,
-        "2026-06-16": 95,
-        "2026-08-30": 27,
-        "2026-09-06": 8,
-        "2026-09-07": 16
+        "2026-06-15": 58,
+        "2026-06-16": 59,
+        "2026-11-23": 43,
+        "2026-12-16": 101,
+        "2026-12-17": 1
       },
+      "duplicate_key_count": 0,
       "fallback_dependent_row_count": 0,
       "intelligence_anchor_count": 462,
+      "invalid_key_count": 0,
+      "invalid_source_lane_count": 0,
+      "invalid_source_tier_count": 0,
       "metadata_records": 472,
+      "missing_key_count": 0,
       "refresh_cadence_distribution": {
         "annual": 322,
         "biennial": 5,
@@ -863,17 +870,19 @@
         "frontier_lab_research": 2,
         "international_standard": 20,
         "internet_standard": 3,
+        "metadata_only_context": 1,
         "official_alliance_guidance": 1,
         "official_declassified_primary": 1,
         "official_draft": 3,
         "official_law": 1,
         "official_policy_analysis": 1,
-        "official_primary": 260,
+        "official_primary": 258,
         "official_report": 3,
         "official_research_report": 1,
         "official_scientific_synthesis": 1,
         "open_standard": 1,
         "policy_research_report": 1,
+        "practitioner_or_vendor_context": 1,
         "professional_documentation": 8,
         "professional_practice": 1,
         "public_domain_primary": 9,

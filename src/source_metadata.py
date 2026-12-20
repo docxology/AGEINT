@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 import json
 from typing import Any
@@ -33,7 +33,7 @@ class SourceMetadataRow:
         return {
             "path": self.path,
             "line": self.line,
-            "key": self.key,
+            "key": self.key or "<missing>",
             "row_class": self.row_class,
             "domain": self.domain,
             "source_type": self.source_type,
@@ -57,11 +57,11 @@ class SourceMetadataReport:
 
 
 def collect_source_metadata(project_root: Path) -> SourceMetadataReport:
-    """Collect lane/tier metadata coverage for curated and support anchors."""
+    """Audit citation identities and lane/tier metadata for curated and support anchors."""
     root = Path(project_root)
-    rows = _load_rows(root / "data" / "research_anchors")
+    rows, fallback_dependent_rows = _load_rows(root / "data" / "research_anchors")
     issue_rows = [row for row in rows if row.flags]
-    summary = _summary(rows)
+    summary = _summary(rows, fallback_dependent_rows)
     payload = {
         "project": "AGEINT",
         "schema_version": "1.0",
@@ -104,8 +104,13 @@ def render_source_metadata_markdown(report: SourceMetadataReport) -> str:
         f"| Metadata records | {summary['metadata_records']} |",
         f"| Intelligence anchors | {summary['intelligence_anchor_count']} |",
         f"| Source-quality support anchors | {summary['source_quality_anchor_count']} |",
+        f"| Missing citation keys | {summary['missing_key_count']} |",
+        f"| Non-string citation keys | {summary['invalid_key_count']} |",
+        f"| Rows with duplicate citation keys | {summary['duplicate_key_count']} |",
         f"| Blank source lanes | {summary['blank_source_lane_count']} |",
+        f"| Non-string source lanes | {summary['invalid_source_lane_count']} |",
         f"| Blank source tiers | {summary['blank_source_tier_count']} |",
+        f"| Non-string source tiers | {summary['invalid_source_tier_count']} |",
         f"| Fallback-dependent rows | {summary['fallback_dependent_row_count']} |",
         f"| Source-quality semantic issues | {summary['source_quality_semantic_issue_count']} |",
         "",
@@ -153,8 +158,9 @@ def source_metadata_figure_rows(project_root: Path) -> tuple[tuple[str, tuple[st
     )
 
 
-def _load_rows(data_dir: Path) -> list[SourceMetadataRow]:
+def _load_rows(data_dir: Path) -> tuple[list[SourceMetadataRow], int]:
     rows: list[SourceMetadataRow] = []
+    fallback_dependent_rows = 0
     for path in sorted(data_dir.glob("*.jsonl")):
         if path.name != "source-quality-anchors.jsonl" and not path.name.startswith("intelligence-anchors-"):
             continue
@@ -162,19 +168,35 @@ def _load_rows(data_dir: Path) -> list[SourceMetadataRow]:
             if not line.strip():
                 continue
             payload = json.loads(line)
+            # ResearchAnchor.as_reference uses truthiness, not stripped text.
+            if not payload.get("source_lane") or not payload.get("source_tier"):
+                fallback_dependent_rows += 1
             rows.append(_row_from_payload(data_dir.parent.parent, path, line_number, payload))
-    return rows
+
+    key_counts = Counter(row.key for row in rows if row.key)
+    for index, row in enumerate(rows):
+        if key_counts[row.key] > 1:
+            rows[index] = replace(row, flags=(*row.flags, "duplicate_key"))
+    return rows, fallback_dependent_rows
+
+
+def _required_text(payload: dict[str, Any], field: str, blank_flag: str, flags: list[str]) -> str:
+    value = payload.get(field, "")
+    if not isinstance(value, str):
+        flags.append(f"invalid_{field}")
+    elif not value.strip():
+        flags.append(blank_flag)
+    else:
+        return value
+    return ""
 
 
 def _row_from_payload(project_root: Path, path: Path, line_number: int, payload: dict[str, Any]) -> SourceMetadataRow:
     row_class = "source_quality" if path.name == "source-quality-anchors.jsonl" else "intelligence"
-    source_lane = str(payload.get("source_lane") or "")
-    source_tier = str(payload.get("source_tier") or "")
     flags: list[str] = []
-    if not source_lane:
-        flags.append("blank_source_lane")
-    if not source_tier:
-        flags.append("blank_source_tier")
+    key = _required_text(payload, "key", "missing_key", flags)
+    source_lane = _required_text(payload, "source_lane", "blank_source_lane", flags)
+    source_tier = _required_text(payload, "source_tier", "blank_source_tier", flags)
     if row_class == "source_quality" and source_lane != "source_quality_spine":
         flags.append("source_quality_lane_mismatch")
     if row_class == "source_quality" and source_tier != "source_quality_anchor":
@@ -182,7 +204,7 @@ def _row_from_payload(project_root: Path, path: Path, line_number: int, payload:
     return SourceMetadataRow(
         path=path.relative_to(project_root).as_posix(),
         line=line_number,
-        key=str(payload.get("key") or "<missing>"),
+        key=key,
         row_class=row_class,
         domain=str(payload.get("domain") or ""),
         source_type=str(payload.get("source_type") or ""),
@@ -194,19 +216,21 @@ def _row_from_payload(project_root: Path, path: Path, line_number: int, payload:
     )
 
 
-def _summary(rows: list[SourceMetadataRow]) -> dict[str, Any]:
-    blank_lane = [row for row in rows if "blank_source_lane" in row.flags]
-    blank_tier = [row for row in rows if "blank_source_tier" in row.flags]
-    fallback_rows = sorted({(row.path, row.line, row.key) for row in (*blank_lane, *blank_tier)})
-    source_quality_issues = [row for row in rows if "source_quality_lane_mismatch" in row.flags or "source_quality_tier_mismatch" in row.flags]
+def _summary(rows: list[SourceMetadataRow], fallback_dependent_rows: int) -> dict[str, Any]:
+    flags = Counter(flag for row in rows for flag in row.flags)
     return {
         "metadata_records": len(rows),
         "intelligence_anchor_count": sum(1 for row in rows if row.row_class == "intelligence"),
         "source_quality_anchor_count": sum(1 for row in rows if row.row_class == "source_quality"),
-        "blank_source_lane_count": len(blank_lane),
-        "blank_source_tier_count": len(blank_tier),
-        "fallback_dependent_row_count": len(fallback_rows),
-        "source_quality_semantic_issue_count": len(source_quality_issues),
+        "missing_key_count": flags["missing_key"],
+        "invalid_key_count": flags["invalid_key"],
+        "duplicate_key_count": flags["duplicate_key"],
+        "blank_source_lane_count": flags["blank_source_lane"],
+        "invalid_source_lane_count": flags["invalid_source_lane"],
+        "blank_source_tier_count": flags["blank_source_tier"],
+        "invalid_source_tier_count": flags["invalid_source_tier"],
+        "fallback_dependent_row_count": fallback_dependent_rows,
+        "source_quality_semantic_issue_count": sum("source_quality_lane_mismatch" in row.flags or "source_quality_tier_mismatch" in row.flags for row in rows),
         "source_lane_distribution": dict(sorted(Counter(row.source_lane for row in rows).items())),
         "source_tier_distribution": dict(sorted(Counter(row.source_tier for row in rows).items())),
         "refresh_cadence_distribution": dict(sorted(Counter(row.refresh_cadence for row in rows).items())),

@@ -16,15 +16,15 @@
 | Measure | Value |
 |---|---:|
 | Registered stages | 8 |
-| Source freshness roots | 15 |
-| Output sentinels | 9 |
+| Source freshness roots | 19 |
+| Output sentinels | 11 |
 | Missing output sentinels | 0 |
 
 ## Pipeline Stages
 
 | Stage | Purpose | Gate | Failure mode |
 |---|---|---|---|
-| `source_validation` | Validate declarative curriculum, route, source, and template inputs before rendering. | `validate_declarative_tables` | A malformed route table or source surface reaches manuscript rendering. |
+| `source_validation` | Validate declarative curriculum, route, source, template, and manuscript config inputs before rendering. | `validate_declarative_tables` | A malformed route table or source surface reaches manuscript rendering. |
 | `curriculum_build` | Load the sharded curriculum spine and optional guide source into the runtime curriculum model. | `curriculum_stats_and_identity_tests` | Generated paths, labels, or counts no longer match the source spine. |
 | `template_library` | Optionally regenerate neutral source templates without hard-coding generated chapter data. | `explicit_regeneration_flag` | Reusable templates drift into chapter-specific source text. |
 | `variables_and_bibliography` | Refresh manuscript variables plus source and output BibTeX files from current references. | `manuscript_variable_and_reference_tests` | Counts, citation keys, or bibliography shards certify stale source metadata. |
@@ -44,14 +44,16 @@
 | `figures/figure_registry.json` |
 | `figures/visual_quality_audit.json` |
 | `figures/cover/ageint-cover-synthesis.png` |
+| `figures/cover/ageint-cover-synthesis.json` |
 | `manuscript/README.md` |
 | `figures/frontmatter/ageint-evidence-transit-map.png` |
+| `figures/frontmatter/ageint-evidence-transit-map.json` |
 
 ## Audit Contracts
 
 | Contract | Check | Reports | Negative control |
 |---|---|---|---|
-| `generated_output_freshness` | `generated_output_fresh` | `output/reports/current_artifact_evidence.json` | Touch a source-owned route, template, or figure file after build; the evidence manifest must fail freshness. |
+| `generated_output_freshness` | `generated_output_fresh` | `output/reports/current_artifact_evidence.json` | Change the contents of a source-owned route, template, or figure file after a stamped build without rebuilding; the evidence manifest must fail freshness. |
 | `rendered_reference_resolution` | `rendered_references_resolve` | `output/reports/current_artifact_evidence.json` | Insert a generated link to a local .md or .markdown target; rendered-reference evidence must fail. |
 | `reference_quality` | `reference_quality_ok` | `output/reports/reference_quality.json`, `output/reports/reference_quality.md` | Restore a generic generated scaffold heading, incomplete lesson cross-link, or citation-only table row. |
 | `stale_output_scan` | `stale_output_scans_clean` | `output/reports/current_artifact_evidence.json` | Restore the old source-section coverage table header or stale scholarly source phrase. |

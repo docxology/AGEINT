@@ -5,27 +5,20 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from artifact_evidence import ArtifactEvidence, _citation_counts, _figure_summary, _pdf_report_payload, _scan_generated_text, collect_artifact_evidence, render_artifact_evidence_markdown
+from audit_contracts import artifact_evidence_ok_allowing_pdf_findings
+from audit_fixtures import prepare_audit_pdf
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-
-def test_artifact_evidence_report_contract_for_current_outputs() -> None:
-    pdf = PROJECT_ROOT / "output" / "pdf" / "AGEINT_combined.pdf"
-    if not pdf.is_file():
-        pytest.skip("Rendered combined PDF not present")
-
-    evidence = collect_artifact_evidence(PROJECT_ROOT)
-    payload = evidence.payload
-
-    assert payload["project"] == "AGEINT"
-    assert payload["schema_version"] == "1.0"
-    assert len(payload["audit_contracts"]) >= len(payload["checks"])
-    assert set(payload["checks"]) >= {
+def _assert_snapshot_checks(payload: dict[str, Any], *, stale_pdf: bool) -> None:
+    checks = payload["checks"]
+    assert set(checks) >= {
         "generated_output_fresh",
         "rendered_references_resolve",
         "reference_quality_ok",
@@ -39,6 +32,33 @@ def test_artifact_evidence_report_contract_for_current_outputs() -> None:
         "claim_calibration_ok",
         "agency_source_coverage_ok",
     }
+    pdf = payload["pdf"]
+    assert pdf["exists"] is True
+    assert pdf["page_count"] == 1
+    assert pdf["text_character_count"] > 0
+    assert pdf["banned_phrase_hits"] == []
+    assert pdf["link_audit"]["ok"] is True
+    assert pdf["link_audit"]["uri_links"] == 1
+    assert pdf["link_audit"]["bad_target_count"] == 0
+
+    assert pdf["stale_pdf"] is stale_pdf
+    expected_failures = {"pdf_quality_ok"} if stale_pdf else set()
+    for check_id, passed in checks.items():
+        assert passed is (check_id not in expected_failures), check_id
+    assert pdf["ok"] is (not stale_pdf)
+    assert payload["ok"] is (not stale_pdf)
+
+
+def test_artifact_evidence_report_contract_for_current_outputs(audit_project: Path, verification_instant: datetime, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", str(int(verification_instant.timestamp())))
+    prepare_audit_pdf(audit_project, stale_pdf=True)
+    evidence = collect_artifact_evidence(audit_project)
+    payload = evidence.payload
+
+    assert payload["project"] == "AGEINT"
+    assert payload["schema_version"] == "1.0"
+    assert len(payload["audit_contracts"]) >= len(payload["checks"])
+    _assert_snapshot_checks(payload, stale_pdf=True)
     assert payload["citations"]["source_sections"] >= 700
     assert payload["citations"]["source_zero_citation_sections"] == 0
     assert payload["scholarship_quality"]["summary"]["thin_claim_bearing_files"] == 0
@@ -65,7 +85,6 @@ def test_artifact_evidence_report_contract_for_current_outputs() -> None:
     assert payload["reference_quality"]["summary"]["citation_context_issues"] == 0
     assert payload["claim_calibration"]["summary"]["candidate_rows"] > 0
     assert payload["figures"]["figure_count"] >= 160
-    assert payload["pdf"]["link_audit"]["bad_target_count"] == 0
     assert payload["pdf"]["pdf_path"] == "output/pdf/AGEINT_combined.pdf"
     assert payload["rendered_references"]["violation_count"] == 0
     assert payload["generated_output_scan"]["hit_count"] == 0
@@ -83,35 +102,53 @@ def test_artifact_evidence_report_contract_for_current_outputs() -> None:
     assert "Reference quality pass" in markdown
 
 
-def test_audit_artifact_evidence_script_writes_json_contract() -> None:
-    pdf = PROJECT_ROOT / "output" / "pdf" / "AGEINT_combined.pdf"
-    if not pdf.is_file():
-        pytest.skip("Rendered combined PDF not present")
+def test_registry_placeholder_blocks_evidence_even_with_a_passing_visual_audit(audit_project: Path, verification_instant: datetime, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", str(int(verification_instant.timestamp())))
+    prepare_audit_pdf(audit_project, stale_pdf=False)
+    path = audit_project / "output" / "figures" / "figure_registry.json"
+    registry = json.loads(path.read_text(encoding="utf-8"))
+    audit = json.loads((audit_project / registry["quality_audit_path"]).read_text(encoding="utf-8"))
+    assert audit["pass"] is True
+    # A stale passing audit must not override a smoke registry entry.
+    row = next(row for row in registry["figures"] if row["kind"] == "mermaid")
+    row["placeholder"] = True
+    path.write_text(json.dumps(registry), encoding="utf-8")
+
+    payload = collect_artifact_evidence(audit_project).payload
+
+    assert payload["figures"]["quality_pass"] is False
+    assert payload["checks"]["figure_quality_ok"] is False
+    assert artifact_evidence_ok_allowing_pdf_findings(payload) is False
+
+
+def test_audit_artifact_evidence_script_writes_json_contract(audit_project: Path, verification_instant: datetime, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", str(int(verification_instant.timestamp())))
+    prepare_audit_pdf(audit_project, stale_pdf=False)
+    reports_dir = audit_project / "output" / "reports"
+    component_reports = ("scholarship_quality", "source_metadata", "source_refresh_due", "agency_source_coverage", "claim_calibration", "reference_quality")
+    report_names = ("current_artifact_evidence.json", "current_artifact_evidence.md", *(f"{name}.json" for name in component_reports))
+    for name in component_reports:
+        (reports_dir / f"{name}.json").unlink(missing_ok=True)
 
     result = subprocess.run(
-        [sys.executable, str(PROJECT_ROOT / "scripts" / "audit_artifact_evidence.py"), "--format", "json", "--write"], cwd=PROJECT_ROOT, check=False, capture_output=True, text=True, timeout=900
+        [sys.executable, str(audit_project / "scripts" / "audit_artifact_evidence.py"), "--format", "json", "--write"], cwd=audit_project, check=False, capture_output=True, text=True, timeout=900
     )
-    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.stdout, result.stderr
     payload = json.loads(result.stdout)
-    assert payload["ok"] is True
-    assert payload["pdf"]["link_audit"]["ok"] is True
-    assert payload["checks"]["scholarship_quality_ok"] is True
-    assert payload["checks"]["source_metadata_ok"] is True
-    assert payload["checks"]["source_refresh_due_ok"] is True
-    assert payload["checks"]["claim_calibration_ok"] is True
-    assert payload["checks"]["agency_source_coverage_ok"] is True
-    assert payload["checks"]["reference_quality_ok"] is True
+    assert result.returncode == 0, result.stderr
+    assert payload["generated_at"] == verification_instant.isoformat(timespec="seconds")
+    _assert_snapshot_checks(payload, stale_pdf=False)
     assert payload["scholarship_quality"]["sat_method_contract"]["checked"] is True
     assert payload["scholarship_quality"]["analysis_validation_contract"]["checked"] is True
     assert payload["scholarship_quality"]["analysis_validation_lane_contract"]["checked"] is True
     assert payload["scholarship_quality"]["analysis_validation_family_coverage"]["checked"] is True
-    assert (PROJECT_ROOT / "output" / "reports" / "current_artifact_evidence.json").is_file()
-    assert (PROJECT_ROOT / "output" / "reports" / "current_artifact_evidence.md").is_file()
-    assert (PROJECT_ROOT / "output" / "reports" / "scholarship_quality.json").is_file()
-    assert (PROJECT_ROOT / "output" / "reports" / "source_metadata.json").is_file()
-    assert (PROJECT_ROOT / "output" / "reports" / "source_refresh_due.json").is_file()
-    assert (PROJECT_ROOT / "output" / "reports" / "claim_calibration.json").is_file()
-    assert (PROJECT_ROOT / "output" / "reports" / "reference_quality.json").is_file()
+    for name in report_names:
+        assert (reports_dir / name).is_file(), name
+    assert json.loads((reports_dir / "current_artifact_evidence.json").read_text(encoding="utf-8")) == payload
+    for name in component_reports:
+        written_report = json.loads((reports_dir / f"{name}.json").read_text(encoding="utf-8"))
+        assert written_report["summary"] == payload[name]["summary"], name
+        assert written_report["ok"] is payload["checks"][f"{name}_ok"], name
 
 
 def test_artifact_evidence_markdown_renders_preflight_sections_without_pdf() -> None:

@@ -1,50 +1,34 @@
 name: Manuscript Build & Validate
 
-# Scope note: this repo is the standalone published mirror. It does NOT
-# render `AGEINT.pdf` / `output/pdf/AGEINT_combined.pdf` — that pandoc/xelatex
-# driver lives in the sibling `docxology/template` repo (public, not
-# private — corrected 2026-07-11; a prior version of this comment called it
-# private, which was wrong), which this standalone repo does not carry
-# (confirmed: no `pandoc`/`xelatex` invocation anywhere under `scripts/` or
-# `src/` here). PDF refresh stays a manual, out-of-band release step;
-# `audit_pdf_quality.py` stays informational in `ci.yml` for that reason.
-#
-# Deeper than that (confirmed live on a real CI run, not assumed): even the
-# markdown/data/figures rebuild is not fully standalone.
-# `src/manuscript_injection.py` calls
-# `infrastructure.rendering.manuscript_injection.substitute_manuscript_text`
-# for `{{TOKEN}}` hydration, and `infrastructure/rendering/__init__.py`
-# eagerly imports the FULL rendering package (docx/epub/pdf renderers, which
-# pull in Pillow-chain dependencies the template's own `--group rendering`
-# extra provides but this repo's bare `uv sync` does not) — `import
-# infrastructure.rendering.manuscript_injection` only succeeds when a
-# template checkout is genuinely reachable (locally, via
-# `template_resolver.py`'s ancestor-directory search) AND has its own
-# dependencies synced. Properly wiring a cross-repo checkout + scoped sync
-# for this one job is a real but separate undertaking (see ISA.md follow-up)
-# — until then, the rebuild step below is informational, same as the
-# PDF-quality checks, rather than silently broken or an unverified
-# cross-repo dependency hack rushed into this pass.
+# Markdown, data, and figures rebuild in this standalone checkout.
+# src/manuscript_injection.py substitutes template tokens locally when
+# the sibling template repo's infrastructure package is unavailable.
+# The sibling docxology/template repo still renders the PDF with pandoc/xelatex.
+# This job does not refresh the release PDF; findings about it stay informational.
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
-      # Whole data/ subtree, not an enumerated allowlist: it holds 11+
-      # source-owned YAML files (agency_source_packs, concept_routes,
-      # coursebook_profiles, manuscript_architecture, topic_risk_routes, ...)
-      # plus curriculum/research_anchors/source_identity/figures directories.
-      # A hand-picked list would drift the moment a new one is added.
+      # Cover source trees (including manuscript config, preamble and templates),
+      # validation inputs, and the toolchain that produces the artifacts.
       - "data/**"
-      - "docs/manuscript/templates/**"
-      - "docs/manuscript/config.yaml"
-      - "src/manuscript_manifest/**"
-      - "src/intelligence_content/**"
-      - "src/figures/**"
+      - "docs/manuscript/**"
+      - "docs/citation_workflow.md"
+      - "src/**"
+      - "scripts/**"
+      - "tests/**"
       - "domain_profile.yaml"
-      - "scripts/build_curriculum.py"
-      - "scripts/generate_figures.py"
+      - "SIST-Guide-TOC-and-Bibliography-v2.md"
+      - "tasks.yaml"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+      - ".node-version"
+      - ".github/workflows/manuscript.yml"
   schedule:
     # Weekly Monday 15:00 UTC — one hour after source-freshness.yml's 14:00
     # run, so a source-refresh drift issue (if any) lands before this rebuild.
@@ -64,13 +48,16 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # astral-sh/setup-uv@v10.4.2
         with:
           python-version-file: ".python-version"
 
       - name: Sync dependencies (dev extra)
-        run: uv sync --extra dev
+        run: uv sync --locked --extra dev
 
       # See ci.yml's test job for the full rationale: bare ubuntu-latest has
       # no poppler-utils, so src/pdf_quality.py's pdfinfo/pdftotext calls
@@ -84,7 +71,7 @@ jobs:
           node-version-file: ".node-version"
 
       - name: Install mermaid-cli
-        run: npm install -g @mermaid-js/mermaid-cli
+        run: npm install -g @mermaid-js/mermaid-cli@12.2.0
 
       - name: Cache puppeteer chrome-headless-shell
         id: puppeteer-cache
@@ -101,136 +88,99 @@ jobs:
         if: steps.puppeteer-cache.outputs.cache-hit != 'true'
         run: npx --yes puppeteer browsers install chrome-headless-shell@131.0.6778.204
 
-      # Informational: see the workflow-level scope note above. Fails today
-      # on a bare checkout (ModuleNotFoundError: infrastructure, confirmed
-      # live) because template-injection needs the sibling template repo's
-      # own synced dependencies, not just its source on sys.path. When it
-      # fails, the steps below validate the committed output/ tree instead
-      # of a truly fresh one — same posture as ci.yml's content-gates job.
-      # SOURCE_DATE_EPOCH pins the build clock (src/build_clock.py) to the commit
-      # being built, so report timestamps and every date-relative field are a
-      # function of the commit rather than of when this runner happened to start.
-      # Without it, each rebuild differed from the last for reasons unrelated to
-      # the source, which is what stopped the drift comparison below from meaning
-      # anything.
+      # Pin the build clock to the commit for a meaningful drift comparison.
+      # All following steps require success: never validate or upload partial
+      # output from a failed rebuild, or substitute the committed artifacts.
       - name: Strict manuscript rebuild (real Mermaid PNGs, no placeholders)
         id: rebuild
-        continue-on-error: true
+        shell: bash
         env:
           AGEINT_REQUIRE_RENDERED_FIGURES: "1"
         run: |
-          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
-            uv run python scripts/build_curriculum.py
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export SOURCE_DATE_EPOCH
+          uv run --locked python scripts/build_curriculum.py
 
-      # A failed rebuild can crash mid-write (e.g. partway through
-      # per-file manuscript substitution), leaving output/ in a partially
-      # rewritten state that isn't the fresh build OR the committed tree —
-      # restore the committed tree so every step below validates one
-      # coherent state, never a half-written hybrid.
-      - name: Note rebuild outcome and restore committed tree on failure
-        if: always()
-        run: |
-          if [ "${{ steps.rebuild.outcome }}" = "success" ]; then
-            echo "Strict rebuild succeeded — steps below validate FRESH output."
-          else
-            echo "::warning::Strict rebuild did not complete (see step above) — restoring the committed output/ tree so steps below validate that coherent state, not a partial rebuild."
-            git checkout -- output/ docs/manuscript/references-*.bib
-          fi
+      # Keep the standalone CI coverage floor (see ci.yml); some tests still
+      # need the sibling checkout even though the rebuild does not.
+      - name: Blocking test suite (strict Mermaid tests, 84% coverage floor)
+        run: uv run --locked pytest tests/ -m 'not external_pdf' --cov=src --cov-report=term-missing --cov-fail-under=84
 
-      # Now that Chrome is actually present, the `requires_mermaid`-marked
-      # strict figure tests run for real instead of skipping (see
-      # src/figures/AGENTS.md "Run strict figure tests") — when the rebuild
-      # above succeeded. When it didn't, these still validate the committed
-      # tree's own consistency, which is still real signal.
-      # See ci.yml's matching step for the full rationale: the 90% floor in
-      # pyproject.toml's [tool.coverage.report] is real but needs the sibling
-      # docxology/template repo, which this job's rebuild step above can't
-      # reach either (that's exactly why it's continue-on-error) — so this
-      # job structurally can't clear 90% today. 84 (just under the measured
-      # 85.66% template-less baseline) keeps this a real gate against
-      # regression instead of disabling enforcement outright.
-      - name: Full test suite (incl. strict Mermaid figure tests when rebuild succeeded)
-        run: uv run pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=84
+      - name: External PDF content tests (informational)
+        continue-on-error: true
+        run: uv run --locked pytest tests/test_pdf_quality.py -m external_pdf
 
-      # Refresh every audit report against the FRESH build. Confirmed live
-      # (2026-07-10, run standalone against a real strict rebuild): rebuilding
-      # flips `audit_artifact_evidence.py`'s "generated output fresh" check
-      # false → true, so its OTHER findings are worth enforcing here — but its
-      # `OK` verdict AND `audit_publication_readiness.py`'s aggregate both
-      # bundle in `pdf_quality_ok`, which stays permanently false in this repo
-      # (no pandoc/xelatex driver exists here — see the workflow-level scope
-      # note at the top of this file). Neither script exposes a flag to
-      # exclude just that sub-check, so both stay informational here for the
-      # same structural reason as `audit_pdf_quality.py` itself, not because
-      # this job's own rebuild is suspect.
-      # Not every audit_*.py shares the same flags: audit_heading_support.py
-      # and audit_pdf_quality.py take only `--format`/`--pdf`/`--manuscript-dir`
-      # (no `--write`) — confirmed via each script's own `--help` before
-      # wiring this loop (Gate E: verify the CLI contract, don't assume
-      # uniformity across scripts just because most of them agree).
-      - name: Refresh and enforce all audit reports against the fresh build
+      # The evidence gate blocks on non-PDF findings, including live due sources.
+      # It writes its component reports from the same snapshot, so don't rerun them.
+      # Standalone PDF and publication preflight diagnostics remain informational.
+      - name: Refresh audit reports and enforce content gates
         run: |
           set -euo pipefail
           for f in scripts/audit_*.py; do
             case "$f" in
-              scripts/audit_publication_readiness.py)
-                uv run python "$f" --format markdown --write --skip-parent-guard || true
-                ;;
               scripts/audit_artifact_evidence.py)
-                uv run python "$f" --format markdown --write || true
+                uv run --locked python "$f" --format markdown --write --allow-pdf-findings
+                ;;
+              scripts/audit_agency_source_coverage.py|\
+              scripts/audit_claim_calibration.py|\
+              scripts/audit_reference_quality.py|\
+              scripts/audit_scholarship_quality.py|\
+              scripts/audit_source_metadata.py|\
+              scripts/audit_source_refresh_due.py)
+                ;;
+              scripts/audit_publication_readiness.py)
+                uv run --locked python "$f" --format markdown --write --skip-parent-guard || true
                 ;;
               scripts/audit_pdf_quality.py)
-                uv run python "$f" --format markdown || true
+                uv run --locked python "$f" --format markdown || true
                 ;;
               scripts/audit_heading_support.py)
-                uv run python "$f" --format markdown
+                uv run --locked python "$f" --format markdown
                 ;;
               *)
-                uv run python "$f" --format markdown --write
+                uv run --locked python "$f" --format markdown --write
                 ;;
             esac
           done
 
       - name: Declarative YAML validation (topic/risk/rotation routes)
-        run: uv run python scripts/validate_declarative_yaml.py
+        run: uv run --locked python scripts/validate_declarative_yaml.py
 
       - name: Rendered hard-coded section-reference check
-        run: uv run python scripts/check_rendered_references.py
+        run: uv run --locked python scripts/check_rendered_references.py
 
       # AGENTS.md "Verification": these fallback phrases must stay absent
       # from the generated manuscript after any rebuild.
       - name: Banned generic fallback phrases absent
         run: |
-          set +e
-          grep -R -E "defensible claim whose meaning|treats each source topic through|parsed AGEINT source spine" output/manuscript/
-          found=$?
-          set -e
-          if [ "$found" -eq 0 ]; then
-            echo "::error::Banned generic fallback phrase found in output/manuscript/"
-            exit 1
-          fi
-          echo "No banned fallback phrases found."
+          status=0
+          grep -R -E "defensible claim whose meaning|treats each source topic through|parsed AGEINT source spine" output/manuscript/ || status=$?
+          case "$status" in
+            0)
+              echo "::error::Banned generic fallback phrase found in output/manuscript/"
+              exit 1
+              ;;
+            1)
+              echo "No banned fallback phrases found."
+              ;;
+            *)
+              echo "::error::Could not scan output/manuscript/ for banned fallback phrases"
+              exit "$status"
+              ;;
+          esac
 
-      # Visibility only — never auto-commits. A fresh, audit-clean rebuild
-      # can still differ byte-for-byte from the committed tree (e.g. the
-      # frontmatter evidence-transit-map figure embeds a live "as of"
-      # timestamp/telemetry snapshot by design). Surfacing the diff lets a
-      # maintainer decide whether to commit the refresh, matching this
-      # project's existing deliberate rebuild-then-commit convention (see
-      # ISA.md's dated scopes) rather than a bot silently rewriting checked-in
-      # generated content.
+      # Visibility only: report differences for maintainers to review.
       - name: Report drift against the committed output/ tree (informational)
-        if: always()
         run: |
-          if git diff --quiet -- output/ docs/manuscript/references-*.bib; then
+          changes="$(git status --porcelain=v1 --untracked-files=all -- output/ 'docs/manuscript/references-*.bib')"
+          if [ -z "$changes" ]; then
             echo "No drift: fresh build matches the committed output/ tree."
           else
             echo "::notice::Fresh strict rebuild differs from the committed output/ tree — review before refreshing."
-            git diff --stat -- output/ docs/manuscript/references-*.bib
+            printf '%s\n' "$changes"
           fi
 
       - name: Upload rebuilt manuscript + figure registry
-        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact@v7.0.2
         with:
           name: manuscript-rebuild
