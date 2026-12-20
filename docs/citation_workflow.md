@@ -13,9 +13,11 @@ records and routing; never hand-edit generated Markdown, BibTeX, or reports.
 
 Preserve the original `ageint001`–`ageint231` identities in
 `data/source_identity/`. Append new guide references after existing keys; do not
-renumber them. Use Pandoc citations such as `[@ageint137]` or
-`[@official_nist_ai_rmf]` and label-backed cross-references such as
-`[@sec:curriculum_orientation]` and `[@fig:ageint-curriculum-map]`.
+renumber them. Use each record's stable key in Pandoc citations. For example,
+`ageint137` identifies a guide entry and `official_nist_ai_rmf` identifies
+a source-quality support anchor. Use labels to link readers to the
+curriculum orientation [@sec:curriculum_orientation] and the curriculum
+map [@fig:ageint-curriculum-map].
 
 ## Review the source, then record the evidence
 
@@ -44,6 +46,11 @@ renumber them. Use Pandoc citations such as `[@ageint137]` or
    meaningful change triggers review, even if the row is not yet due.
 
 ## Count and verify citations
+
+In the source Markdown, write `[@ageint137]` or `[@official_nist_ai_rmf]`
+for citations and `[@sec:curriculum_orientation]` or
+`[@fig:ageint-curriculum-map]` for cross-references. Omit the backticks
+in the manuscript so Pandoc can resolve each link.
 
 From the AGEINT root, run the citation counter after rebuilding to compare
 source sections with generated Markdown. Use `--format json` when a tool needs

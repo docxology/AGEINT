@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from bisect import bisect_right
 import html
 import re
 
@@ -97,3 +98,36 @@ def _protect_open_tex_span(line: str, ranges: list[tuple[int, int]], in_span: bo
 
 
 __all__ = ["authored_emphasis_ranges"]
+
+
+_FIGURE_DESCRIPTION = re.compile(
+    r'<details id="fig-([\w-]+)-long-description" class="figure-long-description" data-figure-label="fig:\1">'
+    r"<summary>Detailed description of figure [^<]+</summary>(?:<p>[^<]*</p>)+</details>(?=</figure>)"
+)
+_BIBLIOGRAPHY_TITLE = re.compile(r'<div id="ref-([^"\s]+)"\s+class="csl-entry"\s+role="listitem">[^<]*<em>([^<]+)</em>')
+
+
+def html_metadata_title_ranges(lines: list[str], bib_keys: frozenset[str]) -> dict[int, list[tuple[int, int]]]:
+    """Locate accessible figure labels and cited work titles in the template HTML.
+
+    The disclosure follows the closing figcaption. Pandoc can wrap both the
+    bibliography entry tag and its title across physical lines. Protect just
+    these spans from the prose-title rule. Other checks see the entire line.
+    """
+    ranges: dict[int, list[tuple[int, int]]] = {}
+    offsets = [0]
+    for number, line in enumerate(lines, 1):
+        offsets.append(offsets[-1] + len(line) + 1)
+        for match in _FIGURE_DESCRIPTION.finditer(line):
+            ranges.setdefault(number, []).append(match.span())
+
+    for match in _BIBLIOGRAPHY_TITLE.finditer("\n".join(lines)):
+        if match[1] not in bib_keys:
+            continue
+        start, end = match.span(2)
+        number = bisect_right(offsets, start)
+        while offsets[number - 1] < end:
+            base = offsets[number - 1]
+            ranges.setdefault(number, []).append((max(0, start - base), min(len(lines[number - 1]), end - base)))
+            number += 1
+    return ranges

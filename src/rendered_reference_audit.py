@@ -8,7 +8,7 @@ import re
 from typing import Iterable, Sequence
 
 from markdown_refs import iter_citation_keys
-from rendered_reference_emphasis import authored_emphasis_ranges
+from rendered_reference_emphasis import authored_emphasis_ranges, html_metadata_title_ranges
 
 
 SUPPORT_DOC_NAMES = {"AGENTS.md", "README.md"}
@@ -190,7 +190,9 @@ def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolat
         in_tex_table = False
         tex_heading_depth = 0
         in_tex_emphasis = False
-        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        metadata = html_metadata_title_ranges(lines, bib_keys) if suffix == ".html" else {}
+        for line_number, line in enumerate(lines, 1):
             stripped = line.strip()
             if suffix == ".md":
                 next_fence = _markdown_fence(stripped, fence)
@@ -245,6 +247,7 @@ def audit_rendered_references(output_root: Path) -> list[RenderedReferenceViolat
             if match := UNRESOLVED_TEMPLATE_RE.search(line):
                 violations.append(RenderedReferenceViolation(path, line_number, "unresolved reference token", match.group(0), line))
             protected, in_html_emphasis, in_tex_emphasis = authored_emphasis_ranges(line, known_titles, suffix, in_html_emphasis, in_tex_emphasis)
+            protected.extend(metadata.get(line_number, ()))
             for title, pattern in title_patterns:
                 if any(not _within_ranges(m.start(), protected) for m in pattern.finditer(line)):
                     violations.append(RenderedReferenceViolation(path, line_number, "generated title in prose", title, line))
