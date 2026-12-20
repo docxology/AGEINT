@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
+  <title>AGEINT: Agentic Intelligence</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h4 data-number="46.2.2.31"
+id="lesson-31-safe-defensive-application-course-pack-retrieval-over-provided-readings-standards-and-official-guidance"><span
+class="header-section-number">46.2.2.31</span> Lesson 31: Safe defensive
+application: course-pack retrieval over provided readings, standards,
+and official guidance</h4>
+<p><strong>Concept.</strong> <strong>Safe defensive application:
+course-pack retrieval over provided readings, standards, and official
+guidance</strong> evaluates retrieval pipelines by source provenance,
+injection risk, citation fidelity, and reviewer verification of
+answers.</p>
+<p><strong>Why it matters.</strong> <strong>Safe defensive
+application</strong> connects classroom vocabulary to Agentic AI
+Governance and Tool Security practice: learners document evidence,
+caveats, and reviewer ownership rather than repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Safe defensive application:
+course-pack retrieval over provided readings, standards, and official
+guidance</strong> rests on <span class="citation"
+data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span>, <span class="citation"
+data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>, and <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>. Its anchor reference records:
+The OASIS Standard specification for TAXII (Trusted Automated Exchange
+of Intelligence Information) Version 2.1, published in 2021 by the OASIS
+Cyber Threat Intelligence Technical Committee. Use them for the working
+definition that <strong>Safe defensive application: course-pack
+retrieval over provided readings, standards, and official
+guidance</strong> can defend, where that scope ends, and the refresh
+check owed before this evidence transfers. External triangulation uses
+<span class="citation" data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Safe defensive
+application</strong> in the evidence the row cites. <span
+class="citation" data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span> An OASIS standard
+specification defining STIX (Structured Threat Information Expression),
+a language for exchanging cyber threat intelligence in a standardized,
+machine-readable form. It establishes a graph-based model with STIX
+Domain Objects, Cyber-observable Objects, and Relationship Objects, plus
+meta objects, bundles, and a patterning language for detection. <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span> The OASIS Standard
+specification for TAXII (Trusted Automated Exchange of Intelligence
+Information) Version 2.1, published in 2021 by the OASIS Cyber Threat
+Intelligence Technical Committee. It defines a RESTful, HTTPS-based API
+protocol for sharing cyber threat intelligence between organizations,
+supporting two communication models: Collections (request-response) and
+Channels (publish-subscribe). <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. Each source above earns its place in this
+topic only when you can state its bounded claim, its provenance, its
+uncertainty, and the fact that would retire it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe defensive
+application</strong>, build a <strong>agent run card with tool
+allowlist, identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe defensive application</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe defensive
+application</strong> work as an <strong>agent run and assurance
+card</strong> that logs the evidence, the uncertainty, the responsible
+reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe defensive application</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe defensive
+application</strong> to a second module by preserving least-privilege
+agent design and run review, changing the source evidence, and naming a
+new reviewer.</p>
+<h4 data-number="46.2.2.32"
+id="lesson-32-safe-architecture-artifact-diagram-an-allowlisted-logged-revocable-workflow-for-provenance-bound-retrieval-operator"><span
+class="header-section-number">46.2.2.32</span> Lesson 32: Safe
+architecture artifact: diagram an allowlisted, logged, revocable
+workflow for Provenance-Bound Retrieval Operator</h4>
+<p><strong>Concept.</strong> <strong>Safe architecture artifact: diagram
+an allowlisted, logged, revocable workflow for Provenance-Bound
+Retrieval Operator</strong> uses sharing standards to document indicator
+context, handling, confidence, and consumer responsibilities—not raw
+indicator hoarding.</p>
+<p><strong>Why it matters.</strong> Analysts use <strong>Safe
+architecture artifact</strong> to separate agent assistance from
+autonomous external action. A defensible treatment names the judgment it
+enables for least-privilege agent design and run review, the proof limit
+that treating pattern names as deployment playbooks would otherwise
+hide, and the reviewer accountable for challenge.</p>
+<p><strong>Source support.</strong> <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for Provenance-Bound
+Retrieval Operator</strong> rests on <span class="citation"
+data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span>, <span class="citation"
+data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>, and <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>. Its anchor reference records:
+It defines a RESTful, HTTPS-based API protocol for sharing cyber threat
+intelligence between organizations, supporting two communication models:
+Collections (request-response) and Channels (publish-subscribe). Use
+them for the working definition that <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for Provenance-Bound
+Retrieval Operator</strong> can defend, where that scope ends, and the
+refresh check owed before this evidence transfers. External
+triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>Safe architecture
+artifact</strong> against the works cited for this row. <span
+class="citation" data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span> An OASIS standard
+specification defining STIX (Structured Threat Information Expression),
+a language for exchanging cyber threat intelligence in a standardized,
+machine-readable form. It establishes a graph-based model with STIX
+Domain Objects, Cyber-observable Objects, and Relationship Objects, plus
+meta objects, bundles, and a patterning language for detection. <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span> The OASIS Standard
+specification for TAXII (Trusted Automated Exchange of Intelligence
+Information) Version 2.1, published in 2021 by the OASIS Cyber Threat
+Intelligence Technical Committee. It defines a RESTful, HTTPS-based API
+protocol for sharing cyber threat intelligence between organizations,
+supporting two communication models: Collections (request-response) and
+Channels (publish-subscribe). <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. From each source, pull the bounded claim
+it can carry for this topic, its provenance, the stated uncertainty, and
+the one condition that would overturn that judgment.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe architecture
+artifact</strong>, build a <strong>agent run card with tool allowlist,
+identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe architecture artifact</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe architecture
+artifact</strong> work as an <strong>agent run and assurance
+card</strong> that records its evidence, the residual uncertainty, the
+named reviewer, and the stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe architecture artifact</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe architecture
+artifact</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.33"
+id="lesson-33-pattern-9-evidence-memory-state-machine-source-identity-preserved-in-pattern-registry---tracks-claims-and-sources-not-people-assets-or-behavioral-patterns"><span
+class="header-section-number">46.2.2.33</span> Lesson 33: Pattern 9:
+Evidence-Memory State Machine (source identity preserved in pattern
+registry) - tracks claims and sources, not people, assets, or behavioral
+patterns</h4>
+<p><strong>Concept.</strong> <strong>Pattern 9: Evidence-Memory State
+Machine (source identity preserved in pattern registry) - tracks claims
+and sources, not people, assets, or behavioral patterns</strong> uses
+pattern names as architectural vocabulary for allowlisted, logged,
+revocable workflows—not as operational playbooks.</p>
+<p><strong>Why it matters.</strong> <strong>Pattern 9: Evidence-Memory
+State Machine (source identity preserved in pattern registry) - tracks
+claims and sources, not people, assets, or behavioral patterns</strong>
+connects classroom vocabulary to Agentic AI Governance and Tool Security
+practice: learners document evidence, caveats, and reviewer ownership
+rather than repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Pattern 9: Evidence-Memory
+State Machine (source identity preserved in pattern registry) - tracks
+claims and sources, not people, assets, or behavioral patterns</strong>
+rests on <span class="citation" data-cites="ageint138">(<a
+href="index.html#ref-ageint138" role="doc-biblioref">138 2026</a>)</span>. The
+lead source’s own note reads: An arXiv survey paper on agentic AI
+examining the shift from generative systems to autonomous agents that
+perceive, reason, plan, and act. Use it for the working definition that
+<strong>Pattern 9: Evidence-Memory State Machine (source identity
+preserved in pattern registry) - tracks claims and sources, not people,
+assets, or behavioral patterns</strong> can defend, where that scope
+ends, and the refresh check owed before this evidence transfers.
+External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Pattern 9:
+Evidence-Memory State Machine (source identity preserved in pattern
+registry) - tracks claims and sources, not people, assets, or behavioral
+patterns</strong>, reason from the sources cited in this row. <span
+class="citation" data-cites="ageint138">(<a href="index.html#ref-ageint138"
+role="doc-biblioref">138 2026</a>)</span> An arXiv survey paper on
+agentic AI examining the shift from generative systems to autonomous
+agents that perceive, reason, plan, and act. It proposes a unified
+taxonomy decomposing LLM-based agents into six dimensions: core
+components, cognitive architecture, learning paradigms, multi-agent
+systems, environments and domains, and evaluation and safety. From each
+source, pull the bounded claim it can carry for this topic, its
+provenance, the stated uncertainty, and the one condition that would
+overturn that judgment.</p>
+<p><strong>Student artifact.</strong> For <strong>Pattern 9</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Pattern
+9</strong>, the safe-substitution caveat, the uncertainty note, the
+no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Pattern 9: Evidence-Memory State Machine (source identity
+preserved in pattern registry) - tracks claims and sources, not people,
+assets, or behavioral patterns</strong> work as an <strong>agent run and
+assurance card</strong> that records its evidence, the residual
+uncertainty, the named reviewer, and the stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Pattern 9: Evidence-Memory State Machine (source identity
+preserved in pattern registry) - tracks claims and sources, not people,
+assets, or behavioral patterns</strong>: that naming an agent pattern
+certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Pattern 9:
+Evidence-Memory State Machine (source identity preserved in pattern
+registry) - tracks claims and sources, not people, assets, or behavioral
+patterns</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.34"
+id="lesson-34-safe-methods-episodic-note-cards-retention-limits-consolidation-and-source-change-logs"><span
+class="header-section-number">46.2.2.34</span> Lesson 34: Safe methods:
+episodic note cards, retention limits, consolidation, and source change
+logs</h4>
+<p><strong>Concept.</strong> <strong>Safe methods: episodic note cards,
+retention limits, consolidation, and source change logs</strong>
+connects cognitive science claims to analytic bias literacy: what the
+brain prioritizes, what it misses, and how review compensates.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Safe methods</strong>, treating pattern names as deployment
+playbooks undermines least-privilege agent design and run review; the
+lesson builds the habit to separate agent assistance from autonomous
+external action.</p>
+<p><strong>Source support.</strong> <strong>Safe methods: episodic note
+cards, retention limits, consolidation, and source change logs</strong>
+rests on <span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>, <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The closest source to this
+row notes: The official Model Context Protocol (MCP) specification,
+defining an open protocol that standardizes how LLM applications connect
+to external data sources and tools using JSON-RPC 2.0 messages. Use them
+for pinning down the scope of <strong>Safe methods: episodic note cards,
+retention limits, consolidation, and source change logs</strong>, the
+edge of that scope, and when these citations need re-verifying before
+transfer. External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Safe
+methods</strong> in the evidence the row cites. <span class="citation"
+data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Work source by source:
+name the bounded claim, its origin, the residual uncertainty, and the
+trigger that would change how this topic is judged.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe methods</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Safe
+methods</strong>, the safe-substitution caveat, the uncertainty note,
+the no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Safe methods</strong> work as an <strong>agent run and
+assurance card</strong> that records its evidence, the residual
+uncertainty, the named reviewer, and the stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe methods</strong>: that naming an agent pattern certifies it
+is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe
+methods</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.35"
+id="lesson-35-safe-defensive-application-longitudinal-claim-ledger-for-curriculum-evidence-and-revision-history"><span
+class="header-section-number">46.2.2.35</span> Lesson 35: Safe defensive
+application: longitudinal claim ledger for curriculum evidence and
+revision history</h4>
+<p><strong>Concept.</strong> <strong>Safe defensive application:
+longitudinal claim ledger for curriculum evidence and revision
+history</strong> uses the pattern name as safe architectural vocabulary:
+allowlisted tools, logging, human approval, and blocked external
+action.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Safe defensive application</strong>, treating pattern names as
+deployment playbooks undermines least-privilege agent design and run
+review; the lesson builds the habit to separate agent assistance from
+autonomous external action.</p>
+<p><strong>Source support.</strong> <strong>Safe defensive application:
+longitudinal claim ledger for curriculum evidence and revision
+history</strong> rests on <span class="citation"
+data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The closest source to this
+row notes: The official Model Context Protocol (MCP) specification,
+defining an open protocol that standardizes how LLM applications connect
+to external data sources and tools using JSON-RPC 2.0 messages. Use them
+for the claim that <strong>Safe defensive application: longitudinal
+claim ledger for curriculum evidence and revision history</strong> lets
+you defend here, the limit it has to respect, and the re-check owed
+before reuse. External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>Safe defensive
+application</strong> against the works cited for this row. <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Read each cited work for
+what it can support about this topic, where that claim originated, how
+confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe defensive
+application</strong>, build a <strong>agent run card with tool
+allowlist, identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe defensive application</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe defensive
+application</strong> work as an <strong>agent run and assurance
+card</strong> that logs the evidence, the uncertainty, the responsible
+reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe defensive application</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe defensive
+application</strong> to a second module by preserving least-privilege
+agent design and run review, changing the source evidence, and naming a
+new reviewer.</p>
+<h4 data-number="46.2.2.36"
+id="lesson-36-safe-architecture-artifact-diagram-an-allowlisted-logged-revocable-workflow-for-evidence-memory-state-machine"><span
+class="header-section-number">46.2.2.36</span> Lesson 36: Safe
+architecture artifact: diagram an allowlisted, logged, revocable
+workflow for Evidence-Memory State Machine</h4>
+<p><strong>Concept.</strong> <strong>Safe architecture artifact: diagram
+an allowlisted, logged, revocable workflow for Evidence-Memory State
+Machine</strong> uses pattern names as architectural vocabulary for
+allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Safe architecture artifact</strong>, treating pattern names as
+deployment playbooks undermines least-privilege agent design and run
+review; the lesson builds the habit to separate agent assistance from
+autonomous external action.</p>
+<p><strong>Source support.</strong> <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for Evidence-Memory
+State Machine</strong> rests on <span class="citation"
+data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. Its anchor reference records:
+The official Model Context Protocol (MCP) specification, defining an
+open protocol that standardizes how LLM applications connect to external
+data sources and tools using JSON-RPC 2.0 messages. Use them for fixing
+what <strong>Safe architecture artifact: diagram an allowlisted, logged,
+revocable workflow for Evidence-Memory State Machine</strong> covers,
+marking the boundary it must not cross, and timing the next source
+refresh. External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Safe architecture
+artifact</strong>, work from the cited evidence behind this row. <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Read each cited work for
+what it can support about this topic, where that claim originated, how
+confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe architecture
+artifact</strong>, build a <strong>agent run card with tool allowlist,
+identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe architecture artifact</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe architecture
+artifact</strong> work as an <strong>agent run and assurance
+card</strong> that states the evidence used, what stays uncertain, who
+reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe architecture artifact</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe architecture
+artifact</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.37"
+id="lesson-37-pattern-10-permissioned-control-plane-agent-source-identity-preserved-in-pattern-registry---keeps-every-tool-revocable-observable-and-constrained-to-evidence-bounded-actions"><span
+class="header-section-number">46.2.2.37</span> Lesson 37: Pattern 10:
+Permissioned Control Plane Agent (source identity preserved in pattern
+registry) - keeps every tool revocable, observable, and constrained to
+evidence-bounded actions</h4>
+<p><strong>Concept.</strong> <strong>Pattern 10: Permissioned Control
+Plane Agent (source identity preserved in pattern registry) - keeps
+every tool revocable, observable, and constrained to evidence-bounded
+actions</strong> uses pattern names as architectural vocabulary for
+allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> <strong>Pattern 10: Permissioned
+Control Plane Agent (source identity preserved in pattern registry) -
+keeps every tool revocable, observable, and constrained to
+evidence-bounded actions</strong> matters in the <strong>Agentic AI
+Governance and Tool Security</strong> lane because least-privilege agent
+design and run evidence must stay separate from judgment; treating
+pattern names as deployment playbooks is a common failure.</p>
+<p><strong>Source support.</strong> <strong>Pattern 10: Permissioned
+Control Plane Agent (source identity preserved in pattern registry) -
+keeps every tool revocable, observable, and constrained to
+evidence-bounded actions</strong> rests on <span class="citation"
+data-cites="ageint145">(<a href="index.html#ref-ageint145"
+role="doc-biblioref">145 2026</a>)</span>. The most specific cited work
+observes: This is an arXiv research paper by Sivasathivel Kandasamy
+titled “Control Plane as a Tool: A Scalable Design Pattern for Agentic
+AI Systems.” It proposes an architectural pattern in which AI agents
+interact with a single control-plane interface that handles tool routing
+and selection, rather than exposing many tools directly. Use it for the
+claim that <strong>Pattern 10: Permissioned Control Plane Agent (source
+identity preserved in pattern registry) - keeps every tool revocable,
+observable, and constrained to evidence-bounded actions</strong> lets
+you defend here, the limit it has to respect, and the re-check owed
+before reuse. External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Pattern 10:
+Permissioned Control Plane Agent (source identity preserved in pattern
+registry) - keeps every tool revocable, observable, and constrained to
+evidence-bounded actions</strong>, reason from the sources cited in this
+row. <span class="citation" data-cites="ageint145">(<a
+href="index.html#ref-ageint145" role="doc-biblioref">145 2026</a>)</span> This is
+an arXiv research paper by Sivasathivel Kandasamy titled “Control Plane
+as a Tool: A Scalable Design Pattern for Agentic AI Systems.” It
+proposes an architectural pattern in which AI agents interact with a
+single control-plane interface that handles tool routing and selection,
+rather than exposing many tools directly. From each source, pull the
+bounded claim it can carry for this topic, its provenance, the stated
+uncertainty, and the one condition that would overturn that
+judgment.</p>
+<p><strong>Student artifact.</strong> For <strong>Pattern 10</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Pattern
+10</strong>, the safe-substitution caveat, the uncertainty note, the
+no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Pattern 10: Permissioned Control Plane Agent (source
+identity preserved in pattern registry) - keeps every tool revocable,
+observable, and constrained to evidence-bounded actions</strong> work as
+an <strong>agent run and assurance card</strong> that records its
+evidence, the residual uncertainty, the named reviewer, and the stop
+condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Pattern 10: Permissioned Control Plane Agent (source identity
+preserved in pattern registry) - keeps every tool revocable, observable,
+and constrained to evidence-bounded actions</strong>: that naming an
+agent pattern certifies it is safe to deploy without governance
+gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Pattern 10:
+Permissioned Control Plane Agent (source identity preserved in pattern
+registry) - keeps every tool revocable, observable, and constrained to
+evidence-bounded actions</strong> to a second module by preserving
+least-privilege agent design and run review, changing the source
+evidence, and naming a new reviewer.</p>
+<h4 data-number="46.2.2.38"
+id="lesson-38-safe-methods-single-interface-routing-policy-checks-budget-limits-and-audit-logs"><span
+class="header-section-number">46.2.2.38</span> Lesson 38: Safe methods:
+single-interface routing, policy checks, budget limits, and audit
+logs</h4>
+<p><strong>Concept.</strong> <strong>Safe methods: single-interface
+routing, policy checks, budget limits, and audit logs</strong> uses the
+pattern name as safe architectural vocabulary: allowlisted tools,
+logging, human approval, and blocked external action.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Safe methods</strong>, treating pattern names as deployment
+playbooks undermines least-privilege agent design and run review; the
+lesson builds the habit to separate agent assistance from autonomous
+external action.</p>
+<p><strong>Source support.</strong> <strong>Safe methods:
+single-interface routing, policy checks, budget limits, and audit
+logs</strong> rests on <span class="citation" data-cites="ageint309">(<a
+href="index.html#ref-ageint309" role="doc-biblioref">309 2026</a>)</span>, <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>, and <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>. The lead source’s own note
+reads: The OASIS Standard specification for TAXII (Trusted Automated
+Exchange of Intelligence Information) Version 2.1, published in 2021 by
+the OASIS Cyber Threat Intelligence Technical Committee. Use them for
+fixing what <strong>Safe methods: single-interface routing, policy
+checks, budget limits, and audit logs</strong> covers, marking the
+boundary it must not cross, and timing the next source refresh. External
+triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Safe
+methods</strong>, work from the cited evidence behind this row. <span
+class="citation" data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span> An OASIS standard
+specification defining STIX (Structured Threat Information Expression),
+a language for exchanging cyber threat intelligence in a standardized,
+machine-readable form. It establishes a graph-based model with STIX
+Domain Objects, Cyber-observable Objects, and Relationship Objects, plus
+meta objects, bundles, and a patterning language for detection. <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span> The OASIS Standard
+specification for TAXII (Trusted Automated Exchange of Intelligence
+Information) Version 2.1, published in 2021 by the OASIS Cyber Threat
+Intelligence Technical Committee. It defines a RESTful, HTTPS-based API
+protocol for sharing cyber threat intelligence between organizations,
+supporting two communication models: Collections (request-response) and
+Channels (publish-subscribe). <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. Read each cited work for what it can
+support about this topic, where that claim originated, how confident it
+is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe methods</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Safe
+methods</strong>, the safe-substitution caveat, the uncertainty note,
+the no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Safe methods</strong> work as an <strong>agent run and
+assurance card</strong> that states the evidence used, what stays
+uncertain, who reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe methods</strong>: that naming an agent pattern certifies it
+is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe
+methods</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.39"
+id="lesson-39-safe-defensive-application-tool-governance-demo-that-routes-among-benign-summarization-and-validation-utilities"><span
+class="header-section-number">46.2.2.39</span> Lesson 39: Safe defensive
+application: tool-governance demo that routes among benign summarization
+and validation utilities</h4>
+<p><strong>Concept.</strong> <strong>Safe defensive application:
+tool-governance demo that routes among benign summarization and
+validation utilities</strong> uses the pattern name as safe
+architectural vocabulary: allowlisted tools, logging, human approval,
+and blocked external action.</p>
+<p><strong>Why it matters.</strong> Analysts use <strong>Safe defensive
+application</strong> to separate agent assistance from autonomous
+external action. A defensible treatment names the judgment it enables
+for least-privilege agent design and run review, the proof limit that
+treating pattern names as deployment playbooks would otherwise hide, and
+the reviewer accountable for challenge.</p>
+<p><strong>Source support.</strong> <strong>Safe defensive application:
+tool-governance demo that routes among benign summarization and
+validation utilities</strong> rests on <span class="citation"
+data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span>, <span class="citation"
+data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>, and <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>. The closest source to this
+row notes: It defines a RESTful, HTTPS-based API protocol for sharing
+cyber threat intelligence between organizations, supporting two
+communication models: Collections (request-response) and Channels
+(publish-subscribe). Use them for the claim that <strong>Safe defensive
+application: tool-governance demo that routes among benign summarization
+and validation utilities</strong> lets you defend here, the limit it has
+to respect, and the re-check owed before reuse. External triangulation
+uses <span class="citation" data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Safe defensive
+application</strong> in the evidence the row cites. <span
+class="citation" data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span> An OASIS standard
+specification defining STIX (Structured Threat Information Expression),
+a language for exchanging cyber threat intelligence in a standardized,
+machine-readable form. It establishes a graph-based model with STIX
+Domain Objects, Cyber-observable Objects, and Relationship Objects, plus
+meta objects, bundles, and a patterning language for detection. <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span> The OASIS Standard
+specification for TAXII (Trusted Automated Exchange of Intelligence
+Information) Version 2.1, published in 2021 by the OASIS Cyber Threat
+Intelligence Technical Committee. It defines a RESTful, HTTPS-based API
+protocol for sharing cyber threat intelligence between organizations,
+supporting two communication models: Collections (request-response) and
+Channels (publish-subscribe). <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. Each source above earns its place in this
+topic only when you can state its bounded claim, its provenance, its
+uncertainty, and the fact that would retire it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe defensive
+application</strong>, build a <strong>agent run card with tool
+allowlist, identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe defensive application</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe defensive
+application</strong> work as an <strong>agent run and assurance
+card</strong> that states the evidence used, what stays uncertain, who
+reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception that
+naming an agent pattern certifies it is safe to deploy without
+governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe defensive
+application</strong> to a second module by preserving least-privilege
+agent design and run review, changing the source evidence, and naming a
+new reviewer.</p>
+<h4 data-number="46.2.2.40"
+id="lesson-40-safe-architecture-artifact-diagram-an-allowlisted-logged-revocable-workflow-for-permissioned-control-plane-agent"><span
+class="header-section-number">46.2.2.40</span> Lesson 40: Safe
+architecture artifact: diagram an allowlisted, logged, revocable
+workflow for Permissioned Control Plane Agent</h4>
+<p><strong>Concept.</strong> <strong>Safe architecture artifact: diagram
+an allowlisted, logged, revocable workflow for Permissioned Control
+Plane Agent</strong> uses pattern names as architectural vocabulary for
+allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> <strong>Safe architecture
+artifact</strong> connects classroom vocabulary to Agentic AI Governance
+and Tool Security practice: learners document evidence, caveats, and
+reviewer ownership rather than repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for Permissioned
+Control Plane Agent</strong> rests on <span class="citation"
+data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The closest source to this
+row notes: It describes the host, client, and server roles and
+capability negotiation, and the features servers expose (resources,
+prompts, tools) and clients offer (sampling, roots, elicitation). Use
+them for the claim that <strong>Safe architecture artifact: diagram an
+allowlisted, logged, revocable workflow for Permissioned Control Plane
+Agent</strong> lets you defend here, the limit it has to respect, and
+the re-check owed before reuse. External triangulation uses <span
+class="citation" data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Safe
+architecture artifact</strong> in the evidence the row cites. <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Each source above earns
+its place in this topic only when you can state its bounded claim, its
+provenance, its uncertainty, and the fact that would retire it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe architecture
+artifact</strong>, build a <strong>agent run card with tool allowlist,
+identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe architecture artifact</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe architecture
+artifact</strong> work as an <strong>agent run and assurance
+card</strong> that logs the evidence, the uncertainty, the responsible
+reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe architecture artifact</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe architecture
+artifact</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.41"
+id="lesson-41-pattern-11-monitoring-governance-tabletop-agent-source-identity-preserved-in-pattern-registry---prohibits-tracking-real-people-real-targets-private-forums-or-infrastructure"><span
+class="header-section-number">46.2.2.41</span> Lesson 41: Pattern 11:
+Monitoring-Governance Tabletop Agent (source identity preserved in
+pattern registry) - prohibits tracking real people, real targets,
+private forums, or infrastructure</h4>
+<p><strong>Concept.</strong> <strong>Pattern 11: Monitoring-Governance
+Tabletop Agent (source identity preserved in pattern registry) -
+prohibits tracking real people, real targets, private forums, or
+infrastructure</strong> uses pattern names as architectural vocabulary
+for allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> <strong>Pattern 11:
+Monitoring-Governance Tabletop Agent (source identity preserved in
+pattern registry) - prohibits tracking real people, real targets,
+private forums, or infrastructure</strong> matters in the
+<strong>Agentic AI Governance and Tool Security</strong> lane because
+least-privilege agent design and run evidence must stay separate from
+judgment; treating pattern names as deployment playbooks is a common
+failure.</p>
+<p><strong>Source support.</strong> <strong>Pattern 11:
+Monitoring-Governance Tabletop Agent (source identity preserved in
+pattern registry) - prohibits tracking real people, real targets,
+private forums, or infrastructure</strong> rests on <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The lead source’s own note
+reads: It describes the host, client, and server roles and capability
+negotiation, and the features servers expose (resources, prompts, tools)
+and clients offer (sampling, roots, elicitation). Use them for the claim
+that <strong>Pattern 11: Monitoring-Governance Tabletop Agent (source
+identity preserved in pattern registry) - prohibits tracking real
+people, real targets, private forums, or infrastructure</strong> lets
+you defend here, the limit it has to respect, and the re-check owed
+before reuse. External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Pattern 11:
+Monitoring-Governance Tabletop Agent (source identity preserved in
+pattern registry) - prohibits tracking real people, real targets,
+private forums, or infrastructure</strong>, work from the cited evidence
+behind this row. <span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span> The
+official Model Context Protocol (MCP) specification, defining an open
+protocol that standardizes how LLM applications connect to external data
+sources and tools using JSON-RPC 2.0 messages. It describes the host,
+client, and server roles and capability negotiation, and the features
+servers expose (resources, prompts, tools) and clients offer (sampling,
+roots, elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Read each cited work for
+what it can support about this topic, where that claim originated, how
+confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Pattern 11</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Pattern
+11</strong>, the safe-substitution caveat, the uncertainty note, the
+no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Pattern 11: Monitoring-Governance Tabletop Agent (source
+identity preserved in pattern registry) - prohibits tracking real
+people, real targets, private forums, or infrastructure</strong> work as
+an <strong>agent run and assurance card</strong> that logs the evidence,
+the uncertainty, the responsible reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception that
+naming an agent pattern certifies it is safe to deploy without
+governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Pattern 11:
+Monitoring-Governance Tabletop Agent (source identity preserved in
+pattern registry) - prohibits tracking real people, real targets,
+private forums, or infrastructure</strong> to a second module by
+preserving least-privilege agent design and run review, changing the
+source evidence, and naming a new reviewer.</p>
+<h4 data-number="46.2.2.42"
+id="lesson-42-safe-methods-synthetic-event-polling-threshold-rationale-alert-review-and-escalation-logging"><span
+class="header-section-number">46.2.2.42</span> Lesson 42: Safe methods:
+synthetic event polling, threshold rationale, alert review, and
+escalation logging</h4>
+<p><strong>Concept.</strong> <strong>Safe methods: synthetic event
+polling, threshold rationale, alert review, and escalation
+logging</strong> uses the pattern name as safe architectural vocabulary:
+allowlisted tools, logging, human approval, and blocked external
+action.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Safe methods</strong>, treating pattern names as deployment
+playbooks undermines least-privilege agent design and run review; the
+lesson builds the habit to separate agent assistance from autonomous
+external action.</p>
+<p><strong>Source support.</strong> <strong>Safe methods: synthetic
+event polling, threshold rationale, alert review, and escalation
+logging</strong> rests on <span class="citation"
+data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span>, <span class="citation"
+data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>, and <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>. The lead source’s own note
+reads: The OASIS Standard specification for TAXII (Trusted Automated
+Exchange of Intelligence Information) Version 2.1, published in 2021 by
+the OASIS Cyber Threat Intelligence Technical Committee. Use them for
+the working definition that <strong>Safe methods: synthetic event
+polling, threshold rationale, alert review, and escalation
+logging</strong> can defend, where that scope ends, and the refresh
+check owed before this evidence transfers. External triangulation uses
+<span class="citation" data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>Safe
+methods</strong> against the works cited for this row. <span
+class="citation" data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span> An OASIS standard
+specification defining STIX (Structured Threat Information Expression),
+a language for exchanging cyber threat intelligence in a standardized,
+machine-readable form. It establishes a graph-based model with STIX
+Domain Objects, Cyber-observable Objects, and Relationship Objects, plus
+meta objects, bundles, and a patterning language for detection. <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span> The OASIS Standard
+specification for TAXII (Trusted Automated Exchange of Intelligence
+Information) Version 2.1, published in 2021 by the OASIS Cyber Threat
+Intelligence Technical Committee. It defines a RESTful, HTTPS-based API
+protocol for sharing cyber threat intelligence between organizations,
+supporting two communication models: Collections (request-response) and
+Channels (publish-subscribe). <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. Read each cited work for what it can
+support about this topic, where that claim originated, how confident it
+is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe methods</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Safe
+methods</strong>, the safe-substitution caveat, the uncertainty note,
+the no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Safe methods</strong> work as an <strong>agent run and
+assurance card</strong> that states the evidence used, what stays
+uncertain, who reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe methods</strong>: that naming an agent pattern certifies it
+is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe
+methods</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.43"
+id="lesson-43-safe-defensive-application-accountable-monitoring-governance-exercise-over-toy-asset-health-records"><span
+class="header-section-number">46.2.2.43</span> Lesson 43: Safe defensive
+application: accountable monitoring governance exercise over toy
+asset-health records</h4>
+<p><strong>Concept.</strong> <strong>Safe defensive application:
+accountable monitoring governance exercise over toy asset-health
+records</strong> — Discuss dark-web sources only through governance:
+legality, safety, provenance limits, and instructor-provided synthetic
+records.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Safe defensive application</strong>, treating pattern names as
+deployment playbooks undermines least-privilege agent design and run
+review; the lesson builds the habit to separate agent assistance from
+autonomous external action.</p>
+<p><strong>Source support.</strong> <strong>Safe defensive application:
+accountable monitoring governance exercise over toy asset-health
+records</strong> rests on <span class="citation"
+data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The closest source to this
+row notes: It describes the host, client, and server roles and
+capability negotiation, and the features servers expose (resources,
+prompts, tools) and clients offer (sampling, roots, elicitation). Use
+them for the working definition that <strong>Safe defensive application:
+accountable monitoring governance exercise over toy asset-health
+records</strong> can defend, where that scope ends, and the refresh
+check owed before this evidence transfers. External triangulation uses
+<span class="citation" data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Safe defensive
+application</strong> in the evidence the row cites. <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Read each cited work for
+what it can support about this topic, where that claim originated, how
+confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe defensive
+application</strong>, build a <strong>agent run card with tool
+allowlist, identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe defensive application</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe defensive
+application</strong> work as an <strong>agent run and assurance
+card</strong> that logs the evidence, the uncertainty, the responsible
+reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception that
+naming an agent pattern certifies it is safe to deploy without
+governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe defensive
+application</strong> to a second module by preserving least-privilege
+agent design and run review, changing the source evidence, and naming a
+new reviewer.</p>
+<h4 data-number="46.2.2.44"
+id="lesson-44-safe-architecture-artifact-diagram-an-allowlisted-logged-revocable-workflow-for-monitoring-governance-tabletop-agent"><span
+class="header-section-number">46.2.2.44</span> Lesson 44: Safe
+architecture artifact: diagram an allowlisted, logged, revocable
+workflow for Monitoring-Governance Tabletop Agent</h4>
+<p><strong>Concept.</strong> <strong>Safe architecture artifact: diagram
+an allowlisted, logged, revocable workflow for Monitoring-Governance
+Tabletop Agent</strong> uses pattern names as architectural vocabulary
+for allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> Analysts use <strong>Safe
+architecture artifact</strong> to separate agent assistance from
+autonomous external action. A defensible treatment names the judgment it
+enables for least-privilege agent design and run review, the proof limit
+that treating pattern names as deployment playbooks would otherwise
+hide, and the reviewer accountable for challenge.</p>
+<p><strong>Source support.</strong> <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for
+Monitoring-Governance Tabletop Agent</strong> rests on <span
+class="citation" data-cites="ageint307">(<a href="index.html#ref-ageint307"
+role="doc-biblioref">307 2026</a>)</span>, <span class="citation"
+data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>, and <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>. The lead source’s own note
+reads: NIST SP 800-218, the Secure Software Development Framework
+Version 1.1 published in February 2022, establishes a set of high-level
+practices for integrating security into software development lifecycles
+in order to reduce vulnerabilities in released software, mitigate the
+impact of exploited vulnerabilities, and address root causes to prevent
+recurrences. Use them for fixing what <strong>Safe architecture
+artifact: diagram an allowlisted, logged, revocable workflow for
+Monitoring-Governance Tabletop Agent</strong> covers, marking the
+boundary it must not cross, and timing the next source refresh. External
+triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Safe architecture
+artifact</strong>, work from the cited evidence behind this row. <span
+class="citation" data-cites="ageint307">(<a href="index.html#ref-ageint307"
+role="doc-biblioref">307 2026</a>)</span> Official CISA Industrial
+Control Systems recommended practices page for defensive ICS/OT safety,
+resilience, and incident-preparation guidance. <span class="citation"
+data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span> Official NIST NCCoE DevSecOps
+project page for software factory, secure pipeline, and continuous
+authorization source support. <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span> NIST SP 800-218, the Secure
+Software Development Framework Version 1.1 published in February 2022,
+establishes a set of high-level practices for integrating security into
+software development lifecycles in order to reduce vulnerabilities in
+released software, mitigate the impact of exploited vulnerabilities, and
+address root causes to prevent recurrences. Read each cited work for
+what it can support about this topic, where that claim originated, how
+confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe architecture
+artifact</strong>, build a <strong>agent run card with tool allowlist,
+identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe architecture artifact</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe architecture
+artifact</strong> work as an <strong>agent run and assurance
+card</strong> that logs the evidence, the uncertainty, the responsible
+reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception that
+naming an agent pattern certifies it is safe to deploy without
+governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe architecture
+artifact</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.45"
+id="lesson-45-pattern-12-control-coverage-critique-agent-source-identity-preserved-in-pattern-registry---does-not-automate-exploitation-weakness-discovery-or-attack-chain-execution"><span
+class="header-section-number">46.2.2.45</span> Lesson 45: Pattern 12:
+Control-Coverage Critique Agent (source identity preserved in pattern
+registry) - does not automate exploitation, weakness discovery, or
+attack-chain execution</h4>
+<p><strong>Concept.</strong> <strong>Pattern 12: Control-Coverage
+Critique Agent (source identity preserved in pattern registry) - does
+not automate exploitation, weakness discovery, or attack-chain
+execution</strong> uses pattern names as architectural vocabulary for
+allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> <strong>Pattern 12: Control-Coverage
+Critique Agent (source identity preserved in pattern registry) - does
+not automate exploitation, weakness discovery, or attack-chain
+execution</strong> connects classroom vocabulary to Agentic AI
+Governance and Tool Security practice: learners document evidence,
+caveats, and reviewer ownership rather than repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Pattern 12: Control-Coverage
+Critique Agent (source identity preserved in pattern registry) - does
+not automate exploitation, weakness discovery, or attack-chain
+execution</strong> rests on <span class="citation"
+data-cites="ageint147">(<a href="index.html#ref-ageint147"
+role="doc-biblioref">147 2026</a>)</span>. The most specific cited work
+observes: Security analysis of major AI agent frameworks including
+LangChain, CrewAI, AutoGen, Semantic. Use it for pinning down the scope
+of <strong>Pattern 12: Control-Coverage Critique Agent (source identity
+preserved in pattern registry) - does not automate exploitation,
+weakness discovery, or attack-chain execution</strong>, the edge of that
+scope, and when these citations need re-verifying before transfer.
+External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Pattern 12:
+Control-Coverage Critique Agent (source identity preserved in pattern
+registry) - does not automate exploitation, weakness discovery, or
+attack-chain execution</strong>, work from the cited evidence behind
+this row. <span class="citation" data-cites="ageint147">(<a
+href="index.html#ref-ageint147" role="doc-biblioref">147 2026</a>)</span> Security
+analysis of major AI agent frameworks including LangChain, CrewAI,
+AutoGen, Semantic. Work source by source: name the bounded claim, its
+origin, the residual uncertainty, and the trigger that would change how
+this topic is judged.</p>
+<p><strong>Student artifact.</strong> For <strong>Pattern 12</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Pattern
+12</strong>, the safe-substitution caveat, the uncertainty note, the
+no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Pattern 12: Control-Coverage Critique Agent (source
+identity preserved in pattern registry) - does not automate
+exploitation, weakness discovery, or attack-chain execution</strong>
+work as an <strong>agent run and assurance card</strong> that logs the
+evidence, the uncertainty, the responsible reviewer, and the halt
+condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Pattern 12: Control-Coverage Critique Agent (source identity
+preserved in pattern registry) - does not automate exploitation,
+weakness discovery, or attack-chain execution</strong>: that naming an
+agent pattern certifies it is safe to deploy without governance
+gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Pattern 12:
+Control-Coverage Critique Agent (source identity preserved in pattern
+registry) - does not automate exploitation, weakness discovery, or
+attack-chain execution</strong> to a second module by preserving
+least-privilege agent design and run review, changing the source
+evidence, and naming a new reviewer.</p>
+<h4 data-number="46.2.2.46"
+id="lesson-46-safe-methods-policy-safe-scenario-cards-control-mapping-misuse-case-review-and-mitigation-scoring"><span
+class="header-section-number">46.2.2.46</span> Lesson 46: Safe methods:
+policy-safe scenario cards, control mapping, misuse-case review, and
+mitigation scoring</h4>
+<p><strong>Concept.</strong> <strong>Safe methods: policy-safe scenario
+cards, control mapping, misuse-case review, and mitigation
+scoring</strong> uses the model as defensive vocabulary for sequencing
+observations, not as a checklist of adversary actions.</p>
+<p><strong>Why it matters.</strong> <strong>Safe methods</strong>
+connects classroom vocabulary to Agentic AI Governance and Tool Security
+practice: learners document evidence, caveats, and reviewer ownership
+rather than repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Safe methods: policy-safe
+scenario cards, control mapping, misuse-case review, and mitigation
+scoring</strong> rests on <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>, <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>, and <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>. The most specific cited work
+observes: NIST SP 800-218, the Secure Software Development Framework
+Version 1.1 published in February 2022, establishes a set of high-level
+practices for integrating security into software development lifecycles
+in order to reduce vulnerabilities in released software, mitigate the
+impact of exploited vulnerabilities, and address root causes to prevent
+recurrences. Use them for the claim that <strong>Safe methods:
+policy-safe scenario cards, control mapping, misuse-case review, and
+mitigation scoring</strong> lets you defend here, the limit it has to
+respect, and the re-check owed before reuse. External triangulation uses
+<span class="citation" data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Safe
+methods</strong>, work from the cited evidence behind this row. <span
+class="citation" data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span> NIST SP 800-218, the Secure
+Software Development Framework Version 1.1 published in February 2022,
+establishes a set of high-level practices for integrating security into
+software development lifecycles in order to reduce vulnerabilities in
+released software, mitigate the impact of exploited vulnerabilities, and
+address root causes to prevent recurrences. <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span> Official CISA Artificial
+Intelligence page for AI security, safety, resilience, and
+critical-infrastructure governance source support. Each source above
+earns its place in this topic only when you can state its bounded claim,
+its provenance, its uncertainty, and the fact that would retire it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe methods</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Safe
+methods</strong>, the safe-substitution caveat, the uncertainty note,
+the no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Safe methods</strong> work as an <strong>agent run and
+assurance card</strong> that names evidence, uncertainty, reviewer, and
+stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe methods</strong>: that a defensive taxonomy is an
+instruction sequence.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe
+methods</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.47"
+id="lesson-47-safe-defensive-application-defensive-tabletop-review-of-controls-against-published-high-level-tactics"><span
+class="header-section-number">46.2.2.47</span> Lesson 47: Safe defensive
+application: defensive tabletop review of controls against published
+high-level tactics</h4>
+<p><strong>Concept.</strong> <strong>Safe defensive application:
+defensive tabletop review of controls against published high-level
+tactics</strong> treats the vulnerability record as an assurance case:
+severity, affected component, provenance, mitigation status, and
+uncertainty stay separate.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Safe defensive application</strong>, treating pattern names as
+deployment playbooks undermines least-privilege agent design and run
+review; the lesson builds the habit to separate agent assistance from
+autonomous external action.</p>
+<p><strong>Source support.</strong> <strong>Safe defensive application:
+defensive tabletop review of controls against published high-level
+tactics</strong> rests on <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>, <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>, and <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>. The closest source to this
+row notes: NIST SP 800-218, the Secure Software Development Framework
+Version 1.1 published in February 2022, establishes a set of high-level
+practices for integrating security into software development lifecycles
+in order to reduce vulnerabilities in released software, mitigate the
+impact of exploited vulnerabilities, and address root causes to prevent
+recurrences. Use them for the working definition that <strong>Safe
+defensive application: defensive tabletop review of controls against
+published high-level tactics</strong> can defend, where that scope ends,
+and the refresh check owed before this evidence transfers. External
+triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Safe defensive
+application</strong>, work from the cited evidence behind this row.
+<span class="citation" data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span> NIST SP 800-218, the Secure
+Software Development Framework Version 1.1 published in February 2022,
+establishes a set of high-level practices for integrating security into
+software development lifecycles in order to reduce vulnerabilities in
+released software, mitigate the impact of exploited vulnerabilities, and
+address root causes to prevent recurrences. <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span> Official CISA Artificial
+Intelligence page for AI security, safety, resilience, and
+critical-infrastructure governance source support. Each source above
+earns its place in this topic only when you can state its bounded claim,
+its provenance, its uncertainty, and the fact that would retire it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe defensive
+application</strong>, build a <strong>agent run card with tool
+allowlist, identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe defensive application</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe defensive
+application</strong> work as an <strong>agent run and assurance
+card</strong> that states the evidence used, what stays uncertain, who
+reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe defensive application</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe defensive
+application</strong> to a second module by preserving least-privilege
+agent design and run review, changing the source evidence, and naming a
+new reviewer.</p>
+<h4 data-number="46.2.2.48"
+id="lesson-48-safe-architecture-artifact-diagram-an-allowlisted-logged-revocable-workflow-for-control-coverage-critique-agent"><span
+class="header-section-number">46.2.2.48</span> Lesson 48: Safe
+architecture artifact: diagram an allowlisted, logged, revocable
+workflow for Control-Coverage Critique Agent</h4>
+<p><strong>Concept.</strong> <strong>Safe architecture artifact: diagram
+an allowlisted, logged, revocable workflow for Control-Coverage Critique
+Agent</strong> uses pattern names as architectural vocabulary for
+allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> <strong>Safe architecture
+artifact</strong> connects classroom vocabulary to Agentic AI Governance
+and Tool Security practice: learners document evidence, caveats, and
+reviewer ownership rather than repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for Control-Coverage
+Critique Agent</strong> rests on <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>, <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>, and <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>. Its anchor reference records:
+NIST SP 800-218, the Secure Software Development Framework Version 1.1
+published in February 2022, establishes a set of high-level practices
+for integrating security into software development lifecycles in order
+to reduce vulnerabilities in released software, mitigate the impact of
+exploited vulnerabilities, and address root causes to prevent
+recurrences. Use them for fixing what <strong>Safe architecture
+artifact: diagram an allowlisted, logged, revocable workflow for
+Control-Coverage Critique Agent</strong> covers, marking the boundary it
+must not cross, and timing the next source refresh. External
+triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>Safe architecture
+artifact</strong> against the works cited for this row. <span
+class="citation" data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span> NIST SP 800-218, the Secure
+Software Development Framework Version 1.1 published in February 2022,
+establishes a set of high-level practices for integrating security into
+software development lifecycles in order to reduce vulnerabilities in
+released software, mitigate the impact of exploited vulnerabilities, and
+address root causes to prevent recurrences. <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span> Official CISA Artificial
+Intelligence page for AI security, safety, resilience, and
+critical-infrastructure governance source support. Read each cited work
+for what it can support about this topic, where that claim originated,
+how confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe architecture
+artifact</strong>, build a <strong>agent run card with tool allowlist,
+identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe architecture artifact</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe architecture
+artifact</strong> work as an <strong>agent run and assurance
+card</strong> that logs the evidence, the uncertainty, the responsible
+reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe architecture artifact</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe architecture
+artifact</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.49"
+id="lesson-49-pattern-13-identity-and-provenance-fiction-audit-source-identity-preserved-in-pattern-registry---prohibits-impersonation-false-identity-creation-and-operational-security-support"><span
+class="header-section-number">46.2.2.49</span> Lesson 49: Pattern 13:
+Identity-and-Provenance Fiction Audit (source identity preserved in
+pattern registry) - prohibits impersonation, false identity creation,
+and operational-security support</h4>
+<p><strong>Concept.</strong> <strong>Pattern 13: Identity-and-Provenance
+Fiction Audit (source identity preserved in pattern registry) -
+prohibits impersonation, false identity creation, and
+operational-security support</strong> uses pattern names as
+architectural vocabulary for allowlisted, logged, revocable
+workflows—not as operational playbooks.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Pattern 13: Identity-and-Provenance Fiction Audit (source
+identity preserved in pattern registry) - prohibits impersonation, false
+identity creation, and operational-security support</strong>, treating
+pattern names as deployment playbooks undermines least-privilege agent
+design and run review; the lesson builds the habit to separate agent
+assistance from autonomous external action.</p>
+<p><strong>Source support.</strong> <strong>Pattern 13:
+Identity-and-Provenance Fiction Audit (source identity preserved in
+pattern registry) - prohibits impersonation, false identity creation,
+and operational-security support</strong> rests on <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The lead source’s own note
+reads: The official Model Context Protocol (MCP) specification, defining
+an open protocol that standardizes how LLM applications connect to
+external data sources and tools using JSON-RPC 2.0 messages. Use them
+for the working definition that <strong>Pattern 13:
+Identity-and-Provenance Fiction Audit (source identity preserved in
+pattern registry) - prohibits impersonation, false identity creation,
+and operational-security support</strong> can defend, where that scope
+ends, and the refresh check owed before this evidence transfers.
+External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>Pattern 13:
+Identity-and-Provenance Fiction Audit (source identity preserved in
+pattern registry) - prohibits impersonation, false identity creation,
+and operational-security support</strong> against the works cited for
+this row. <span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span> The
+official Model Context Protocol (MCP) specification, defining an open
+protocol that standardizes how LLM applications connect to external data
+sources and tools using JSON-RPC 2.0 messages. It describes the host,
+client, and server roles and capability negotiation, and the features
+servers expose (resources, prompts, tools) and clients offer (sampling,
+roots, elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Each source above earns
+its place in this topic only when you can state its bounded claim, its
+provenance, its uncertainty, and the fact that would retire it.</p>
+<p><strong>Student artifact.</strong> For <strong>Pattern 13</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Pattern
+13</strong>, the safe-substitution caveat, the uncertainty note, the
+no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Pattern 13: Identity-and-Provenance Fiction Audit (source
+identity preserved in pattern registry) - prohibits impersonation, false
+identity creation, and operational-security support</strong> work as an
+<strong>agent run and assurance card</strong> that records its evidence,
+the residual uncertainty, the named reviewer, and the stop
+condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Pattern 13: Identity-and-Provenance Fiction Audit (source
+identity preserved in pattern registry) - prohibits impersonation, false
+identity creation, and operational-security support</strong>: that
+naming an agent pattern certifies it is safe to deploy without
+governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Pattern 13:
+Identity-and-Provenance Fiction Audit (source identity preserved in
+pattern registry) - prohibits impersonation, false identity creation,
+and operational-security support</strong> to a second module by
+preserving least-privilege agent design and run review, changing the
+source evidence, and naming a new reviewer.</p>
+<h4 data-number="46.2.2.50"
+id="lesson-50-safe-methods-synthetic-persona-risk-critique-provenance-labeling-and-consistency-error-detection"><span
+class="header-section-number">46.2.2.50</span> Lesson 50: Safe methods:
+synthetic persona-risk critique, provenance labeling, and
+consistency-error detection</h4>
+<p><strong>Concept.</strong> <strong>Safe methods: synthetic
+persona-risk critique, provenance labeling, and consistency-error
+detection</strong> uses the pattern name as safe architectural
+vocabulary: allowlisted tools, logging, human approval, and blocked
+external action.</p>
+<p><strong>Why it matters.</strong> Analysts use <strong>Safe
+methods</strong> to separate agent assistance from autonomous external
+action. A defensible treatment names the judgment it enables for
+least-privilege agent design and run review, the proof limit that
+treating pattern names as deployment playbooks would otherwise hide, and
+the reviewer accountable for challenge.</p>
+<p><strong>Source support.</strong> <strong>Safe methods: synthetic
+persona-risk critique, provenance labeling, and consistency-error
+detection</strong> rests on <span class="citation"
+data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The lead source’s own note
+reads: The official Model Context Protocol (MCP) specification, defining
+an open protocol that standardizes how LLM applications connect to
+external data sources and tools using JSON-RPC 2.0 messages. Use them
+for pinning down the scope of <strong>Safe methods: synthetic
+persona-risk critique, provenance labeling, and consistency-error
+detection</strong>, the edge of that scope, and when these citations
+need re-verifying before transfer. External triangulation uses <span
+class="citation" data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Safe
+methods</strong> in the evidence the row cites. <span class="citation"
+data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Read each cited work for
+what it can support about this topic, where that claim originated, how
+confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe methods</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Safe
+methods</strong>, the safe-substitution caveat, the uncertainty note,
+the no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Safe methods</strong> work as an <strong>agent run and
+assurance card</strong> that logs the evidence, the uncertainty, the
+responsible reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe methods</strong>: that naming an agent pattern certifies it
+is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe
+methods</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.51"
+id="lesson-51-safe-defensive-application-ethics-exercise-that-detects-fabricated-identity-artifacts-in-clearly-synthetic-materials"><span
+class="header-section-number">46.2.2.51</span> Lesson 51: Safe defensive
+application: ethics exercise that detects fabricated identity artifacts
+in clearly synthetic materials</h4>
+<p><strong>Concept.</strong> <strong>Safe defensive application: ethics
+exercise that detects fabricated identity artifacts in clearly synthetic
+materials</strong> uses the pattern name as safe architectural
+vocabulary: allowlisted tools, logging, human approval, and blocked
+external action.</p>
+<p><strong>Why it matters.</strong> <strong>Safe defensive
+application</strong> matters in the <strong>Agentic AI Governance and
+Tool Security</strong> lane because least-privilege agent design and run
+evidence must stay separate from judgment; treating pattern names as
+deployment playbooks is a common failure.</p>
+<p><strong>Source support.</strong> <strong>Safe defensive application:
+ethics exercise that detects fabricated identity artifacts in clearly
+synthetic materials</strong> rests on <span class="citation"
+data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The lead source’s own note
+reads: The official Model Context Protocol (MCP) specification, defining
+an open protocol that standardizes how LLM applications connect to
+external data sources and tools using JSON-RPC 2.0 messages. Use them
+for fixing what <strong>Safe defensive application: ethics exercise that
+detects fabricated identity artifacts in clearly synthetic
+materials</strong> covers, marking the boundary it must not cross, and
+timing the next source refresh. External triangulation uses <span
+class="citation" data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Safe defensive
+application</strong> in the evidence the row cites. <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Each source above earns
+its place in this topic only when you can state its bounded claim, its
+provenance, its uncertainty, and the fact that would retire it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe defensive
+application</strong>, build a <strong>agent run card with tool
+allowlist, identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe defensive application</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe defensive
+application</strong> work as an <strong>agent run and assurance
+card</strong> that records its evidence, the residual uncertainty, the
+named reviewer, and the stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe defensive application</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe defensive
+application</strong> to a second module by preserving least-privilege
+agent design and run review, changing the source evidence, and naming a
+new reviewer.</p>
+<h4 data-number="46.2.2.52"
+id="lesson-52-safe-architecture-artifact-diagram-an-allowlisted-logged-revocable-workflow-for-identity-and-provenance-fiction-audit"><span
+class="header-section-number">46.2.2.52</span> Lesson 52: Safe
+architecture artifact: diagram an allowlisted, logged, revocable
+workflow for Identity-and-Provenance Fiction Audit</h4>
+<p><strong>Concept.</strong> <strong>Safe architecture artifact: diagram
+an allowlisted, logged, revocable workflow for Identity-and-Provenance
+Fiction Audit</strong> uses pattern names as architectural vocabulary
+for allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Safe architecture artifact</strong>, treating pattern names as
+deployment playbooks undermines least-privilege agent design and run
+review; the lesson builds the habit to separate agent assistance from
+autonomous external action.</p>
+<p><strong>Source support.</strong> <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for
+Identity-and-Provenance Fiction Audit</strong> rests on <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The closest source to this
+row notes: The official Model Context Protocol (MCP) specification,
+defining an open protocol that standardizes how LLM applications connect
+to external data sources and tools using JSON-RPC 2.0 messages. Use them
+for pinning down the scope of <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for
+Identity-and-Provenance Fiction Audit</strong>, the edge of that scope,
+and when these citations need re-verifying before transfer. External
+triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>Safe architecture
+artifact</strong> against the works cited for this row. <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. From each source, pull the
+bounded claim it can carry for this topic, its provenance, the stated
+uncertainty, and the one condition that would overturn that
+judgment.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe architecture
+artifact</strong>, build a <strong>agent run card with tool allowlist,
+identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe architecture artifact</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe architecture
+artifact</strong> work as an <strong>agent run and assurance
+card</strong> that names evidence, uncertainty, reviewer, and stop
+condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe architecture artifact</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe architecture
+artifact</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.53"
+id="lesson-53-pattern-14-source-reliability-verification-agent-source-identity-preserved-in-pattern-registry---supports-verification-and-does-not-accuse-deanonymize-or-profile-real-people"><span
+class="header-section-number">46.2.2.53</span> Lesson 53: Pattern 14:
+Source-Reliability Verification Agent (source identity preserved in
+pattern registry) - supports verification and does not accuse,
+deanonymize, or profile real people</h4>
+<p><strong>Concept.</strong> <strong>Pattern 14: Source-Reliability
+Verification Agent (source identity preserved in pattern registry) -
+supports verification and does not accuse, deanonymize, or profile real
+people</strong> applies verification steps: source identity, chain,
+recency, corroboration, and explicit uncertainty before a claim enters
+analysis.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Pattern 14: Source-Reliability Verification Agent (source
+identity preserved in pattern registry) - supports verification and does
+not accuse, deanonymize, or profile real people</strong>, treating
+pattern names as deployment playbooks undermines least-privilege agent
+design and run review; the lesson builds the habit to separate agent
+assistance from autonomous external action.</p>
+<p><strong>Source support.</strong> <strong>Pattern 14:
+Source-Reliability Verification Agent (source identity preserved in
+pattern registry) - supports verification and does not accuse,
+deanonymize, or profile real people</strong> rests on <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The closest source to this
+row notes: It describes the host, client, and server roles and
+capability negotiation, and the features servers expose (resources,
+prompts, tools) and clients offer (sampling, roots, elicitation). Use
+them for the working definition that <strong>Pattern 14:
+Source-Reliability Verification Agent (source identity preserved in
+pattern registry) - supports verification and does not accuse,
+deanonymize, or profile real people</strong> can defend, where that
+scope ends, and the refresh check owed before this evidence transfers.
+External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>Pattern 14:
+Source-Reliability Verification Agent (source identity preserved in
+pattern registry) - supports verification and does not accuse,
+deanonymize, or profile real people</strong> against the works cited for
+this row. <span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span> The
+official Model Context Protocol (MCP) specification, defining an open
+protocol that standardizes how LLM applications connect to external data
+sources and tools using JSON-RPC 2.0 messages. It describes the host,
+client, and server roles and capability negotiation, and the features
+servers expose (resources, prompts, tools) and clients offer (sampling,
+roots, elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Read each cited work for
+what it can support about this topic, where that claim originated, how
+confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Pattern 14</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Pattern
+14</strong>, the safe-substitution caveat, the uncertainty note, the
+no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Pattern 14: Source-Reliability Verification Agent (source
+identity preserved in pattern registry) - supports verification and does
+not accuse, deanonymize, or profile real people</strong> work as an
+<strong>agent run and assurance card</strong> that logs the evidence,
+the uncertainty, the responsible reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Pattern 14: Source-Reliability Verification Agent (source
+identity preserved in pattern registry) - supports verification and does
+not accuse, deanonymize, or profile real people</strong>: that naming an
+agent pattern certifies it is safe to deploy without governance
+gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Pattern 14:
+Source-Reliability Verification Agent (source identity preserved in
+pattern registry) - supports verification and does not accuse,
+deanonymize, or profile real people</strong> to a second module by
+preserving least-privilege agent design and run review, changing the
+source evidence, and naming a new reviewer.</p>
+<h4 data-number="46.2.2.54"
+id="lesson-54-safe-methods-corroboration-metadata-review-provenance-checks-and-content-authenticity-labels"><span
+class="header-section-number">46.2.2.54</span> Lesson 54: Safe methods:
+corroboration, metadata review, provenance checks, and
+content-authenticity labels</h4>
+<p><strong>Concept.</strong> <strong>Safe methods: corroboration,
+metadata review, provenance checks, and content-authenticity
+labels</strong> treats metadata as a distinct evidence class with its
+own minimization, correlation limits, and legal review requirements.</p>
+<p><strong>Why it matters.</strong> Analysts use <strong>Safe
+methods</strong> to separate agent assistance from autonomous external
+action. A defensible treatment names the judgment it enables for
+least-privilege agent design and run review, the proof limit that
+treating pattern names as deployment playbooks would otherwise hide, and
+the reviewer accountable for challenge.</p>
+<p><strong>Source support.</strong> <strong>Safe methods: corroboration,
+metadata review, provenance checks, and content-authenticity
+labels</strong> rests on <span class="citation"
+data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span>, <span class="citation"
+data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>, and <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>. Its anchor reference records:
+It defines a RESTful, HTTPS-based API protocol for sharing cyber threat
+intelligence between organizations, supporting two communication models:
+Collections (request-response) and Channels (publish-subscribe). Use
+them for the working definition that <strong>Safe methods:
+corroboration, metadata review, provenance checks, and
+content-authenticity labels</strong> can defend, where that scope ends,
+and the refresh check owed before this evidence transfers. External
+triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>Safe
+methods</strong> against the works cited for this row. <span
+class="citation" data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span> An OASIS standard
+specification defining STIX (Structured Threat Information Expression),
+a language for exchanging cyber threat intelligence in a standardized,
+machine-readable form. It establishes a graph-based model with STIX
+Domain Objects, Cyber-observable Objects, and Relationship Objects, plus
+meta objects, bundles, and a patterning language for detection. <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span> The OASIS Standard
+specification for TAXII (Trusted Automated Exchange of Intelligence
+Information) Version 2.1, published in 2021 by the OASIS Cyber Threat
+Intelligence Technical Committee. It defines a RESTful, HTTPS-based API
+protocol for sharing cyber threat intelligence between organizations,
+supporting two communication models: Collections (request-response) and
+Channels (publish-subscribe). <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. From each source, pull the bounded claim
+it can carry for this topic, its provenance, the stated uncertainty, and
+the one condition that would overturn that judgment.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe methods</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Safe
+methods</strong>, the safe-substitution caveat, the uncertainty note,
+the no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Safe methods</strong> work as an <strong>agent run and
+assurance card</strong> that names evidence, uncertainty, reviewer, and
+stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe methods</strong>: that naming an agent pattern certifies it
+is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe
+methods</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.55"
+id="lesson-55-safe-defensive-application-public-source-validation-packet-with-uncertainty-and-review-escalations"><span
+class="header-section-number">46.2.2.55</span> Lesson 55: Safe defensive
+application: public-source validation packet with uncertainty and review
+escalations</h4>
+<p><strong>Concept.</strong> <strong>Safe defensive application:
+public-source validation packet with uncertainty and review
+escalations</strong> connects source-protection duties to reporting
+quality, compartmentation, and counterintelligence review without
+recreating handling tradecraft.</p>
+<p><strong>Why it matters.</strong> <strong>Safe defensive
+application</strong> matters in the <strong>Agentic AI Governance and
+Tool Security</strong> lane because least-privilege agent design and run
+evidence must stay separate from judgment; treating pattern names as
+deployment playbooks is a common failure.</p>
+<p><strong>Source support.</strong> <strong>Safe defensive application:
+public-source validation packet with uncertainty and review
+escalations</strong> rests on <span class="citation"
+data-cites="ageint308">(<a href="index.html#ref-ageint308"
+role="doc-biblioref">308 2026</a>)</span> and <span class="citation"
+data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span>. The closest source to this
+row notes: It explains why such threats matter for democratic processes
+and institutional trust, and outlines a four-part framework of
+understanding, preventing, containing, and recovering. Use them for the
+claim that <strong>Safe defensive application: public-source validation
+packet with uncertainty and review escalations</strong> lets you defend
+here, the limit it has to respect, and the re-check owed before reuse.
+External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Safe defensive
+application</strong>, reason from the sources cited in this row. <span
+class="citation" data-cites="ageint308">(<a href="index.html#ref-ageint308"
+role="doc-biblioref">308 2026</a>)</span> An archived CISA publication,
+“CISA Insights: Preparing for and Mitigating Foreign Influence
+Operations Targeting Critical Infrastructure,” providing guidance on the
+threat that foreign influence campaigns pose to U.S. critical
+infrastructure. <span class="citation" data-cites="ageint311">(<a
+href="index.html#ref-ageint311" role="doc-biblioref">311 2026</a>)</span> An
+official NATO topic page describing the Alliance’s approach to
+countering information threats, defined as intentional, manipulative,
+and coordinated activities by state and non-state actors including
+disinformation and propaganda. It explains why such threats matter for
+democratic processes and institutional trust, and outlines a four-part
+framework of understanding, preventing, containing, and recovering. Each
+source above earns its place in this topic only when you can state its
+bounded claim, its provenance, its uncertainty, and the fact that would
+retire it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe defensive
+application</strong>, build a <strong>agent run card with tool
+allowlist, identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe defensive application</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe defensive
+application</strong> work as an <strong>agent run and assurance
+card</strong> that logs the evidence, the uncertainty, the responsible
+reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe defensive application</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe defensive
+application</strong> to a second module by preserving least-privilege
+agent design and run review, changing the source evidence, and naming a
+new reviewer.</p>
+<h4 data-number="46.2.2.56"
+id="lesson-56-safe-architecture-artifact-diagram-an-allowlisted-logged-revocable-workflow-for-source-reliability-verification-agent"><span
+class="header-section-number">46.2.2.56</span> Lesson 56: Safe
+architecture artifact: diagram an allowlisted, logged, revocable
+workflow for Source-Reliability Verification Agent</h4>
+<p><strong>Concept.</strong> <strong>Safe architecture artifact: diagram
+an allowlisted, logged, revocable workflow for Source-Reliability
+Verification Agent</strong> applies verification steps: source identity,
+chain, recency, corroboration, and explicit uncertainty before a claim
+enters analysis.</p>
+<p><strong>Why it matters.</strong> <strong>Safe architecture
+artifact</strong> connects classroom vocabulary to Agentic AI Governance
+and Tool Security practice: learners document evidence, caveats, and
+reviewer ownership rather than repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for
+Source-Reliability Verification Agent</strong> rests on <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. Its anchor reference records:
+The official Model Context Protocol (MCP) specification, defining an
+open protocol that standardizes how LLM applications connect to external
+data sources and tools using JSON-RPC 2.0 messages. Use them for pinning
+down the scope of <strong>Safe architecture artifact: diagram an
+allowlisted, logged, revocable workflow for Source-Reliability
+Verification Agent</strong>, the edge of that scope, and when these
+citations need re-verifying before transfer. External triangulation uses
+<span class="citation" data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Safe
+architecture artifact</strong> in the evidence the row cites. <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Read each cited work for
+what it can support about this topic, where that claim originated, how
+confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe architecture
+artifact</strong>, build a <strong>agent run card with tool allowlist,
+identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe architecture artifact</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe architecture
+artifact</strong> work as an <strong>agent run and assurance
+card</strong> that names evidence, uncertainty, reviewer, and stop
+condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe architecture artifact</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe architecture
+artifact</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.57"
+id="lesson-57-pattern-15-analyst-in-the-loop-review-agent-source-identity-preserved-in-pattern-registry---requires-accountable-human-review-before-any-external-communication-or-decision"><span
+class="header-section-number">46.2.2.57</span> Lesson 57: Pattern 15:
+Analyst-in-the-Loop Review Agent (source identity preserved in pattern
+registry) - requires accountable human review before any external
+communication or decision</h4>
+<p><strong>Concept.</strong> <strong>Pattern 15: Analyst-in-the-Loop
+Review Agent (source identity preserved in pattern registry) - requires
+accountable human review before any external communication or
+decision</strong> uses pattern names as architectural vocabulary for
+allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Pattern 15: Analyst-in-the-Loop Review Agent (source identity
+preserved in pattern registry) - requires accountable human review
+before any external communication or decision</strong>, treating pattern
+names as deployment playbooks undermines least-privilege agent design
+and run review; the lesson builds the habit to separate agent assistance
+from autonomous external action.</p>
+<p><strong>Source support.</strong> <strong>Pattern 15:
+Analyst-in-the-Loop Review Agent (source identity preserved in pattern
+registry) - requires accountable human review before any external
+communication or decision</strong> rests on <span class="citation"
+data-cites="ageint004">(<a href="index.html#ref-ageint004"
+role="doc-biblioref">004 2026</a>)</span>. The closest source to this
+row notes: He maintains that uniquely human qualities such as intuition,
+experience, and independent judgment become more valuable as adversaries
+gain access to the same AI tools. Use it for the working definition that
+<strong>Pattern 15: Analyst-in-the-Loop Review Agent (source identity
+preserved in pattern registry) - requires accountable human review
+before any external communication or decision</strong> can defend, where
+that scope ends, and the refresh check owed before this evidence
+transfers. External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Pattern 15:
+Analyst-in-the-Loop Review Agent (source identity preserved in pattern
+registry) - requires accountable human review before any external
+communication or decision</strong>, reason from the sources cited in
+this row. <span class="citation" data-cites="ageint004">(<a
+href="index.html#ref-ageint004" role="doc-biblioref">004 2026</a>)</span> Tom
+Mulligan argues that artificial intelligence will enhance rather than
+replace human intelligence professionals, contending that the future of
+intelligence lies in human-machine collaboration. He maintains that
+uniquely human qualities such as intuition, experience, and independent
+judgment become more valuable as adversaries gain access to the same AI
+tools. Read each cited work for what it can support about this topic,
+where that claim originated, how confident it is, and what evidence
+would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Pattern 15</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Pattern
+15</strong>, the safe-substitution caveat, the uncertainty note, the
+no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Pattern 15: Analyst-in-the-Loop Review Agent (source
+identity preserved in pattern registry) - requires accountable human
+review before any external communication or decision</strong> work as an
+<strong>agent run and assurance card</strong> that states the evidence
+used, what stays uncertain, who reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Pattern 15: Analyst-in-the-Loop Review Agent (source identity
+preserved in pattern registry) - requires accountable human review
+before any external communication or decision</strong>: that naming an
+agent pattern certifies it is safe to deploy without governance
+gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Pattern 15:
+Analyst-in-the-Loop Review Agent (source identity preserved in pattern
+registry) - requires accountable human review before any external
+communication or decision</strong> to a second module by preserving
+least-privilege agent design and run review, changing the source
+evidence, and naming a new reviewer.</p>
+<h4 data-number="46.2.2.58"
+id="lesson-58-safe-methods-interrupt-gates-confidence-thresholds-human-approvals-and-audit-handoffs"><span
+class="header-section-number">46.2.2.58</span> Lesson 58: Safe methods:
+interrupt gates, confidence thresholds, human approvals, and audit
+handoffs</h4>
+<p><strong>Concept.</strong> <strong>Safe methods: interrupt gates,
+confidence thresholds, human approvals, and audit handoffs</strong> uses
+the pattern name as safe architectural vocabulary: allowlisted tools,
+logging, human approval, and blocked external action.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Safe methods</strong>, treating pattern names as deployment
+playbooks undermines least-privilege agent design and run review; the
+lesson builds the habit to separate agent assistance from autonomous
+external action.</p>
+<p><strong>Source support.</strong> <strong>Safe methods: interrupt
+gates, confidence thresholds, human approvals, and audit
+handoffs</strong> rests on <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span> and <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span>. The closest source to this
+row notes: Official ODNI Intelligence Community Directive 203 analytic
+standards source for objectivity, independence, timeliness,
+alternatives, confidence, sourcing, and accuracy in analytic products.
+Use them for the claim that <strong>Safe methods: interrupt gates,
+confidence thresholds, human approvals, and audit handoffs</strong> lets
+you defend here, the limit it has to respect, and the re-check owed
+before reuse. External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Safe
+methods</strong> in the evidence the row cites. <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span> Official ODNI Intelligence
+Community Directive 203 analytic standards source for objectivity,
+independence, timeliness, alternatives, confidence, sourcing, and
+accuracy in analytic products. <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span> Official ODNI index for
+Intelligence Community Directives used to locate current directive
+source material and preserve directive-context citations. Each source
+above earns its place in this topic only when you can state its bounded
+claim, its provenance, its uncertainty, and the fact that would retire
+it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe methods</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Safe
+methods</strong>, the safe-substitution caveat, the uncertainty note,
+the no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Safe methods</strong> work as an <strong>agent run and
+assurance card</strong> that states the evidence used, what stays
+uncertain, who reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception that
+naming an agent pattern certifies it is safe to deploy without
+governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe
+methods</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.59"
+id="lesson-59-safe-defensive-application-supervised-classroom-analysis-workflow-for-compliance-constrained-exercises"><span
+class="header-section-number">46.2.2.59</span> Lesson 59: Safe defensive
+application: supervised classroom analysis workflow for
+compliance-constrained exercises</h4>
+<p><strong>Concept.</strong> <strong>Safe defensive application:
+supervised classroom analysis workflow for compliance-constrained
+exercises</strong> documents workflow stages with inputs, transforms,
+reviewers, and blocked actions at each handoff.</p>
+<p><strong>Why it matters.</strong> <strong>Safe defensive
+application</strong> matters in the <strong>Agentic AI Governance and
+Tool Security</strong> lane because least-privilege agent design and run
+evidence must stay separate from judgment; treating pattern names as
+deployment playbooks is a common failure.</p>
+<p><strong>Source support.</strong> <strong>Safe defensive application:
+supervised classroom analysis workflow for compliance-constrained
+exercises</strong> rests on <span class="citation"
+data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The most specific cited work
+observes: The official Model Context Protocol (MCP) specification,
+defining an open protocol that standardizes how LLM applications connect
+to external data sources and tools using JSON-RPC 2.0 messages. Use them
+for pinning down the scope of <strong>Safe defensive application:
+supervised classroom analysis workflow for compliance-constrained
+exercises</strong>, the edge of that scope, and when these citations
+need re-verifying before transfer. External triangulation uses <span
+class="citation" data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Safe defensive
+application</strong> in the evidence the row cites. <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Each source above earns
+its place in this topic only when you can state its bounded claim, its
+provenance, its uncertainty, and the fact that would retire it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe defensive
+application</strong>, build a <strong>agent run card with tool
+allowlist, identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe defensive application</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe defensive
+application</strong> work as an <strong>agent run and assurance
+card</strong> that states the evidence used, what stays uncertain, who
+reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe defensive application</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe defensive
+application</strong> to a second module by preserving least-privilege
+agent design and run review, changing the source evidence, and naming a
+new reviewer.</p>
+<h4 data-number="46.2.2.60"
+id="lesson-60-safe-architecture-artifact-diagram-an-allowlisted-logged-revocable-workflow-for-analyst-in-the-loop-review-agent"><span
+class="header-section-number">46.2.2.60</span> Lesson 60: Safe
+architecture artifact: diagram an allowlisted, logged, revocable
+workflow for Analyst-in-the-Loop Review Agent</h4>
+<p><strong>Concept.</strong> <strong>Safe architecture artifact: diagram
+an allowlisted, logged, revocable workflow for Analyst-in-the-Loop
+Review Agent</strong> uses pattern names as architectural vocabulary for
+allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> <strong>Safe architecture
+artifact</strong> matters in the <strong>Agentic AI Governance and Tool
+Security</strong> lane because least-privilege agent design and run
+evidence must stay separate from judgment; treating pattern names as
+deployment playbooks is a common failure.</p>
+<p><strong>Source support.</strong> <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for
+Analyst-in-the-Loop Review Agent</strong> rests on <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span>, <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>, and <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span>. The closest source to this
+row notes: It describes the host, client, and server roles and
+capability negotiation, and the features servers expose (resources,
+prompts, tools) and clients offer (sampling, roots, elicitation). Use
+them for the working definition that <strong>Safe architecture artifact:
+diagram an allowlisted, logged, revocable workflow for
+Analyst-in-the-Loop Review Agent</strong> can defend, where that scope
+ends, and the refresh check owed before this evidence transfers.
+External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Safe architecture
+artifact</strong>, work from the cited evidence behind this row. <span
+class="citation" data-cites="ageint299">(<a href="index.html#ref-ageint299"
+role="doc-biblioref">299 2026</a>)</span> The official Model Context
+Protocol (MCP) specification, defining an open protocol that
+standardizes how LLM applications connect to external data sources and
+tools using JSON-RPC 2.0 messages. It describes the host, client, and
+server roles and capability negotiation, and the features servers expose
+(resources, prompts, tools) and clients offer (sampling, roots,
+elicitation). <span class="citation" data-cites="ageint306">(<a
+href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span> Official
+CISA Artificial Intelligence page for AI security, safety, resilience,
+and critical-infrastructure governance source support. <span
+class="citation" data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span> Official Government of Canada
+guide for responsible use of agentic AI, used for public-sector agent
+governance and accountability source support. Read each cited work for
+what it can support about this topic, where that claim originated, how
+confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Safe architecture
+artifact</strong>, build a <strong>agent run card with tool allowlist,
+identity, logs, autonomy limit, approval gates, and recovery
+path</strong> for this least-privilege agent design and run review
+topic. The artifact must name the pattern descriptor, the bounded claim
+about <strong>Safe architecture artifact</strong>, the safe-substitution
+caveat, the uncertainty note, the no-deployment boundary, and the
+reviewer accountable for challenge. Shape <strong>Safe architecture
+artifact</strong> work as an <strong>agent run and assurance
+card</strong> that names evidence, uncertainty, reviewer, and stop
+condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Safe architecture artifact</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Safe architecture
+artifact</strong> to a second module by preserving least-privilege agent
+design and run review, changing the source evidence, and naming a new
+reviewer.</p>
+<h4 data-number="46.2.2.61"
+id="lesson-61-pattern-16-soc-tabletop-triage-agent-source-identity-preserved-in-pattern-registry---does-not-run-response-actions-touch-production-systems-or-publish-indicators-as-fact"><span
+class="header-section-number">46.2.2.61</span> Lesson 61: Pattern 16:
+SOC Tabletop Triage Agent (source identity preserved in pattern
+registry) - does not run response actions, touch production systems, or
+publish indicators as fact</h4>
+<p><strong>Concept.</strong> <strong>Pattern 16: SOC Tabletop Triage
+Agent (source identity preserved in pattern registry) - does not run
+response actions, touch production systems, or publish indicators as
+fact</strong> uses pattern names as architectural vocabulary for
+allowlisted, logged, revocable workflows—not as operational
+playbooks.</p>
+<p><strong>Why it matters.</strong> <strong>Pattern 16: SOC Tabletop
+Triage Agent (source identity preserved in pattern registry) - does not
+run response actions, touch production systems, or publish indicators as
+fact</strong> matters in the <strong>Agentic AI Governance and Tool
+Security</strong> lane because least-privilege agent design and run
+evidence must stay separate from judgment; treating pattern names as
+deployment playbooks is a common failure.</p>
+<p><strong>Source support.</strong> <strong>Pattern 16: SOC Tabletop
+Triage Agent (source identity preserved in pattern registry) - does not
+run response actions, touch production systems, or publish indicators as
+fact</strong> rests on <span class="citation" data-cites="ageint149">(<a
+href="index.html#ref-ageint149" role="doc-biblioref">149 2026</a>)</span> and
+<span class="citation" data-cites="ageint150">(<a href="index.html#ref-ageint150"
+role="doc-biblioref">150 2026</a>)</span>. Its anchor reference records:
+An article from Cybersecurity Tribe examining where autonomous AI should
+and should not operate within security operations, drawing on survey
+data and commentary from numerous security experts. Use them for fixing
+what <strong>Pattern 16: SOC Tabletop Triage Agent (source identity
+preserved in pattern registry) - does not run response actions, touch
+production systems, or publish indicators as fact</strong> covers,
+marking the boundary it must not cross, and timing the next source
+refresh. External triangulation uses <span class="citation"
+data-cites="official_oecd_agentic_ai">(<a
+href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
+2026c</a>)</span>; <span class="citation"
+data-cites="official_canada_agentic_ai_guide">(<a
+href="index.html#ref-official_canada_agentic_ai_guide"
+role="doc-biblioref">Treasury Board of Canada Secretariat
+2026b</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Pattern 16: SOC
+Tabletop Triage Agent (source identity preserved in pattern registry) -
+does not run response actions, touch production systems, or publish
+indicators as fact</strong> in the evidence the row cites. <span
+class="citation" data-cites="ageint149">(<a href="index.html#ref-ageint149"
+role="doc-biblioref">149 2026</a>)</span> A 2025 blog article from
+Simbian AI explaining the application of agentic AI to security
+operations centers. It describes an architecture organized into
+perception, cognitive, and action modules, and a coordinated framework
+of specialized agents for tasks such as alert triage, threat
+investigation, and vulnerability management. <span class="citation"
+data-cites="ageint150">(<a href="index.html#ref-ageint150"
+role="doc-biblioref">150 2026</a>)</span> An article from Cybersecurity
+Tribe examining where autonomous AI should and should not operate within
+security operations, drawing on survey data and commentary from numerous
+security experts. It identifies high-volume, repetitive tasks such as
+alert triage and policy validation as well suited to automation, while
+warning against autonomous handling of irreversible or high-impact
+decisions affecting infrastructure and access. Read each cited work for
+what it can support about this topic, where that claim originated, how
+confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Pattern 16</strong>,
+build a <strong>agent run card with tool allowlist, identity, logs,
+autonomy limit, approval gates, and recovery path</strong> for this
+least-privilege agent design and run review topic. The artifact must
+name the pattern descriptor, the bounded claim about <strong>Pattern
+16</strong>, the safe-substitution caveat, the uncertainty note, the
+no-deployment boundary, and the reviewer accountable for challenge.
+Shape <strong>Pattern 16: SOC Tabletop Triage Agent (source identity
+preserved in pattern registry) - does not run response actions, touch
+production systems, or publish indicators as fact</strong> work as an
+<strong>agent run and assurance card</strong> that names evidence,
+uncertainty, reviewer, and stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Pattern 16: SOC Tabletop Triage Agent (source identity preserved
+in pattern registry) - does not run response actions, touch production
+systems, or publish indicators as fact</strong>: that naming an agent
+pattern certifies it is safe to deploy without governance gates.</p>
+</main>
+</body>
+</html>

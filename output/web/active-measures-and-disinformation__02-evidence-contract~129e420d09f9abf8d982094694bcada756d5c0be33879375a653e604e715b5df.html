@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
+  <title>AGEINT: Agentic Intelligence</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h2 data-number="29.3"
+id="active-measures-and-disinformation-assurance-handoff-evidence-governance-refresh-and-capstone"><span
+class="header-section-number">29.3</span> Active Measures and
+Disinformation assurance handoff: evidence, governance, refresh, and
+capstone</h2>
+<p><strong>Evidence anchor.</strong> <a
+href="active-measures-and-disinformation__00-overview~435025b1ffe36f954432cc6f2ea40dab7b51d4d4b5ca754a1e035fa2a3edf95b.html#sec:chapter-active-measures-and-disinformation">Section 29</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<h3 data-number="29.3.1"
+id="active-measures-and-disinformation-evidence-contract-source-spine-verified-anchors-transfer-architecture-and-claim-limits"><span
+class="header-section-number">29.3.1</span> Active Measures and
+Disinformation evidence contract: source spine, verified anchors,
+transfer architecture, and claim limits</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="active-measures-and-disinformation__00-overview~435025b1ffe36f954432cc6f2ea40dab7b51d4d4b5ca754a1e035fa2a3edf95b.html#sec:chapter-active-measures-and-disinformation">Section 29</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<h3 data-number="29.3.2"
+id="active-measures-and-disinformation-transfer-architecture-module-inputs-outputs-and-review-boundary"><span
+class="header-section-number">29.3.2</span> Active Measures and
+Disinformation transfer architecture: module inputs, outputs, and review
+boundary</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="active-measures-and-disinformation__00-overview~435025b1ffe36f954432cc6f2ea40dab7b51d4d4b5ca754a1e035fa2a3edf95b.html#sec:chapter-active-measures-and-disinformation">Section 29</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<h4 data-number="29.3.2.1"
+id="active-measures-and-disinformation-lineage-and-source-tradition-profile-concepts-and-first-anchors"><span
+class="header-section-number">29.3.2.1</span> Active Measures and
+Disinformation lineage and source tradition: profile, concepts, and
+first anchors</h4>
+<p>This sits in the <strong>Cognitive Security and Influence
+Resilience</strong> lineage: protecting attention, belief formation, and
+decision quality without turning resilience education into manipulation.
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint239">(<a href="index.html#ref-ageint239"
+role="doc-biblioref">239 2026</a>)</span>.</p>
+<h4 data-number="29.3.2.2"
+id="active-measures-and-disinformation-working-model-inputs-constraints-transforms-outputs-and-oversight"><span
+class="header-section-number">29.3.2.2</span> Active Measures and
+Disinformation working model: inputs, constraints, transforms, outputs,
+and oversight</h4>
+<p><strong>Evidence anchor.</strong> <a
+href="active-measures-and-disinformation__00-overview~435025b1ffe36f954432cc6f2ea40dab7b51d4d4b5ca754a1e035fa2a3edf95b.html#sec:chapter-active-measures-and-disinformation">Section 29</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>The work is modeled as inputs, constraints, transforms, outputs,
+feedback, and oversight for <strong>Cognitive influence-analysis case
+review using sample materials; Dezinformatsiya: Forgery, Front
+Organizations, Media Manipulation</strong>, with provenance and
+reviewability throughout.</p>
+<h4 data-number="29.3.2.3"
+id="active-measures-and-disinformation-knowledge-architecture-inputs-transforms-outputs-and-failure-checks"><span
+class="header-section-number">29.3.2.3</span> Active Measures and
+Disinformation knowledge architecture: inputs, transforms, outputs, and
+failure checks</h4>
+<ul>
+<li><strong>Inputs:</strong> source materials, domain constraints,
+learner questions, verified anchors, and artifact requirements. <span
+class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint239">(<a href="index.html#ref-ageint239"
+role="doc-biblioref">239 2026</a>)</span>.</li>
+<li><strong>Transforms:</strong> evidence normalization, structured
+reasoning, source evaluation, governance review, and handoff
+preparation.</li>
+<li><strong>Outputs:</strong> annotated map, decision memo, rubric,
+tabletop packet, or audit artifact.</li>
+<li><strong>Failure modes:</strong> over-automation, misplaced
+confidence, policy drift, and confusing simulation with deployment.</li>
+</ul>
+<h4 data-number="29.3.2.4"
+id="active-measures-and-disinformation-transfer-contracts-authority-evidence-tools-and-auditable-output"><span
+class="header-section-number">29.3.2.4</span> Active Measures and
+Disinformation transfer contracts: authority, evidence, tools, and
+auditable output</h4>
+<p><strong>Evidence anchor.</strong> <a
+href="active-measures-and-disinformation__00-overview~435025b1ffe36f954432cc6f2ea40dab7b51d4d4b5ca754a1e035fa2a3edf95b.html#sec:chapter-active-measures-and-disinformation">Section 29</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<ul>
+<li><strong>Authority contract:</strong> define why the work is being
+practiced, who reviews it, and which actions are excluded for
+<strong>Cognitive influence-analysis case review using sample materials;
+Dezinformatsiya: Forgery, Front Organizations, Media
+Manipulation</strong>.</li>
+<li><strong>Evidence contract:</strong> keep the <strong>Cognitive
+Security and Influence Resilience</strong> source descriptors,
+transformations, claims, uncertainty, and confidence separable.</li>
+<li><strong>Tool contract:</strong> bind any agent assistance to
+explicit tools, permissions, budgets, logging, and rollback
+conditions.</li>
+<li><strong>Output contract:</strong> render the chapter artifact as
+annotated map, decision memo, rubric, tabletop packet, or audit artifact
+that another reviewer can audit.</li>
+</ul>
+<h4 data-number="29.3.2.5"
+id="active-measures-and-disinformation-profile-emphasis-and-local-focus-method-stack-and-topic-cluster"><span
+class="header-section-number">29.3.2.5</span> Active Measures and
+Disinformation profile emphasis and local focus: method stack and topic
+cluster</h4>
+<p><strong>Evidence anchor.</strong> <a
+href="active-measures-and-disinformation__00-overview~435025b1ffe36f954432cc6f2ea40dab7b51d4d4b5ca754a1e035fa2a3edf95b.html#sec:chapter-active-measures-and-disinformation">Section 29</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>The matched profile emphasizes protecting attention, belief
+formation, and decision quality without turning resilience education
+into manipulation. The method stack is claim decomposition, narrative
+provenance, inoculation framing, bias checks, audience-risk review, and
+after-action learning; the local topic cluster is <strong>Cognitive
+influence-analysis case review using sample materials; Dezinformatsiya:
+Forgery, Front Organizations, Media Manipulation</strong>.</p>
+<h3 data-number="29.3.3"
+id="active-measures-and-disinformation-evidence-spine-source-roles-citation-support-and-claim-limits"><span
+class="header-section-number">29.3.3</span> Active Measures and
+Disinformation evidence spine: source roles, citation support, and claim
+limits</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="active-measures-and-disinformation__00-overview~435025b1ffe36f954432cc6f2ea40dab7b51d4d4b5ca754a1e035fa2a3edf95b.html#sec:chapter-active-measures-and-disinformation">Section 29</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>Guide citations preserve the inherited bibliography, verified anchors
+supply lane constraints, and the <strong>Cognitive Security and
+Influence Resilience</strong> profile tells reviewers what evidence is
+strong enough for the module artifact built around <strong>Cognitive
+influence-analysis case review using sample materials; Dezinformatsiya:
+Forgery, Front Organizations, Media Manipulation</strong>.</p>
+<h4 data-number="29.3.3.1"
+id="active-measures-and-disinformation-guide-source-spine-inherited-keys-and-local-citation-roles"><span
+class="header-section-number">29.3.3.1</span> Active Measures and
+Disinformation guide source spine: inherited keys and local citation
+roles</h4>
+<p>Primary guide citations: <span class="citation"
+data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint239">(<a href="index.html#ref-ageint239"
+role="doc-biblioref">239 2026</a>)</span>; <span class="citation"
+data-cites="ageint240">(<a href="index.html#ref-ageint240"
+role="doc-biblioref">240 2026</a>)</span>; <span class="citation"
+data-cites="ageint278">(<a href="index.html#ref-ageint278"
+role="doc-biblioref">278 2026</a>)</span>; <span class="citation"
+data-cites="ageint279">(<a href="index.html#ref-ageint279"
+role="doc-biblioref">279 2026</a>)</span>; <span class="citation"
+data-cites="ageint283">(<a href="index.html#ref-ageint283"
+role="doc-biblioref">283 2026</a>)</span>; <span class="citation"
+data-cites="ageint290">(<a href="index.html#ref-ageint290"
+role="doc-biblioref">290 2026</a>)</span>; <span class="citation"
+data-cites="ageint291">(<a href="index.html#ref-ageint291"
+role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
+data-cites="ageint294">(<a href="index.html#ref-ageint294"
+role="doc-biblioref">294 2026</a>)</span>; <span class="citation"
+data-cites="ageint088">(<a href="index.html#ref-ageint088"
+role="doc-biblioref">088 2026</a>)</span>; <span class="citation"
+data-cites="ageint089">(<a href="index.html#ref-ageint089"
+role="doc-biblioref">089 2026</a>)</span>; <span class="citation"
+data-cites="ageint090">(<a href="index.html#ref-ageint090"
+role="doc-biblioref">090 2026</a>)</span>; <span class="citation"
+data-cites="ageint091">(<a href="index.html#ref-ageint091"
+role="doc-biblioref">091 2026</a>)</span>; <span class="citation"
+data-cites="ageint092">(<a href="index.html#ref-ageint092"
+role="doc-biblioref">092 2026</a>)</span>; <span class="citation"
+data-cites="ageint093">(<a href="index.html#ref-ageint093"
+role="doc-biblioref">093 2026</a>)</span>; <span class="citation"
+data-cites="ageint094">(<a href="index.html#ref-ageint094"
+role="doc-biblioref">094 2026</a>)</span>; <span class="citation"
+data-cites="ageint095">(<a href="index.html#ref-ageint095"
+role="doc-biblioref">095 2026</a>)</span>; <span class="citation"
+data-cites="ageint096">(<a href="index.html#ref-ageint096"
+role="doc-biblioref">096 2026</a>)</span>; <span class="citation"
+data-cites="ageint308">(<a href="index.html#ref-ageint308"
+role="doc-biblioref">308 2026</a>)</span>; <span class="citation"
+data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span>.</p>
+<h4 data-number="29.3.3.2"
+id="active-measures-and-disinformation-verified-source-canon-direct-anchors-and-claim-boundaries"><span
+class="header-section-number">29.3.3.2</span> Active Measures and
+Disinformation verified source canon: direct anchors and claim
+boundaries</h4>
+<p>The source canon has three tiers; the local spine begins with <span
+class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint239">(<a href="index.html#ref-ageint239"
+role="doc-biblioref">239 2026</a>)</span>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tier</th>
+<th>What counts</th>
+<th>How it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source guide</td>
+<td><span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
+class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
+role="doc-biblioref">239 2026</a>)</span>; <span class="citation"
+data-cites="ageint240">(<a href="index.html#ref-ageint240"
+role="doc-biblioref">240 2026</a>)</span>; <span class="citation"
+data-cites="ageint278">(<a href="index.html#ref-ageint278"
+role="doc-biblioref">278 2026</a>)</span>; <span class="citation"
+data-cites="ageint279">(<a href="index.html#ref-ageint279"
+role="doc-biblioref">279 2026</a>)</span>; <span class="citation"
+data-cites="ageint283">(<a href="index.html#ref-ageint283"
+role="doc-biblioref">283 2026</a>)</span>; <span class="citation"
+data-cites="ageint290">(<a href="index.html#ref-ageint290"
+role="doc-biblioref">290 2026</a>)</span>; <span class="citation"
+data-cites="ageint291">(<a href="index.html#ref-ageint291"
+role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
+data-cites="ageint294">(<a href="index.html#ref-ageint294"
+role="doc-biblioref">294 2026</a>)</span>; <span class="citation"
+data-cites="ageint088">(<a href="index.html#ref-ageint088"
+role="doc-biblioref">088 2026</a>)</span>; <span class="citation"
+data-cites="ageint089">(<a href="index.html#ref-ageint089"
+role="doc-biblioref">089 2026</a>)</span>; <span class="citation"
+data-cites="ageint090">(<a href="index.html#ref-ageint090"
+role="doc-biblioref">090 2026</a>)</span>; <span class="citation"
+data-cites="ageint091">(<a href="index.html#ref-ageint091"
+role="doc-biblioref">091 2026</a>)</span>; <span class="citation"
+data-cites="ageint092">(<a href="index.html#ref-ageint092"
+role="doc-biblioref">092 2026</a>)</span>; <span class="citation"
+data-cites="ageint093">(<a href="index.html#ref-ageint093"
+role="doc-biblioref">093 2026</a>)</span>; <span class="citation"
+data-cites="ageint094">(<a href="index.html#ref-ageint094"
+role="doc-biblioref">094 2026</a>)</span>; <span class="citation"
+data-cites="ageint095">(<a href="index.html#ref-ageint095"
+role="doc-biblioref">095 2026</a>)</span>; <span class="citation"
+data-cites="ageint096">(<a href="index.html#ref-ageint096"
+role="doc-biblioref">096 2026</a>)</span>; <span class="citation"
+data-cites="ageint308">(<a href="index.html#ref-ageint308"
+role="doc-biblioref">308 2026</a>)</span>; <span class="citation"
+data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span>.</td>
+<td>Preserves the inherited AGEINT outline and <code>ageintNNN</code>
+keys.</td>
+</tr>
+<tr>
+<td>Verified anchors</td>
+<td>Official, standards, public-domain, or scholarly sources in
+<code>references-*.bib</code></td>
+<td>Supplies governance, quality, legal, safety, and technical
+constraints.</td>
+</tr>
+<tr>
+<td>Runtime profile</td>
+<td>The profile matched to the current unit and current module</td>
+<td>Selects the practice lens, method stack, failure modes, and
+defensive boundary for generated prose.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Triangulation anchors.</strong> In module 19’s source-canon
+section, directly verified anchors for the <strong>Cognitive Security
+and Influence Resilience</strong> lane include <span class="citation"
+data-cites="official_cisa_foreign_influence">(<a
+href="index.html#ref-official_cisa_foreign_influence"
+role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
+2024b</a>)</span>; <span class="citation"
+data-cites="official_nato_counter_information_threats">(<a
+href="index.html#ref-official_nato_counter_information_threats"
+role="doc-biblioref">North Atlantic Treaty Organization
+2026b</a>)</span>; <span class="citation"
+data-cites="official_cisa_election_security_influence">(<a
+href="index.html#ref-official_cisa_election_security_influence"
+role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
+2026c</a>)</span>; <span class="citation"
+data-cites="official_nato_hybrid_threats">(<a
+href="index.html#ref-official_nato_hybrid_threats" role="doc-biblioref">North
+Atlantic Treaty Organization 2026a</a>)</span>. Use them to test
+source-guide claims, method boundaries, governance constraints, and
+safety gates without replacing the module’s <code>ageintNNN</code>
+provenance.</p>
+<p>Maintenance rule: Perplexity may suggest candidates for
+<strong>Cognitive influence-analysis case review using sample materials;
+Dezinformatsiya: Forgery, Front Organizations, Media
+Manipulation</strong> and <span class="citation"
+data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint239">(<a href="index.html#ref-ageint239"
+role="doc-biblioref">239 2026</a>)</span>, but only directly verified
+source URLs are encoded as citations.</p>
+<h4 data-number="29.3.3.3"
+id="active-measures-and-disinformation-intelligence-practice-lens-evidence-artifact-and-safety-check"><span
+class="header-section-number">29.3.3.3</span> Active Measures and
+Disinformation intelligence practice lens: evidence artifact and safety
+check</h4>
+<p>Practice lens: <strong>Cognitive-Resilience Lens</strong> for
+<strong>Cognitive influence-analysis case review using sample materials;
+Dezinformatsiya: Forgery, Front Organizations, Media
+Manipulation</strong>. <span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
+class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
+role="doc-biblioref">239 2026</a>)</span>.</p>
+<p><strong>Planning question:</strong> How does the module protect
+autonomy, attention, trust, and decision quality without designing
+persuasion?</p>
+<p><strong>Evidence artifact:</strong> narrative-risk map with
+provenance, uncertainty, audience harms, and response options.</p>
+<p><strong>Validation rule:</strong> distinguish observation,
+attribution, impact assessment, and resilience response. Applied to
+<strong>Cognitive influence-analysis case review using sample materials;
+Dezinformatsiya: Forgery, Front Organizations, Media
+Manipulation</strong>.</p>
+<p><strong>Handoff contract:</strong> handoff supports transparency,
+education, and resilience, not microtargeted influence or deception.</p>
+<p><strong>Safety check:</strong> exclude manipulation scripts,
+impersonation, persuasion targeting, and operational influence
+planning.</p>
+<h4 data-number="29.3.3.4"
+id="active-measures-and-disinformation-runtime-to-reader-map-generated-sections-and-verifier-surfaces"><span
+class="header-section-number">29.3.3.4</span> Active Measures and
+Disinformation runtime-to-reader map: generated sections and verifier
+surfaces</h4>
+<p><strong>Evidence anchor.</strong> <a
+href="active-measures-and-disinformation__00-overview~435025b1ffe36f954432cc6f2ea40dab7b51d4d4b5ca754a1e035fa2a3edf95b.html#sec:chapter-active-measures-and-disinformation">Section 29</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table style="width:99%;" data-responsive-table="true">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rendered title</th>
+<th>Source loci</th>
+<th>Source provenance</th>
+<th>Practice lens</th>
+<th>Evidence artifact</th>
+<th>Safety check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source-lane evidence, public registers, and claim-ledger studio</td>
+<td>19.99</td>
+<td>19.99 source title transformed into safe curriculum treatment;
+original: V2 source-lane extension: bind Active Measures and
+Disinformation to source-lane evidence, claim-ledger review, safe
+substitution, compliance/rights mapping, instructor deliverables, and
+explicit refresh triggers</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Bounded autonomy, procurement, incident-response, and assurance
+studio</td>
+<td>19.101</td>
+<td>19.101 source title transformed into safe curriculum treatment;
+original: Deep expansion: add accessibility/UDL review,
+procurement/vendor oversight, HRIA/DPIA worksheet, data-lineage
+registry, assessment-integrity protocol, agent incident drill,
+role-based competency map, and adversarial assurance cycle for Active
+Measures and Disinformation</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Model-card, recoverability, retention, and learner-support evidence
+package</td>
+<td>19.102</td>
+<td>19.102 source title transformed into safe curriculum treatment;
+original: Evidence-package expansion: add model/dataset documentation
+cards, transparency notice, records-retention audit trail,
+release/change-control gate, risk-exception memo, learner support plan,
+instructor question bank, and remediation backlog for Active Measures
+and Disinformation</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Cognitive influence-analysis case review using sample materials</td>
+<td>19.1</td>
+<td>19.1 source title transformed into safe curriculum treatment;
+original: Soviet Active Measures: Definitions and Doctrine</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Dezinformatsiya: Forgery, Front Organizations, Media
+Manipulation</td>
+<td>19.2</td>
+<td>19.2 Dezinformatsiya: Forgery, Front Organizations, Media
+Manipulation</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Declassified source-protection and institutional-control case
+study</td>
+<td>19.3</td>
+<td>19.3 source title transformed into safe curriculum treatment;
+original: KGB Aktivnyye Meropriyatiya: Historical Organization</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Cognitive influence-analysis case review using sample materials</td>
+<td>19.4</td>
+<td>19.4 source title transformed into safe curriculum treatment;
+original: Historical Active Measures Campaigns: INFEKTION, RYAN,
+DENVER</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Cognitive influence-analysis case review using sample materials</td>
+<td>19.5</td>
+<td>19.5 source title transformed into safe curriculum treatment;
+original: Russian Active Measures in the Contemporary Era</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Chinese Information Operations: United Front Work Department</td>
+<td>19.6</td>
+<td>19.6 Chinese Information Operations: United Front Work
+Department</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Deception, Disinformation, and Strategic Communications
+(NDU/Brown)</td>
+<td>19.7</td>
+<td>19.7 Deception, Disinformation, and Strategic Communications
+(NDU/Brown)</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Cognitive influence-analysis case review using sample materials</td>
+<td>19.8</td>
+<td>19.8 source title transformed into safe curriculum treatment;
+original: AI-Driven Active Measures: Synthetic Influence at Scale</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Countermeasures: Disinformation Detection and Response</td>
+<td>19.9</td>
+<td>19.9 Countermeasures: Disinformation Detection and Response</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+</tbody>
+</table></div>
+<h4 data-number="29.3.3.5"
+id="active-measures-and-disinformation-reusable-subsection-contract-topic-rows-artifacts-and-safety-duties"><span
+class="header-section-number">29.3.3.5</span> Active Measures and
+Disinformation reusable subsection contract: topic rows, artifacts, and
+safety duties</h4>
+<p><strong>Evidence anchor.</strong> <a
+href="active-measures-and-disinformation__00-overview~435025b1ffe36f954432cc6f2ea40dab7b51d4d4b5ca754a1e035fa2a3edf95b.html#sec:chapter-active-measures-and-disinformation">Section 29</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lesson topic</th>
+<th>Practice lens</th>
+<th>Evidence artifact</th>
+<th>Safety check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cognitive influence-analysis case review using sample materials</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Dezinformatsiya: Forgery, Front Organizations, Media
+Manipulation</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Declassified source-protection and institutional-control case
+study</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Historical Active Measures Campaigns: Cognitive influence-analysis
+case review using sample materials</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Russian Active Measures in the: Cognitive influence-analysis case
+review using sample materials</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Chinese Information Operations: United Front Work Department</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Deception, Disinformation, and Strategic Communications
+(NDU/Brown)</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>AI-Driven Active Measures: Cognitive influence-analysis case review
+using sample materials</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+<tr>
+<td>Countermeasures: Disinformation Detection and Response</td>
+<td>Cognitive-Resilience Lens</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and
+response options</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting,
+and operational influence planning</td>
+</tr>
+</tbody>
+</table></div>
+<h4 data-number="29.3.3.6"
+id="active-measures-and-disinformation-annotated-source-ledger-real-titles-and-local-contribution"><span
+class="header-section-number">29.3.3.6</span> Active Measures and
+Disinformation annotated source ledger: real titles and local
+contribution</h4>
+<p>Each source cited by this <strong>Cognitive Security and Influence
+Resilience</strong> module is paired below with its real title and a
+one-line note on what it contributes to <strong>Cognitive
+influence-analysis case review using sample materials; Dezinformatsiya:
+Forgery, Front Organizations, Media Manipulation</strong>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>Cited work</th>
+<th>What it contributes</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span></td>
+<td><a
+href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">Recommendation
+on the Ethics of Artificial Intelligence</a></td>
+<td>The official UNESCO page for the Recommendation on the Ethics of
+Artificial Intelligence, the first global standard-setting instrument on
+AI ethics, adopted in 2021 and applicable to all 194 member states. It
+outlines four core values, including human rights protection and
+environmental flourishing, and ten guiding principles such as
+proportionality, privacy, transparency, and fairness.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint239">(<a
+href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span></td>
+<td><a
+href="https://www.ohchr.org/en/digital-space-and-human-rights">Digital
+Space and Human Rights</a></td>
+<td>Official OHCHR digital rights portal.</td>
+<td>original source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint240">(<a
+href="index.html#ref-ageint240" role="doc-biblioref">240 2026</a>)</span></td>
+<td><a href="https://www.ohchr.org/en/privacy-in-the-digital-age">The
+Right to Privacy in the Digital Age</a></td>
+<td>The Office of the High Commissioner for Human Rights (OHCHR) hub
+page on the right to privacy in the digital age. It addresses how
+data-intensive technologies, particularly artificial intelligence,
+create risks for privacy, autonomy, and human dignity, and curates
+international standards, reports, and expert consultations.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint278">(<a
+href="index.html#ref-ageint278" role="doc-biblioref">278 2026</a>)</span></td>
+<td><a
+href="https://legalinstruments.oecd.org/api/print?ids=320&amp;lang=en">Recommendation
+of the Council on Public Procurement</a></td>
+<td>The OECD Recommendation of the Council on Public Procurement
+(OECD/LEGAL/0411), a legal instrument adopted by the OECD Council in
+2015 on the proposal of the Public Governance Committee. It frames
+public procurement as a pillar of strategic governance and service
+delivery and sets out principles for governments to follow.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint279">(<a
+href="index.html#ref-ageint279" role="doc-biblioref">279 2026</a>)</span></td>
+<td><a href="https://standard.open-contracting.org/latest/en/">Open
+Contracting Data Standard</a></td>
+<td>The documentation homepage for the Open Contracting Data Standard,
+version 1.1.5, maintained by the Open Contracting Partnership to support
+disclosure of government contracting data across the procurement
+lifecycle. It provides a common data model spanning planning, tender,
+award, contract, and implementation stages, along with a primer,
+implementation guidance, technical schemas, and validation tooling.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint283">(<a
+href="index.html#ref-ageint283" role="doc-biblioref">283 2026</a>)</span></td>
+<td><a
+href="https://legalinstruments.oecd.org/api/print?ids=359&amp;lang=en">Recommendation
+of the Council on Open Government</a></td>
+<td>An OECD legal instrument document reproducing the Recommendation of
+the Council on Open Government (OECD/LEGAL/0438), adopted on 14 December
+2017. It defines open government as a culture of governance promoting
+transparency, integrity, accountability, and stakeholder participation
+in support of democracy and inclusive growth.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint290">(<a
+href="index.html#ref-ageint290" role="doc-biblioref">290 2026</a>)</span></td>
+<td><a href="https://csrc.nist.gov/pubs/sp/800/218/a/final">NIST SP
+800-218A: Secure Software Development Practices for Generative AI and
+Dual-Use Foundation Models</a></td>
+<td>NIST Special Publication 800-218A (July 2024), which augments the
+Secure Software Development Framework with practices specific to AI
+model development across the software lifecycle. Produced in response to
+Executive Order 14110, it addresses AI model producers, developers
+building on those models, and acquirers of AI systems, and is designed
+to be used alongside NIST SP 800-218.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint291">(<a
+href="index.html#ref-ageint291" role="doc-biblioref">291 2026</a>)</span></td>
+<td><a href="https://www.access-board.gov/ict/">Revised 508 Standards
+and 255 Guidelines</a></td>
+<td>Official documentation from the U.S. Access Board on the Revised 508
+Standards and 255 Guidelines for information and communication
+technology accessibility. It establishes mandatory accessibility
+requirements for federal agencies and voluntary guidelines for
+telecommunications manufacturers, covering hardware, software, websites,
+electronic documents, and support services.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint294">(<a
+href="index.html#ref-ageint294" role="doc-biblioref">294 2026</a>)</span></td>
+<td><a
+href="https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf">M-25-21:
+Accelerating Federal Use of AI through Innovation, Governance, and
+Public Trust</a></td>
+<td>An April 2025 Office of Management and Budget memorandum (M-25-21)
+directing executive branch agencies on federal use of artificial
+intelligence. Issued under Executive Order 14179, it instructs agencies
+to accelerate adoption of AI to improve public services and government
+efficiency while maintaining safeguards for civil rights, civil
+liberties, and privacy.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint088">(<a
+href="index.html#ref-ageint088" role="doc-biblioref">088 2026</a>)</span></td>
+<td><a
+href="https://www.cia.gov/readingroom/document/cia-rdp84b00049r001303150031-0">SOVIET
+‘ACTIVE MEASURES’ FORGERY, DISINFORMATION, POLITICAL OPERATIONS</a></td>
+<td>A U.S. Department of State Bureau of Public Affairs report from
+October 1981, released under FOIA. It catalogs Soviet ‘active measures’
+— the Soviet term for covert influence operations — including written
+disinformation, control of foreign media, use of front organizations,
+clandestine broadcasting, blackmail, and political influence operations.
+Specific cases include Soviet forgeries related to the 1979 Grand Mosque
+seizure and NATO theater nuclear force debates.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint089">(<a
+href="index.html#ref-ageint089" role="doc-biblioref">089 2026</a>)</span></td>
+<td><a
+href="https://www.cia.gov/readingroom/document/cia-rdp91-00901r000600200001-2">SOVIET
+ACTIVE MEASURES AND DISINFORMATION: OVERVIEW AND ASSESSMENT</a></td>
+<td>An article by Dennis Kux published in Parameters: Journal of the US
+Army War College (1985) and preserved in the CIA CREST archive. It
+defines and distinguishes Soviet ‘disinformation’ and ‘active measures,’
+situating them within a spectrum of white, gray, and black foreign
+influence operations. Kux examines KGB front groups, agents of
+influence, forgeries, and the broader strategic goal of tarnishing
+Western governments while advancing Soviet foreign policy.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint090">(<a
+href="index.html#ref-ageint090" role="doc-biblioref">090 2026</a>)</span></td>
+<td><a
+href="https://www.cia.gov/readingroom/document/cia-rdp84b00274r000100040004-8">“SOVIET
+ACTIVE MEASURES: FORGERY, DISINFORMATION, POLITICAL OPERATIONS”</a></td>
+<td>A CIA CREST record (October 1981, released March 2007) comprising a
+routing and record sheet from the PCS/PGLO office dated February 8,
+1982, attached to the same Department of State Special Report No. 88 on
+Soviet active measures. The document is catalogued as an open-source
+CREST entry and captures the internal CIA circulation of the State
+Department’s public report on Soviet forgery and disinformation
+operations.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint091">(<a
+href="index.html#ref-ageint091" role="doc-biblioref">091 2026</a>)</span></td>
+<td><a
+href="https://www.cia.gov/readingroom/document/cia-rdp89g00720r000500060008-2">SOVIET
+ACTIVE MEASURES AND DISINFORMATION</a></td>
+<td>A declassified-in-part 1986 CIA speech text on Soviet active
+measures, prepared by the Foreign Activities Branch, Third World
+Activities Division, Office of Soviet Analysis. It explains the KGB’s
+use of forgeries, disinformation, and front organizations to covertly
+influence foreign governments and publics, illustrating with the forged
+1984 Olympic KKK leaflet operation designed to discourage participation
+in the Los Angeles Games.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint092">(<a
+href="index.html#ref-ageint092" role="doc-biblioref">092 2026</a>)</span></td>
+<td><a
+href="https://crestresearch.ac.uk/download/2409/19-025-01.pdf">INTRODUCTION</a></td>
+<td>A March 2019 CREST (Centre for Research and Evidence on Security
+Threats) report titled “Russia and Disinformation: Maskirovka,” prepared
+by scholars of Russian foreign and security policy using open-source and
+Russian-language primary material. It examines the historical background
+of Soviet and Russian disinformation, including the concept of active
+measures, and how disinformation is woven into strategic narratives and
+diplomacy.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint093">(<a
+href="index.html#ref-ageint093" role="doc-biblioref">093 2026</a>)</span></td>
+<td><a
+href="https://cs.brown.edu/people/jsavage/Deterrence/2012_NDU_ActiveMeasuresWorkingGroup.pdf">Deception,
+Disinformation, and Strategic Communications</a></td>
+<td>Fletcher Schoen and Christopher J. Lamb, ‘Deception, Disinformation,
+and Strategic Communications: How One Interagency Group Made a Major
+Difference,’ INSS Strategic Perspectives No. 11 (NDU Press, June 2012).
+The study examines the U.S. Active Measures Working Group, a small
+interagency committee formed in the 1980s to expose and counter Soviet
+disinformation, and analyzes why it succeeded where most such groups
+fail.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint094">(<a
+href="index.html#ref-ageint094" role="doc-biblioref">094 2026</a>)</span></td>
+<td><a
+href="https://digitalcommons.ndu.edu/cgi/viewcontent.cgi?article=1031&amp;context=inss-strategic-perspectives">Deception,
+Disinformation, and Strategic Communications: How One Interagency Group
+Made a Major Difference</a></td>
+<td>Fletcher Schoen and Christopher J. Lamb, ‘Deception, Disinformation,
+and Strategic Communications: How One Interagency Group Made a Major
+Difference,’ INSS Strategic Perspectives No. 11 (NDU Press, June
+2012).</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint095">(<a
+href="index.html#ref-ageint095" role="doc-biblioref">095 2026</a>)</span></td>
+<td><a
+href="https://www.academia.edu/144939778/COGNITIVE_SECURITY_IN_THE_AGE_OF_AI">COGNITIVE
+SECURITY IN THE AGE OF AI</a></td>
+<td>This policy paper examines the emergence of cognitive security.</td>
+<td>original source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint096">(<a
+href="index.html#ref-ageint096" role="doc-biblioref">096 2026</a>)</span></td>
+<td><a href="https://openreview.net/pdf?id=5pShDP8LSm">AI DEVELOPMENT
+SHOULD PRIORITIZE COGNITIVE SECURITY</a></td>
+<td>A position paper (Stanford authors, ICLR 2026 workshop) arguing that
+AI research and development should prioritize cognitive security,
+defined as protecting human cognitive processes from hazardous
+influence. It notes that generative AI systems increasingly designed to
+influence beliefs and behavior raise acute governance concerns, while
+research on these effects remains fragmented.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint308">(<a
+href="index.html#ref-ageint308" role="doc-biblioref">308 2026</a>)</span></td>
+<td><a
+href="https://www.cisa.gov/resources-tools/resources/cisa-insights-preparing-and-mitigating-foreign-influence-operations-targeting-critical">Preparing
+for and Mitigating Foreign Influence Operations Targeting Critical
+Infrastructure</a></td>
+<td>An archived CISA publication, “CISA Insights: Preparing for and
+Mitigating Foreign Influence Operations Targeting Critical
+Infrastructure,” providing guidance on the threat that foreign influence
+campaigns pose to U.S. critical infrastructure.</td>
+<td>verified source-guide</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="ageint311">(<a
+href="index.html#ref-ageint311" role="doc-biblioref">311 2026</a>)</span></td>
+<td><a
+href="https://www.nato.int/cps/en/natohq/topics_219728.htm">Countering
+Information Threats</a></td>
+<td>An official NATO topic page describing the Alliance’s approach to
+countering information threats, defined as intentional, manipulative,
+and coordinated activities by state and non-state actors including
+disinformation and propaganda. It explains why such threats matter for
+democratic processes and institutional trust, and outlines a four-part
+framework of understanding, preventing, containing, and recovering.</td>
+<td>verified source-guide</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Where this sits.</strong> This module’s overview is <a
+href="active-measures-and-disinformation__00-overview~435025b1ffe36f954432cc6f2ea40dab7b51d4d4b5ca754a1e035fa2a3edf95b.html#sec:chapter-active-measures-and-disinformation">Section 29</a>;
+return to the curriculum atlas <a
+href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a> for the reader paths,
+evidence map, and safety gates that govern this module.</p>
+</main>
+</body>
+</html>

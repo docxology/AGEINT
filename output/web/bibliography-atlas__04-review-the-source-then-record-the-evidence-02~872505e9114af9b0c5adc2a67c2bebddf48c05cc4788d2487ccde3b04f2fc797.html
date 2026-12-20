@@ -1,0 +1,3635 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
+  <title>AGEINT: Agentic Intelligence</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h2 data-number="80.6"
+id="review-the-source-then-record-the-evidence-continued-2"><span
+class="header-section-number">80.6</span> Review the source, then record
+the evidence (continued 2)</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Section</th>
+<th>Module and source section</th>
+<th style="text-align: right;">Citations</th>
+<th>Citation links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">33.5.1</td>
+<td>AGEINT Frameworks and Infrastructure - Basic Reasoning Agents</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.5.2</td>
+<td>AGEINT Frameworks and Infrastructure - Tool-Based Agents (Function
+Calling and MCP Servers)</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.5.3</td>
+<td>AGEINT Frameworks and Infrastructure - Computer-Use Agents</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.5.4</td>
+<td>AGEINT Frameworks and Infrastructure - Coding Agents</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.5.5</td>
+<td>AGEINT Frameworks and Infrastructure - Speech-to-Speech Agents</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.5.6</td>
+<td>AGEINT Frameworks and Infrastructure - Orchestration Patterns:
+Supervisor, Parallel, Subgraph</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.6</td>
+<td>AGEINT Frameworks and Infrastructure - Model Context Protocol (MCP):
+The USB Standard for Agentic AI</td>
+<td style="text-align: right;">4</td>
+<td><span class="citation" data-cites="ageint155">(<a
+href="index.html#ref-ageint155" role="doc-biblioref">155 2026</a>)</span>; <span
+class="citation" data-cites="ageint156">(<a href="index.html#ref-ageint156"
+role="doc-biblioref">156 2026</a>)</span>; <span class="citation"
+data-cites="ageint157">(<a href="index.html#ref-ageint157"
+role="doc-biblioref">157 2026</a>)</span>; <span class="citation"
+data-cites="ageint158">(<a href="index.html#ref-ageint158"
+role="doc-biblioref">158 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.6.1</td>
+<td>AGEINT Frameworks and Infrastructure - MCP Architecture: Client,
+Server, Host</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.6.2</td>
+<td>AGEINT Frameworks and Infrastructure - NSA Security Design
+Considerations for MCP</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint155">(<a
+href="index.html#ref-ageint155" role="doc-biblioref">155 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.6.3</td>
+<td>AGEINT Frameworks and Infrastructure - MCP Security Risks: Tool
+Poisoning, Prompt Injection via Server</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint159">(<a
+href="index.html#ref-ageint159" role="doc-biblioref">159 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.6.4</td>
+<td>AGEINT Frameworks and Infrastructure - MCP in Intelligence
+Workflows: Structured Tool Registration</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.7</td>
+<td>AGEINT Frameworks and Infrastructure - Agent-to-Agent (A2A)
+Protocols: Interoperability Between Frameworks</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint137">(<a
+href="index.html#ref-ageint137" role="doc-biblioref">137 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.8</td>
+<td>AGEINT Frameworks and Infrastructure - n8n and Make.com:
+No-Code/Low-Code Agentic Intelligence Pipelines</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint153">(<a
+href="index.html#ref-ageint153" role="doc-biblioref">153 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">33.9</td>
+<td>AGEINT Frameworks and Infrastructure - Top 8 Agentic AI Frameworks
+Comparison (2026)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint146">(<a
+href="index.html#ref-ageint146" role="doc-biblioref">146 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.99</td>
+<td>AGEINT Security and Adversarial Considerations - V2 source-lane
+extension: bind AGEINT Security and Adversarial Considerations to
+source-lane evidence, claim-ledger review, safe substitution,
+compliance/rights mapping, instructor deliverables, and explicit refresh
+triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint234">(<a
+href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span
+class="citation" data-cites="ageint235">(<a href="index.html#ref-ageint235"
+role="doc-biblioref">235 2026</a>)</span>; <span class="citation"
+data-cites="ageint236">(<a href="index.html#ref-ageint236"
+role="doc-biblioref">236 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.100</td>
+<td>AGEINT Security and Adversarial Considerations - V2 AGEINT-depth
+extension: require compliance mapping, adversarial evaluation, impact
+assessment, trustworthiness review, and accountable remediation for
+agent security discussions</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint234">(<a
+href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span
+class="citation" data-cites="ageint235">(<a href="index.html#ref-ageint235"
+role="doc-biblioref">235 2026</a>)</span>; <span class="citation"
+data-cites="ageint236">(<a href="index.html#ref-ageint236"
+role="doc-biblioref">236 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.101</td>
+<td>AGEINT Security and Adversarial Considerations - Deep expansion: add
+accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA
+worksheet, data-lineage registry, assessment-integrity protocol, agent
+incident drill, role-based competency map, and adversarial assurance
+cycle for AGEINT Security and Adversarial Considerations</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint276">(<a
+href="index.html#ref-ageint276" role="doc-biblioref">276 2026</a>)</span>; <span
+class="citation" data-cites="ageint277">(<a href="index.html#ref-ageint277"
+role="doc-biblioref">277 2026</a>)</span>; <span class="citation"
+data-cites="ageint284">(<a href="index.html#ref-ageint284"
+role="doc-biblioref">284 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.102</td>
+<td>AGEINT Security and Adversarial Considerations - Evidence-package
+expansion: add model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for AGEINT Security and Adversarial
+Considerations</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint288">(<a
+href="index.html#ref-ageint288" role="doc-biblioref">288 2026</a>)</span>; <span
+class="citation" data-cites="ageint289">(<a href="index.html#ref-ageint289"
+role="doc-biblioref">289 2026</a>)</span>; <span class="citation"
+data-cites="ageint293">(<a href="index.html#ref-ageint293"
+role="doc-biblioref">293 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.1</td>
+<td>AGEINT Security and Adversarial Considerations - Agent Framework
+Security Vulnerabilities</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint147">(<a
+href="index.html#ref-ageint147" role="doc-biblioref">147 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.1.1</td>
+<td>AGEINT Security and Adversarial Considerations - LangChain
+PythonREPLTool: Arbitrary Code Execution</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.1.2</td>
+<td>AGEINT Security and Adversarial Considerations - CrewAI Uncontrolled
+Lateral Movement Between Agents</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.1.3</td>
+<td>AGEINT Security and Adversarial Considerations - AutoGen Unsandboxed
+Code Execution</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint147">(<a
+href="index.html#ref-ageint147" role="doc-biblioref">147 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.1.4</td>
+<td>AGEINT Security and Adversarial Considerations - MCP Server
+Poisoning and Prompt Injection</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint155">(<a
+href="index.html#ref-ageint155" role="doc-biblioref">155 2026</a>)</span>; <span
+class="citation" data-cites="ageint159">(<a href="index.html#ref-ageint159"
+role="doc-biblioref">159 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.2</td>
+<td>AGEINT Security and Adversarial Considerations - Prompt Injection in
+Intelligence Agentic Systems</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint137">(<a
+href="index.html#ref-ageint137" role="doc-biblioref">137 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.3</td>
+<td>AGEINT Security and Adversarial Considerations - Hallucination in
+Action: When Agents Act on Fabricated Intelligence</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint137">(<a
+href="index.html#ref-ageint137" role="doc-biblioref">137 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.4</td>
+<td>AGEINT Security and Adversarial Considerations - Infinite Loops and
+Runaway Agents: Detection and Kill Switches</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint137">(<a
+href="index.html#ref-ageint137" role="doc-biblioref">137 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.5</td>
+<td>AGEINT Security and Adversarial Considerations - Agentic AI
+Governance Frameworks 2026</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint160">(<a
+href="index.html#ref-ageint160" role="doc-biblioref">160 2026</a>)</span>; <span
+class="citation" data-cites="ageint161">(<a href="index.html#ref-ageint161"
+role="doc-biblioref">161 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.5.1</td>
+<td>AGEINT Security and Adversarial Considerations - OWASP Top 10 for
+LLM Applications</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.5.2</td>
+<td>AGEINT Security and Adversarial Considerations - IAPS Agentic AI
+Governance Framework</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.5.3</td>
+<td>AGEINT Security and Adversarial Considerations - UK AI Safety
+Institute: Agent Evaluations</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.6</td>
+<td>AGEINT Security and Adversarial Considerations - LLM-Based Agents in
+Autonomous Cyberattacks: Survey and Taxonomy</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint100">(<a
+href="index.html#ref-ageint100" role="doc-biblioref">100 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.6.1</td>
+<td>AGEINT Security and Adversarial Considerations - Threat Intelligence
+Gathering by LLM Agents</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint100">(<a
+href="index.html#ref-ageint100" role="doc-biblioref">100 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.6.2</td>
+<td>AGEINT Security and Adversarial Considerations - Automated
+Weaponization: Malware Generation</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint100">(<a
+href="index.html#ref-ageint100" role="doc-biblioref">100 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.6.3</td>
+<td>AGEINT Security and Adversarial Considerations - Phishing and
+Spear-Phishing Automation</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint100">(<a
+href="index.html#ref-ageint100" role="doc-biblioref">100 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.6.4</td>
+<td>AGEINT Security and Adversarial Considerations - Multi-Agent
+Collaboration in Cyberattacks</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint100">(<a
+href="index.html#ref-ageint100" role="doc-biblioref">100 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.6.5</td>
+<td>AGEINT Security and Adversarial Considerations - Cyberattack
+Capabilities Across 6G, IoT, Satellite, UAV Networks</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint100">(<a
+href="index.html#ref-ageint100" role="doc-biblioref">100 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.7</td>
+<td>AGEINT Security and Adversarial Considerations - Observability as
+Control: Tracing, Logging, Audit for AGEINT Systems</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint162">(<a
+href="index.html#ref-ageint162" role="doc-biblioref">162 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.8</td>
+<td>AGEINT Security and Adversarial Considerations - Human-in-the-Loop
+Architectures: When and How to Mandate Oversight</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint162">(<a
+href="index.html#ref-ageint162" role="doc-biblioref">162 2026</a>)</span>; <span
+class="citation" data-cites="ageint004">(<a href="index.html#ref-ageint004"
+role="doc-biblioref">004 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">34.9</td>
+<td>AGEINT Security and Adversarial Considerations - Alignment and
+Trustworthiness in AGEINT: National Security Context</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint148">(<a
+href="index.html#ref-ageint148" role="doc-biblioref">148 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.99</td>
+<td>Active Inference and AGEINT - V2 source-lane extension: bind Active
+Inference and AGEINT to source-lane evidence, claim-ledger review, safe
+substitution, compliance/rights mapping, instructor deliverables, and
+explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint247">(<a
+href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>; <span
+class="citation" data-cites="ageint248">(<a href="index.html#ref-ageint248"
+role="doc-biblioref">248 2026</a>)</span>; <span class="citation"
+data-cites="ageint265">(<a href="index.html#ref-ageint265"
+role="doc-biblioref">265 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.100</td>
+<td>Active Inference and AGEINT - V2 AGEINT-depth extension: connect
+active-inference planning to public-sector service adoption, workforce
+impact, skills governance, and human-centered oversight rather than
+autonomous agency</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint247">(<a
+href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>; <span
+class="citation" data-cites="ageint248">(<a href="index.html#ref-ageint248"
+role="doc-biblioref">248 2026</a>)</span>; <span class="citation"
+data-cites="ageint265">(<a href="index.html#ref-ageint265"
+role="doc-biblioref">265 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.101</td>
+<td>Active Inference and AGEINT - Deep expansion: add accessibility/UDL
+review, procurement/vendor oversight, HRIA/DPIA worksheet, data-lineage
+registry, assessment-integrity protocol, agent incident drill,
+role-based competency map, and adversarial assurance cycle for Active
+Inference and AGEINT</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint278">(<a
+href="index.html#ref-ageint278" role="doc-biblioref">278 2026</a>)</span>; <span
+class="citation" data-cites="ageint279">(<a href="index.html#ref-ageint279"
+role="doc-biblioref">279 2026</a>)</span>; <span class="citation"
+data-cites="ageint283">(<a href="index.html#ref-ageint283"
+role="doc-biblioref">283 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.102</td>
+<td>Active Inference and AGEINT - Evidence-package expansion: add
+model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for Active Inference and AGEINT</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint290">(<a
+href="index.html#ref-ageint290" role="doc-biblioref">290 2026</a>)</span>; <span
+class="citation" data-cites="ageint291">(<a href="index.html#ref-ageint291"
+role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
+data-cites="ageint294">(<a href="index.html#ref-ageint294"
+role="doc-biblioref">294 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.1</td>
+<td>Active Inference and AGEINT - The Free Energy Principle and
+Predictive Processing</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint106">(<a
+href="index.html#ref-ageint106" role="doc-biblioref">106 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.2</td>
+<td>Active Inference and AGEINT - Active Inference as Computational
+Model of Intelligence Agent Behavior</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint003">(<a
+href="index.html#ref-ageint003" role="doc-biblioref">003 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.3</td>
+<td>Active Inference and AGEINT - Shared Protentions in Multi-Agent
+Active Inference</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint163">(<a
+href="index.html#ref-ageint163" role="doc-biblioref">163 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.4</td>
+<td>Active Inference and AGEINT - Active Inference for Social
+Organization and Intelligence Communities</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint003">(<a
+href="index.html#ref-ageint003" role="doc-biblioref">003 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.5</td>
+<td>Active Inference and AGEINT - VERSES AI Research: Multi-Scale Active
+Inference Architectures</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint163">(<a
+href="index.html#ref-ageint163" role="doc-biblioref">163 2026</a>)</span>; <span
+class="citation" data-cites="ageint164">(<a href="index.html#ref-ageint164"
+role="doc-biblioref">164 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.6</td>
+<td>Active Inference and AGEINT - Cognitive Security Through the Active
+Inference Lens</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint105">(<a
+href="index.html#ref-ageint105" role="doc-biblioref">105 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.7</td>
+<td>Active Inference and AGEINT - Applications: Deception Detection,
+Surprise Minimization, Threat Modeling</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint309">(<a
+href="index.html#ref-ageint309" role="doc-biblioref">309 2026</a>)</span>; <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>; <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">35.8</td>
+<td>Active Inference and AGEINT - Applications of Active Inference and
+FEP in Intelligence (TU Delft Thesis)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint106">(<a
+href="index.html#ref-ageint106" role="doc-biblioref">106 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.99</td>
+<td>AGEINT Python Code Library - V2 source-lane extension: bind AGEINT
+Python Code Library to source-lane evidence, claim-ledger review, safe
+substitution, compliance/rights mapping, instructor deliverables, and
+explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint242">(<a
+href="index.html#ref-ageint242" role="doc-biblioref">242 2026</a>)</span>; <span
+class="citation" data-cites="ageint243">(<a href="index.html#ref-ageint243"
+role="doc-biblioref">243 2026</a>)</span>; <span class="citation"
+data-cites="ageint246">(<a href="index.html#ref-ageint246"
+role="doc-biblioref">246 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.100</td>
+<td>AGEINT Python Code Library - V2 AGEINT-depth extension: convert
+code-library material into education-safe capstone workflows with
+instructor rubrics, prompt transparency, allowed tools, and human
+override requirements</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint242">(<a
+href="index.html#ref-ageint242" role="doc-biblioref">242 2026</a>)</span>; <span
+class="citation" data-cites="ageint243">(<a href="index.html#ref-ageint243"
+role="doc-biblioref">243 2026</a>)</span>; <span class="citation"
+data-cites="ageint246">(<a href="index.html#ref-ageint246"
+role="doc-biblioref">246 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.101</td>
+<td>AGEINT Python Code Library - Deep expansion: add accessibility/UDL
+review, procurement/vendor oversight, HRIA/DPIA worksheet, data-lineage
+registry, assessment-integrity protocol, agent incident drill,
+role-based competency map, and adversarial assurance cycle for AGEINT
+Python Code Library</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint280">(<a
+href="index.html#ref-ageint280" role="doc-biblioref">280 2026</a>)</span>; <span
+class="citation" data-cites="ageint281">(<a href="index.html#ref-ageint281"
+role="doc-biblioref">281 2026</a>)</span>; <span class="citation"
+data-cites="ageint282">(<a href="index.html#ref-ageint282"
+role="doc-biblioref">282 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.102</td>
+<td>AGEINT Python Code Library - Evidence-package expansion: add
+model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for AGEINT Python Code Library</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint292">(<a
+href="index.html#ref-ageint292" role="doc-biblioref">292 2026</a>)</span>; <span
+class="citation" data-cites="ageint295">(<a href="index.html#ref-ageint295"
+role="doc-biblioref">295 2026</a>)</span>; <span class="citation"
+data-cites="ageint296">(<a href="index.html#ref-ageint296"
+role="doc-biblioref">296 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.1</td>
+<td>AGEINT Python Code Library - Threat Intelligence Aggregation Agent:
+LangChain + STIX/TAXII</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint309">(<a
+href="index.html#ref-ageint309" role="doc-biblioref">309 2026</a>)</span>; <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>; <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.2</td>
+<td>AGEINT Python Code Library - Multi-Agent OSINT Crew: CrewAI + Shodan
++ theHarvester + Maltego</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint301">(<a
+href="index.html#ref-ageint301" role="doc-biblioref">301 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.3</td>
+<td>AGEINT Python Code Library - Autonomous Vulnerability Scanner:
+AutoGen + Nmap + MITRE ATT&amp;CK Navigator</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint300">(<a
+href="index.html#ref-ageint300" role="doc-biblioref">300 2026</a>)</span>; <span
+class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.4</td>
+<td>AGEINT Python Code Library - RAG Pipeline for All-Source
+Intelligence Fusion: LangGraph + Chroma + OpenAI</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint305">(<a
+href="index.html#ref-ageint305" role="doc-biblioref">305 2026</a>)</span>; <span
+class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
+data-cites="ageint303">(<a href="index.html#ref-ageint303"
+role="doc-biblioref">303 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.5</td>
+<td>AGEINT Python Code Library - Pattern-of-Life Analysis Agent:
+Persistent Memory + GEOINT + OSINT</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint301">(<a
+href="index.html#ref-ageint301" role="doc-biblioref">301 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.6</td>
+<td>AGEINT Python Code Library - Cognitive Security Inoculation Agent:
+Van der Linden Taxonomy + GPT-4o</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint308">(<a
+href="index.html#ref-ageint308" role="doc-biblioref">308 2026</a>)</span>; <span
+class="citation" data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.7</td>
+<td>AGEINT Python Code Library - Supply Chain Inspector: SBOM + GitHub
+Commit Analysis + Anomaly Detection</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint303">(<a
+href="index.html#ref-ageint303" role="doc-biblioref">303 2026</a>)</span>; <span
+class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
+data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">36.8</td>
+<td>AGEINT Python Code Library - ICS Anomaly Detection Agent: OT Network
++ MITRE ATT&amp;CK for ICS</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint307">(<a
+href="index.html#ref-ageint307" role="doc-biblioref">307 2026</a>)</span>; <span
+class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.99</td>
+<td>Cognitive Security: Foundations and Definitions - V2 source-lane
+extension: bind Cognitive Security: Foundations and Definitions to
+source-lane evidence, claim-ledger review, safe substitution,
+compliance/rights mapping, instructor deliverables, and explicit refresh
+triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
+class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
+role="doc-biblioref">239 2026</a>)</span>; <span class="citation"
+data-cites="ageint244">(<a href="index.html#ref-ageint244"
+role="doc-biblioref">244 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.101</td>
+<td>Cognitive Security: Foundations and Definitions - Deep expansion:
+add accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA
+worksheet, data-lineage registry, assessment-integrity protocol, agent
+incident drill, role-based competency map, and adversarial assurance
+cycle for Cognitive Security: Foundations and Definitions</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint273">(<a
+href="index.html#ref-ageint273" role="doc-biblioref">273 2026</a>)</span>; <span
+class="citation" data-cites="ageint276">(<a href="index.html#ref-ageint276"
+role="doc-biblioref">276 2026</a>)</span>; <span class="citation"
+data-cites="ageint285">(<a href="index.html#ref-ageint285"
+role="doc-biblioref">285 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.102</td>
+<td>Cognitive Security: Foundations and Definitions - Evidence-package
+expansion: add model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for Cognitive Security: Foundations and
+Definitions</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint286">(<a
+href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span>; <span
+class="citation" data-cites="ageint290">(<a href="index.html#ref-ageint290"
+role="doc-biblioref">290 2026</a>)</span>; <span class="citation"
+data-cites="ageint294">(<a href="index.html#ref-ageint294"
+role="doc-biblioref">294 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.1</td>
+<td>Cognitive Security: Foundations and Definitions - What Is Cognitive
+Security? Definitions, Scope, Emergence</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint165">(<a
+href="index.html#ref-ageint165" role="doc-biblioref">165 2026</a>)</span>; <span
+class="citation" data-cites="ageint166">(<a href="index.html#ref-ageint166"
+role="doc-biblioref">166 2026</a>)</span>; <span class="citation"
+data-cites="ageint167">(<a href="index.html#ref-ageint167"
+role="doc-biblioref">167 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.1.1</td>
+<td>Cognitive Security: Foundations and Definitions - Comprehensive
+Definition: State and Process Against Malign Influence</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint166">(<a
+href="index.html#ref-ageint166" role="doc-biblioref">166 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.1.2</td>
+<td>Cognitive Security: Foundations and Definitions - Cognitive Security
+vs. Cybersecurity vs. Information Security</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint095">(<a
+href="index.html#ref-ageint095" role="doc-biblioref">095 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.1.3</td>
+<td>Cognitive Security: Foundations and Definitions - Three Pillars:
+Awareness + Situation Awareness + Purposeful Action</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint166">(<a
+href="index.html#ref-ageint166" role="doc-biblioref">166 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.2</td>
+<td>Cognitive Security: Foundations and Definitions - Unveiling the
+Multifaceted Concept of Cognitive Security (Elsevier, 2025)</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint165">(<a
+href="index.html#ref-ageint165" role="doc-biblioref">165 2026</a>)</span>; <span
+class="citation" data-cites="ageint167">(<a href="index.html#ref-ageint167"
+role="doc-biblioref">167 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.3</td>
+<td>Cognitive Security: Foundations and Definitions - Cognitive Security
+in the Age of AI (RESAID Policy Paper, 2025)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint095">(<a
+href="index.html#ref-ageint095" role="doc-biblioref">095 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.4</td>
+<td>Cognitive Security: Foundations and Definitions - AI Development
+Should Prioritize Cognitive Security (NeurIPS Position Paper, 2023)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint096">(<a
+href="index.html#ref-ageint096" role="doc-biblioref">096 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.4.1</td>
+<td>Cognitive Security: Foundations and Definitions - DARPA Intrinsic
+Cognitive Security (ICS) Program</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint168">(<a
+href="index.html#ref-ageint168" role="doc-biblioref">168 2026</a>)</span>; <span
+class="citation" data-cites="ageint169">(<a href="index.html#ref-ageint169"
+role="doc-biblioref">169 2026</a>)</span>; <span class="citation"
+data-cites="ageint170">(<a href="index.html#ref-ageint170"
+role="doc-biblioref">170 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.4.2</td>
+<td>Cognitive Security: Foundations and Definitions - Mixed Reality
+Cognitive Attack Typology</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint171">(<a
+href="index.html#ref-ageint171" role="doc-biblioref">171 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.4.3</td>
+<td>Cognitive Security: Foundations and Definitions - Formal Methods for
+Cognitive Guarantees in MR Systems</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint169">(<a
+href="index.html#ref-ageint169" role="doc-biblioref">169 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.5</td>
+<td>Cognitive Security: Foundations and Definitions - Behavioral
+Outcomes of Human Cognitive Security (arXiv, March 2026)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint107">(<a
+href="index.html#ref-ageint107" role="doc-biblioref">107 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.6</td>
+<td>Cognitive Security: Foundations and Definitions - Defining
+Comprehensive Cognitive Security in the Digital Era (SSRN 2024)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint166">(<a
+href="index.html#ref-ageint166" role="doc-biblioref">166 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.7</td>
+<td>Cognitive Security: Foundations and Definitions - Ethics of
+Cognitive Security (YorkSpace Dissertation)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint172">(<a
+href="index.html#ref-ageint172" role="doc-biblioref">172 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.8</td>
+<td>Cognitive Security: Foundations and Definitions - Epistemic
+Security: Protecting Knowledge Production and Distribution</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint307">(<a
+href="index.html#ref-ageint307" role="doc-biblioref">307 2026</a>)</span>; <span
+class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.8.1</td>
+<td>Cognitive Security: Foundations and Definitions - Seger: Epistemic
+Security as a Field</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint173">(<a
+href="index.html#ref-ageint173" role="doc-biblioref">173 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.8.2</td>
+<td>Cognitive Security: Foundations and Definitions - Epistemic Security
+2029: Fortifying the UK’s Information Supply Chain</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint174">(<a
+href="index.html#ref-ageint174" role="doc-biblioref">174 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.8.3</td>
+<td>Cognitive Security: Foundations and Definitions - Tackling Threats
+to Informed Decision-Making (Turing Institute)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint175">(<a
+href="index.html#ref-ageint175" role="doc-biblioref">175 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">37.8.4</td>
+<td>Cognitive Security: Foundations and Definitions - Epistemic
+Governance in Crisis: A Complexity Approach</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint001">(<a
+href="index.html#ref-ageint001" role="doc-biblioref">001 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.99</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - V2 source-lane
+extension: bind Neurocognitive Mechanisms of Cognitive Security to
+source-lane evidence, claim-ledger review, safe substitution,
+compliance/rights mapping, instructor deliverables, and explicit refresh
+triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
+class="citation" data-cites="ageint240">(<a href="index.html#ref-ageint240"
+role="doc-biblioref">240 2026</a>)</span>; <span class="citation"
+data-cites="ageint244">(<a href="index.html#ref-ageint244"
+role="doc-biblioref">244 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.101</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Deep expansion:
+add accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA
+worksheet, data-lineage registry, assessment-integrity protocol, agent
+incident drill, role-based competency map, and adversarial assurance
+cycle for Neurocognitive Mechanisms of Cognitive Security</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint274">(<a
+href="index.html#ref-ageint274" role="doc-biblioref">274 2026</a>)</span>; <span
+class="citation" data-cites="ageint278">(<a href="index.html#ref-ageint278"
+role="doc-biblioref">278 2026</a>)</span>; <span class="citation"
+data-cites="ageint280">(<a href="index.html#ref-ageint280"
+role="doc-biblioref">280 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.102</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Evidence-package
+expansion: add model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for Neurocognitive Mechanisms of Cognitive
+Security</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint287">(<a
+href="index.html#ref-ageint287" role="doc-biblioref">287 2026</a>)</span>; <span
+class="citation" data-cites="ageint288">(<a href="index.html#ref-ageint288"
+role="doc-biblioref">288 2026</a>)</span>; <span class="citation"
+data-cites="ageint295">(<a href="index.html#ref-ageint295"
+role="doc-biblioref">295 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.1</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Understanding
+Neurocognitive Mechanisms of Cognitive Security (Neuroscience &amp;
+Biobehavioral Reviews, 2025)</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint176">(<a
+href="index.html#ref-ageint176" role="doc-biblioref">176 2026</a>)</span>; <span
+class="citation" data-cites="ageint177">(<a href="index.html#ref-ageint177"
+role="doc-biblioref">177 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.1.1</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Executive Brain
+Systems and Vulnerability to Information Threats</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint177">(<a
+href="index.html#ref-ageint177" role="doc-biblioref">177 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.1.2</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Affective Systems:
+Emotional Exploitation in Manipulation</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint177">(<a
+href="index.html#ref-ageint177" role="doc-biblioref">177 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.1.3</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Integrative
+Systems: Brain Network Interactions During Threat Exposure</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint177">(<a
+href="index.html#ref-ageint177" role="doc-biblioref">177 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.1.4</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Neuromarkers of
+Susceptibility and Resilience</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint177">(<a
+href="index.html#ref-ageint177" role="doc-biblioref">177 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.2</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Neuro-Cognitive
+Approaches to Cybersecurity: Systematic Review (Emerald, 2025)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint178">(<a
+href="index.html#ref-ageint178" role="doc-biblioref">178 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.3</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Cognitive Load in
+Intelligence Community Settings (NCSU Survey, 2024)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint179">(<a
+href="index.html#ref-ageint179" role="doc-biblioref">179 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.3.1</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - 129 Metrics
+Catalogued: Questionnaire, Biometric, Task-Performance</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint179">(<a
+href="index.html#ref-ageint179" role="doc-biblioref">179 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.3.2</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - NASA-TLX and Its
+Intelligence Analytic Applications</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint179">(<a
+href="index.html#ref-ageint179" role="doc-biblioref">179 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.3.3</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Eye Tracking and
+Heart Rate Variability for Analyst Overload Detection</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint179">(<a
+href="index.html#ref-ageint179" role="doc-biblioref">179 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.4</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Information
+Overload and Cognitive Bias in Intelligence Analysis</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint180">(<a
+href="index.html#ref-ageint180" role="doc-biblioref">180 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">38.5</td>
+<td>Neurocognitive Mechanisms of Cognitive Security - Decision-Making
+Under Uncertainty: Neural Mechanisms and Intelligence Implications</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint308">(<a
+href="index.html#ref-ageint308" role="doc-biblioref">308 2026</a>)</span>; <span
+class="citation" data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.99</td>
+<td>Psychological Inoculation and Prebunking - V2 source-lane extension:
+bind Psychological Inoculation and Prebunking to source-lane evidence,
+claim-ledger review, safe substitution, compliance/rights mapping,
+instructor deliverables, and explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint242">(<a
+href="index.html#ref-ageint242" role="doc-biblioref">242 2026</a>)</span>; <span
+class="citation" data-cites="ageint243">(<a href="index.html#ref-ageint243"
+role="doc-biblioref">243 2026</a>)</span>; <span class="citation"
+data-cites="ageint245">(<a href="index.html#ref-ageint245"
+role="doc-biblioref">245 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.101</td>
+<td>Psychological Inoculation and Prebunking - Deep expansion: add
+accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA
+worksheet, data-lineage registry, assessment-integrity protocol, agent
+incident drill, role-based competency map, and adversarial assurance
+cycle for Psychological Inoculation and Prebunking</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint279">(<a
+href="index.html#ref-ageint279" role="doc-biblioref">279 2026</a>)</span>; <span
+class="citation" data-cites="ageint282">(<a href="index.html#ref-ageint282"
+role="doc-biblioref">282 2026</a>)</span>; <span class="citation"
+data-cites="ageint284">(<a href="index.html#ref-ageint284"
+role="doc-biblioref">284 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.102</td>
+<td>Psychological Inoculation and Prebunking - Evidence-package
+expansion: add model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for Psychological Inoculation and Prebunking</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint289">(<a
+href="index.html#ref-ageint289" role="doc-biblioref">289 2026</a>)</span>; <span
+class="citation" data-cites="ageint291">(<a href="index.html#ref-ageint291"
+role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
+data-cites="ageint296">(<a href="index.html#ref-ageint296"
+role="doc-biblioref">296 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.1</td>
+<td>Psychological Inoculation and Prebunking - Inoculation Theory:
+McGuire and Papageorgis (1961) to Present</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint181">(<a
+href="index.html#ref-ageint181" role="doc-biblioref">181 2026</a>)</span>; <span
+class="citation" data-cites="ageint182">(<a href="index.html#ref-ageint182"
+role="doc-biblioref">182 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.2</td>
+<td>Psychological Inoculation and Prebunking - Psychological Inoculation
+Against Misinformation: Meta-Analysis</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint182">(<a
+href="index.html#ref-ageint182" role="doc-biblioref">182 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.3</td>
+<td>Psychological Inoculation and Prebunking - Prebunking Interventions
+Based on Inoculation Theory (Harvard Kennedy School)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint183">(<a
+href="index.html#ref-ageint183" role="doc-biblioref">183 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.4</td>
+<td>Psychological Inoculation and Prebunking - Cambridge/Jigsaw YouTube
+Field Study: 5.4 Million Users, 7 Experiments</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint152">(<a
+href="index.html#ref-ageint152" role="doc-biblioref">152 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.4.1</td>
+<td>Psychological Inoculation and Prebunking - Inoculation Effect:
+Measured Improvement in Manipulation Recognition</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint152">(<a
+href="index.html#ref-ageint152" role="doc-biblioref">152 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.4.2</td>
+<td>Psychological Inoculation and Prebunking - Source-Agnostic Design:
+Effective Across Political Affiliations</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint152">(<a
+href="index.html#ref-ageint152" role="doc-biblioref">152 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.4.3</td>
+<td>Psychological Inoculation and Prebunking - Scaling at $0.05 Per
+View; Campaign Applications</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint152">(<a
+href="index.html#ref-ageint152" role="doc-biblioref">152 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.5</td>
+<td>Psychological Inoculation and Prebunking - Psychological Inoculation
+(JNNP, van der Linden 2023)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint184">(<a
+href="index.html#ref-ageint184" role="doc-biblioref">184 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.6</td>
+<td>Psychological Inoculation and Prebunking - “Inoculation” to Resist
+Misinformation (JAMA, 2024)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint185">(<a
+href="index.html#ref-ageint185" role="doc-biblioref">185 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.7</td>
+<td>Psychological Inoculation and Prebunking - Psychological Inoculation
+Against Misinformation: Current Evidence and Boundary Conditions
+(ANNALS, 2022)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint186">(<a
+href="index.html#ref-ageint186" role="doc-biblioref">186 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.8</td>
+<td>Psychological Inoculation and Prebunking - NATO STRATCOM COE:
+Inoculation Theory and Misinformation (PDF)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint187">(<a
+href="index.html#ref-ageint187" role="doc-biblioref">187 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.9</td>
+<td>Psychological Inoculation and Prebunking - A Practical Guide to
+Prebunking (Cambridge/Jigsaw/BBC)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint151">(<a
+href="index.html#ref-ageint151" role="doc-biblioref">151 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.10</td>
+<td>Psychological Inoculation and Prebunking - Critical Thinking
+Training vs. Misinformation: Systematic Review (Nature Comms, 2025)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint181">(<a
+href="index.html#ref-ageint181" role="doc-biblioref">181 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">39.11</td>
+<td>Psychological Inoculation and Prebunking - Operationalizing
+Prebunking in AGEINT: Transparent Resilience Education and</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint308">(<a
+href="index.html#ref-ageint308" role="doc-biblioref">308 2026</a>)</span>; <span
+class="citation" data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.99</td>
+<td>Cognitive Security Operations - V2 source-lane extension: bind
+Cognitive Security Operations to source-lane evidence, claim-ledger
+review, safe substitution, compliance/rights mapping, instructor
+deliverables, and explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
+class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
+role="doc-biblioref">239 2026</a>)</span>; <span class="citation"
+data-cites="ageint246">(<a href="index.html#ref-ageint246"
+role="doc-biblioref">246 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.101</td>
+<td>Cognitive Security Operations - Deep expansion: add
+accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA
+worksheet, data-lineage registry, assessment-integrity protocol, agent
+incident drill, role-based competency map, and adversarial assurance
+cycle for Cognitive Security Operations</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint275">(<a
+href="index.html#ref-ageint275" role="doc-biblioref">275 2026</a>)</span>; <span
+class="citation" data-cites="ageint276">(<a href="index.html#ref-ageint276"
+role="doc-biblioref">276 2026</a>)</span>; <span class="citation"
+data-cites="ageint283">(<a href="index.html#ref-ageint283"
+role="doc-biblioref">283 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.102</td>
+<td>Cognitive Security Operations - Evidence-package expansion: add
+model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for Cognitive Security Operations</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint286">(<a
+href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span>; <span
+class="citation" data-cites="ageint293">(<a href="index.html#ref-ageint293"
+role="doc-biblioref">293 2026</a>)</span>; <span class="citation"
+data-cites="ageint295">(<a href="index.html#ref-ageint295"
+role="doc-biblioref">295 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.1</td>
+<td>Cognitive Security Operations - The Cognitive Attack Surface:
+Attention, Memory, Trust, and Decision-Making</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint095">(<a
+href="index.html#ref-ageint095" role="doc-biblioref">095 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.2</td>
+<td>Cognitive Security Operations - Adversarial Cognitive Operations:
+PSYOP, Active Measures, Synthetic Influence</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint105">(<a
+href="index.html#ref-ageint105" role="doc-biblioref">105 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.3</td>
+<td>Cognitive Security Operations - Deepfakes, Voice Cloning, and
+Digital Identity Attacks</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint300">(<a
+href="index.html#ref-ageint300" role="doc-biblioref">300 2026</a>)</span>; <span
+class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.4</td>
+<td>Cognitive Security Operations - From Spycraft to Self-Mastery: SATs
+for Personal Cognitive Security</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint188">(<a
+href="index.html#ref-ageint188" role="doc-biblioref">188 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.5</td>
+<td>Cognitive Security Operations - Building Organizational Cognitive
+Resilience</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint095">(<a
+href="index.html#ref-ageint095" role="doc-biblioref">095 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.6</td>
+<td>Cognitive Security Operations - National Cognitive Security Centers:
+Policy Proposals</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint095">(<a
+href="index.html#ref-ageint095" role="doc-biblioref">095 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.7</td>
+<td>Cognitive Security Operations - Cognitive Security and Active
+Inference: The Predictive Mind Under Attack</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint106">(<a
+href="index.html#ref-ageint106" role="doc-biblioref">106 2026</a>)</span>; <span
+class="citation" data-cites="ageint003">(<a href="index.html#ref-ageint003"
+role="doc-biblioref">003 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">40.8</td>
+<td>Cognitive Security Operations - AI-Assisted Cognitive Security
+Tools: Detection and Intervention Systems</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint096">(<a
+href="index.html#ref-ageint096" role="doc-biblioref">096 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.99</td>
+<td>Structured Analytic Techniques (SATs) - V2 source-lane extension:
+bind Structured Analytic Techniques (SATs) to source-lane evidence,
+claim-ledger review, safe substitution, compliance/rights mapping,
+instructor deliverables, and explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint237">(<a
+href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span
+class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
+role="doc-biblioref">266 2026</a>)</span>; <span class="citation"
+data-cites="ageint269">(<a href="index.html#ref-ageint269"
+role="doc-biblioref">269 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.101</td>
+<td>Structured Analytic Techniques (SATs) - Deep expansion: add
+accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA
+worksheet, data-lineage registry, assessment-integrity protocol, agent
+incident drill, role-based competency map, and adversarial assurance
+cycle for Structured Analytic Techniques (SATs)</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint273">(<a
+href="index.html#ref-ageint273" role="doc-biblioref">273 2026</a>)</span>; <span
+class="citation" data-cites="ageint274">(<a href="index.html#ref-ageint274"
+role="doc-biblioref">274 2026</a>)</span>; <span class="citation"
+data-cites="ageint275">(<a href="index.html#ref-ageint275"
+role="doc-biblioref">275 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.102</td>
+<td>Structured Analytic Techniques (SATs) - Evidence-package expansion:
+add model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for Structured Analytic Techniques (SATs)</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint286">(<a
+href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span>; <span
+class="citation" data-cites="ageint287">(<a href="index.html#ref-ageint287"
+role="doc-biblioref">287 2026</a>)</span>; <span class="citation"
+data-cites="ageint292">(<a href="index.html#ref-ageint292"
+role="doc-biblioref">292 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.1</td>
+<td>Structured Analytic Techniques (SATs) - CIA Tradecraft Primer: SATs
+for Intelligence Analysis</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint189">(<a
+href="index.html#ref-ageint189" role="doc-biblioref">189 2026</a>)</span>; <span
+class="citation" data-cites="ageint108">(<a href="index.html#ref-ageint108"
+role="doc-biblioref">108 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.2</td>
+<td>Structured Analytic Techniques (SATs) - ICD 203 Analytic Standards:
+The Nine Tradecraft Standards</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint002">(<a
+href="index.html#ref-ageint002" role="doc-biblioref">002 2026</a>)</span>; <span
+class="citation" data-cites="ageint190">(<a href="index.html#ref-ageint190"
+role="doc-biblioref">190 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.3</td>
+<td>Structured Analytic Techniques (SATs) - Psychology of Intelligence
+Analysis (Heuer, CIA 1999)</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint180">(<a
+href="index.html#ref-ageint180" role="doc-biblioref">180 2026</a>)</span>; <span
+class="citation" data-cites="ageint191">(<a href="index.html#ref-ageint191"
+role="doc-biblioref">191 2026</a>)</span>; <span class="citation"
+data-cites="ageint192">(<a href="index.html#ref-ageint192"
+role="doc-biblioref">192 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.4</td>
+<td>Structured Analytic Techniques (SATs) - Structured Analytic
+Techniques (Heuer &amp; Pherson, 2011)</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint193">(<a
+href="index.html#ref-ageint193" role="doc-biblioref">193 2026</a>)</span>; <span
+class="citation" data-cites="ageint194">(<a href="index.html#ref-ageint194"
+role="doc-biblioref">194 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.4.1</td>
+<td>Structured Analytic Techniques (SATs) - Analysis of Competing
+Hypotheses (ACH)</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.4.2</td>
+<td>Structured Analytic Techniques (SATs) - Devil’s Advocacy and Red
+Teaming</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint300">(<a
+href="index.html#ref-ageint300" role="doc-biblioref">300 2026</a>)</span>; <span
+class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.4.3</td>
+<td>Structured Analytic Techniques (SATs) - Alternative Futures
+Analysis</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.4.4</td>
+<td>Structured Analytic Techniques (SATs) - Brainstorming and Divergent
+Thinking Techniques</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.4.5</td>
+<td>Structured Analytic Techniques (SATs) - Deception Detection
+SATs</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint193">(<a
+href="index.html#ref-ageint193" role="doc-biblioref">193 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.4.6</td>
+<td>Structured Analytic Techniques (SATs) - Key Assumptions Check</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.4.7</td>
+<td>Structured Analytic Techniques (SATs) - Indicators Validator</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint309">(<a
+href="index.html#ref-ageint309" role="doc-biblioref">309 2026</a>)</span>; <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>; <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.4.8</td>
+<td>Structured Analytic Techniques (SATs) - What If? / Pre-Mortem
+Analysis</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.5</td>
+<td>Structured Analytic Techniques (SATs) - Analytic Tradecraft and the
+Intelligence Community (Tandfonline, 2014)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint195">(<a
+href="index.html#ref-ageint195" role="doc-biblioref">195 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.6</td>
+<td>Structured Analytic Techniques (SATs) - Analytic Tradecraft
+Standards in Army Intelligence</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint196">(<a
+href="index.html#ref-ageint196" role="doc-biblioref">196 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.7</td>
+<td>Structured Analytic Techniques (SATs) - Cognitive Biases:
+Confirmation Bias, Anchoring, Groupthink in Intelligence</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint180">(<a
+href="index.html#ref-ageint180" role="doc-biblioref">180 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41.8</td>
+<td>Structured Analytic Techniques (SATs) - From Spycraft to
+Self-Mastery: SATs for Everyday Decision-Making</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint188">(<a
+href="index.html#ref-ageint188" role="doc-biblioref">188 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">42.99</td>
+<td>Advanced Analysis Methods - V2 source-lane extension: bind Advanced
+Analysis Methods to source-lane evidence, claim-ledger review, safe
+substitution, compliance/rights mapping, instructor deliverables, and
+explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint237">(<a
+href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span
+class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
+role="doc-biblioref">266 2026</a>)</span>; <span class="citation"
+data-cites="ageint270">(<a href="index.html#ref-ageint270"
+role="doc-biblioref">270 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">42.101</td>
+<td>Advanced Analysis Methods - Deep expansion: add accessibility/UDL
+review, procurement/vendor oversight, HRIA/DPIA worksheet, data-lineage
+registry, assessment-integrity protocol, agent incident drill,
+role-based competency map, and adversarial assurance cycle for Advanced
+Analysis Methods</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint276">(<a
+href="index.html#ref-ageint276" role="doc-biblioref">276 2026</a>)</span>; <span
+class="citation" data-cites="ageint277">(<a href="index.html#ref-ageint277"
+role="doc-biblioref">277 2026</a>)</span>; <span class="citation"
+data-cites="ageint284">(<a href="index.html#ref-ageint284"
+role="doc-biblioref">284 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">42.102</td>
+<td>Advanced Analysis Methods - Evidence-package expansion: add
+model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for Advanced Analysis Methods</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint288">(<a
+href="index.html#ref-ageint288" role="doc-biblioref">288 2026</a>)</span>; <span
+class="citation" data-cites="ageint289">(<a href="index.html#ref-ageint289"
+role="doc-biblioref">289 2026</a>)</span>; <span class="citation"
+data-cites="ageint293">(<a href="index.html#ref-ageint293"
+role="doc-biblioref">293 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">42.1</td>
+<td>Advanced Analysis Methods - Red Cell Analysis and Adversarial
+Wargaming</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint300">(<a
+href="index.html#ref-ageint300" role="doc-biblioref">300 2026</a>)</span>; <span
+class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">42.2</td>
+<td>Advanced Analysis Methods - Network Analysis: Link Charts, Activity
+Matrices, Social Network Analysis</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint309">(<a
+href="index.html#ref-ageint309" role="doc-biblioref">309 2026</a>)</span>; <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>; <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">42.3</td>
+<td>Advanced Analysis Methods - Timeline Analysis and Event
+Sequencing</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">42.4</td>
+<td>Advanced Analysis Methods - Collection Management: Requirements,
+Gaps, Tasking</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint309">(<a
+href="index.html#ref-ageint309" role="doc-biblioref">309 2026</a>)</span>; <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>; <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">42.5</td>
+<td>Advanced Analysis Methods - Writing Intelligence Products:
+Assessments, Estimates, Warnings</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">42.6</td>
+<td>Advanced Analysis Methods - Communicating Uncertainty: Analytic Line
+vs. Raw Reporting</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">42.7</td>
+<td>Advanced Analysis Methods - Machine-Assisted Analysis: When to
+Automate, When to Require Human Judgment</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>; <span
+class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.99</td>
+<td>The Intelligent Operator as Cognitive Athlete - V2 source-lane
+extension: bind The Intelligent Operator as Cognitive Athlete to
+source-lane evidence, claim-ledger review, safe substitution,
+compliance/rights mapping, instructor deliverables, and explicit refresh
+triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint262">(<a
+href="index.html#ref-ageint262" role="doc-biblioref">262 2026</a>)</span>; <span
+class="citation" data-cites="ageint263">(<a href="index.html#ref-ageint263"
+role="doc-biblioref">263 2026</a>)</span>; <span class="citation"
+data-cites="ageint264">(<a href="index.html#ref-ageint264"
+role="doc-biblioref">264 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.101</td>
+<td>The Intelligent Operator as Cognitive Athlete - Deep expansion: add
+accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA
+worksheet, data-lineage registry, assessment-integrity protocol, agent
+incident drill, role-based competency map, and adversarial assurance
+cycle for The Intelligent Operator as Cognitive Athlete</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint278">(<a
+href="index.html#ref-ageint278" role="doc-biblioref">278 2026</a>)</span>; <span
+class="citation" data-cites="ageint279">(<a href="index.html#ref-ageint279"
+role="doc-biblioref">279 2026</a>)</span>; <span class="citation"
+data-cites="ageint283">(<a href="index.html#ref-ageint283"
+role="doc-biblioref">283 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.102</td>
+<td>The Intelligent Operator as Cognitive Athlete - Evidence-package
+expansion: add model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for The Intelligent Operator as Cognitive
+Athlete</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint290">(<a
+href="index.html#ref-ageint290" role="doc-biblioref">290 2026</a>)</span>; <span
+class="citation" data-cites="ageint291">(<a href="index.html#ref-ageint291"
+role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
+data-cites="ageint294">(<a href="index.html#ref-ageint294"
+role="doc-biblioref">294 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.1</td>
+<td>The Intelligent Operator as Cognitive Athlete - Productivity
+Tradecraft: Managing Cognitive Resources for Sustained Operations</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint308">(<a
+href="index.html#ref-ageint308" role="doc-biblioref">308 2026</a>)</span>; <span
+class="citation" data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.2</td>
+<td>The Intelligent Operator as Cognitive Athlete - The Science Behind
+Getting Things Done (GTD): Cognitive Foundations</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint197">(<a
+href="index.html#ref-ageint197" role="doc-biblioref">197 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.2.1</td>
+<td>The Intelligent Operator as Cognitive Athlete - GTD as External
+Memory and Affordance System</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint197">(<a
+href="index.html#ref-ageint197" role="doc-biblioref">197 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.2.2</td>
+<td>The Intelligent Operator as Cognitive Athlete - The Five GTD Phases:
+Capture, Clarify, Organize, Reflect, Engage</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint198">(<a
+href="index.html#ref-ageint198" role="doc-biblioref">198 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.2.3</td>
+<td>The Intelligent Operator as Cognitive Athlete - Why GTD Improves
+Team Intelligence Performance (Allen, 2024)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint199">(<a
+href="index.html#ref-ageint199" role="doc-biblioref">199 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.2.4</td>
+<td>The Intelligent Operator as Cognitive Athlete - GTD and Reduction of
+Cognitive Load: Empirical Evidence</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint179">(<a
+href="index.html#ref-ageint179" role="doc-biblioref">179 2026</a>)</span>; <span
+class="citation" data-cites="ageint197">(<a href="index.html#ref-ageint197"
+role="doc-biblioref">197 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.3</td>
+<td>The Intelligent Operator as Cognitive Athlete - Flow State and Peak
+Performance in Intelligence Work</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint200">(<a
+href="index.html#ref-ageint200" role="doc-biblioref">200 2026</a>)</span>; <span
+class="citation" data-cites="ageint201">(<a href="index.html#ref-ageint201"
+role="doc-biblioref">201 2026</a>)</span>; <span class="citation"
+data-cites="ageint202">(<a href="index.html#ref-ageint202"
+role="doc-biblioref">202 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.3.1</td>
+<td>The Intelligent Operator as Cognitive Athlete - Csikszentmihalyi’s
+Flow: Definition, Seven Conditions, Neurophysiology</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint203">(<a
+href="index.html#ref-ageint203" role="doc-biblioref">203 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.3.2</td>
+<td>The Intelligent Operator as Cognitive Athlete - Neuroscience of
+Flow: Prefrontal Cortex Deactivation, Dopamine</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint204">(<a
+href="index.html#ref-ageint204" role="doc-biblioref">204 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.3.3</td>
+<td>The Intelligent Operator as Cognitive Athlete - Flow Research
+Collective</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint205">(<a
+href="index.html#ref-ageint205" role="doc-biblioref">205 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.3.4</td>
+<td>The Intelligent Operator as Cognitive Athlete - Go With the Flow:
+Neuroscientific View on Full Engagement (PMC, 2020)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint201">(<a
+href="index.html#ref-ageint201" role="doc-biblioref">201 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.3.5</td>
+<td>The Intelligent Operator as Cognitive Athlete - Investigating the
+Flow Experience: Key Conceptual Issues (PMC, 2020)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint206">(<a
+href="index.html#ref-ageint206" role="doc-biblioref">206 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.3.6</td>
+<td>The Intelligent Operator as Cognitive Athlete - Engineering Flow
+State for Intelligence Analysis Environments</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint205">(<a
+href="index.html#ref-ageint205" role="doc-biblioref">205 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.4</td>
+<td>The Intelligent Operator as Cognitive Athlete - Cognitive Load
+Management in Intelligence Work</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint179">(<a
+href="index.html#ref-ageint179" role="doc-biblioref">179 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.4.1</td>
+<td>The Intelligent Operator as Cognitive Athlete - Cognitive
+Load–Productivity Tradeoff in Task Switching</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint207">(<a
+href="index.html#ref-ageint207" role="doc-biblioref">207 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.4.2</td>
+<td>The Intelligent Operator as Cognitive Athlete - NASA-TLX and Analyst
+Workload Monitoring</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint179">(<a
+href="index.html#ref-ageint179" role="doc-biblioref">179 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.4.3</td>
+<td>The Intelligent Operator as Cognitive Athlete - Biometric Monitoring
+for Real-Time Load Detection</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint179">(<a
+href="index.html#ref-ageint179" role="doc-biblioref">179 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.5</td>
+<td>The Intelligent Operator as Cognitive Athlete - Spycraft and
+Cognitive Performance: Inside the Operative’s Mind</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint025">(<a
+href="index.html#ref-ageint025" role="doc-biblioref">025 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.5.1</td>
+<td>The Intelligent Operator as Cognitive Athlete - MICE Framework and
+Moral Flexibility: Operative Psychology</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint025">(<a
+href="index.html#ref-ageint025" role="doc-biblioref">025 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.5.2</td>
+<td>The Intelligent Operator as Cognitive Athlete - Trust, Loneliness,
+and the Psychological Cost of Tradecraft</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint025">(<a
+href="index.html#ref-ageint025" role="doc-biblioref">025 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.5.3</td>
+<td>The Intelligent Operator as Cognitive Athlete - Pattern Recognition,
+Not Task Management: Operative Cognitive Design</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint025">(<a
+href="index.html#ref-ageint025" role="doc-biblioref">025 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.6</td>
+<td>The Intelligent Operator as Cognitive Athlete - Circadian
+Intelligence: Timing Operations to Peak Cognitive Windows</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint308">(<a
+href="index.html#ref-ageint308" role="doc-biblioref">308 2026</a>)</span>; <span
+class="citation" data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.7</td>
+<td>The Intelligent Operator as Cognitive Athlete - Adversarial Stress
+Inoculation: Preparing the Analyst for High-Stakes Environments</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint300">(<a
+href="index.html#ref-ageint300" role="doc-biblioref">300 2026</a>)</span>; <span
+class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43.8</td>
+<td>The Intelligent Operator as Cognitive Athlete - The Red Zone: How
+Trauma, PTSD, and Moral Injury Affect Operator Cognition</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint205">(<a
+href="index.html#ref-ageint205" role="doc-biblioref">205 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.99</td>
+<td>Information Architecture for Intelligence Work - V2 source-lane
+extension: bind Information Architecture for Intelligence Work to
+source-lane evidence, claim-ledger review, safe substitution,
+compliance/rights mapping, instructor deliverables, and explicit refresh
+triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint251">(<a
+href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span
+class="citation" data-cites="ageint268">(<a href="index.html#ref-ageint268"
+role="doc-biblioref">268 2026</a>)</span>; <span class="citation"
+data-cites="ageint269">(<a href="index.html#ref-ageint269"
+role="doc-biblioref">269 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.101</td>
+<td>Information Architecture for Intelligence Work - Deep expansion: add
+accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA
+worksheet, data-lineage registry, assessment-integrity protocol, agent
+incident drill, role-based competency map, and adversarial assurance
+cycle for Information Architecture for Intelligence Work</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint280">(<a
+href="index.html#ref-ageint280" role="doc-biblioref">280 2026</a>)</span>; <span
+class="citation" data-cites="ageint281">(<a href="index.html#ref-ageint281"
+role="doc-biblioref">281 2026</a>)</span>; <span class="citation"
+data-cites="ageint282">(<a href="index.html#ref-ageint282"
+role="doc-biblioref">282 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.102</td>
+<td>Information Architecture for Intelligence Work - Evidence-package
+expansion: add model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for Information Architecture for Intelligence
+Work</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint292">(<a
+href="index.html#ref-ageint292" role="doc-biblioref">292 2026</a>)</span>; <span
+class="citation" data-cites="ageint295">(<a href="index.html#ref-ageint295"
+role="doc-biblioref">295 2026</a>)</span>; <span class="citation"
+data-cites="ageint296">(<a href="index.html#ref-ageint296"
+role="doc-biblioref">296 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.1</td>
+<td>Information Architecture for Intelligence Work - Personal Knowledge
+Management (PKM) Systems for Intelligence Professionals</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint308">(<a
+href="index.html#ref-ageint308" role="doc-biblioref">308 2026</a>)</span>; <span
+class="citation" data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.1.1</td>
+<td>Information Architecture for Intelligence Work - Zettelkasten:
+German Note-Taking System for Researchers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint307">(<a
+href="index.html#ref-ageint307" role="doc-biblioref">307 2026</a>)</span>; <span
+class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.1.2</td>
+<td>Information Architecture for Intelligence Work - Obsidian, Roam
+Research, LogSeq: PKM Tools for Analysts</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint052">(<a
+href="index.html#ref-ageint052" role="doc-biblioref">052 2026</a>)</span>; <span
+class="citation" data-cites="ageint051">(<a href="index.html#ref-ageint051"
+role="doc-biblioref">051 2026</a>)</span>; <span class="citation"
+data-cites="ageint269">(<a href="index.html#ref-ageint269"
+role="doc-biblioref">269 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.1.3</td>
+<td>Information Architecture for Intelligence Work - Second Brain
+Methodology Applied to Intelligence Collection</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint308">(<a
+href="index.html#ref-ageint308" role="doc-biblioref">308 2026</a>)</span>; <span
+class="citation" data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.2</td>
+<td>Information Architecture for Intelligence Work - Information Diet
+and Source Hygiene</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint308">(<a
+href="index.html#ref-ageint308" role="doc-biblioref">308 2026</a>)</span>; <span
+class="citation" data-cites="ageint311">(<a href="index.html#ref-ageint311"
+role="doc-biblioref">311 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.3</td>
+<td>Information Architecture for Intelligence Work - Distraction
+Architecture: Designing Environments for Deep Analytical Work</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint309">(<a
+href="index.html#ref-ageint309" role="doc-biblioref">309 2026</a>)</span>; <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>; <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.4</td>
+<td>Information Architecture for Intelligence Work - Collaborative
+Intelligence: Team Workflows, Shared Notes, Secure Platforms</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint307">(<a
+href="index.html#ref-ageint307" role="doc-biblioref">307 2026</a>)</span>; <span
+class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">44.5</td>
+<td>Information Architecture for Intelligence Work - The Analyst’s
+Toolkit: Hardware, Software, and Network Configuration</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint055">(<a
+href="index.html#ref-ageint055" role="doc-biblioref">055 2026</a>)</span>; <span
+class="citation" data-cites="ageint051">(<a href="index.html#ref-ageint051"
+role="doc-biblioref">051 2026</a>)</span>; <span class="citation"
+data-cites="ageint301">(<a href="index.html#ref-ageint301"
+role="doc-biblioref">301 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.99</td>
+<td>Industrial Control Systems (ICS) and Operational Technology - V2
+source-lane extension: bind Industrial Control Systems (ICS) and
+Operational Technology to source-lane evidence, claim-ledger review,
+safe substitution, compliance/rights mapping, instructor deliverables,
+and explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint255">(<a
+href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span
+class="citation" data-cites="ageint256">(<a href="index.html#ref-ageint256"
+role="doc-biblioref">256 2026</a>)</span>; <span class="citation"
+data-cites="ageint270">(<a href="index.html#ref-ageint270"
+role="doc-biblioref">270 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.101</td>
+<td>Industrial Control Systems (ICS) and Operational Technology - Deep
+expansion: add accessibility/UDL review, procurement/vendor oversight,
+HRIA/DPIA worksheet, data-lineage registry, assessment-integrity
+protocol, agent incident drill, role-based competency map, and
+adversarial assurance cycle for Industrial Control Systems (ICS) and
+Operational Technology</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint273">(<a
+href="index.html#ref-ageint273" role="doc-biblioref">273 2026</a>)</span>; <span
+class="citation" data-cites="ageint276">(<a href="index.html#ref-ageint276"
+role="doc-biblioref">276 2026</a>)</span>; <span class="citation"
+data-cites="ageint285">(<a href="index.html#ref-ageint285"
+role="doc-biblioref">285 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.102</td>
+<td>Industrial Control Systems (ICS) and Operational Technology -
+Evidence-package expansion: add model/dataset documentation cards,
+transparency notice, records-retention audit trail,
+release/change-control gate, risk-exception memo, learner support plan,
+instructor question bank, and remediation backlog for Industrial Control
+Systems (ICS) and Operational Technology</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint286">(<a
+href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span>; <span
+class="citation" data-cites="ageint290">(<a href="index.html#ref-ageint290"
+role="doc-biblioref">290 2026</a>)</span>; <span class="citation"
+data-cites="ageint294">(<a href="index.html#ref-ageint294"
+role="doc-biblioref">294 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.1</td>
+<td>Industrial Control Systems (ICS) and Operational Technology - ICS
+Architecture: SCADA, DCS, PLC, HMI — Definitions and Roles</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint208">(<a
+href="index.html#ref-ageint208" role="doc-biblioref">208 2026</a>)</span>; <span
+class="citation" data-cites="ageint209">(<a href="index.html#ref-ageint209"
+role="doc-biblioref">209 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.1.1</td>
+<td>Industrial Control Systems (ICS) and Operational Technology - SCADA:
+Supervisory Control and Data Acquisition — Large Geographic Systems</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint209">(<a
+href="index.html#ref-ageint209" role="doc-biblioref">209 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.1.2</td>
+<td>Industrial Control Systems (ICS) and Operational Technology - DCS:
+Distributed Control Systems — Chemical, Refining, Power</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint209">(<a
+href="index.html#ref-ageint209" role="doc-biblioref">209 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.1.3</td>
+<td>Industrial Control Systems (ICS) and Operational Technology - PLC:
+Programmable Logic Controllers — Field-Level Execution</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint209">(<a
+href="index.html#ref-ageint209" role="doc-biblioref">209 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.1.4</td>
+<td>Industrial Control Systems (ICS) and Operational Technology - OT
+vs. IT: Fundamental Security Philosophy Differences</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint209">(<a
+href="index.html#ref-ageint209" role="doc-biblioref">209 2026</a>)</span>; <span
+class="citation" data-cites="ageint210">(<a href="index.html#ref-ageint210"
+role="doc-biblioref">210 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.1.5</td>
+<td>Industrial Control Systems (ICS) and Operational Technology -
+Air-Gap Erosion: The Digital Transformation Vulnerability</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint209">(<a
+href="index.html#ref-ageint209" role="doc-biblioref">209 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.2</td>
+<td>Industrial Control Systems (ICS) and Operational Technology -
+Securing ICS: Components, Protocols, Performance, Vulnerability</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint208">(<a
+href="index.html#ref-ageint208" role="doc-biblioref">208 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.3</td>
+<td>Industrial Control Systems (ICS) and Operational Technology - 2026
+Cybersecurity Guide to ICS (Claroty)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint211">(<a
+href="index.html#ref-ageint211" role="doc-biblioref">211 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.4</td>
+<td>Industrial Control Systems (ICS) and Operational Technology - OT
+vs. ICS vs. SCADA Security (Palo Alto Networks)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint210">(<a
+href="index.html#ref-ageint210" role="doc-biblioref">210 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">45.5</td>
+<td>Industrial Control Systems (ICS) and Operational Technology -
+Operational Technology Cybersecurity (Idaho National Laboratory)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint212">(<a
+href="index.html#ref-ageint212" role="doc-biblioref">212 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.99</td>
+<td>MITRE ATT&amp;CK for ICS - V2 source-lane extension: bind MITRE
+ATT&amp;CK for ICS to source-lane evidence, claim-ledger review, safe
+substitution, compliance/rights mapping, instructor deliverables, and
+explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint255">(<a
+href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span
+class="citation" data-cites="ageint257">(<a href="index.html#ref-ageint257"
+role="doc-biblioref">257 2026</a>)</span>; <span class="citation"
+data-cites="ageint261">(<a href="index.html#ref-ageint261"
+role="doc-biblioref">261 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.101</td>
+<td>MITRE ATT&amp;CK for ICS - Deep expansion: add accessibility/UDL
+review, procurement/vendor oversight, HRIA/DPIA worksheet, data-lineage
+registry, assessment-integrity protocol, agent incident drill,
+role-based competency map, and adversarial assurance cycle for MITRE
+ATT&amp;CK for ICS</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint274">(<a
+href="index.html#ref-ageint274" role="doc-biblioref">274 2026</a>)</span>; <span
+class="citation" data-cites="ageint278">(<a href="index.html#ref-ageint278"
+role="doc-biblioref">278 2026</a>)</span>; <span class="citation"
+data-cites="ageint280">(<a href="index.html#ref-ageint280"
+role="doc-biblioref">280 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.102</td>
+<td>MITRE ATT&amp;CK for ICS - Evidence-package expansion: add
+model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for MITRE ATT&amp;CK for ICS</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint287">(<a
+href="index.html#ref-ageint287" role="doc-biblioref">287 2026</a>)</span>; <span
+class="citation" data-cites="ageint288">(<a href="index.html#ref-ageint288"
+role="doc-biblioref">288 2026</a>)</span>; <span class="citation"
+data-cites="ageint295">(<a href="index.html#ref-ageint295"
+role="doc-biblioref">295 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1</td>
+<td>MITRE ATT&amp;CK for ICS - ICS Matrix: 12 Tactics, Full Technique
+Library</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1.1</td>
+<td>MITRE ATT&amp;CK for ICS - Initial Access (12 techniques): Drive-by,
+Remote Services, Wireless Compromise</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1.2</td>
+<td>MITRE ATT&amp;CK for ICS - Execution: Modify Controller Tasking,
+Command-Line Interface</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1.3</td>
+<td>MITRE ATT&amp;CK for ICS - Persistence: Modify Firmware (System and
+Module), Project File Infection</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1.4</td>
+<td>MITRE ATT&amp;CK for ICS - Evasion: Rootkit, Masquerading, Indicator
+Removal</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1.5</td>
+<td>MITRE ATT&amp;CK for ICS - Discovery: Remote System Discovery,
+Network Sniffing</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1.6</td>
+<td>MITRE ATT&amp;CK for ICS - Lateral Movement: Lateral Tool Transfer,
+Valid Accounts</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1.7</td>
+<td>MITRE ATT&amp;CK for ICS - Collection: I/O Image, Monitor Process
+State, Point &amp; Tag Identification</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1.8</td>
+<td>MITRE ATT&amp;CK for ICS - Inhibit Response Function: Alarm
+Suppression, Block Communications</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1.9</td>
+<td>MITRE ATT&amp;CK for ICS - Impair Process Control: Brute Force I/O,
+Modify Parameter</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.1.10</td>
+<td>MITRE ATT&amp;CK for ICS - Impact: Damage to Property, Loss of
+Safety, Manipulation of Control</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.2</td>
+<td>MITRE ATT&amp;CK for ICS - Using ICS ATT&amp;CK in Risk Assessment
+(ISA InTech)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint214">(<a
+href="index.html#ref-ageint214" role="doc-biblioref">214 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.3</td>
+<td>MITRE ATT&amp;CK for ICS - Dragos: MITRE ATT&amp;CK for ICS Threat
+Actor Mapping</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint215">(<a
+href="index.html#ref-ageint215" role="doc-biblioref">215 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">46.4</td>
+<td>MITRE ATT&amp;CK for ICS - Nozomi Networks: How Security Teams Use
+the ICS Framework</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint216">(<a
+href="index.html#ref-ageint216" role="doc-biblioref">216 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.99</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis - V2
+source-lane extension: bind Historical ICS Cyber Incidents: Intelligence
+Analysis to source-lane evidence, claim-ledger review, safe
+substitution, compliance/rights mapping, instructor deliverables, and
+explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint252">(<a
+href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>; <span
+class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
+role="doc-biblioref">255 2026</a>)</span>; <span class="citation"
+data-cites="ageint270">(<a href="index.html#ref-ageint270"
+role="doc-biblioref">270 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.101</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis - Deep
+expansion: add accessibility/UDL review, procurement/vendor oversight,
+HRIA/DPIA worksheet, data-lineage registry, assessment-integrity
+protocol, agent incident drill, role-based competency map, and
+adversarial assurance cycle for Historical ICS Cyber Incidents:
+Intelligence Analysis</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint279">(<a
+href="index.html#ref-ageint279" role="doc-biblioref">279 2026</a>)</span>; <span
+class="citation" data-cites="ageint282">(<a href="index.html#ref-ageint282"
+role="doc-biblioref">282 2026</a>)</span>; <span class="citation"
+data-cites="ageint284">(<a href="index.html#ref-ageint284"
+role="doc-biblioref">284 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.102</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis -
+Evidence-package expansion: add model/dataset documentation cards,
+transparency notice, records-retention audit trail,
+release/change-control gate, risk-exception memo, learner support plan,
+instructor question bank, and remediation backlog for Historical ICS
+Cyber Incidents: Intelligence Analysis</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint289">(<a
+href="index.html#ref-ageint289" role="doc-biblioref">289 2026</a>)</span>; <span
+class="citation" data-cites="ageint291">(<a href="index.html#ref-ageint291"
+role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
+data-cites="ageint296">(<a href="index.html#ref-ageint296"
+role="doc-biblioref">296 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.1</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis - Evaluation
+Framework for ICS Cyber Incidents (ScienceDirect 2021)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint217">(<a
+href="index.html#ref-ageint217" role="doc-biblioref">217 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.2</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis - The
+Cyber-Physical Six: Stuxnet, BlackEnergy, CrashOverride, Trisis,
+Irongate, Havex</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint218">(<a
+href="index.html#ref-ageint218" role="doc-biblioref">218 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.2.1</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis - Stuxnet:
+First Cyber-Physical Weapon — Operation Olympic Games</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint219">(<a
+href="index.html#ref-ageint219" role="doc-biblioref">219 2026</a>)</span>; <span
+class="citation" data-cites="ageint220">(<a href="index.html#ref-ageint220"
+role="doc-biblioref">220 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.2.2</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis - BlackEnergy:
+Ukraine Power Grid Attacks (2015)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint218">(<a
+href="index.html#ref-ageint218" role="doc-biblioref">218 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.2.3</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis -
+CrashOverride/Industroyer: Protocol-Agnostic Power Grid Weapon</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint217">(<a
+href="index.html#ref-ageint217" role="doc-biblioref">217 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.2.4</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis -
+Triton/Trisis: Safety Instrumented System Attack</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint217">(<a
+href="index.html#ref-ageint217" role="doc-biblioref">217 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.2.5</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis - Irongate:
+Stuxnet Descendant Against Simulated Environment</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint217">(<a
+href="index.html#ref-ageint217" role="doc-biblioref">217 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.2.6</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis - Havex: IT-OT
+Pivot Using Weaponized OPC Software</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint217">(<a
+href="index.html#ref-ageint217" role="doc-biblioref">217 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47.3</td>
+<td>Historical ICS Cyber Incidents: Intelligence Analysis - Threat
+Scoring Framework: Malware Sophistication × Attack Consequence</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint217">(<a
+href="index.html#ref-ageint217" role="doc-biblioref">217 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">48.99</td>
+<td>Threat Intelligence Sharing for Critical Infrastructure - V2
+source-lane extension: bind Threat Intelligence Sharing for Critical
+Infrastructure to source-lane evidence, claim-ledger review, safe
+substitution, compliance/rights mapping, instructor deliverables, and
+explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint253">(<a
+href="index.html#ref-ageint253" role="doc-biblioref">253 2026</a>)</span>; <span
+class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258"
+role="doc-biblioref">258 2026</a>)</span>; <span class="citation"
+data-cites="ageint261">(<a href="index.html#ref-ageint261"
+role="doc-biblioref">261 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">48.101</td>
+<td>Threat Intelligence Sharing for Critical Infrastructure - Deep
+expansion: add accessibility/UDL review, procurement/vendor oversight,
+HRIA/DPIA worksheet, data-lineage registry, assessment-integrity
+protocol, agent incident drill, role-based competency map, and
+adversarial assurance cycle for Threat Intelligence Sharing for Critical
+Infrastructure</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint275">(<a
+href="index.html#ref-ageint275" role="doc-biblioref">275 2026</a>)</span>; <span
+class="citation" data-cites="ageint276">(<a href="index.html#ref-ageint276"
+role="doc-biblioref">276 2026</a>)</span>; <span class="citation"
+data-cites="ageint283">(<a href="index.html#ref-ageint283"
+role="doc-biblioref">283 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">48.102</td>
+<td>Threat Intelligence Sharing for Critical Infrastructure -
+Evidence-package expansion: add model/dataset documentation cards,
+transparency notice, records-retention audit trail,
+release/change-control gate, risk-exception memo, learner support plan,
+instructor question bank, and remediation backlog for Threat
+Intelligence Sharing for Critical Infrastructure</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint286">(<a
+href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span>; <span
+class="citation" data-cites="ageint293">(<a href="index.html#ref-ageint293"
+role="doc-biblioref">293 2026</a>)</span>; <span class="citation"
+data-cites="ageint295">(<a href="index.html#ref-ageint295"
+role="doc-biblioref">295 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">48.1</td>
+<td>Threat Intelligence Sharing for Critical Infrastructure -
+Evidence-Driven Analysis of Threat Information Sharing for ICS (arXiv
+2025)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint077">(<a
+href="index.html#ref-ageint077" role="doc-biblioref">077 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">48.2</td>
+<td>Threat Intelligence Sharing for Critical Infrastructure - ISACs:
+E-ISAC, WaterISAC, FS-ISAC</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint307">(<a
+href="index.html#ref-ageint307" role="doc-biblioref">307 2026</a>)</span>; <span
+class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">48.3</td>
+<td>Threat Intelligence Sharing for Critical Infrastructure - CISA
+Frameworks for Critical Infrastructure</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint307">(<a
+href="index.html#ref-ageint307" role="doc-biblioref">307 2026</a>)</span>; <span
+class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">48.4</td>
+<td>Threat Intelligence Sharing for Critical Infrastructure - NERC CIP
+Standards</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint307">(<a
+href="index.html#ref-ageint307" role="doc-biblioref">307 2026</a>)</span>; <span
+class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">48.5</td>
+<td>Threat Intelligence Sharing for Critical Infrastructure - IDS/IPS
+for OT Networks: Dragos, Claroty, Nozomi, Armis</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint307">(<a
+href="index.html#ref-ageint307" role="doc-biblioref">307 2026</a>)</span>; <span
+class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">48.6</td>
+<td>Threat Intelligence Sharing for Critical Infrastructure - Honeywell
+ICS Security: Defense in Depth</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint218">(<a
+href="index.html#ref-ageint218" role="doc-biblioref">218 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">49.99</td>
+<td>AGEINT Applied to ICS and Cyber-Physical Intelligence - V2
+source-lane extension: bind AGEINT Applied to ICS and Cyber-Physical
+Intelligence to source-lane evidence, claim-ledger review, safe
+substitution, compliance/rights mapping, instructor deliverables, and
+explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint255">(<a
+href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span
+class="citation" data-cites="ageint256">(<a href="index.html#ref-ageint256"
+role="doc-biblioref">256 2026</a>)</span>; <span class="citation"
+data-cites="ageint257">(<a href="index.html#ref-ageint257"
+role="doc-biblioref">257 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">49.101</td>
+<td>AGEINT Applied to ICS and Cyber-Physical Intelligence - Deep
+expansion: add accessibility/UDL review, procurement/vendor oversight,
+HRIA/DPIA worksheet, data-lineage registry, assessment-integrity
+protocol, agent incident drill, role-based competency map, and
+adversarial assurance cycle for AGEINT Applied to ICS and Cyber-Physical
+Intelligence</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint273">(<a
+href="index.html#ref-ageint273" role="doc-biblioref">273 2026</a>)</span>; <span
+class="citation" data-cites="ageint274">(<a href="index.html#ref-ageint274"
+role="doc-biblioref">274 2026</a>)</span>; <span class="citation"
+data-cites="ageint275">(<a href="index.html#ref-ageint275"
+role="doc-biblioref">275 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">49.102</td>
+<td>AGEINT Applied to ICS and Cyber-Physical Intelligence -
+Evidence-package expansion: add model/dataset documentation cards,
+transparency notice, records-retention audit trail,
+release/change-control gate, risk-exception memo, learner support plan,
+instructor question bank, and remediation backlog for AGEINT Applied to
+ICS and Cyber-Physical Intelligence</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint286">(<a
+href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span>; <span
+class="citation" data-cites="ageint287">(<a href="index.html#ref-ageint287"
+role="doc-biblioref">287 2026</a>)</span>; <span class="citation"
+data-cites="ageint292">(<a href="index.html#ref-ageint292"
+role="doc-biblioref">292 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">49.1</td>
+<td>AGEINT Applied to ICS and Cyber-Physical Intelligence - AI-Driven
+Anomaly Detection in OT Networks</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint307">(<a
+href="index.html#ref-ageint307" role="doc-biblioref">307 2026</a>)</span>; <span
+class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">49.2</td>
+<td>AGEINT Applied to ICS and Cyber-Physical Intelligence - LLM Agents
+for ICS Log Analysis and Threat Correlation</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">49.3</td>
+<td>AGEINT Applied to ICS and Cyber-Physical Intelligence - Autonomous
+ICS Incident Response: AGEINT Pattern 16 in OT</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint213">(<a
+href="index.html#ref-ageint213" role="doc-biblioref">213 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">49.4</td>
+<td>AGEINT Applied to ICS and Cyber-Physical Intelligence - AGEINT for
+SCADA Data Fusion and Pattern-of-Process Analysis</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint307">(<a
+href="index.html#ref-ageint307" role="doc-biblioref">307 2026</a>)</span>; <span
+class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">49.5</td>
+<td>AGEINT Applied to ICS and Cyber-Physical Intelligence - Digital
+Twins for Industrial Intelligence: Simulation and Red Team</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint300">(<a
+href="index.html#ref-ageint300" role="doc-biblioref">300 2026</a>)</span>; <span
+class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">49.6</td>
+<td>AGEINT Applied to ICS and Cyber-Physical Intelligence - Multi-Agent
+Systems for Critical Infrastructure Protection</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint299">(<a
+href="index.html#ref-ageint299" role="doc-biblioref">299 2026</a>)</span>; <span
+class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>; <span class="citation"
+data-cites="ageint312">(<a href="index.html#ref-ageint312"
+role="doc-biblioref">312 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">50.99</td>
+<td>Legal Authorities and Constraints - V2 source-lane extension: bind
+Legal Authorities and Constraints to source-lane evidence, claim-ledger
+review, safe substitution, compliance/rights mapping, instructor
+deliverables, and explicit refresh triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint234">(<a
+href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span
+class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint241">(<a href="index.html#ref-ageint241"
+role="doc-biblioref">241 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">50.101</td>
+<td>Legal Authorities and Constraints - Deep expansion: add
+accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA
+worksheet, data-lineage registry, assessment-integrity protocol, agent
+incident drill, role-based competency map, and adversarial assurance
+cycle for Legal Authorities and Constraints</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint276">(<a
+href="index.html#ref-ageint276" role="doc-biblioref">276 2026</a>)</span>; <span
+class="citation" data-cites="ageint277">(<a href="index.html#ref-ageint277"
+role="doc-biblioref">277 2026</a>)</span>; <span class="citation"
+data-cites="ageint284">(<a href="index.html#ref-ageint284"
+role="doc-biblioref">284 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">50.102</td>
+<td>Legal Authorities and Constraints - Evidence-package expansion: add
+model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for Legal Authorities and Constraints</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint288">(<a
+href="index.html#ref-ageint288" role="doc-biblioref">288 2026</a>)</span>; <span
+class="citation" data-cites="ageint289">(<a href="index.html#ref-ageint289"
+role="doc-biblioref">289 2026</a>)</span>; <span class="citation"
+data-cites="ageint293">(<a href="index.html#ref-ageint293"
+role="doc-biblioref">293 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">50.1</td>
+<td>Legal Authorities and Constraints - Executive Order 12333: United
+States Intelligence Activities</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint221">(<a
+href="index.html#ref-ageint221" role="doc-biblioref">221 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">50.2</td>
+<td>Legal Authorities and Constraints - FISA and Surveillance Law</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint298">(<a
+href="index.html#ref-ageint298" role="doc-biblioref">298 2026</a>)</span>; <span
+class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">50.3</td>
+<td>Legal Authorities and Constraints - Intelligence Community
+Directives: Full Index (IRP/FAS)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint006">(<a
+href="index.html#ref-ageint006" role="doc-biblioref">006 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">50.4</td>
+<td>Legal Authorities and Constraints - CIA Classification Guide
+(National Archives)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint222">(<a
+href="index.html#ref-ageint222" role="doc-biblioref">222 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">50.5</td>
+<td>Legal Authorities and Constraints - Allied Legal Frameworks: RIPA,
+Investigatory Powers Act, GDPR</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint298">(<a
+href="index.html#ref-ageint298" role="doc-biblioref">298 2026</a>)</span>; <span
+class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">50.6</td>
+<td>Legal Authorities and Constraints - The International Law of
+Intelligence</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint298">(<a
+href="index.html#ref-ageint298" role="doc-biblioref">298 2026</a>)</span>; <span
+class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">51.99</td>
+<td>Ethics of Intelligence and Cognitive Security - V2 source-lane
+extension: bind Ethics of Intelligence and Cognitive Security to
+source-lane evidence, claim-ledger review, safe substitution,
+compliance/rights mapping, instructor deliverables, and explicit refresh
+triggers</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
+class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
+role="doc-biblioref">239 2026</a>)</span>; <span class="citation"
+data-cites="ageint240">(<a href="index.html#ref-ageint240"
+role="doc-biblioref">240 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">51.101</td>
+<td>Ethics of Intelligence and Cognitive Security - Deep expansion: add
+accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA
+worksheet, data-lineage registry, assessment-integrity protocol, agent
+incident drill, role-based competency map, and adversarial assurance
+cycle for Ethics of Intelligence and Cognitive Security</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint278">(<a
+href="index.html#ref-ageint278" role="doc-biblioref">278 2026</a>)</span>; <span
+class="citation" data-cites="ageint279">(<a href="index.html#ref-ageint279"
+role="doc-biblioref">279 2026</a>)</span>; <span class="citation"
+data-cites="ageint283">(<a href="index.html#ref-ageint283"
+role="doc-biblioref">283 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">51.102</td>
+<td>Ethics of Intelligence and Cognitive Security - Evidence-package
+expansion: add model/dataset documentation cards, transparency notice,
+records-retention audit trail, release/change-control gate,
+risk-exception memo, learner support plan, instructor question bank, and
+remediation backlog for Ethics of Intelligence and Cognitive
+Security</td>
+<td style="text-align: right;">3</td>
+<td><span class="citation" data-cites="ageint290">(<a
+href="index.html#ref-ageint290" role="doc-biblioref">290 2026</a>)</span>; <span
+class="citation" data-cites="ageint291">(<a href="index.html#ref-ageint291"
+role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
+data-cites="ageint294">(<a href="index.html#ref-ageint294"
+role="doc-biblioref">294 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">51.1</td>
+<td>Ethics of Intelligence and Cognitive Security - Intelligence Ethics:
+Deontological, Consequentialist, Virtue Frameworks</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint298">(<a
+href="index.html#ref-ageint298" role="doc-biblioref">298 2026</a>)</span>; <span
+class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">51.2</td>
+<td>Ethics of Intelligence and Cognitive Security - The Ethics of
+Cognitive Security (YorkSpace Dissertation)</td>
+<td style="text-align: right;">1</td>
+<td><span class="citation" data-cites="ageint172">(<a
+href="index.html#ref-ageint172" role="doc-biblioref">172 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">51.3</td>
+<td>Ethics of Intelligence and Cognitive Security - AI Ethics in
+Intelligence: Accountability, Transparency, Proportionality</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint298">(<a
+href="index.html#ref-ageint298" role="doc-biblioref">298 2026</a>)</span>; <span
+class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">51.4</td>
+<td>Ethics of Intelligence and Cognitive Security - Oversight
+Mechanisms: Congressional, Inspector General, FISA Court</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint298">(<a
+href="index.html#ref-ageint298" role="doc-biblioref">298 2026</a>)</span>; <span
+class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">51.5</td>
+<td>Ethics of Intelligence and Cognitive Security - Whistleblowing,
+Leaking, and the Epistemic Duty of Intelligence Professionals</td>
+<td style="text-align: right;">2</td>
+<td><span class="citation" data-cites="ageint298">(<a
+href="index.html#ref-ageint298" role="doc-biblioref">298 2026</a>)</span>; <span
+class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span></td>
+</tr>
+</tbody>
+</table></div>
+</main>
+</body>
+</html>

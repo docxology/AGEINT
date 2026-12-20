@@ -6,8 +6,6 @@ AGEINT citations are generated from source data, not patched into generated Mark
 
 ### Contributor recipe
 
-**Section anchor.** [@sec:bibliography_atlas].
-
 | Source type | Edit surface | Key format | When to use |
 |---|---|---|---|
 | Source-guide reference | `data/curriculum/references/` for bibliography rows; `data/curriculum/` for curriculum usage | `ageintNNN` | A parsed guide source supports a curriculum title or section. |
@@ -16,6 +14,8 @@ AGEINT citations are generated from source data, not patched into generated Mark
 
 Preserve the original `ageint001`–`ageint231` identities in
 `data/source_identity/`. Append new guide references after existing keys; do not
-renumber them. Use Pandoc citations such as `[@ageint137]` or
-`[@official_nist_ai_rmf]` and label-backed cross-references such as
-`[@sec:curriculum_orientation]` and `[@fig:ageint-curriculum-map]`.
+renumber them. Use each record's stable key in Pandoc citations. For example,
+`ageint137` identifies a guide entry and `official_nist_ai_rmf` identifies
+a source-quality support anchor. Use labels to link readers to the
+curriculum orientation [@sec:curriculum_orientation] and the curriculum
+map [@fig:ageint-curriculum-map].

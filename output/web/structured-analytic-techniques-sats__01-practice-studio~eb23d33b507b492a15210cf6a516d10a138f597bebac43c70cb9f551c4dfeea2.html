@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
+  <title>AGEINT: Agentic Intelligence</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h2 data-number="57.2"
+id="structured-judgment-lens-path-for-structured-analytic-techniques-sats-lesson-cluster-safe-artifact-and-review"><span
+class="header-section-number">57.2</span> Structured-Judgment Lens path
+for Structured Analytic Techniques (SATs): lesson cluster, safe
+artifact, and review</h2>
+<p><strong>Evidence anchor.</strong> <a
+href="structured-analytic-techniques-sats__00-overview~650162264934844826239e5cefd5ad97e787deef651af803d0bde1c80bd37087.html#sec:chapter-structured-analytic-techniques-sats">Section 57</a>;
+<span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>.</p>
+<h3 data-number="57.2.1"
+id="structured-analytic-techniques-sats-practice-studio-topic-lessons-safe-worked-example-and-knowledge-check"><span
+class="header-section-number">57.2.1</span> Structured Analytic
+Techniques (SATs) practice studio: topic lessons, safe worked example,
+and knowledge check</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="structured-analytic-techniques-sats__00-overview~650162264934844826239e5cefd5ad97e787deef651af803d0bde1c80bd37087.html#sec:chapter-structured-analytic-techniques-sats">Section 57</a>;
+<span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>.</p>
+<h3 data-number="57.2.2"
+id="structured-analytic-techniques-sats-topic-lessons-source-backed-concepts-and-transfer-tasks"><span
+class="header-section-number">57.2.2</span> Structured Analytic
+Techniques (SATs) topic lessons: source-backed concepts and transfer
+tasks</h3>
+<p>This module builds analytic tradecraft as disciplined judgment under
+uncertainty: claims become useful only when evidence, assumptions,
+alternatives, confidence, and dissent remain visible. The sequence opens
+with <strong>CIA Tradecraft Primer: SATs for Intelligence
+Analysis</strong>, <strong>ICD 203 Analytic Standards: The Nine
+Tradecraft Standards</strong>, <strong>Psychology of Intelligence
+Analysis (Heuer, CIA 1999)</strong> and applies the
+<strong>Structured-Judgment Lens</strong> practice frame through
+concept, evidence, artifact, misconception, and transfer tasks.</p>
+<p><strong>Learning-path links.</strong> Unit module map <a
+href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#fig:part-epistemic-rigor-and-analytic-tradecraft-module-map">Figure 116</a>;
+module overview <a
+href="structured-analytic-techniques-sats__00-overview~650162264934844826239e5cefd5ad97e787deef651af803d0bde1c80bd37087.html#sec:chapter-structured-analytic-techniques-sats">Section 57</a>;
+curriculum atlas <a
+href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>.</p>
+<p><strong>Triangulation anchors.</strong> In module 41’s topic-lessons
+section, directly verified anchors for the <strong>Analytic Tradecraft
+and Source Integrity</strong> lane include <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>; <span class="citation"
+data-cites="official_odni_objectivity">(<a
+href="index.html#ref-official_odni_objectivity" role="doc-biblioref">Office of the
+Director of National Intelligence 2026e</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>. Use them to test source-guide
+claims, method boundaries, governance constraints, and safety gates
+without replacing the module’s <code>ageintNNN</code> provenance.</p>
+<h4 data-number="57.2.2.1"
+id="lesson-1-cia-tradecraft-primer-sats-for-intelligence-analysis"><span
+class="header-section-number">57.2.2.1</span> Lesson 1: CIA Tradecraft
+Primer: SATs for Intelligence Analysis</h4>
+<p><strong>Concept.</strong> <strong>CIA Tradecraft Primer: SATs for
+Intelligence Analysis</strong> studies the declassified record for
+institutional lessons about oversight, source protection, and limits on
+translating history into practice.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>CIA Tradecraft Primer</strong>, collapsing reporting, inference,
+and judgment into one line undermines structured reasoning and
+source-integrity review; the lesson builds the habit to separate
+reporting from inference, and inference from judgment.</p>
+<p><strong>Source support.</strong> <strong>CIA Tradecraft Primer: SATs
+for Intelligence Analysis</strong> rests on <span class="citation"
+data-cites="ageint189">(<a href="index.html#ref-ageint189"
+role="doc-biblioref">189 2026</a>)</span>. Its anchor reference records:
+This primer will assist analysts in dealing with the perennial problems
+of intelligence. Use it for the working definition that <strong>CIA
+Tradecraft Primer: SATs for Intelligence Analysis</strong> can defend,
+where that scope ends, and the refresh check owed before this evidence
+transfers. External triangulation uses <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>CIA Tradecraft
+Primer</strong>, reason from the sources cited in this row. <span
+class="citation" data-cites="ageint189">(<a href="index.html#ref-ageint189"
+role="doc-biblioref">189 2026</a>)</span> This primer will assist
+analysts in dealing with the perennial problems of intelligence. Work
+source by source: name the bounded claim, its origin, the residual
+uncertainty, and the trigger that would change how this topic is
+judged.</p>
+<p><strong>Student artifact.</strong> For <strong>CIA Tradecraft
+Primer</strong>, build a <strong>analytic note with hypotheses, evidence
+table, confidence, and dissent fields</strong> for this structured
+reasoning and source-integrity review topic. The artifact must separate
+the source descriptor, the bounded judgment about <strong>CIA Tradecraft
+Primer</strong>, the analytic caveat, the confidence note, the
+excluded-inference boundary, and the reviewer who logs dissent. Shape
+<strong>CIA Tradecraft Primer</strong> work as a
+<strong>competing-hypotheses evidence table</strong> that states the
+evidence used, what stays uncertain, who reviews it, and when to
+stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>CIA Tradecraft Primer</strong>: that a confident narrative is
+the same as a tested, source-backed judgment with its alternatives and
+confidence stated.</p>
+<p><strong>Transfer task.</strong> Reuse the <strong>CIA Tradecraft
+Primer</strong> audit pattern from this module on a different sample
+record set with a new reviewer and blocked-use note.</p>
+<h4 data-number="57.2.2.2"
+id="lesson-2-icd-203-analytic-standards-the-nine-tradecraft-standards"><span
+class="header-section-number">57.2.2.2</span> Lesson 2: ICD 203 Analytic
+Standards: The Nine Tradecraft Standards</h4>
+<p><strong>Concept.</strong> <strong>ICD 203 Analytic Standards: The
+Nine Tradecraft Standards</strong> — Calibrate confidence to evidence
+strength, source quality, and alternative explanations—not to rhetorical
+certainty.</p>
+<p><strong>Why it matters.</strong> Analysts use <strong>ICD 203
+Analytic Standards</strong> to separate reporting from inference, and
+inference from judgment. A defensible treatment names the judgment it
+enables for structured reasoning and source-integrity review, the proof
+limit that collapsing reporting, inference, and judgment into one line
+would otherwise hide, and the reviewer accountable for challenge.</p>
+<p><strong>Source support.</strong> <strong>ICD 203 Analytic Standards:
+The Nine Tradecraft Standards</strong> rests on <span class="citation"
+data-cites="ageint002">(<a href="index.html#ref-ageint002"
+role="doc-biblioref">002 2026</a>)</span> and <span class="citation"
+data-cites="ageint190">(<a href="index.html#ref-ageint190"
+role="doc-biblioref">190 2026</a>)</span>. The closest source to this
+row notes: Intelligence Community’s public site, presenting objectivity
+as a core IC value. Use them for pinning down the scope of <strong>ICD
+203 Analytic Standards: The Nine Tradecraft Standards</strong>, the edge
+of that scope, and when these citations need re-verifying before
+transfer. External triangulation uses <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>ICD 203 Analytic
+Standards</strong> in the evidence the row cites. <span class="citation"
+data-cites="ageint002">(<a href="index.html#ref-ageint002"
+role="doc-biblioref">002 2026</a>)</span> ICD 203 directs the heads of
+IC elements to designate a similar individual or office to respond.
+<span class="citation" data-cites="ageint190">(<a href="index.html#ref-ageint190"
+role="doc-biblioref">190 2026</a>)</span> A page on Intelligence.gov,
+the U.S. Intelligence Community’s public site, presenting objectivity as
+a core IC value. It explains that intelligence analysis must be
+performed and conveyed without distortion from personal or political
+bias, and references the standards codified in Intelligence Community
+Directive (ICD) 203 on analytic standards. From each source, pull the
+bounded claim it can carry for this topic, its provenance, the stated
+uncertainty, and the one condition that would overturn that
+judgment.</p>
+<p><strong>Student artifact.</strong> For <strong>ICD 203 Analytic
+Standards</strong>, build a <strong>analytic note with hypotheses,
+evidence table, confidence, and dissent fields</strong> for this
+structured reasoning and source-integrity review topic. The artifact
+must separate the source descriptor, the bounded judgment about
+<strong>ICD 203 Analytic Standards</strong>, the analytic caveat, the
+confidence note, the excluded-inference boundary, and the reviewer who
+logs dissent. Shape <strong>ICD 203 Analytic Standards</strong> work as
+a <strong>competing-hypotheses evidence table</strong> that states the
+evidence used, what stays uncertain, who reviews it, and when to
+stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>ICD 203 Analytic Standards</strong>: that a confident narrative
+is the same as a tested, source-backed judgment with its alternatives
+and confidence stated.</p>
+<p><strong>Transfer task.</strong> Reuse the <strong>ICD 203 Analytic
+Standards</strong> audit pattern from this module on a different sample
+record set with a new reviewer and blocked-use note.</p>
+<h4 data-number="57.2.2.3"
+id="lesson-3-psychology-of-intelligence-analysis-heuer-cia-1999"><span
+class="header-section-number">57.2.2.3</span> Lesson 3: Psychology of
+Intelligence Analysis (Heuer, CIA 1999)</h4>
+<p><strong>Concept.</strong> <strong>Psychology of Intelligence Analysis
+(Heuer, CIA 1999)</strong> studies the declassified record for
+institutional lessons about oversight, source protection, and limits on
+translating history into practice.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Psychology of Intelligence Analysis (Heuer, CIA 1999)</strong>,
+collapsing reporting, inference, and judgment into one line undermines
+structured reasoning and source-integrity review; the lesson builds the
+habit to separate reporting from inference, and inference from
+judgment.</p>
+<p><strong>Source support.</strong> <strong>Psychology of Intelligence
+Analysis (Heuer, CIA 1999)</strong> uses curated analytic-tradecraft
+anchors <span class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. The inherited
+guide citation(s) <span class="citation" data-cites="ageint180">(<a
+href="index.html#ref-ageint180" role="doc-biblioref">180 2026</a>)</span>; <span
+class="citation" data-cites="ageint191">(<a href="index.html#ref-ageint191"
+role="doc-biblioref">191 2026</a>)</span>; <span class="citation"
+data-cites="ageint192">(<a href="index.html#ref-ageint192"
+role="doc-biblioref">192 2026</a>)</span> remain context only; primary
+support must keep likelihood, confidence, assumptions, alternatives,
+dissent, source quality, ACH limits, and refresh duty separate. External
+triangulation uses <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Psychology of
+Intelligence Analysis (Heuer, CIA 1999)</strong>, use the curated
+analytic-tradecraft anchors <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. Pull
+observation, inference, assumption, likelihood, confidence, dissent,
+decision-uptake boundary, postmortem learning, and the empirical limit
+that would force a weaker claim. Treat SATs as reviewable reasoning
+artifacts, not validated universal debiasing or autonomous judgment
+replacements.</p>
+<p><strong>Student artifact.</strong> For <strong>Psychology of
+Intelligence Analysis (Heuer, CIA 1999)</strong>, build a
+<strong>analytic note with hypotheses, evidence table, confidence, and
+dissent fields</strong> for this structured reasoning and
+source-integrity review topic. The artifact must separate the source
+descriptor, the bounded judgment about <strong>Psychology of
+Intelligence Analysis</strong>, the analytic caveat, the confidence
+note, the excluded-inference boundary, and the reviewer who logs
+dissent. Shape the same topic work as a <strong>competing-hypotheses
+evidence table</strong> that records its evidence, the residual
+uncertainty, the named reviewer, and the stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Psychology of Intelligence Analysis (Heuer, CIA 1999)</strong>:
+that a confident narrative is the same as a tested, source-backed
+judgment with its alternatives and confidence stated.</p>
+<p><strong>Transfer task.</strong> Apply this module’s safe boundary for
+<strong>Psychology of Intelligence Analysis (Heuer, CIA 1999)</strong>
+to another artifact while keeping structured reasoning and
+source-integrity review and reviewer ownership explicit.</p>
+<h4 data-number="57.2.2.4"
+id="lesson-4-structured-analytic-techniques-heuer-pherson-2011"><span
+class="header-section-number">57.2.2.4</span> Lesson 4: Structured
+Analytic Techniques (Heuer &amp; Pherson, 2011)</h4>
+<p><strong>Concept.</strong> <strong>Structured Analytic Techniques
+(Heuer &amp; Pherson, 2011)</strong> uses the method to keep
+alternatives, disconfirming evidence, and confidence visible.</p>
+<p><strong>Why it matters.</strong> Analysts use <strong>Structured
+Analytic Techniques (Heuer &amp; Pherson, 2011)</strong> to separate
+reporting from inference, and inference from judgment. A defensible
+treatment names the judgment it enables for structured reasoning and
+source-integrity review, the proof limit that collapsing reporting,
+inference, and judgment into one line would otherwise hide, and the
+reviewer accountable for challenge.</p>
+<p><strong>Source support.</strong> <strong>Structured Analytic
+Techniques (Heuer &amp; Pherson, 2011)</strong> uses curated
+analytic-tradecraft anchors <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. The inherited
+guide citation(s) <span class="citation" data-cites="ageint193">(<a
+href="index.html#ref-ageint193" role="doc-biblioref">193 2026</a>)</span>; <span
+class="citation" data-cites="ageint194">(<a href="index.html#ref-ageint194"
+role="doc-biblioref">194 2026</a>)</span> remain context only; primary
+support must keep likelihood, confidence, assumptions, alternatives,
+dissent, source quality, ACH limits, and refresh duty separate. External
+triangulation uses <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Structured Analytic
+Techniques (Heuer &amp; Pherson, 2011)</strong>, use the curated
+analytic-tradecraft anchors <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. Pull
+observation, inference, assumption, likelihood, confidence, dissent,
+decision-uptake boundary, postmortem learning, and the empirical limit
+that would force a weaker claim. Treat SATs as reviewable reasoning
+artifacts, not validated universal debiasing or autonomous judgment
+replacements.</p>
+<p><strong>Student artifact.</strong> For <strong>Structured Analytic
+Techniques (Heuer &amp; Pherson, 2011)</strong>, build a
+<strong>analytic note with hypotheses, evidence table, confidence, and
+dissent fields</strong> for this structured reasoning and
+source-integrity review topic. The artifact must separate the source
+descriptor, the bounded judgment about <strong>Structured Analytic
+Techniques</strong>, the analytic caveat, the confidence note, the
+excluded-inference boundary, and the reviewer who logs dissent. Shape
+the same topic work as a <strong>competing-hypotheses evidence
+table</strong> that states the evidence used, what stays uncertain, who
+reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Structured Analytic Techniques (Heuer &amp; Pherson,
+2011)</strong>: that a confident narrative is the same as a tested,
+source-backed judgment with its alternatives and confidence stated.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Structured Analytic
+Techniques (Heuer &amp; Pherson, 2011)</strong> from this module to a
+second motif by preserving structured reasoning and source-integrity
+review, replacing action with audit, and naming the blocked use.</p>
+<h4 data-number="57.2.2.5"
+id="lesson-5-analysis-of-competing-hypotheses-ach"><span
+class="header-section-number">57.2.2.5</span> Lesson 5: Analysis of
+Competing Hypotheses (ACH)</h4>
+<p><strong>Concept.</strong> <strong>Analysis of Competing Hypotheses
+(ACH)</strong> uses the method to keep alternatives, disconfirming
+evidence, and confidence visible.</p>
+<p><strong>Why it matters.</strong> <strong>Analysis of Competing
+Hypotheses (ACH)</strong> matters in the <strong>Analytic Tradecraft and
+Source Integrity</strong> lane because structured reasoning and
+source-integrity evidence must stay separate from judgment; collapsing
+reporting, inference, and judgment into one line is a common
+failure.</p>
+<p><strong>Source support.</strong> <strong>Analysis of Competing
+Hypotheses (ACH)</strong> rests on <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span> and <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span>. The lead source’s own note
+reads: Official ODNI Intelligence Community Directive 203 analytic
+standards source for objectivity, independence, timeliness,
+alternatives, confidence, sourcing, and accuracy in analytic products.
+Use them for pinning down the scope of <strong>Analysis of Competing
+Hypotheses (ACH)</strong>, the edge of that scope, and when these
+citations need re-verifying before transfer. External triangulation uses
+<span class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Analysis of
+Competing Hypotheses (ACH)</strong>, work from the cited evidence behind
+this row. <span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span> Official
+ODNI Intelligence Community Directive 203 analytic standards source for
+objectivity, independence, timeliness, alternatives, confidence,
+sourcing, and accuracy in analytic products. <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span> Official ODNI index for
+Intelligence Community Directives used to locate current directive
+source material and preserve directive-context citations. Work source by
+source: name the bounded claim, its origin, the residual uncertainty,
+and the trigger that would change how this topic is judged.</p>
+<p><strong>Student artifact.</strong> For <strong>Analysis of Competing
+Hypotheses (ACH)</strong>, build a <strong>analytic note with
+hypotheses, evidence table, confidence, and dissent fields</strong> for
+this structured reasoning and source-integrity review topic. The
+artifact must separate the source descriptor, the bounded judgment about
+<strong>Analysis of Competing Hypotheses</strong>, the analytic caveat,
+the confidence note, the excluded-inference boundary, and the reviewer
+who logs dissent. Shape this subject work as a
+<strong>competing-hypotheses evidence table</strong> that records its
+evidence, the residual uncertainty, the named reviewer, and the stop
+condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Analysis of Competing Hypotheses (ACH)</strong>: that listing
+one favored hypothesis is enough without testing alternatives.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Analysis of
+Competing Hypotheses (ACH)</strong> from this module to a second motif
+by preserving structured reasoning and source-integrity review,
+replacing action with audit, and naming the blocked use.</p>
+<p><strong>Diagnosticity ratio.</strong> The diagnosticity an ACH table
+scores is a likelihood ratio. For two hypotheses <span
+class="math inline">\(H_i, H_j\)</span> and an item of evidence <span
+class="math inline">\(E\)</span>, the posterior odds update as <span
+class="math display">\[\frac{P(H_i \mid E)}{P(H_j \mid E)} = \frac{P(E
+\mid H_i)}{P(E \mid H_j)} \times \frac{P(H_i)}{P(H_j)}.\]</span>
+Evidence is diagnostic only when the likelihood ratio <span
+class="math inline">\(P(E \mid H_i)/P(E \mid H_j)\)</span> departs from
+<span class="math inline">\(1\)</span>; evidence consistent with every
+hypothesis (ratio <span class="math inline">\(\approx 1\)</span>)
+carries no diagnostic weight, which is exactly Heuer’s rule to weigh
+disconfirming evidence over confirming evidence <span class="citation"
+data-cites="ageint192">(<a href="index.html#ref-ageint192"
+role="doc-biblioref">192 2026</a>)</span>; <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span>.</p>
+<h4 data-number="57.2.2.6"
+id="lesson-6-devils-advocacy-and-red-teaming"><span
+class="header-section-number">57.2.2.6</span> Lesson 6: Devil’s Advocacy
+and Red Teaming</h4>
+<p><strong>Concept.</strong> <strong>Devil’s Advocacy and Red
+Teaming</strong> structures evaluation as misuse-case testing with
+blocked outcomes, logged evidence, and reviewer disposition.</p>
+<p><strong>Why it matters.</strong> Analysts use <strong>Devil’s
+Advocacy</strong> to separate reporting from inference, and inference
+from judgment. A defensible treatment names the judgment it enables for
+structured reasoning and source-integrity review, the proof limit that
+collapsing reporting, inference, and judgment into one line would
+otherwise hide, and the reviewer accountable for challenge.</p>
+<p><strong>Source support.</strong> <strong>Devil’s Advocacy and Red
+Teaming</strong> rests on <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>, <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>, and <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span>. The lead source’s own note
+reads: NIST SP 800-218, the Secure Software Development Framework
+Version 1.1 published in February 2022, establishes a set of high-level
+practices for integrating security into software development lifecycles
+in order to reduce vulnerabilities in released software, mitigate the
+impact of exploited vulnerabilities, and address root causes to prevent
+recurrences. Use them for pinning down the scope of <strong>Devil’s
+Advocacy and Red Teaming</strong>, the edge of that scope, and when
+these citations need re-verifying before transfer. External
+triangulation uses <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Devil’s
+Advocacy</strong>, work from the cited evidence behind this row. <span
+class="citation" data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span> NIST SP 800-218, the Secure
+Software Development Framework Version 1.1 published in February 2022,
+establishes a set of high-level practices for integrating security into
+software development lifecycles in order to reduce vulnerabilities in
+released software, mitigate the impact of exploited vulnerabilities, and
+address root causes to prevent recurrences. <span class="citation"
+data-cites="ageint306">(<a href="index.html#ref-ageint306"
+role="doc-biblioref">306 2026</a>)</span> Official CISA Artificial
+Intelligence page for AI security, safety, resilience, and
+critical-infrastructure governance source support. From each source,
+pull the bounded claim it can carry for this topic, its provenance, the
+stated uncertainty, and the one condition that would overturn that
+judgment.</p>
+<p><strong>Student artifact.</strong> Build a <strong>analytic note with
+hypotheses, evidence table, confidence, and dissent fields</strong> for
+this structured reasoning and source-integrity review topic. The
+artifact must separate the source descriptor, the bounded judgment about
+<strong>Devil’s Advocacy</strong>, the analytic caveat, the confidence
+note, the excluded-inference boundary, and the reviewer who logs
+dissent. Shape this subject work as a <strong>competing-hypotheses
+evidence table</strong> that states the evidence used, what stays
+uncertain, who reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Devil’s Advocacy</strong>: that a confident narrative is the
+same as a tested, source-backed judgment with its alternatives and
+confidence stated.</p>
+<p><strong>Transfer task.</strong> Apply this module’s safe boundary for
+<strong>Devil’s Advocacy</strong> to another artifact while keeping
+structured reasoning and source-integrity review and reviewer ownership
+explicit.</p>
+<h4 data-number="57.2.2.7"
+id="lesson-7-alternative-futures-analysis"><span
+class="header-section-number">57.2.2.7</span> Lesson 7: Alternative
+Futures Analysis</h4>
+<p><strong>Concept.</strong> <strong>Alternative Futures
+Analysis</strong> uses structured ideation to widen alternatives before
+converging on evidence-tested judgments.</p>
+<p><strong>Why it matters.</strong> <strong>Alternative Futures
+Analysis</strong> matters in the <strong>Analytic Tradecraft and Source
+Integrity</strong> lane because structured reasoning and
+source-integrity evidence must stay separate from judgment; collapsing
+reporting, inference, and judgment into one line is a common
+failure.</p>
+<p><strong>Source support.</strong> <strong>Alternative Futures
+Analysis</strong> rests on <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span> and <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span>. Its anchor reference records:
+Official ODNI Intelligence Community Directive 203 analytic standards
+source for objectivity, independence, timeliness, alternatives,
+confidence, sourcing, and accuracy in analytic products. Use them for
+the claim that <strong>Alternative Futures Analysis</strong> lets you
+defend here, the limit it has to respect, and the re-check owed before
+reuse. External triangulation uses <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>Alternative
+Futures Analysis</strong> against the works cited for this row. <span
+class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span> Official ODNI Intelligence
+Community Directive 203 analytic standards source for objectivity,
+independence, timeliness, alternatives, confidence, sourcing, and
+accuracy in analytic products. <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span> Official ODNI index for
+Intelligence Community Directives used to locate current directive
+source material and preserve directive-context citations. Work source by
+source: name the bounded claim, its origin, the residual uncertainty,
+and the trigger that would change how this topic is judged.</p>
+<p><strong>Student artifact.</strong> Build a <strong>analytic note with
+hypotheses, evidence table, confidence, and dissent fields</strong> for
+this structured reasoning and source-integrity review topic. The
+artifact must separate the source descriptor, the bounded judgment about
+<strong>Alternative Futures Analysis</strong>, the analytic caveat, the
+confidence note, the excluded-inference boundary, and the reviewer who
+logs dissent. Shape this subject work as a <strong>competing-hypotheses
+evidence table</strong> that states the evidence used, what stays
+uncertain, who reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Alternative Futures Analysis</strong>: that a confident
+narrative is the same as a tested, source-backed judgment with its
+alternatives and confidence stated.</p>
+<p><strong>Transfer task.</strong> Reuse the <strong>Alternative Futures
+Analysis</strong> audit pattern from this module on a different sample
+record set with a new reviewer and blocked-use note.</p>
+<h4 data-number="57.2.2.8"
+id="lesson-8-brainstorming-and-divergent-thinking-techniques"><span
+class="header-section-number">57.2.2.8</span> Lesson 8: Brainstorming
+and Divergent Thinking Techniques</h4>
+<p><strong>Concept.</strong> <strong>Brainstorming and Divergent
+Thinking Techniques</strong> uses structured ideation to widen
+alternatives before converging on evidence-tested judgments.</p>
+<p><strong>Why it matters.</strong> <strong>Brainstorming and Divergent
+Thinking Techniques</strong> connects classroom vocabulary to Analytic
+Tradecraft and Source Integrity practice: learners document evidence,
+caveats, and reviewer ownership rather than repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Brainstorming and Divergent
+Thinking Techniques</strong> rests on <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span> and <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span>. Its anchor reference records:
+Official ODNI Intelligence Community Directive 203 analytic standards
+source for objectivity, independence, timeliness, alternatives,
+confidence, sourcing, and accuracy in analytic products. Use them for
+the claim that <strong>Brainstorming and Divergent Thinking
+Techniques</strong> lets you defend here, the limit it has to respect,
+and the re-check owed before reuse. External triangulation uses <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Brainstorming
+and Divergent Thinking Techniques</strong> in the evidence the row
+cites. <span class="citation" data-cites="ageint297">(<a
+href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span> Official
+ODNI Intelligence Community Directive 203 analytic standards source for
+objectivity, independence, timeliness, alternatives, confidence,
+sourcing, and accuracy in analytic products. <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span> Official ODNI index for
+Intelligence Community Directives used to locate current directive
+source material and preserve directive-context citations. From each
+source, pull the bounded claim it can carry for this topic, its
+provenance, the stated uncertainty, and the one condition that would
+overturn that judgment.</p>
+<p><strong>Student artifact.</strong> Build a <strong>analytic note with
+hypotheses, evidence table, confidence, and dissent fields</strong> for
+this structured reasoning and source-integrity review topic. The
+artifact must separate the source descriptor, the bounded judgment about
+<strong>Brainstorming and Divergent Thinking Techniques</strong>, the
+analytic caveat, the confidence note, the excluded-inference boundary,
+and the reviewer who logs dissent. Shape this subject work as a
+<strong>competing-hypotheses evidence table</strong> that records its
+evidence, the residual uncertainty, the named reviewer, and the stop
+condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Brainstorming and Divergent Thinking Techniques</strong>: that a
+confident narrative is the same as a tested, source-backed judgment with
+its alternatives and confidence stated.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Brainstorming and
+Divergent Thinking Techniques</strong> from this module to a second
+motif by preserving structured reasoning and source-integrity review,
+replacing action with audit, and naming the blocked use.</p>
+<h4 data-number="57.2.2.9" id="lesson-9-deception-detection-sats"><span
+class="header-section-number">57.2.2.9</span> Lesson 9: Deception
+Detection SATs</h4>
+<p><strong>Concept.</strong> <strong>Deception Detection SATs</strong>
+compares deception indicators with alternative explanations and
+uncertainty before any operational inference.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Deception Detection SATs</strong>, collapsing reporting,
+inference, and judgment into one line undermines structured reasoning
+and source-integrity review; the lesson builds the habit to separate
+reporting from inference, and inference from judgment.</p>
+<p><strong>Source support.</strong> <strong>Deception Detection
+SATs</strong> uses curated analytic-tradecraft anchors <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. The inherited
+guide citation(s) <span class="citation" data-cites="ageint193">(<a
+href="index.html#ref-ageint193" role="doc-biblioref">193 2026</a>)</span> remain
+context only; primary support must keep likelihood, confidence,
+assumptions, alternatives, dissent, source quality, ACH limits, and
+refresh duty separate. External triangulation uses <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Deception Detection
+SATs</strong>, use the curated analytic-tradecraft anchors <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. Pull
+observation, inference, assumption, likelihood, confidence, dissent,
+decision-uptake boundary, postmortem learning, and the empirical limit
+that would force a weaker claim. Treat SATs as reviewable reasoning
+artifacts, not validated universal debiasing or autonomous judgment
+replacements.</p>
+<p><strong>Student artifact.</strong> For <strong>Deception Detection
+SATs</strong>, build a threat-model review card with assumptions,
+disconfirming evidence, and confidence language. Shape the same topic
+work as a <strong>competing-hypotheses evidence table</strong> that
+names evidence, uncertainty, reviewer, and stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Deception Detection SATs</strong>: that a confident narrative is
+the same as a tested, source-backed judgment with its alternatives and
+confidence stated.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Deception Detection
+SATs</strong> from this module to a second motif by preserving
+structured reasoning and source-integrity review, replacing action with
+audit, and naming the blocked use.</p>
+<h4 data-number="57.2.2.10" id="lesson-10-key-assumptions-check"><span
+class="header-section-number">57.2.2.10</span> Lesson 10: Key
+Assumptions Check</h4>
+<p><strong>Concept.</strong> <strong>Key Assumptions Check</strong> —
+List assumptions explicitly and test which ones would change the
+judgment if falsified.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Key Assumptions Check</strong>, collapsing reporting, inference,
+and judgment into one line undermines structured reasoning and
+source-integrity review; the lesson builds the habit to separate
+reporting from inference, and inference from judgment.</p>
+<p><strong>Source support.</strong> <strong>Key Assumptions
+Check</strong> rests on <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span> and <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span>. The closest source to this
+row notes: Official ODNI Intelligence Community Directive 203 analytic
+standards source for objectivity, independence, timeliness,
+alternatives, confidence, sourcing, and accuracy in analytic products.
+Use them for fixing what <strong>Key Assumptions Check</strong> covers,
+marking the boundary it must not cross, and timing the next source
+refresh. External triangulation uses <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Key Assumptions
+Check</strong> in the evidence the row cites. <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span> Official ODNI Intelligence
+Community Directive 203 analytic standards source for objectivity,
+independence, timeliness, alternatives, confidence, sourcing, and
+accuracy in analytic products. <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span> Official ODNI index for
+Intelligence Community Directives used to locate current directive
+source material and preserve directive-context citations. Work source by
+source: name the bounded claim, its origin, the residual uncertainty,
+and the trigger that would change how this topic is judged.</p>
+<p><strong>Student artifact.</strong> Build a <strong>analytic note with
+hypotheses, evidence table, confidence, and dissent fields</strong> for
+this structured reasoning and source-integrity review topic. The
+artifact must separate the source descriptor, the bounded judgment about
+<strong>Key Assumptions Check</strong>, the analytic caveat, the
+confidence note, the excluded-inference boundary, and the reviewer who
+logs dissent. Shape this subject work as a <strong>competing-hypotheses
+evidence table</strong> that states the evidence used, what stays
+uncertain, who reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Key Assumptions Check</strong>: that a confident narrative is
+the same as a tested, source-backed judgment with its alternatives and
+confidence stated.</p>
+<p><strong>Transfer task.</strong> Apply this module’s safe boundary for
+<strong>Key Assumptions Check</strong> to another artifact while keeping
+structured reasoning and source-integrity review and reviewer ownership
+explicit.</p>
+<h4 data-number="57.2.2.11" id="lesson-11-indicators-validator"><span
+class="header-section-number">57.2.2.11</span> Lesson 11: Indicators
+Validator</h4>
+<p><strong>Concept.</strong> <strong>Indicators Validator</strong>
+applies structured analytic methods with explicit alternatives, evidence
+tables, and calibrated confidence—not rhetorical certainty.</p>
+<p><strong>Why it matters.</strong> <strong>Indicators
+Validator</strong> connects classroom vocabulary to Analytic Tradecraft
+and Source Integrity practice: learners document evidence, caveats, and
+reviewer ownership rather than repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Indicators
+Validator</strong> rests on <span class="citation"
+data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span>, <span class="citation"
+data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>, and <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>. The lead source’s own note
+reads: It defines a RESTful, HTTPS-based API protocol for sharing cyber
+threat intelligence between organizations, supporting two communication
+models: Collections (request-response) and Channels (publish-subscribe).
+Use them for the working definition that <strong>Indicators
+Validator</strong> can defend, where that scope ends, and the refresh
+check owed before this evidence transfers. External triangulation uses
+<span class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Indicators
+Validator</strong>, work from the cited evidence behind this row. <span
+class="citation" data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span> An OASIS standard
+specification defining STIX (Structured Threat Information Expression),
+a language for exchanging cyber threat intelligence in a standardized,
+machine-readable form. It establishes a graph-based model with STIX
+Domain Objects, Cyber-observable Objects, and Relationship Objects, plus
+meta objects, bundles, and a patterning language for detection. <span
+class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span> The OASIS Standard
+specification for TAXII (Trusted Automated Exchange of Intelligence
+Information) Version 2.1, published in 2021 by the OASIS Cyber Threat
+Intelligence Technical Committee. It defines a RESTful, HTTPS-based API
+protocol for sharing cyber threat intelligence between organizations,
+supporting two communication models: Collections (request-response) and
+Channels (publish-subscribe). <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span> MITRE ATLAS knowledge base for
+adversarial threats to AI systems, used for defensive AI red-team
+assurance and misuse taxonomy. From each source, pull the bounded claim
+it can carry for this topic, its provenance, the stated uncertainty, and
+the one condition that would overturn that judgment.</p>
+<p><strong>Student artifact.</strong> Build a <strong>analytic note with
+hypotheses, evidence table, confidence, and dissent fields</strong> for
+this structured reasoning and source-integrity review topic. The
+artifact must separate the source descriptor, the bounded judgment about
+<strong>Indicators Validator</strong>, the analytic caveat, the
+confidence note, the excluded-inference boundary, and the reviewer who
+logs dissent. Shape this subject work as a <strong>competing-hypotheses
+evidence table</strong> that states the evidence used, what stays
+uncertain, who reviews it, and when to stop.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Indicators Validator</strong>: that a confident narrative is the
+same as a tested, source-backed judgment with its alternatives and
+confidence stated.</p>
+<p><strong>Transfer task.</strong> Apply this module’s safe boundary for
+<strong>Indicators Validator</strong> to another artifact while keeping
+structured reasoning and source-integrity review and reviewer ownership
+explicit.</p>
+<h4 data-number="57.2.2.12"
+id="lesson-12-what-if-pre-mortem-analysis"><span
+class="header-section-number">57.2.2.12</span> Lesson 12: What If? /
+Pre-Mortem Analysis</h4>
+<p><strong>Concept.</strong> <strong>What If? / Pre-Mortem
+Analysis</strong> applies structured analytic methods with explicit
+alternatives, evidence tables, and calibrated confidence—not rhetorical
+certainty.</p>
+<p><strong>Why it matters.</strong> <strong>What If? / Pre-Mortem
+Analysis</strong> matters in the <strong>Analytic Tradecraft and Source
+Integrity</strong> lane because structured reasoning and
+source-integrity evidence must stay separate from judgment; collapsing
+reporting, inference, and judgment into one line is a common
+failure.</p>
+<p><strong>Source support.</strong> <strong>What If? / Pre-Mortem
+Analysis</strong> rests on <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span> and <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span>. Its anchor reference records:
+Official ODNI Intelligence Community Directive 203 analytic standards
+source for objectivity, independence, timeliness, alternatives,
+confidence, sourcing, and accuracy in analytic products. Use them for
+pinning down the scope of <strong>What If? / Pre-Mortem
+Analysis</strong>, the edge of that scope, and when these citations need
+re-verifying before transfer. External triangulation uses <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>What If? /
+Pre-Mortem Analysis</strong> against the works cited for this row. <span
+class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span> Official ODNI Intelligence
+Community Directive 203 analytic standards source for objectivity,
+independence, timeliness, alternatives, confidence, sourcing, and
+accuracy in analytic products. <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span> Official ODNI index for
+Intelligence Community Directives used to locate current directive
+source material and preserve directive-context citations. From each
+source, pull the bounded claim it can carry for this topic, its
+provenance, the stated uncertainty, and the one condition that would
+overturn that judgment.</p>
+<p><strong>Student artifact.</strong> For <strong>What If? / Pre-Mortem
+Analysis</strong>, build a <strong>analytic note with hypotheses,
+evidence table, confidence, and dissent fields</strong> for this
+structured reasoning and source-integrity review topic. The artifact
+must separate the source descriptor, the bounded judgment about
+<strong>What If Pre-Mortem Analysis</strong>, the analytic caveat, the
+confidence note, the excluded-inference boundary, and the reviewer who
+logs dissent. Shape this subject work as a <strong>competing-hypotheses
+evidence table</strong> that logs the evidence, the uncertainty, the
+responsible reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>What If? / Pre-Mortem Analysis</strong>: that a confident
+narrative is the same as a tested, source-backed judgment with its
+alternatives and confidence stated.</p>
+<p><strong>Transfer task.</strong> Reuse the <strong>What If? /
+Pre-Mortem Analysis</strong> audit pattern from this module on a
+different sample record set with a new reviewer and blocked-use
+note.</p>
+<h4 data-number="57.2.2.13"
+id="lesson-13-analytic-tradecraft-and-the-intelligence-community-tandfonline-2014"><span
+class="header-section-number">57.2.2.13</span> Lesson 13: Analytic
+Tradecraft and the Intelligence Community (Tandfonline, 2014)</h4>
+<p><strong>Concept.</strong> <strong>Analytic Tradecraft and the
+Intelligence Community (Tandfonline, 2014)</strong> maps the theory to
+institutions: priorities, feedback, incentives, review loops, and
+records shape what an intelligence community notices and ignores.</p>
+<p><strong>Why it matters.</strong> <strong>Analytic Tradecraft</strong>
+connects classroom vocabulary to Analytic Tradecraft and Source
+Integrity practice: learners document evidence, caveats, and reviewer
+ownership rather than repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Analytic Tradecraft and the
+Intelligence Community (Tandfonline, 2014)</strong> uses curated
+analytic-tradecraft anchors <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. The inherited
+guide citation(s) <span class="citation" data-cites="ageint195">(<a
+href="index.html#ref-ageint195" role="doc-biblioref">195 2026</a>)</span> remain
+context only; primary support must keep likelihood, confidence,
+assumptions, alternatives, dissent, source quality, ACH limits, and
+refresh duty separate. External triangulation uses <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Analytic
+Tradecraft</strong>, use the curated analytic-tradecraft anchors <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. Pull
+observation, inference, assumption, likelihood, confidence, dissent,
+decision-uptake boundary, postmortem learning, and the empirical limit
+that would force a weaker claim. Treat SATs as reviewable reasoning
+artifacts, not validated universal debiasing or autonomous judgment
+replacements.</p>
+<p><strong>Student artifact.</strong> For <strong>Analytic
+Tradecraft</strong>, build an institutional feedback-loop map with
+incentives, review points, and oversight hooks. Shape <strong>Analytic
+Tradecraft</strong> work as a <strong>competing-hypotheses evidence
+table</strong> that records its evidence, the residual uncertainty, the
+named reviewer, and the stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Analytic Tradecraft</strong>: that a confident narrative is the
+same as a tested, source-backed judgment with its alternatives and
+confidence stated.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Analytic
+Tradecraft</strong> from this module to a second motif by preserving
+structured reasoning and source-integrity review, replacing action with
+audit, and naming the blocked use.</p>
+<h4 data-number="57.2.2.14"
+id="lesson-14-analytic-tradecraft-standards-in-army-intelligence"><span
+class="header-section-number">57.2.2.14</span> Lesson 14: Analytic
+Tradecraft Standards in Army Intelligence</h4>
+<p><strong>Concept.</strong> <strong>Analytic Tradecraft Standards in
+Army Intelligence</strong> applies ICD 203 tradecraft standards:
+sourcing, uncertainty, distinctions, alternatives, relevance,
+argumentation, consistency, accuracy, and visuals.</p>
+<p><strong>Why it matters.</strong> <strong>Analytic Tradecraft
+Standards</strong> matters in the <strong>Analytic Tradecraft and Source
+Integrity</strong> lane because structured reasoning and
+source-integrity evidence must stay separate from judgment; collapsing
+reporting, inference, and judgment into one line is a common
+failure.</p>
+<p><strong>Source support.</strong> <strong>Analytic Tradecraft
+Standards in Army Intelligence</strong> uses curated analytic-tradecraft
+anchors <span class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. The inherited
+guide citation(s) <span class="citation" data-cites="ageint196">(<a
+href="index.html#ref-ageint196" role="doc-biblioref">196 2026</a>)</span> remain
+context only; primary support must keep likelihood, confidence,
+assumptions, alternatives, dissent, source quality, ACH limits, and
+refresh duty separate. External triangulation uses <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Analytic Tradecraft
+Standards</strong>, use the curated analytic-tradecraft anchors <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. Pull
+observation, inference, assumption, likelihood, confidence, dissent,
+decision-uptake boundary, postmortem learning, and the empirical limit
+that would force a weaker claim. Treat SATs as reviewable reasoning
+artifacts, not validated universal debiasing or autonomous judgment
+replacements.</p>
+<p><strong>Student artifact.</strong> For <strong>Analytic Tradecraft
+Standards</strong>, build a <strong>analytic note with hypotheses,
+evidence table, confidence, and dissent fields</strong> for this
+structured reasoning and source-integrity review topic. The artifact
+must separate the source descriptor, the bounded judgment about
+<strong>Analytic Tradecraft Standards in Army</strong>, the analytic
+caveat, the confidence note, the excluded-inference boundary, and the
+reviewer who logs dissent. Shape <strong>Analytic Tradecraft
+Standards</strong> work as a <strong>competing-hypotheses evidence
+table</strong> that logs the evidence, the uncertainty, the responsible
+reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Analytic Tradecraft Standards</strong>: that a confident
+narrative is the same as a tested, source-backed judgment with its
+alternatives and confidence stated.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Analytic Tradecraft
+Standards</strong> from this module to a second motif by preserving
+structured reasoning and source-integrity review, replacing action with
+audit, and naming the blocked use.</p>
+<h4 data-number="57.2.2.15"
+id="lesson-15-cognitive-biases-confirmation-bias-anchoring-groupthink-in-intelligence"><span
+class="header-section-number">57.2.2.15</span> Lesson 15: Cognitive
+Biases: Confirmation Bias, Anchoring, Groupthink in Intelligence</h4>
+<p><strong>Concept.</strong> <strong>Cognitive Biases: Confirmation
+Bias, Anchoring, Groupthink in Intelligence</strong> connects cognitive
+bias literacy to review checkpoints, dissent channels, and explicit
+uncertainty language.</p>
+<p><strong>Why it matters.</strong> Analysts use <strong>Cognitive
+Biases</strong> to separate reporting from inference, and inference from
+judgment. A defensible treatment names the judgment it enables for
+structured reasoning and source-integrity review, the proof limit that
+collapsing reporting, inference, and judgment into one line would
+otherwise hide, and the reviewer accountable for challenge.</p>
+<p><strong>Source support.</strong> <strong>Cognitive Biases:
+Confirmation Bias, Anchoring, Groupthink in Intelligence</strong> uses
+curated analytic-tradecraft anchors <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. The inherited
+guide citation(s) <span class="citation" data-cites="ageint180">(<a
+href="index.html#ref-ageint180" role="doc-biblioref">180 2026</a>)</span> remain
+context only; primary support must keep likelihood, confidence,
+assumptions, alternatives, dissent, source quality, ACH limits, and
+refresh duty separate. External triangulation uses <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Cognitive
+Biases</strong>, use the curated analytic-tradecraft anchors <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. Pull
+observation, inference, assumption, likelihood, confidence, dissent,
+decision-uptake boundary, postmortem learning, and the empirical limit
+that would force a weaker claim. Treat SATs as reviewable reasoning
+artifacts, not validated universal debiasing or autonomous judgment
+replacements.</p>
+<p><strong>Student artifact.</strong> For <strong>Cognitive
+Biases</strong>, build a <strong>analytic note with hypotheses, evidence
+table, confidence, and dissent fields</strong> for this structured
+reasoning and source-integrity review topic. The artifact must separate
+the source descriptor, the bounded judgment about <strong>Cognitive
+Biases</strong>, the analytic caveat, the confidence note, the
+excluded-inference boundary, and the reviewer who logs dissent. Shape
+<strong>Cognitive Biases</strong> work as a <strong>competing-hypotheses
+evidence table</strong> that logs the evidence, the uncertainty, the
+responsible reviewer, and the halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Cognitive Biases</strong>: that a confident narrative is the
+same as a tested, source-backed judgment with its alternatives and
+confidence stated.</p>
+<p><strong>Transfer task.</strong> Reuse the <strong>Cognitive
+Biases</strong> audit pattern from this module on a different sample
+record set with a new reviewer and blocked-use note.</p>
+<h4 data-number="57.2.2.16"
+id="lesson-16-from-spycraft-to-self-mastery-sats-for-everyday-decision-making"><span
+class="header-section-number">57.2.2.16</span> Lesson 16: From Spycraft
+to Self-Mastery: SATs for Everyday Decision-Making</h4>
+<p><strong>Concept.</strong> <strong>From Spycraft to Self-Mastery: SATs
+for Everyday Decision-Making</strong> applies structured analytic
+methods with explicit alternatives, evidence tables, and calibrated
+confidence—not rhetorical certainty.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>From Spycraft to Self-Mastery</strong>, collapsing reporting,
+inference, and judgment into one line undermines structured reasoning
+and source-integrity review; the lesson builds the habit to separate
+reporting from inference, and inference from judgment.</p>
+<p><strong>Source support.</strong> <strong>From Spycraft to
+Self-Mastery: SATs for Everyday Decision-Making</strong> uses curated
+analytic-tradecraft anchors <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. The inherited
+guide citation(s) <span class="citation" data-cites="ageint188">(<a
+href="index.html#ref-ageint188" role="doc-biblioref">188 2026</a>)</span> remain
+context only; primary support must keep likelihood, confidence,
+assumptions, alternatives, dissent, source quality, ACH limits, and
+refresh duty separate. External triangulation uses <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>From Spycraft to
+Self-Mastery</strong>, use the curated analytic-tradecraft anchors <span
+class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>; <span class="citation"
+data-cites="official_cia_sherman_kent_profession">(<a
+href="index.html#ref-official_cia_sherman_kent_profession"
+role="doc-biblioref">Central Intelligence Agency Center for the Study of
+Intelligence 2002</a>)</span>; <span class="citation"
+data-cites="official_cia_cooper_2005_analytic_pathologies">(<a
+href="index.html#ref-official_cia_cooper_2005_analytic_pathologies"
+role="doc-biblioref">Jeffrey R. Cooper 2005</a>)</span>; <span
+class="citation" data-cites="official_cia_analytic_culture_us_ic">(<a
+href="index.html#ref-official_cia_analytic_culture_us_ic" role="doc-biblioref">Rob
+Johnston 2005</a>)</span>; <span class="citation"
+data-cites="official_911_commission_report">(<a
+href="index.html#ref-official_911_commission_report" role="doc-biblioref">National
+Commission on Terrorist Attacks Upon the United States 2004</a>)</span>;
+<span class="citation"
+data-cites="official_robb_silberman_wmd_report">(<a
+href="index.html#ref-official_robb_silberman_wmd_report"
+role="doc-biblioref">Commission on the Intelligence Capabilities of the
+United States Regarding Weapons of Mass Destruction 2005</a>)</span>;
+<span class="citation"
+data-cites="official_senate_2004_prewar_iraq_assessment">(<a
+href="index.html#ref-official_senate_2004_prewar_iraq_assessment"
+role="doc-biblioref">United States Senate Select Committee on
+Intelligence 2004</a>)</span>; <span class="citation"
+data-cites="scholarly_rand_2016_sat_evaluation">(<a
+href="index.html#ref-scholarly_rand_2016_sat_evaluation"
+role="doc-biblioref">Stephen J. Artner; Richard S. Girven; James B.
+Bruce 2016</a>)</span>; <span class="citation"
+data-cites="scholarly_coulthart_2017_core_sat_evaluation">(<a
+href="index.html#ref-scholarly_coulthart_2017_core_sat_evaluation"
+role="doc-biblioref">Stephen J. Coulthart 2017</a>)</span>; <span
+class="citation"
+data-cites="scholarly_chang_2018_restructuring_sats">(<a
+href="index.html#ref-scholarly_chang_2018_restructuring_sats"
+role="doc-biblioref">Welton Chang; Elissabeth Berdini; David R. Mandel;
+Philip E. Tetlock 2018</a>)</span>; <span class="citation"
+data-cites="scholarly_dhami_2019_ach_intelligence_analysis">(<a
+href="index.html#ref-scholarly_dhami_2019_ach_intelligence_analysis"
+role="doc-biblioref">Mandeep K. Dhami et al. 2019</a>)</span>; <span
+class="citation" data-cites="scholarly_whitesmith_2019_ach_bias">(<a
+href="index.html#ref-scholarly_whitesmith_2019_ach_bias"
+role="doc-biblioref">Martha Whitesmith 2019</a>)</span>; <span
+class="citation"
+data-cites="scholarly_karvetski_mandel_2020_ach_coherence">(<a
+href="index.html#ref-scholarly_karvetski_mandel_2020_ach_coherence"
+role="doc-biblioref">Christopher W. Karvetski; David R. Mandel
+2020</a>)</span>; <span class="citation"
+data-cites="scholarly_wilcox_mandel_2024_ach_critical_review">(<a
+href="index.html#ref-scholarly_wilcox_mandel_2024_ach_critical_review"
+role="doc-biblioref">John Wilcox; David R. Mandel 2024</a>)</span>;
+<span class="citation"
+data-cites="scholarly_barnes_mandel_2014_forecast_accuracy">(<a
+href="index.html#ref-scholarly_barnes_mandel_2014_forecast_accuracy"
+role="doc-biblioref">Alan Barnes and David R. Mandel 2014</a>)</span>;
+<span class="citation"
+data-cites="scholarly_dhami_mandel_mellers_tetlock_2015_decision_science">(<a
+href="index.html#ref-scholarly_dhami_mandel_mellers_tetlock_2015_decision_science"
+role="doc-biblioref">Mandeep K. Dhami; David R. Mandel; Barbara A.
+Mellers; Philip E. Tetlock 2015</a>)</span>; <span class="citation"
+data-cites="official_iarpa_ace_program">(<a
+href="index.html#ref-official_iarpa_ace_program" role="doc-biblioref">Intelligence
+Advanced Research Projects Activity 2010</a>)</span>; <span
+class="citation" data-cites="official_iarpa_reason_program">(<a
+href="index.html#ref-official_iarpa_reason_program"
+role="doc-biblioref">Intelligence Advanced Research Projects Activity
+2023</a>)</span>; <span class="citation"
+data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
+href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
+role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>. Pull
+observation, inference, assumption, likelihood, confidence, dissent,
+decision-uptake boundary, postmortem learning, and the empirical limit
+that would force a weaker claim. Treat SATs as reviewable reasoning
+artifacts, not validated universal debiasing or autonomous judgment
+replacements.</p>
+<p><strong>Student artifact.</strong> For <strong>From Spycraft to
+Self-Mastery</strong>, build a <strong>analytic note with hypotheses,
+evidence table, confidence, and dissent fields</strong> for this
+structured reasoning and source-integrity review topic. The artifact
+must separate the source descriptor, the bounded judgment about
+<strong>Spycraft to Self-Mastery</strong>, the analytic caveat, the
+confidence note, the excluded-inference boundary, and the reviewer who
+logs dissent. Shape <strong>From Spycraft to Self-Mastery</strong> work
+as a <strong>competing-hypotheses evidence table</strong> that names
+evidence, uncertainty, reviewer, and stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>From Spycraft to Self-Mastery</strong>: that a confident
+narrative is the same as a tested, source-backed judgment with its
+alternatives and confidence stated.</p>
+<p><strong>Transfer task.</strong> Reuse the <strong>From Spycraft to
+Self-Mastery</strong> audit pattern from this module on a different
+sample record set with a new reviewer and blocked-use note.</p>
+<h3 data-number="57.2.3"
+id="structured-analytic-techniques-sats-worked-safe-example-synthetic-inputs-evidence-and-review"><span
+class="header-section-number">57.2.3</span> Structured Analytic
+Techniques (SATs) worked safe example: synthetic inputs, evidence, and
+review</h3>
+<p>Worked example: a synthetic analyst cell evaluates whether a benign
+supplier delay signals normal friction or elevated risk. <span
+class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>; <span class="citation"
+data-cites="ageint266">(<a href="index.html#ref-ageint266"
+role="doc-biblioref">266 2026</a>)</span>.</p>
+<p><strong>Triangulation anchors.</strong> In module 41’s worked-example
+section, directly verified anchors for the <strong>Analytic Tradecraft
+and Source Integrity</strong> lane include <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>; <span class="citation"
+data-cites="official_odni_objectivity">(<a
+href="index.html#ref-official_odni_objectivity" role="doc-biblioref">Office of the
+Director of National Intelligence 2026e</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>. Use them to test source-guide
+claims, method boundaries, governance constraints, and safety gates
+without replacing the module’s <code>ageintNNN</code> provenance.</p>
+<p><strong>Unit discipline spine.</strong> Discipline:
+<strong>structured analytic judgment</strong>. Learners use a
+<strong>competing-hypotheses evidence table</strong> and keep this
+boundary visible: No overclaiming, unsupported attribution, or bypass of
+reviewer challenge.</p>
+<p><strong>Frame.</strong> The classroom question centers on <strong>CIA
+Tradecraft Primer: SATs for Intelligence Analysis</strong>. Excluded
+actions stay explicit, and the <strong>Structured-Judgment Lens</strong>
+planning question is: Which assumptions, alternatives, confidence
+statements, and source limits must stay visible for review?</p>
+<p><strong>Inputs.</strong> For the <strong>CIA Tradecraft Primer: SATs
+for Intelligence Analysis</strong> scenario, use synthetic shipment
+notes, public policy excerpts, and a short instructor-provided event
+timeline. The Structured-Judgment Lens intake note records provenance,
+sensitivity, fit-to-purpose, and why the fixture is enough for this
+bounded exercise.</p>
+<p><strong>Analysis.</strong> For <strong>CIA Tradecraft Primer: SATs
+for Intelligence Analysis</strong>, students write hypotheses, list
+evidence for and against each, mark assumptions, and assign confidence
+only after alternatives are tested. Pause whenever an inference about
+CIA Tradecraft Primer: SATs for Intelligence Analysis appears without
+evidence, confidence outruns support, or an agent output is treated as
+judgment.</p>
+<p><strong>Filled artifact.</strong> Purpose = <strong>CIA Tradecraft
+Primer: SATs for Intelligence Analysis</strong> classroom scenario; unit
+artifact = competing-hypotheses evidence table; evidence = allowed
+inputs; method = structured reasoning and source-integrity review;
+output = an analytic note with a hypothesis table, confidence statement,
+dissent field, and collection gap list; boundary = no external action;
+reviewer = instructor or named peer.</p>
+<p><strong>Flawed answer to revise.</strong> Treating <strong>CIA
+Tradecraft Primer: SATs for Intelligence Analysis</strong> as
+“Structured-Judgment Lens confirms it” is not enough. The revision ties
+the claim to structured reasoning and source-integrity review, adds the
+missing caveat, states confidence, and records the reviewer who accepted
+the bounded judgment.</p>
+<p><strong>Debrief.</strong> The reuse note for <strong>CIA Tradecraft
+Primer: SATs for Intelligence Analysis</strong> records the defensible
+claim, the assumption most likely to fail, the evidence that would
+change confidence, and the review condition for stopping reuse.</p>
+<h3 data-number="57.2.4"
+id="structured-analytic-techniques-sats-practice-sequence-studio-moves-artifact-steps-and-limits"><span
+class="header-section-number">57.2.4</span> Structured Analytic
+Techniques (SATs) practice sequence: studio moves, artifact steps, and
+limits</h3>
+<p>The studio sequence uses the <strong>Structured-Judgment
+Lens</strong> practice lens. Moves 1-3 form the compressed path; the
+full seminar path adds challenge, handoff, and a review memo for
+<strong>CIA Tradecraft Primer: SATs for Intelligence Analysis; ICD 203
+Analytic Standards: The Nine Tradecraft Standards</strong>.</p>
+<p><strong>Triangulation anchors.</strong> In module 41’s
+practice-sequence section, directly verified anchors for the
+<strong>Analytic Tradecraft and Source Integrity</strong> lane include
+<span class="citation" data-cites="official_odni_icd_203">(<a
+href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the
+Director of National Intelligence 2015</a>)</span>; <span
+class="citation" data-cites="official_odni_icd_206">(<a
+href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the
+Director of National Intelligence 2026d</a>)</span>; <span
+class="citation" data-cites="official_odni_objectivity">(<a
+href="index.html#ref-official_odni_objectivity" role="doc-biblioref">Office of the
+Director of National Intelligence 2026e</a>)</span>; <span
+class="citation" data-cites="official_cia_tradecraft_primer">(<a
+href="index.html#ref-official_cia_tradecraft_primer" role="doc-biblioref">Central
+Intelligence Agency 2009</a>)</span>. Use them to test source-guide
+claims, method boundaries, governance constraints, and safety gates
+without replacing the module’s <code>ageintNNN</code> provenance.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Move</th>
+<th>Learner action</th>
+<th>Output</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Distinguish</td>
+<td>Compare CIA Tradecraft Primer: SATs for Intelligence Analysis, ICD
+203 Analytic Standards: The Nine Tradecraft Standards, Psychology of
+Intelligence Analysis; name what each topic can and cannot prove.</td>
+<td>Glossary-and-contrast card.</td>
+<td>Terms match the <strong>Analytic Tradecraft and Source
+Integrity</strong> lane.</td>
+</tr>
+<tr>
+<td>2. Frame</td>
+<td>Answer the lens question: Which assumptions, alternatives,
+confidence statements, and source limits must stay visible for
+review?</td>
+<td>Scope card.</td>
+<td>Authority, excluded actions, data boundary, and reviewer are
+explicit.</td>
+</tr>
+<tr>
+<td>3. Evidence</td>
+<td>Fill the artifact fields for CIA Tradecraft Primer: SATs for
+Intelligence Analysis: analytic note with hypotheses, evidence table,
+confidence, and dissent fields.</td>
+<td>Evidence packet.</td>
+<td>Sources, caveats, confidence, and uncertainty stay separable.</td>
+</tr>
+<tr>
+<td>3a. Unit artifact</td>
+<td>Add the competing-hypotheses evidence table fields for CIA
+Tradecraft Primer: SATs for Intelligence Analysis.</td>
+<td>Unit profile note.</td>
+<td>Evidence artifacts include hypothesis table, assumption
+register.</td>
+</tr>
+<tr>
+<td>4. Challenge</td>
+<td>Test the misconception that a confident narrative is the same as a
+tested, source-backed judgment with its alternatives and confidence
+stated.</td>
+<td>Failure-mode note.</td>
+<td>The artifact applies the key distinction: separate reporting from
+inference, and inference from judgment.</td>
+</tr>
+<tr>
+<td>5. Handoff</td>
+<td>Prepare the artifact for another reviewer.</td>
+<td>Handoff memo.</td>
+<td>Inputs, transformations, reviewer, refresh trigger, and residual
+risk are visible.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 data-number="57.2.4.1"
+id="structured-analytic-techniques-sats-instructor-notes-source-reasoning-review-points-and-studio-focus"><span
+class="header-section-number">57.2.4.1</span> Structured Analytic
+Techniques (SATs) instructor notes: source reasoning, review points, and
+studio focus</h4>
+<p>Ask learners to verbalize the difference between a source, an
+inference, and a decision. Require a revision whenever a claim cannot be
+traced to a source descriptor or a human review point. Keep the focus on
+<strong>CIA Tradecraft Primer: SATs for Intelligence Analysis; ICD 203
+Analytic Standards: The Nine Tradecraft Standards</strong>. <span
+class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>; <span class="citation"
+data-cites="ageint266">(<a href="index.html#ref-ageint266"
+role="doc-biblioref">266 2026</a>)</span>.</p>
+<h4 data-number="57.2.4.2"
+id="structured-analytic-techniques-sats-extension-exercise-peer-validation-and-refresh-trigger-review"><span
+class="header-section-number">57.2.4.2</span> Structured Analytic
+Techniques (SATs) extension exercise: peer validation and refresh
+trigger review</h4>
+<p><strong>Evidence anchor.</strong> <a
+href="structured-analytic-techniques-sats__00-overview~650162264934844826239e5cefd5ad97e787deef651af803d0bde1c80bd37087.html#sec:chapter-structured-analytic-techniques-sats">Section 57</a>;
+<span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>.</p>
+<p>Have learners swap artifacts and apply the
+<strong>Structured-Judgment Lens</strong> validation rule to someone
+else’s work. The receiving learner must identify one strength, one
+missing caveat, and one refresh trigger for <strong>CIA Tradecraft
+Primer: SATs for Intelligence Analysis; ICD 203 Analytic Standards: The
+Nine Tradecraft Standards</strong>.</p>
+<h3 data-number="57.2.5"
+id="structured-analytic-techniques-sats-knowledge-check-misconceptions-evidence-and-reviewer-prompts"><span
+class="header-section-number">57.2.5</span> Structured Analytic
+Techniques (SATs) knowledge check: misconceptions, evidence, and
+reviewer prompts</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="structured-analytic-techniques-sats__00-overview~650162264934844826239e5cefd5ad97e787deef651af803d0bde1c80bd37087.html#sec:chapter-structured-analytic-techniques-sats">Section 57</a>;
+<span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>.</p>
+<ol type="1">
+<li>Explain how <strong>CIA Tradecraft Primer: SATs for Intelligence
+Analysis</strong> is defined here; name the source descriptor that
+supports the definition.</li>
+<li>Contrast <strong>CIA Tradecraft Primer: SATs for Intelligence
+Analysis</strong> with <strong>ICD 203 Analytic Standards: The Nine
+Tradecraft Standards</strong> using the <strong>Structured-Judgment
+Lens</strong> artifact fields.</li>
+<li>Identify one failure mode from the <strong>Analytic Tradecraft and
+Source Integrity</strong> lane and the evidence that would reveal
+it.</li>
+<li>Answer the coursebook review question: Which assumption would change
+the judgment if it were false?</li>
+<li>Correct this misconception: that a confident narrative is the same
+as a tested, source-backed judgment with its alternatives and confidence
+stated.</li>
+</ol>
+<h4 data-number="57.2.5.1"
+id="structured-analytic-techniques-sats-answer-quality-rubric-source-evidence-uncertainty-and-safe-transfer"><span
+class="header-section-number">57.2.5.1</span> Structured Analytic
+Techniques (SATs) answer quality rubric: source evidence, uncertainty,
+and safe transfer</h4>
+<p>Judge answers with the canonical mastery evidence standard in the
+shared method-and-assurance reference (<a
+href="manuscript__method-assurance-reference.html#sec:method-assurance-reference">Section 3</a>): a strong answer
+uses source evidence, distinguishes observation from judgment, names
+uncertainty, and states the safe boundary, while a revise-level answer
+gives a memorized definition of <strong>CIA Tradecraft Primer: SATs for
+Intelligence Analysis</strong> without source evidence, uncertainty, or
+a safe transfer task.</p>
+</main>
+</body>
+</html>

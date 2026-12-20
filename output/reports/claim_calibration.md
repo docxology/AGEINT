@@ -3,7 +3,7 @@
 | Measure | Value |
 |---|---:|
 | OK | true |
-| Generated at | 2026-12-19T01:25:05+00:00 |
+| Generated at | 2026-12-20T03:45:23+00:00 |
 | Candidate rows | 9160 |
 | Hard-fail rows | 0 |
 | Review-warning rows | 5151 |

@@ -4,6 +4,10 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import shutil
+import subprocess
+
+import pytest
 
 from build_pipeline import run_build
 from curriculum import load_curriculum
@@ -66,3 +70,31 @@ def test_generate_variables_matches_curriculum_stats() -> None:
     assert "| Source sections | 723 |" in variables["CITATION_WORKFLOW_GUIDE"]
     assert "723 source sections" in variables["SOURCE_CITATION_COVERAGE_SUMMARY"]
     assert "| Section | Module and source section | Citations | Citation links |" in variables["SOURCE_SECTION_CITATION_ROWS"]
+
+
+def test_bibtex_preserves_display_credits_as_literals() -> None:
+    authors = ["Jones, M., Smith, A., & Lee, R.", "Doe, Jane; Bloggs, Ł.", "Research {Office} and Partners", "Jane Doe, Jo Bloggs, and Kim Lee"]
+    entries = [{"key": f"demo{i}", "title": "Record", "author": credit} for i, credit in enumerate(authors)]
+    bib = reference_bibtex_files(entries)["references-source-guide-custom.bib"]
+    assert [line for line in bib.splitlines() if line.startswith("  author =")] == [
+        r"  author = {{Jones, M., Smith, A., \& Lee, R.}},",
+        "  author = {{Doe, Jane; Bloggs, L.}},",
+        "  author = {{Research Office and Partners}},",
+        "  author = {{Jane Doe, Jo Bloggs, and Kim Lee}},",
+    ]
+
+
+@pytest.mark.skipif(not shutil.which("bibtex") or not shutil.which("kpsewhich"), reason="BibTeX and TeX required")
+def test_all_reference_shards_compile_with_plainnat(tmp_path: Path) -> None:
+    if subprocess.run(["kpsewhich", "plainnat.bst"], capture_output=True, timeout=15).returncode:
+        pytest.skip("plainnat.bst required")
+    files = reference_bibtex_files(load_curriculum(PROJECT_ROOT / "data" / "curriculum").references)
+    write_bibtex_files(tmp_path, files)
+    databases = ",".join(Path(name).stem for name in sorted(files))
+    (tmp_path / "reader.aux").write_text(
+        "\\relax\n\\citation{*}\n\\bibstyle{plainnat}\n\\bibdata{" + databases + "}\n",
+        encoding="utf-8",
+    )
+    result = subprocess.run(["bibtex", "reader"], cwd=tmp_path, capture_output=True, text=True, timeout=90)
+    assert result.returncode == 0, (result.stdout + result.stderr)[-2000:]
+    assert (tmp_path / "reader.bbl").read_text(encoding="utf-8").count(r"\bibitem") == sum(text.count("@misc{") for text in files.values())

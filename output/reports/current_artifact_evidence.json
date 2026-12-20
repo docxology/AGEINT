@@ -505,7 +505,7 @@
     },
     "schema_version": "1.5"
   },
-  "generated_at": "2026-12-19T01:25:05+00:00",
+  "generated_at": "2026-12-20T03:47:00+00:00",
   "generated_output_scan": {
     "hit_count": 0,
     "hits": [],
@@ -514,7 +514,7 @@
   "ok": true,
   "pdf": {
     "banned_phrase_hits": [],
-    "creation_date": "Fri Jul 10 19:17:21 2026 PDT",
+    "creation_date": "Sat Dec 19 19:43:09 2026 PST",
     "exists": true,
     "flagged_pages": [],
     "link_audit": {
@@ -524,15 +524,15 @@
       "file_actions": 0,
       "ok": true,
       "skipped_reason": "",
-      "uri_links": 6281
+      "uri_links": 6479
     },
-    "newest_manuscript_mtime": 1797642653.9443414,
+    "newest_manuscript_mtime": 1797737989.9238377,
     "ok": true,
-    "page_count": 1863,
-    "pdf_mtime": 1797642653.924577,
+    "page_count": 1877,
+    "pdf_mtime": 1797738189.6242237,
     "pdf_path": "output/pdf/AGEINT_combined.pdf",
     "stale_pdf": false,
-    "text_character_count": 12994141
+    "text_character_count": 12809234
   },
   "project": "AGEINT",
   "reference_quality": {
