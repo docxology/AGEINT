@@ -163,3 +163,63 @@ def test_missing_web_page_is_rejected(tmp_path: Path) -> None:
     (tmp_path / "manuscript" / "abstract.md").write_text("# Introduction", encoding="utf-8")
     with pytest.raises(ValueError, match="missing web page"):
         ReaderPages(tmp_path).link("abstract.md")
+
+
+def test_evidence_matches_every_rendered_module_page_and_keeps_guide_spines(projection: dict, built_output: Path) -> None:
+    import re
+
+    anchors = {a["id"] for a in projection["anchors"]}
+    guide = {r["id"] for r in projection["sources"]}
+    assert not guide & anchors
+    outline = json.loads((built_output / "data" / "curriculum_outline.json").read_text(encoding="utf-8"))
+    chapters = [chapter for part in outline["parts"] for chapter in part["chapters"]]
+    for module, chapter in zip(projection["modules"], chapters, strict=True):
+        assert module["sources"] == [f"ageint{number:03d}" for number in chapter["citations"]]
+        module_keys = []
+        for phase in module["phases"]:
+            phase_keys = []
+            for page in phase["pages"]:
+                section = (built_output.parent / page["href"][3:]).read_text(encoding="utf-8")
+                keys = [k for group in re.findall('data-cites="([^"]+)"', section) for k in group.split()]
+                assert page["citations"] == list(dict.fromkeys(keys))
+                assert set(keys) <= anchors | guide
+                phase_keys.extend(keys)
+            assert phase["anchors"] == [key for key in dict.fromkeys(phase_keys) if key in anchors]
+            assert phase["guideCitations"] == [key for key in dict.fromkeys(phase_keys) if key in guide]
+            module_keys.extend(phase_keys)
+        assert module["anchors"] == [key for key in dict.fromkeys(module_keys) if key in anchors]
+        assert module["guideCitations"] == [key for key in dict.fromkeys(module_keys) if key in guide]
+    assert len({key for m in projection["modules"] for key in m["guideCitations"]}) == 301
+    assert {key for m in projection["modules"] for key in m["anchors"]} == anchors
+    assert sum(len(m["anchors"]) for m in projection["modules"]) == 399
+
+
+def test_anchor_metadata_includes_only_authored_fields_and_verified_local_targets(projection: dict, built_output: Path) -> None:
+    from collections import Counter
+
+    from intelligence_content.source_grounding import safe_source_title
+
+    rows = {}
+    for shard in (built_output.parent / "data" / "research_anchors").glob("*.jsonl"):
+        for record in map(json.loads, shard.read_text(encoding="utf-8").splitlines()):
+            rows[record["key"]] = ("quality" if shard.name == "source-quality-anchors.jsonl" else "research", record)
+    assert Counter(a["kind"] for a in projection["anchors"]) == {"research": 80, "quality": 9}
+    index = (built_output / "web" / "index.html").read_text(encoding="utf-8")
+    for anchor in projection["anchors"]:
+        key = anchor["id"]
+        kind, row = rows[key]
+        assert anchor == {
+            "id": key,
+            "kind": kind,
+            "title": safe_source_title(row["title"]),
+            "href": "../output/web/index.html#ref-" + key,
+            "lane": row["source_lane"],
+            "tier": row["source_tier"],
+            "type": row["source_type"],
+            "year": str(row["year"]),
+            "pack": row.get("source_pack", ""),
+            "checkedAsOf": row["checked_as_of"],
+            "cadence": row["refresh_cadence"],
+        }
+        assert f'id="ref-{key}"' in index
+        assert "://" not in json.dumps(anchor)

@@ -32,7 +32,9 @@ legal and human oversight constraints.
 Open [the study atlas](atlas/index.html) from your local checkout. Search by
 topic or source key, follow a module through all five learning phases, and
 inspect figures alongside their interpretation limits. Add modules to a plan
-to print a worksheet with the review rubric. The [atlas guide](docs/reader_atlas.md)
+to print a worksheet with the review rubric. Use **Evidence** to trace a source
+across modules, or practice vocabulary with a recall deck built from your plan.
+The [atlas guide](docs/reader_atlas.md)
 covers keyboard navigation, progress export and catalog verification.
 
 ## Citation and DOI

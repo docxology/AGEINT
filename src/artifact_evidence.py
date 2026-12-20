@@ -18,7 +18,6 @@ from citation_workflow import generated_markdown_citation_inventory, source_cita
 from curriculum import load_curriculum
 from pdf_quality import audit_pdf_quality
 from reference_quality import ReferenceQualityReport, collect_reference_quality, write_reference_quality
-from rendered_reference_audit import audit_rendered_references
 from scholarship_quality import ScholarshipQualityReport, collect_scholarship_quality, write_scholarship_quality
 from schema_gate import load_json_with_schema
 from source_metadata import SourceMetadataReport, collect_source_metadata, write_source_metadata
@@ -79,7 +78,8 @@ def _collect_artifact_evidence(
     figure_registry = _load_json(output / "figures" / "figure_registry.json", output_root=output)
     visual_audit = _load_json(output / "figures" / "visual_quality_audit.json", output_root=output)
     pdf_report = audit_pdf_quality(pdf, manuscript_dir=manuscript)
-    rendered_reference_violations = audit_rendered_references(output)
+    # Keep both checks tied to the same scan, including complete, untruncated diagnostics.
+    rendered_reference_violations = reference_quality_report.rendered_violations
     scan_hits = _scan_generated_text(root)
     figure_summary = _figure_summary(figure_registry, visual_audit)
     citation_counts = _citation_counts(source_summary, generated_rows)
@@ -159,7 +159,7 @@ def _collect_artifact_evidence(
         },
         "figures": figure_summary,
         "pdf": _pdf_report_payload(pdf_report.as_dict(), root),
-        "rendered_references": {"violation_count": len(rendered_reference_violations), "violations": [violation.format(root) for violation in rendered_reference_violations]},
+        "rendered_references": {"violation_count": len(rendered_reference_violations), "violations": list(rendered_reference_violations)},
         "generated_output_scan": {"pattern_count": len(STALE_OUTPUT_PATTERNS), "hit_count": len(scan_hits), "hits": scan_hits},
         "false_certification_control": false_certification_control(),
     }
