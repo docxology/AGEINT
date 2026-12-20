@@ -43,8 +43,8 @@ during the same run.
 
 1. In a disposable AGEINT worktree, set prior PDF and web outputs, root
    mirror and manifest aside outside the checkout. Keep the directory guides.
-   Record the template commit, strict build stamp, and the paths, sizes and
-   SHA-256 digests of all managed data, manuscript and figure inputs.
+   Record both checkout commits, the strict build stamp, and the paths, sizes
+   and SHA-256 digests of all managed data, manuscript and figure inputs.
 2. Run stage 03 once. Stop on any failed stage, changed input or stale stamp.
    Check for one HTML page per section, the web index and its assets. Verify
    the PDF and mirror its exact bytes to the repository root.
@@ -53,16 +53,36 @@ during the same run.
    and reference shards in the AGEINT inventory using the actual stage outputs.
    Record the input entries before the PDF stage and bind all PDF and web
    entries to the same `PDF Rendering` stage. Preserve stage times and errors.
-4. Save the staged entries and issues in `output/reports/artifact_manifest.json`.
-   The [local publication preflight](publication_readiness.md) independently
-   compares the manifest with the files on disk, including the root mirror.
-   Replacing hashes in an old manifest loses the evidence of the render.
+4. Save the original `stable-local-output-v1` receipt in
+   [output/reports/snapshots/reader-template-stage.json](../output/reports/snapshots/reader-template-stage.json).
+   Preserve its blank timestamps and exact bytes. Keep the staged entries,
+   issues and producer metadata together in the
+   [AGEINT manifest](../output/reports/artifact_manifest.json). Its `producer`
+   records the commits, build stamp, stage command, start and finish times,
+   exit code, receipt SHA-256, entry count and template issues.
 
-The [template stage receipt](evidence/reader-template-stage.json) records the
-files present when rendering finished, before the live audits refreshed their
-reports. Its SHA-256 is stored in `producer.template_stage_sha256` in the
-[AGEINT manifest](../output/reports/artifact_manifest.json). Keep the original
-receipt with each render so the generated web assets can also be verified.
+### Verifying an existing reader
+
+From the AGEINT root, run the [publication preflight](publication_readiness.md)
+with the live clock. This command reads the evidence without refreshing it.
+
+```bash
+env -u SOURCE_DATE_EPOCH uv run --locked python scripts/audit_publication_readiness.py --format json
+```
+
+The `artifact_manifest_ok` check compares both inventories and the files on
+disk. It verifies the root PDF mirror, copied bibliography shards, web index,
+favicon and font script. It derives each HTML filename from the manuscript
+path and checks the [composition record](../output/reports/manuscript_composition.json)
+against the configured reading order, section digests and combined Markdown.
+The stage receipt predates the live audit reports, so refreshing those reports
+leaves the original render evidence intact.
+
+A strict rebuild can change the source digest while preserving every managed
+input to the renderer. In that case, keep the original producer stamp and
+receipt. The current output digest must still match the recorded input bytes.
+The separate freshness check verifies the current build against its sources.
+If a managed input changes, render again and capture both inventories.
 
 ## Mermaid figures: strict diagram rendering, hashes, and placeholder policy
 

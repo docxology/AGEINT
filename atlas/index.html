@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>AGEINT · Curriculum atlas</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="state.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a href="#module/1" class="brand" aria-label="AGEINT home">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="18" cy="18" r="16"/><ellipse cx="18" cy="18" rx="8" ry="16" transform="rotate(35 18 18)"/>
+        <path d="M3 13 Q16 27 33 23 M6 8 Q16 21 34 17 M2 19 Q12 32 28 30"/>
+      </svg>
+      <span>AGEINT<small>Curriculum atlas</small></span>
+    </a>
+    <nav aria-label="Workspace">
+      <a href="#module/1" id="study">Modules</a>
+      <a href="#figures">Figures</a>
+      <a href="#resources">Resources</a>
+      <a href="#plan">My plan <span id="count">0</span></a>
+    </nav>
+    <div class="exports">
+      <a href="../output/web/index.html" target="_blank" rel="noopener">Reader ↗</a>
+      <a href="../AGEINT.pdf" target="_blank" rel="noopener">PDF ↗</a>
+    </div>
+  </header>
+  <div id="warning" role="status" hidden></div>
+  <div id="workspace">
+    <aside aria-label="Find a module" hidden>
+      <div id="overview"></div>
+      <label class="search"><span aria-hidden="true">⌕</span>
+        <input id="search" type="search" aria-label="Search modules" placeholder="Topic, term or source">
+        <kbd>/</kbd>
+      </label>
+      <div class="row">
+        <select id="parts" aria-label="Select part"></select>
+        <label><input type="checkbox" id="unfinished"> Unfinished</label>
+      </div>
+      <div id="found" class="tiny" role="status"></div>
+      <div id="list"></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <p>If the atlas does not load, enable JavaScript and keep the atlas files together.
+        You can also open the <a href="../output/web/index.html">reader</a> or <a href="../AGEINT.pdf">PDF</a>.</p>
+    </main>
+  </div>
+  <dialog id="popup" aria-labelledby="dialogTitle"></dialog>
+  <div class="sr" role="status" id="live"></div>
+</body>
+</html>

@@ -112,9 +112,13 @@ jobs:
       # This job audits committed output; manuscript.yml separately rebuilds
       # the manuscript and figures. Neither workflow renders the external PDF.
       #
-      # Only external PDF findings are non-blocking; the manifest still reports them.
+      # PDF quality is informational here. Indexing still requires the committed
+      # reader files to match the render receipt, including both copies of the PDF.
       - name: Artifact evidence manifest (non-PDF gate)
         run: uv run --no-sync python scripts/audit_artifact_evidence.py --format markdown --allow-pdf-findings
+
+      - name: Check the offline atlas against committed reader evidence
+        run: uv run --no-sync python scripts/build_atlas.py --check
 
       - name: Scholarship quality (uncited / thin-support sections)
         run: uv run --no-sync python scripts/audit_scholarship_quality.py --format markdown
