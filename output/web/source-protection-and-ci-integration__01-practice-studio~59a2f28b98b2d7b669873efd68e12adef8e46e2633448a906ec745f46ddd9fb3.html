@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
+  <title>AGEINT: Agentic Intelligence</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h2 data-number="11.2"
+id="requirements-to-evidence-lens-path-for-source-protection-and-ci-integration-lesson-cluster-safe-artifact-and-review"><span
+class="header-section-number">11.2</span> Requirements-to-Evidence Lens
+path for Source Protection and CI Integration: lesson cluster, safe
+artifact, and review</h2>
+<p><strong>Evidence anchor.</strong> <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<h3 data-number="11.2.1"
+id="source-protection-and-ci-integration-practice-studio-topic-lessons-safe-worked-example-and-knowledge-check"><span
+class="header-section-number">11.2.1</span> Source Protection and CI
+Integration practice studio: topic lessons, safe worked example, and
+knowledge check</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<h3 data-number="11.2.2"
+id="source-protection-and-ci-integration-topic-lessons-source-backed-concepts-and-transfer-tasks"><span
+class="header-section-number">11.2.2</span> Source Protection and CI
+Integration topic lessons: source-backed concepts and transfer
+tasks</h3>
+<p>This module builds collection management as requirements discipline:
+a source method is considered only after the priority, authority,
+minimization rule, source risk, and evaluation plan are explicit. The
+sequence opens with <strong>Identifying Penetration: Signs of
+Compromise</strong>, <strong>Compartmentation and need-to-know
+governance</strong>, <strong>Lie Detection, Vetting, Polygraph, and Its
+Alternatives</strong> and applies the <strong>Requirements-to-Evidence
+Lens</strong> practice frame through concept, evidence, artifact,
+misconception, and transfer tasks.</p>
+<p><strong>Learning-path links.</strong> Unit module map <a
+href="human-intelligence-humint__unit_intro~e037782a6ef8eea2734b9a297fb0b349418d3a076052158376fb6b92cdfa8fce.html#fig:part-human-intelligence-humint-module-map">Figure 36</a>;
+module overview <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+curriculum atlas <a
+href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>.</p>
+<p><strong>Triangulation anchors.</strong> In module 6’s topic-lessons
+section, directly verified anchors for the <strong>Collection Management
+and Multi-INT Requirements Discipline</strong> lane include <span
+class="citation" data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>; <span class="citation"
+data-cites="official_joint_pub_2_0">(<a
+href="index.html#ref-official_joint_pub_2_0" role="doc-biblioref">Joint Chiefs of
+Staff 2026</a>)</span>; <span class="citation"
+data-cites="official_ic_osint_strategy">(<a
+href="index.html#ref-official_ic_osint_strategy" role="doc-biblioref">Office of
+the Director of National Intelligence and Central Intelligence Agency
+2024</a>)</span>. Use them to test source-guide claims, method
+boundaries, governance constraints, and safety gates without replacing
+the module’s <code>ageintNNN</code> provenance.</p>
+<h4 data-number="11.2.2.1"
+id="lesson-1-identifying-penetration-signs-of-compromise"><span
+class="header-section-number">11.2.2.1</span> Lesson 1: Identifying
+Penetration: Signs of Compromise</h4>
+<p><strong>Concept.</strong> <strong>Identifying Penetration: Signs of
+Compromise</strong> applies Identifying, Penetration, Signs within
+Collection Management and Multi-INT Requirements Discipline: learners
+use separate collection discipline concepts from operational
+recruitment, interception, or tasking procedures and requirements
+decomposition and source-discipline fit evidence before any judgment
+moves forward.</p>
+<p><strong>Why it matters.</strong> <strong>Identifying
+Penetration</strong> connects classroom vocabulary to Collection
+Management and Multi-INT Requirements Discipline practice: learners
+document evidence, caveats, and reviewer ownership rather than repeating
+labels.</p>
+<p><strong>Source support.</strong> <strong>Identifying Penetration:
+Signs of Compromise</strong> rests on <span class="citation"
+data-cites="ageint307">(<a href="index.html#ref-ageint307"
+role="doc-biblioref">307 2026</a>)</span>, <span class="citation"
+data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>, and <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>. Its anchor reference records:
+NIST SP 800-218, the Secure Software Development Framework Version 1.1
+published in February 2022, establishes a set of high-level practices
+for integrating security into software development lifecycles in order
+to reduce vulnerabilities in released software, mitigate the impact of
+exploited vulnerabilities, and address root causes to prevent
+recurrences. Use them for fixing what <strong>Identifying Penetration:
+Signs of Compromise</strong> covers, marking the boundary it must not
+cross, and timing the next source refresh. External triangulation uses
+<span class="citation"
+data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>Identifying
+Penetration</strong> against the works cited for this row. <span
+class="citation" data-cites="ageint307">(<a href="index.html#ref-ageint307"
+role="doc-biblioref">307 2026</a>)</span> Official CISA Industrial
+Control Systems recommended practices page for defensive ICS/OT safety,
+resilience, and incident-preparation guidance. <span class="citation"
+data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span> Official NIST NCCoE DevSecOps
+project page for software factory, secure pipeline, and continuous
+authorization source support. <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span> NIST SP 800-218, the Secure
+Software Development Framework Version 1.1 published in February 2022,
+establishes a set of high-level practices for integrating security into
+software development lifecycles in order to reduce vulnerabilities in
+released software, mitigate the impact of exploited vulnerabilities, and
+address root causes to prevent recurrences. From each source, pull the
+bounded claim it can carry for this topic, its provenance, the stated
+uncertainty, and the one condition that would overturn that
+judgment.</p>
+<p><strong>Student artifact.</strong> For <strong>Identifying
+Penetration</strong>, build a <strong>requirements matrix with source
+descriptors, caveats, and collection limits</strong> for this
+requirements decomposition and source-discipline fit topic. The artifact
+must name the source descriptor, the bounded claim about
+<strong>Identifying Penetration</strong>, the caveat that limits it, the
+uncertainty note, the out-of-scope-use boundary, and the reviewer
+accountable for challenge. Shape <strong>Identifying
+Penetration</strong> work as a <strong>source-risk and validation ethics
+worksheet</strong> that names evidence, uncertainty, reviewer, and stop
+condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception that
+Identifying Penetration: Signs of Compromise can be used while ignoring
+the rule to separate collection discipline concepts from operational
+recruitment, interception, or tasking procedures.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Identifying
+Penetration</strong> to a second module by preserving requirements
+decomposition and source-discipline fit, changing the source evidence,
+and naming a new reviewer.</p>
+<h4 data-number="11.2.2.2"
+id="lesson-2-compartmentation-and-need-to-know-governance"><span
+class="header-section-number">11.2.2.2</span> Lesson 2: Compartmentation
+and need-to-know governance</h4>
+<p><strong>Concept.</strong> <strong>Compartmentation and need-to-know
+governance</strong> treats agents as software actors with explicit
+permissions, logs, stop conditions, and human approval—not autonomous
+decision makers.</p>
+<p><strong>Why it matters.</strong> <strong>Compartmentation and
+need-to-know governance</strong> connects classroom vocabulary to
+Collection Management and Multi-INT Requirements Discipline practice:
+learners document evidence, caveats, and reviewer ownership rather than
+repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Compartmentation and
+need-to-know governance</strong> rests on <span class="citation"
+data-cites="ageint029">(<a href="index.html#ref-ageint029"
+role="doc-biblioref">029 2026</a>)</span>. The closest source to this
+row notes: It surveys the roles of case officers in managing sources,
+recruitment and training of agents, protective measures such as fronts
+and cutouts, agent classifications including unwitting sources, and
+counterintelligence methods for identifying foreign operatives and
+reducing security breaches. Use it for pinning down the scope of
+<strong>Compartmentation and need-to-know governance</strong>, the edge
+of that scope, and when these citations need re-verifying before
+transfer. External triangulation uses <span class="citation"
+data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Compartmentation
+and need-to-know governance</strong> in the evidence the row cites.
+<span class="citation" data-cites="ageint029">(<a href="index.html#ref-ageint029"
+role="doc-biblioref">029 2026</a>)</span> A roughly 28-page Scribd
+document titled “Agent Handling in Counterintelligence” providing an
+educational overview of intelligence operations. It surveys the roles of
+case officers in managing sources, recruitment and training of agents,
+protective measures such as fronts and cutouts, agent classifications
+including unwitting sources, and counterintelligence methods for
+identifying foreign operatives and reducing security breaches. Work
+source by source: name the bounded claim, its origin, the residual
+uncertainty, and the trigger that would change how this topic is
+judged.</p>
+<p><strong>Student artifact.</strong> Build a <strong>requirements
+matrix with source descriptors, caveats, and collection limits</strong>
+for this requirements decomposition and source-discipline fit topic. The
+artifact must name the governance descriptor, the bounded claim about
+<strong>Compartmentation and need-to-know governance</strong>, the
+compartmentation caveat, the uncertainty note, the non-authorization
+boundary, and the reviewer who signs oversight. Shape this subject work
+as a <strong>source-risk and validation ethics worksheet</strong> that
+logs the evidence, the uncertainty, the responsible reviewer, and the
+halt condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception about
+<strong>Compartmentation and need-to-know governance</strong>: that
+governance vocabulary about tradecraft confers operational authorization
+rather than the constraints under which any action must be approved.</p>
+<p><strong>Transfer task.</strong> Reuse the <strong>Compartmentation
+and need-to-know governance</strong> audit pattern from this module on a
+different sample record set with a new reviewer and blocked-use
+note.</p>
+<h4 data-number="11.2.2.3"
+id="lesson-3-lie-detection-vetting-polygraph-and-its-alternatives"><span
+class="header-section-number">11.2.2.3</span> Lesson 3: Lie Detection,
+Vetting, Polygraph, and Its Alternatives</h4>
+<p><strong>Concept.</strong> <strong>Lie Detection, Vetting, Polygraph,
+and Its Alternatives</strong> connects insider-threat review to access
+control, behavior indicators, and accountable escalation paths.</p>
+<p><strong>Why it matters.</strong> <strong>Lie Detection, Vetting,
+Polygraph, and Its Alternatives</strong> connects classroom vocabulary
+to Collection Management and Multi-INT Requirements Discipline practice:
+learners document evidence, caveats, and reviewer ownership rather than
+repeating labels.</p>
+<p><strong>Source support.</strong> <strong>Lie Detection, Vetting,
+Polygraph, and Its Alternatives</strong> rests on <span class="citation"
+data-cites="ageint307">(<a href="index.html#ref-ageint307"
+role="doc-biblioref">307 2026</a>)</span>, <span class="citation"
+data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span>, and <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span>. The closest source to this
+row notes: NIST SP 800-218, the Secure Software Development Framework
+Version 1.1 published in February 2022, establishes a set of high-level
+practices for integrating security into software development lifecycles
+in order to reduce vulnerabilities in released software, mitigate the
+impact of exploited vulnerabilities, and address root causes to prevent
+recurrences. Use them for pinning down the scope of <strong>Lie
+Detection, Vetting, Polygraph, and Its Alternatives</strong>, the edge
+of that scope, and when these citations need re-verifying before
+transfer. External triangulation uses <span class="citation"
+data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Lie Detection,
+Vetting, Polygraph, and Its Alternatives</strong>, work from the cited
+evidence behind this row. <span class="citation"
+data-cites="ageint307">(<a href="index.html#ref-ageint307"
+role="doc-biblioref">307 2026</a>)</span> Official CISA Industrial
+Control Systems recommended practices page for defensive ICS/OT safety,
+resilience, and incident-preparation guidance. <span class="citation"
+data-cites="ageint305">(<a href="index.html#ref-ageint305"
+role="doc-biblioref">305 2026</a>)</span> Official NIST NCCoE DevSecOps
+project page for software factory, secure pipeline, and continuous
+authorization source support. <span class="citation"
+data-cites="ageint304">(<a href="index.html#ref-ageint304"
+role="doc-biblioref">304 2026</a>)</span> NIST SP 800-218, the Secure
+Software Development Framework Version 1.1 published in February 2022,
+establishes a set of high-level practices for integrating security into
+software development lifecycles in order to reduce vulnerabilities in
+released software, mitigate the impact of exploited vulnerabilities, and
+address root causes to prevent recurrences. From each source, pull the
+bounded claim it can carry for this topic, its provenance, the stated
+uncertainty, and the one condition that would overturn that
+judgment.</p>
+<p><strong>Student artifact.</strong> For <strong>Lie Detection,
+Vetting, Polygraph, and Its Alternatives</strong>, build a
+<strong>requirements matrix with source descriptors, caveats, and
+collection limits</strong> for this requirements decomposition and
+source-discipline fit topic. The artifact must name the source
+descriptor, the bounded claim about <strong>Lie Detection Vetting
+Polygraph and</strong>, the caveat that limits it, the uncertainty note,
+the out-of-scope-use boundary, and the reviewer accountable for
+challenge. Shape this subject work as a <strong>source-risk and
+validation ethics worksheet</strong> that names evidence, uncertainty,
+reviewer, and stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception that
+Lie Detection, Vetting, Polygraph, and Its Alternatives establishes
+intent without reviewing alternative explanations.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Lie Detection,
+Vetting, Polygraph, and Its Alternatives</strong> to a second module by
+preserving requirements decomposition and source-discipline fit,
+changing the source evidence, and naming a new reviewer.</p>
+<h4 data-number="11.2.2.4"
+id="lesson-4-the-double-agent-operation"><span
+class="header-section-number">11.2.2.4</span> Lesson 4: The Double-Agent
+Operation</h4>
+<p><strong>Concept.</strong> <strong>The Double-Agent Operation</strong>
+treats agents as software actors with explicit permissions, logs, stop
+conditions, and human approval—not autonomous decision makers.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>The Double-Agent Operation</strong>, opportunistic collection
+undermines requirements decomposition and source-discipline fit review;
+the lesson builds the habit to separate collection discipline concepts
+from operational recruitment, interception, or tasking procedures.</p>
+<p><strong>Source support.</strong> <strong>The Double-Agent
+Operation</strong> rests on <span class="citation"
+data-cites="ageint029">(<a href="index.html#ref-ageint029"
+role="doc-biblioref">029 2026</a>)</span>. The most specific cited work
+observes: A roughly 28-page Scribd document titled “Agent Handling in
+Counterintelligence” providing an educational overview of intelligence
+operations. Use it for the working definition that <strong>The
+Double-Agent Operation</strong> can defend, where that scope ends, and
+the refresh check owed before this evidence transfers. External
+triangulation uses <span class="citation"
+data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Read <strong>The Double-Agent
+Operation</strong> against the works cited for this row. <span
+class="citation" data-cites="ageint029">(<a href="index.html#ref-ageint029"
+role="doc-biblioref">029 2026</a>)</span> A roughly 28-page Scribd
+document titled “Agent Handling in Counterintelligence” providing an
+educational overview of intelligence operations. It surveys the roles of
+case officers in managing sources, recruitment and training of agents,
+protective measures such as fronts and cutouts, agent classifications
+including unwitting sources, and counterintelligence methods for
+identifying foreign operatives and reducing security breaches. Read each
+cited work for what it can support about this topic, where that claim
+originated, how confident it is, and what evidence would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>The Double-Agent
+Operation</strong>, build a <strong>requirements matrix with source
+descriptors, caveats, and collection limits</strong> for this
+requirements decomposition and source-discipline fit topic. The artifact
+must name the source descriptor, the bounded claim about
+<strong>Double-Agent Operation</strong>, the caveat that limits it, the
+uncertainty note, the out-of-scope-use boundary, and the reviewer
+accountable for challenge. Shape this subject work as a
+<strong>source-risk and validation ethics worksheet</strong> that
+records its evidence, the residual uncertainty, the named reviewer, and
+the stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception that
+The Double-Agent Operation replaces human review whenever evidence looks
+plausible.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>The Double-Agent
+Operation</strong> to a second module by preserving requirements
+decomposition and source-discipline fit, changing the source evidence,
+and naming a new reviewer.</p>
+<h4 data-number="11.2.2.5"
+id="lesson-5-non-state-actor-indicator-review-with-attribution-caution-and-governance-boundaries"><span
+class="header-section-number">11.2.2.5</span> Lesson 5: Non-state actor
+indicator review with attribution caution and governance boundaries</h4>
+<p><strong>Concept.</strong> <strong>Non-state actor indicator review
+with attribution caution and governance boundaries</strong> uses
+attribution indicators cautiously by separating technical similarity,
+context, confidence, and geopolitical inference.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Non-state actor indicator review</strong>, opportunistic
+collection undermines requirements decomposition and source-discipline
+fit review; the lesson builds the habit to separate collection
+discipline concepts from operational recruitment, interception, or
+tasking procedures.</p>
+<p><strong>Source support.</strong> <strong>Non-state actor indicator
+review with attribution caution and governance boundaries</strong> rests
+on <span class="citation" data-cites="ageint033">(<a
+href="index.html#ref-ageint033" role="doc-biblioref">033 2026</a>)</span>. The
+lead source’s own note reads: How seriously is the U.S. Use it for the
+claim that <strong>Non-state actor indicator review with attribution
+caution and governance boundaries</strong> lets you defend here, the
+limit it has to respect, and the re-check owed before reuse. External
+triangulation uses <span class="citation"
+data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> For <strong>Non-state actor
+indicator review</strong>, work from the cited evidence behind this row.
+<span class="citation" data-cites="ageint033">(<a href="index.html#ref-ageint033"
+role="doc-biblioref">033 2026</a>)</span> How seriously is the U.S.
+Intelligence Community (IC) considering this challenge to U.S. Each
+source above earns its place in this topic only when you can state its
+bounded claim, its provenance, its uncertainty, and the fact that would
+retire it.</p>
+<p><strong>Student artifact.</strong> For <strong>Non-state actor
+indicator review</strong>, build a <strong>requirements matrix with
+source descriptors, caveats, and collection limits</strong> for this
+requirements decomposition and source-discipline fit topic. The artifact
+must name the actor descriptor, the bounded claim about <strong>state
+actor indicator review with</strong>, the attribution caveat, the
+uncertainty note, the non-targeting boundary, and the reviewer who
+approves the assessment. Shape <strong>Non-state actor indicator
+review</strong> work as a <strong>source-risk and validation ethics
+worksheet</strong> that names evidence, uncertainty, reviewer, and stop
+condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception that
+lacking a state sponsor places an actor outside the reach of governance,
+accountability, and applicable rules.</p>
+<p><strong>Transfer task.</strong> Reuse the <strong>Non-state actor
+indicator review</strong> audit pattern from this module on a different
+sample record set with a new reviewer and blocked-use note.</p>
+<h4 data-number="11.2.2.6"
+id="lesson-6-espionage-in-the-ai-era-why-humint-will-grow-in-importance"><span
+class="header-section-number">11.2.2.6</span> Lesson 6: Espionage in the
+AI Era: Why HUMINT Will Grow in Importance</h4>
+<p><strong>Concept.</strong> <strong>Espionage in the AI Era: Why HUMINT
+Will Grow in Importance</strong> treats human-source work as a governed
+relationship: validation, consent, reporting, source protection, and
+oversight—not contact activity.</p>
+<p><strong>Why it matters.</strong> Without explicit treatment of
+<strong>Espionage in the AI Era: Why HUMINT Will Grow in
+Importance</strong>, opportunistic collection undermines requirements
+decomposition and source-discipline fit review; the lesson builds the
+habit to separate collection discipline concepts from operational
+recruitment, interception, or tasking procedures.</p>
+<p><strong>Source support.</strong> <strong>Espionage in the AI Era: Why
+HUMINT Will Grow in Importance</strong> rests on <span class="citation"
+data-cites="ageint019">(<a href="index.html#ref-ageint019"
+role="doc-biblioref">019 2026</a>)</span> and <span class="citation"
+data-cites="ageint034">(<a href="index.html#ref-ageint034"
+role="doc-biblioref">034 2026</a>)</span>. The closest source to this
+row notes: By Thomas Mulligan, a researcher at the RAND Corporation who
+served in CIA during 2008–14. Use them for pinning down the scope of
+<strong>Espionage in the AI Era: Why HUMINT Will Grow in
+Importance</strong>, the edge of that scope, and when these citations
+need re-verifying before transfer. External triangulation uses <span
+class="citation" data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>.</p>
+<p><strong>Evidence to inspect.</strong> Ground <strong>Espionage in the
+AI Era: Why HUMINT Will Grow in Importance</strong> in the evidence the
+row cites. <span class="citation" data-cites="ageint019">(<a
+href="index.html#ref-ageint019" role="doc-biblioref">019 2026</a>)</span> By
+Thomas Mulligan, a researcher at the RAND Corporation who served in CIA
+during 2008–14. <span class="citation" data-cites="ageint034">(<a
+href="index.html#ref-ageint034" role="doc-biblioref">034 2026</a>)</span> Thomas
+Mulligan is a researcher at the RAND Corporation and former CIA officer.
+Ana P. Read each cited work for what it can support about this topic,
+where that claim originated, how confident it is, and what evidence
+would change it.</p>
+<p><strong>Student artifact.</strong> For <strong>Espionage in the AI
+Era</strong>, build a <strong>requirements matrix with source
+descriptors, caveats, and collection limits</strong> for this
+requirements decomposition and source-discipline fit topic. The artifact
+must name the source descriptor, the bounded claim about
+<strong>Espionage in the AI Era</strong>, the caveat that limits it, the
+uncertainty note, the out-of-scope-use boundary, and the reviewer
+accountable for challenge. Shape <strong>Espionage in the AI Era: Why
+HUMINT Will Grow in Importance</strong> work as a <strong>source-risk
+and validation ethics worksheet</strong> that names evidence,
+uncertainty, reviewer, and stop condition.</p>
+<p><strong>Misconception check.</strong> Correct the misconception that
+Espionage in the AI Era: Why HUMINT Will Grow in Importance is optional
+whenever separate collection discipline concepts from operational
+recruitment, interception, or tasking procedures feels inconvenient.</p>
+<p><strong>Transfer task.</strong> Transfer <strong>Espionage in the AI
+Era: Why HUMINT Will Grow in Importance</strong> to a second module by
+preserving requirements decomposition and source-discipline fit,
+changing the source evidence, and naming a new reviewer.</p>
+<h3 data-number="11.2.3"
+id="source-protection-and-ci-integration-worked-safe-example-synthetic-inputs-evidence-and-review"><span
+class="header-section-number">11.2.3</span> Source Protection and CI
+Integration worked safe example: synthetic inputs, evidence, and
+review</h3>
+<p>Worked example: a synthetic policy cell compares public indicators of
+hybrid pressure against an approved collection plan for a benign
+border-disruption exercise. <span class="citation"
+data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint241">(<a href="index.html#ref-ageint241"
+role="doc-biblioref">241 2026</a>)</span>.</p>
+<p><strong>Triangulation anchors.</strong> In module 6’s worked-example
+section, directly verified anchors for the <strong>Collection Management
+and Multi-INT Requirements Discipline</strong> lane include <span
+class="citation" data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>; <span class="citation"
+data-cites="official_joint_pub_2_0">(<a
+href="index.html#ref-official_joint_pub_2_0" role="doc-biblioref">Joint Chiefs of
+Staff 2026</a>)</span>; <span class="citation"
+data-cites="official_ic_osint_strategy">(<a
+href="index.html#ref-official_ic_osint_strategy" role="doc-biblioref">Office of
+the Director of National Intelligence and Central Intelligence Agency
+2024</a>)</span>. Use them to test source-guide claims, method
+boundaries, governance constraints, and safety gates without replacing
+the module’s <code>ageintNNN</code> provenance.</p>
+<p><strong>Unit discipline spine.</strong> Discipline:
+<strong>human-source literacy and source protection</strong>. Learners
+use a <strong>source-risk and validation ethics worksheet</strong> and
+keep this boundary visible: No elicitation, impersonation, covert
+contact, or operational source-management procedures; all cases use
+classroom fixtures.</p>
+<p><strong>Frame.</strong> The classroom question centers on
+<strong>Identifying Penetration: Signs of Compromise</strong>. Excluded
+actions stay explicit, and the <strong>Requirements-to-Evidence
+Lens</strong> planning question is: What accountable requirement
+justifies the evidence, and which source discipline is the least
+intrusive fit?</p>
+<p><strong>Inputs.</strong> For the <strong>Identifying Penetration:
+Signs of Compromise</strong> scenario, use public notices, synthetic
+interview summaries, public logistics records, and an instructor scope
+card. The Requirements-to-Evidence Lens intake note records provenance,
+sensitivity, fit-to-purpose, and why the fixture is enough for this
+bounded exercise.</p>
+<p><strong>Analysis.</strong> For <strong>Identifying Penetration: Signs
+of Compromise</strong>, students rank requirements, choose the least
+intrusive source discipline, list excluded actions, and evaluate
+evidence quality. Pause whenever an inference about Identifying
+Penetration: Signs of Compromise appears without evidence, confidence
+outruns support, or an agent output is treated as judgment.</p>
+<p><strong>Filled artifact.</strong> Purpose = <strong>Identifying
+Penetration: Signs of Compromise</strong> classroom scenario; unit
+artifact = source-risk and validation ethics worksheet; evidence =
+allowed inputs; method = requirements decomposition and
+source-discipline fit; output = a requirements-to-evidence matrix with
+discipline fit, source caveats, minimization notes, and gaps; boundary =
+no external action; reviewer = instructor or named peer.</p>
+<p><strong>Flawed answer to revise.</strong> Treating
+<strong>Identifying Penetration: Signs of Compromise</strong> as
+“Requirements-to-Evidence Lens confirms it” is not enough. The revision
+ties the claim to requirements decomposition and source-discipline fit,
+adds the missing caveat, states confidence, and records the reviewer who
+accepted the bounded judgment.</p>
+<p><strong>Debrief.</strong> The reuse note for <strong>Identifying
+Penetration: Signs of Compromise</strong> records the defensible claim,
+the assumption most likely to fail, the evidence that would change
+confidence, and the review condition for stopping reuse.</p>
+<h3 data-number="11.2.4"
+id="source-protection-and-ci-integration-practice-sequence-studio-moves-artifact-steps-and-limits"><span
+class="header-section-number">11.2.4</span> Source Protection and CI
+Integration practice sequence: studio moves, artifact steps, and
+limits</h3>
+<p>The studio sequence uses the <strong>Requirements-to-Evidence
+Lens</strong> practice lens. Moves 1-3 form the compressed path; the
+full seminar path adds challenge, handoff, and a review memo for
+<strong>Identifying Penetration: Signs of Compromise; Compartmentation
+and need-to-know governance</strong>.</p>
+<p><strong>Triangulation anchors.</strong> In module 6’s
+practice-sequence section, directly verified anchors for the
+<strong>Collection Management and Multi-INT Requirements
+Discipline</strong> lane include <span class="citation"
+data-cites="official_intelligence_gov_how_ic_works">(<a
+href="index.html#ref-official_intelligence_gov_how_ic_works"
+role="doc-biblioref">United States Intelligence Community
+2026</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026c</a>)</span>; <span class="citation"
+data-cites="official_joint_pub_2_0">(<a
+href="index.html#ref-official_joint_pub_2_0" role="doc-biblioref">Joint Chiefs of
+Staff 2026</a>)</span>; <span class="citation"
+data-cites="official_ic_osint_strategy">(<a
+href="index.html#ref-official_ic_osint_strategy" role="doc-biblioref">Office of
+the Director of National Intelligence and Central Intelligence Agency
+2024</a>)</span>. Use them to test source-guide claims, method
+boundaries, governance constraints, and safety gates without replacing
+the module’s <code>ageintNNN</code> provenance.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Move</th>
+<th>Learner action</th>
+<th>Output</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Distinguish</td>
+<td>Compare Identifying Penetration: Signs of Compromise,
+Compartmentation and need-to-know governance, Lie Detection, Vetting,
+Polygraph, and Its Alternatives; name what each topic can and cannot
+prove.</td>
+<td>Glossary-and-contrast card.</td>
+<td>Terms match the <strong>Collection Management and Multi-INT
+Requirements Discipline</strong> lane.</td>
+</tr>
+<tr>
+<td>2. Frame</td>
+<td>Answer the lens question: What accountable requirement justifies the
+evidence, and which source discipline is the least intrusive fit?</td>
+<td>Scope card.</td>
+<td>Authority, excluded actions, data boundary, and reviewer are
+explicit.</td>
+</tr>
+<tr>
+<td>3. Evidence</td>
+<td>Fill the artifact fields for Identifying Penetration: Signs of
+Compromise: requirements matrix with source descriptors, caveats, and
+collection limits.</td>
+<td>Evidence packet.</td>
+<td>Sources, caveats, confidence, and uncertainty stay separable.</td>
+</tr>
+<tr>
+<td>3a. Unit artifact</td>
+<td>Add the source-risk and validation ethics worksheet fields for
+Identifying Penetration: Signs of Compromise.</td>
+<td>Unit profile note.</td>
+<td>Evidence artifacts include validation note, pressure-risk
+checklist.</td>
+</tr>
+<tr>
+<td>4. Challenge</td>
+<td>Test the misconception that Identifying Penetration: Signs of
+Compromise can be used while ignoring the rule to separate collection
+discipline concepts from operational recruitment, interception, or
+tasking procedures.</td>
+<td>Failure-mode note.</td>
+<td>The artifact applies the key distinction: separate collection
+discipline concepts from operational recruitment, interception, or
+tasking procedures.</td>
+</tr>
+<tr>
+<td>5. Handoff</td>
+<td>Prepare the artifact for another reviewer.</td>
+<td>Handoff memo.</td>
+<td>Inputs, transformations, reviewer, refresh trigger, and residual
+risk are visible.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 data-number="11.2.4.1"
+id="source-protection-and-ci-integration-instructor-notes-source-reasoning-review-points-and-studio-focus"><span
+class="header-section-number">11.2.4.1</span> Source Protection and CI
+Integration instructor notes: source reasoning, review points, and
+studio focus</h4>
+<p>Ask learners to verbalize the difference between a source, an
+inference, and a decision. Require a revision whenever a claim cannot be
+traced to a source descriptor or a human review point. Keep the focus on
+<strong>Identifying Penetration: Signs of Compromise; Compartmentation
+and need-to-know governance</strong>. <span class="citation"
+data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint241">(<a href="index.html#ref-ageint241"
+role="doc-biblioref">241 2026</a>)</span>.</p>
+<h4 data-number="11.2.4.2"
+id="source-protection-and-ci-integration-extension-exercise-peer-validation-and-refresh-trigger-review"><span
+class="header-section-number">11.2.4.2</span> Source Protection and CI
+Integration extension exercise: peer validation and refresh trigger
+review</h4>
+<p><strong>Evidence anchor.</strong> <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>Have learners swap artifacts and apply the
+<strong>Requirements-to-Evidence Lens</strong> validation rule to
+someone else’s work. The receiving learner must identify one strength,
+one missing caveat, and one refresh trigger for <strong>Identifying
+Penetration: Signs of Compromise; Compartmentation and need-to-know
+governance</strong>.</p>
+<h3 data-number="11.2.5"
+id="source-protection-and-ci-integration-knowledge-check-misconceptions-evidence-and-reviewer-prompts"><span
+class="header-section-number">11.2.5</span> Source Protection and CI
+Integration knowledge check: misconceptions, evidence, and reviewer
+prompts</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<ol type="1">
+<li>Explain how <strong>Identifying Penetration: Signs of
+Compromise</strong> is defined here; name the source descriptor that
+supports the definition.</li>
+<li>Contrast <strong>Identifying Penetration: Signs of
+Compromise</strong> with <strong>Compartmentation and need-to-know
+governance</strong> using the <strong>Requirements-to-Evidence
+Lens</strong> artifact fields.</li>
+<li>Identify one failure mode from the <strong>Collection Management and
+Multi-INT Requirements Discipline</strong> lane and the evidence that
+would reveal it.</li>
+<li>Answer the coursebook review question: Which gray-zone indicator
+changes the least-intrusive source choice without crossing into
+operational tasking?</li>
+<li>Correct this misconception: that Identifying Penetration: Signs of
+Compromise can be used while ignoring the rule to separate collection
+discipline concepts from operational recruitment, interception, or
+tasking procedures.</li>
+</ol>
+<h4 data-number="11.2.5.1"
+id="source-protection-and-ci-integration-answer-quality-rubric-source-evidence-uncertainty-and-safe-transfer"><span
+class="header-section-number">11.2.5.1</span> Source Protection and CI
+Integration answer quality rubric: source evidence, uncertainty, and
+safe transfer</h4>
+<p>Judge answers with the canonical mastery evidence standard in the
+shared method-and-assurance reference (<a
+href="manuscript__method-assurance-reference.html#sec:method-assurance-reference">Section 3</a>): a strong answer
+uses source evidence, distinguishes observation from judgment, names
+uncertainty, and states the safe boundary, while a revise-level answer
+gives a memorized definition of <strong>Identifying Penetration: Signs
+of Compromise</strong> without source evidence, uncertainty, or a safe
+transfer task.</p>
+</main>
+</body>
+</html>

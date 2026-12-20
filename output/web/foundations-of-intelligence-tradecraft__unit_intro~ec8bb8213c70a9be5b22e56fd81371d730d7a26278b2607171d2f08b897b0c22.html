@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Daniel Ari Friedman" />
+  <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
+  <title>AGEINT: Agentic Intelligence</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
+  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "scroll",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: false,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. Restart from metrics
+            // after a viewport change rather than retaining old container widths.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+.math.inline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="4"
+id="sec:part-foundations-of-intelligence-tradecraft"><span
+class="header-section-number">4</span> FOUNDATIONS OF INTELLIGENCE
+TRADECRAFT</h1>
+<h2 data-number="4.1"
+id="foundations-of-intelligence-tradecraft-learning-spine-and-source-route-unit-purpose-module-order-and-evidence-handoff"><span
+class="header-section-number">4.1</span> FOUNDATIONS OF INTELLIGENCE
+TRADECRAFT learning spine and source route: unit purpose, module order,
+and evidence handoff</h2>
+<p><strong>Evidence anchor.</strong> <a
+href="#sec:part-foundations-of-intelligence-tradecraft">Section 4</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<h3 data-number="4.1.1"
+id="intelligence-cycle-governance-discipline-spine-domain-question-and-learning-focus"><span
+class="header-section-number">4.1.1</span> intelligence-cycle governance
+discipline spine: domain question and learning focus</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="#sec:part-foundations-of-intelligence-tradecraft">Section 4</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>This unit teaches <strong>intelligence-cycle governance</strong>.
+Requirements, collection, processing, analysis, dissemination, feedback,
+records, and oversight remain distinct so learners can see when research
+becomes intelligence work.</p>
+<h3 data-number="4.1.2"
+id="intelligence-cycle-governance-source-use-contract-citation-roles-and-evidence-limits"><span
+class="header-section-number">4.1.2</span> intelligence-cycle governance
+source-use contract: citation roles and evidence limits</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="#sec:part-foundations-of-intelligence-tradecraft">Section 4</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>Use source-guide citations for inherited curriculum topics and
+official/standards anchors for claims about authority, quality, records,
+and review.</p>
+<h3 data-number="4.1.3"
+id="intelligence-cycle-governance-practice-artifact-recurring-packet-and-retained-evidence"><span
+class="header-section-number">4.1.3</span> intelligence-cycle governance
+practice artifact: recurring packet and retained evidence</h3>
+<p><strong>Evidence anchor.</strong> <a
+href="#sec:part-foundations-of-intelligence-tradecraft">Section 4</a>;
+<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>The recurring practice artifact is a <strong>requirements-to-product
+traceability ledger</strong> that draws on requirement card, source
+descriptor, confidence statement, and dissemination and records note.
+The unit keeps its learning spine explicit. Learners translate a
+decision need into an accountable question, identify evidence channels,
+write confidence language, and preserve audit context.</p>
+<h3 data-number="4.1.4"
+id="intelligence-cycle-governance-safety-boundary-accountable-synthetic-and-evidence-bounded-limits"><span
+class="header-section-number">4.1.4</span> intelligence-cycle governance
+safety boundary: accountable, synthetic, and evidence-bounded
+limits</h3>
+<p>Activities stay inside public, synthetic, or instructor-provided
+materials and never become live collection or tasking.</p>
+<p>This unit introduces the part’s governing question, evidence
+artifacts, source-support spine, and capstone thread before the
+individual modules begin. <span class="citation"
+data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>.</p>
+<p>Learners carry one unit capstone thread through the part: define an
+accountable intelligence question, bind it to source-quality
+constraints, produce a reviewable artifact, test the artifact against
+failure modes, and hand it off with enough context for another analyst
+or instructor to audit. The capstone remains public, synthetic, or
+owned-lab throughout; its first source anchors are <span
+class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>.</p>
+<p>This unit’s deliverables are a source-canon card, claim/evidence
+ledger, safe-practice lab packet, failure-mode note, instructor rubric,
+and debrief memo. The full source-lane and evidence-package ledgers
+appear in the orientation and appendices; this unit introduction keeps
+only the learner-facing spine for <span class="citation"
+data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>.</p>
+<p>This unit’s safety gates are scope authorization, rights review, data
+provenance, tool allowlisting, human oversight, rollback, and
+evidence-bounded output. A missing gate turns the activity into a
+tabletop, audit, or written governance exercise until the gate is
+restored against <span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
+class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>.</p>
+<p>Capstone thread:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Artifact</th>
+<th>Review gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>accountable learning question and excluded-action list</td>
+<td>instructor confirms scope, allowed data, and rights impact</td>
+</tr>
+<tr>
+<td>Source canon</td>
+<td>source-lane map with guide citations, verified anchors, and refresh
+dates</td>
+<td>citation keys resolve and source identity lock remains stable</td>
+</tr>
+<tr>
+<td>Evidence ledger</td>
+<td>claim, evidence, uncertainty, confidence, and reviewer register</td>
+<td>every material claim has a source, caveat, and owner</td>
+</tr>
+<tr>
+<td>Safe lab</td>
+<td>synthetic or public dataset packet, tool allowlist, and stop
+conditions</td>
+<td>no live target, private data, external action, or unsafe
+cyber-physical step</td>
+</tr>
+<tr>
+<td>Assurance</td>
+<td>evaluation rubric, failure-mode drill, rights map, and remediation
+note</td>
+<td>human reviewer signs off before presentation or reuse</td>
+</tr>
+<tr>
+<td>Debrief</td>
+<td>capstone memo with lessons, residual risk, refresh triggers, and
+handoff owner</td>
+<td>all unresolved questions and future approvals are explicit</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Research lane:</strong> Analytic Tradecraft and Source
+Integrity. Core anchors: <span class="citation"
+data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
+role="doc-biblioref">Office of the Director of National Intelligence
+2015</a>)</span>; <span class="citation"
+data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
+role="doc-biblioref">Office of the Director of National Intelligence
+2026d</a>)</span>; <span class="citation"
+data-cites="official_odni_objectivity">(<a
+href="index.html#ref-official_odni_objectivity" role="doc-biblioref">Office of the
+Director of National Intelligence 2026e</a>)</span>. Conceptual focus:
+turning uncertainty into reviewable judgment through sourcing,
+alternatives, separated likelihood and confidence language, warning
+indicators, and explicit analytic lineage. Composability contract: every
+agent output must preserve evidence, assumptions, judgments, likelihood,
+confidence, dissent, empirical limits, and change history as separable
+fields. <strong>Practice lens:</strong> Structured-Judgment Lens; Which
+assumptions, alternatives, confidence statements, and source limits must
+stay visible for review? <span class="citation"
+data-cites="ageint238">(<a href="index.html#ref-ageint238"
+role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
+data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>.</p>
+<h3 data-number="4.1.5"
+id="foundations-of-intelligence-tradecraft-visual-navigation-and-module-map-evidence-flow-order-and-safety-cues"><span
+class="header-section-number">4.1.5</span> FOUNDATIONS OF INTELLIGENCE
+TRADECRAFT visual navigation and module map: evidence flow, order, and
+safety cues</h3>
+<p>The unit uses <a
+href="#fig:part-foundations-of-intelligence-tradecraft-module-map">Figure 30</a>,
+<a href="#fig:part-foundations-governed-cycle">Figure 31</a>, and <a
+href="#fig:intel-disciplines-all-source-fusion">Figure 32</a> to map its
+evidence flow, safety boundaries, review artifacts, and refresh
+cues.</p>
+<p>Navigation links: <a
+href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
+href="manuscript__method-assurance-reference.html#sec:method-assurance-reference">Section 3</a>, <a
+href="the-nature-of-intelligence__00-overview~0830d98a73bbfe9750e543c8d554297e4ccc0d430eb9851307b9a8945c529bfa.html#sec:chapter-the-nature-of-intelligence">Section 5</a>.</p>
+<figure id="fig:part-foundations-of-intelligence-tradecraft-module-map">
+<a class="figure-full-size-link" href="../figures/mermaid/part-foundations-of-intelligence-tradecraft-module-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 30, The unit module map traces the part’s chapters as a linear reading sequence."><img
+src="../figures/mermaid/part-foundations-of-intelligence-tradecraft-module-map.png"
+alt="Flow chart of FOUNDATIONS OF INTELLIGENCE TRADECRAFT chapter titles in reading order. Labeled content highlights 3 module nodes in the unit&#x27;s ordered, source-backed reading sequence from its first module to its last, with the visual tied back to the foundations of intelligence tradecraft section." aria-details="fig-part-foundations-of-intelligence-tradecraft-module-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 30: The unit module map traces the
+part’s chapters as a linear reading sequence. The captioned view belongs
+to the foundations of intelligence tradecraft section and should be read
+as a map of 3 module nodes in the unit’s ordered, source-backed reading
+sequence from its first module to its last, not as a capability score or
+live-task instruction.</figcaption>
+<details id="fig-part-foundations-of-intelligence-tradecraft-module-map-long-description" class="figure-long-description" data-figure-label="fig:part-foundations-of-intelligence-tradecraft-module-map"><summary>Detailed description of figure part foundations of intelligence tradecraft module map</summary><p>This process-flow figure is assigned to the foundations of intelligence tradecraft section and should be read as an accessible equivalent for FOUNDATIONS OF INTELLIGENCE TRADECRAFT Module Map. The short alternative identifies the figure as: Flow chart of FOUNDATIONS OF INTELLIGENCE TRADECRAFT chapter titles in reading order. Labeled content highlights 3 module nodes in the unit&#x27;s ordered, source-backed reading sequence from its first module to its last, with the visual tied back to the foundations of intelligence tradecraft section. The full visual conveys 3 module nodes in the unit&#x27;s ordered, source-backed reading sequence from its first module to its last. The caption explains the reader task as follows: The FOUNDATIONS OF INTELLIGENCE TRADECRAFT module map traces the part&#x27;s chapters as a linear reading sequence. The captioned view belongs to the foundations of intelligence tradecraft section and should be read as a map of 3 module nodes in the unit&#x27;s ordered, source-backed reading sequence from its first module to its last, not as a capability score or live-task instruction. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
+<figure id="fig:part-foundations-governed-cycle">
+<a class="figure-full-size-link" href="../figures/mermaid/part-foundations-governed-cycle.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 31, Part I frames intelligence as a cyclic process"><img src="../figures/mermaid/part-foundations-governed-cycle.png"
+alt="Flowchart showing the five-stage intelligence cycle (planning, collection, processing, analysis, dissemination) looping back on itself, with an IC architecture group tasking the cycle and receiving finished intelligence, and a tradecraft principles group governing every step and applying control markings at dissemination." aria-details="fig-part-foundations-governed-cycle-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 31: Part I frames intelligence as
+a cyclic process (ch1) driven by community architecture (ch2) and
+disciplined at every step by tradecraft principles and control markings
+(ch3). Its reader value is to make The Intelligence Cycle (ch1),
+Planning and Direction, Collection, and Processing visible at a glance,
+with the foundations of intelligence tradecraft section as the source
+section and defensive review as the boundary.</figcaption>
+<details id="fig-part-foundations-governed-cycle-long-description" class="figure-long-description" data-figure-label="fig:part-foundations-governed-cycle"><summary>Detailed description of figure part foundations governed cycle</summary><p>This process-flow figure is assigned to the foundations of intelligence tradecraft section and should be read as an accessible equivalent for Foundations: The Governed Intelligence Cycle. The short alternative identifies the figure as: Flowchart showing the five-stage intelligence cycle (planning, collection, processing, analysis, dissemination) looping back on itself, with an IC architecture group tasking the cycle and receiving finished intelligence, and a tradecraft principles group governing every step and applying control markings at dissemination. The full visual conveys The Intelligence Cycle (ch1), Planning and Direction, Collection, Processing, Analysis and Production, Dissemination, IC Architecture (ch2), and Collection Agencies. The caption explains the reader task as follows: Part I frames intelligence as a cyclic process (ch1) driven by community architecture (ch2) and disciplined at every step by tradecraft principles and control markings (ch3). Its reader value is to make The Intelligence Cycle (ch1), Planning and Direction, Collection, and Processing visible at a glance, with the foundations of intelligence tradecraft section as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
+<figure id="fig:intel-disciplines-all-source-fusion">
+<a class="figure-full-size-link" href="../figures/mermaid/intel-disciplines-all-source-fusion.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 32, The intelligence disciplines each contribute distinct evidence that all-source analysis…"><img
+src="../figures/mermaid/intel-disciplines-all-source-fusion.png"
+alt="Flowchart of HUMINT, SIGINT, OSINT, GEOINT, MASINT, and FININT each feeding an all-source fusion node, which applies reliability weighting and produces an assessed all-source product reviewed by oversight." aria-details="fig-intel-disciplines-all-source-fusion-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 32: The intelligence disciplines
+each contribute distinct evidence that all-source analysis fuses,
+weights by reliability, and turns into an assessed product under
+oversight. In the foundations of intelligence tradecraft section, it
+lets readers compare Collection Disciplines, HUMINT: human sources,
+SIGINT: signals, and OSINT: open sources so the visual functions as a
+traceable course aid rather than an unscoped assertion.</figcaption>
+<details id="fig-intel-disciplines-all-source-fusion-long-description" class="figure-long-description" data-figure-label="fig:intel-disciplines-all-source-fusion"><summary>Detailed description of figure intel disciplines all source fusion</summary><p>This process-flow figure is assigned to the foundations of intelligence tradecraft section and should be read as an accessible equivalent for The Collection Disciplines and All-Source Fusion. The short alternative identifies the figure as: Flowchart of HUMINT, SIGINT, OSINT, GEOINT, MASINT, and FININT each feeding an all-source fusion node, which applies reliability weighting and produces an assessed all-source product reviewed by oversight. The full visual conveys Collection Disciplines, HUMINT: human sources, SIGINT: signals, OSINT: open sources, GEOINT: imagery and geospatial, MASINT: measurement and signature, FININT: financial, and All-Source Fusion and Weighting. The caption explains the reader task as follows: The intelligence disciplines each contribute distinct evidence that all-source analysis fuses, weights by reliability, and turns into an assessed product under oversight. In the foundations of intelligence tradecraft section, it lets readers compare Collection Disciplines, HUMINT: human sources, SIGINT: signals, and OSINT: open sources so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
+<h3 data-number="4.1.6"
+id="foundations-of-intelligence-tradecraft-module-roster-and-source-lane-inventory-citations-lanes-and-learner-route"><span
+class="header-section-number">4.1.6</span> FOUNDATIONS OF INTELLIGENCE
+TRADECRAFT module roster and source-lane inventory: citations, lanes,
+and learner route</h3>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Module</th>
+<th>Section reference</th>
+<th>Source spine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Nature of Intelligence</td>
+<td><a href="the-nature-of-intelligence__00-overview~0830d98a73bbfe9750e543c8d554297e4ccc0d430eb9851307b9a8945c529bfa.html#sec:chapter-the-nature-of-intelligence">Section 5</a></td>
+<td><span class="citation" data-cites="ageint238">(<a
+href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
+class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
+role="doc-biblioref">237 2026</a>)</span>; <span class="citation"
+data-cites="ageint270">(<a href="index.html#ref-ageint270"
+role="doc-biblioref">270 2026</a>)</span>; <span class="citation"
+data-cites="ageint273">(<a href="index.html#ref-ageint273"
+role="doc-biblioref">273 2026</a>)</span>; <span class="citation"
+data-cites="ageint274">(<a href="index.html#ref-ageint274"
+role="doc-biblioref">274 2026</a>)</span>; <span class="citation"
+data-cites="ageint275">(<a href="index.html#ref-ageint275"
+role="doc-biblioref">275 2026</a>)</span>; <span class="citation"
+data-cites="ageint286">(<a href="index.html#ref-ageint286"
+role="doc-biblioref">286 2026</a>)</span>; <span class="citation"
+data-cites="ageint287">(<a href="index.html#ref-ageint287"
+role="doc-biblioref">287 2026</a>)</span>; <span class="citation"
+data-cites="ageint292">(<a href="index.html#ref-ageint292"
+role="doc-biblioref">292 2026</a>)</span>; <span class="citation"
+data-cites="ageint001">(<a href="index.html#ref-ageint001"
+role="doc-biblioref">001 2026</a>)</span>; <span class="citation"
+data-cites="ageint002">(<a href="index.html#ref-ageint002"
+role="doc-biblioref">002 2026</a>)</span>; <span class="citation"
+data-cites="ageint003">(<a href="index.html#ref-ageint003"
+role="doc-biblioref">003 2026</a>)</span>; <span class="citation"
+data-cites="ageint004">(<a href="index.html#ref-ageint004"
+role="doc-biblioref">004 2026</a>)</span>; <span class="citation"
+data-cites="ageint005">(<a href="index.html#ref-ageint005"
+role="doc-biblioref">005 2026</a>)</span>; <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span>; <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span>; <span class="citation"
+data-cites="ageint309">(<a href="index.html#ref-ageint309"
+role="doc-biblioref">309 2026</a>)</span>; <span class="citation"
+data-cites="ageint310">(<a href="index.html#ref-ageint310"
+role="doc-biblioref">310 2026</a>)</span>; <span class="citation"
+data-cites="ageint300">(<a href="index.html#ref-ageint300"
+role="doc-biblioref">300 2026</a>)</span>.</td>
+</tr>
+<tr>
+<td>Intelligence Community Architectures</td>
+<td><a
+href="intelligence-community-architectures__00-overview~fedd434897ef5999ef4ec2bc18f9934a9b03f32af77691250a8cf617da12b986.html#sec:chapter-intelligence-community-architectures">Section 6</a></td>
+<td><span class="citation" data-cites="ageint234">(<a
+href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span
+class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247"
+role="doc-biblioref">247 2026</a>)</span>; <span class="citation"
+data-cites="ageint249">(<a href="index.html#ref-ageint249"
+role="doc-biblioref">249 2026</a>)</span>; <span class="citation"
+data-cites="ageint276">(<a href="index.html#ref-ageint276"
+role="doc-biblioref">276 2026</a>)</span>; <span class="citation"
+data-cites="ageint277">(<a href="index.html#ref-ageint277"
+role="doc-biblioref">277 2026</a>)</span>; <span class="citation"
+data-cites="ageint284">(<a href="index.html#ref-ageint284"
+role="doc-biblioref">284 2026</a>)</span>; <span class="citation"
+data-cites="ageint288">(<a href="index.html#ref-ageint288"
+role="doc-biblioref">288 2026</a>)</span>; <span class="citation"
+data-cites="ageint289">(<a href="index.html#ref-ageint289"
+role="doc-biblioref">289 2026</a>)</span>; <span class="citation"
+data-cites="ageint293">(<a href="index.html#ref-ageint293"
+role="doc-biblioref">293 2026</a>)</span>; <span class="citation"
+data-cites="ageint006">(<a href="index.html#ref-ageint006"
+role="doc-biblioref">006 2026</a>)</span>; <span class="citation"
+data-cites="ageint007">(<a href="index.html#ref-ageint007"
+role="doc-biblioref">007 2026</a>)</span>; <span class="citation"
+data-cites="ageint008">(<a href="index.html#ref-ageint008"
+role="doc-biblioref">008 2026</a>)</span>; <span class="citation"
+data-cites="ageint009">(<a href="index.html#ref-ageint009"
+role="doc-biblioref">009 2026</a>)</span>; <span class="citation"
+data-cites="ageint010">(<a href="index.html#ref-ageint010"
+role="doc-biblioref">010 2026</a>)</span>; <span class="citation"
+data-cites="ageint011">(<a href="index.html#ref-ageint011"
+role="doc-biblioref">011 2026</a>)</span>; <span class="citation"
+data-cites="ageint012">(<a href="index.html#ref-ageint012"
+role="doc-biblioref">012 2026</a>)</span>; <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span>; <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span>.</td>
+</tr>
+<tr>
+<td>Tradecraft: Core Principles</td>
+<td><a href="tradecraft-core-principles__00-overview~9f8178f7683df43d7685e9853be88ab84441ac26060cc5736f203ca2f65c3228.html#sec:chapter-tradecraft-core-principles">Section 7</a></td>
+<td><span class="citation" data-cites="ageint237">(<a
+href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span
+class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
+role="doc-biblioref">266 2026</a>)</span>; <span class="citation"
+data-cites="ageint269">(<a href="index.html#ref-ageint269"
+role="doc-biblioref">269 2026</a>)</span>; <span class="citation"
+data-cites="ageint278">(<a href="index.html#ref-ageint278"
+role="doc-biblioref">278 2026</a>)</span>; <span class="citation"
+data-cites="ageint279">(<a href="index.html#ref-ageint279"
+role="doc-biblioref">279 2026</a>)</span>; <span class="citation"
+data-cites="ageint283">(<a href="index.html#ref-ageint283"
+role="doc-biblioref">283 2026</a>)</span>; <span class="citation"
+data-cites="ageint290">(<a href="index.html#ref-ageint290"
+role="doc-biblioref">290 2026</a>)</span>; <span class="citation"
+data-cites="ageint291">(<a href="index.html#ref-ageint291"
+role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
+data-cites="ageint294">(<a href="index.html#ref-ageint294"
+role="doc-biblioref">294 2026</a>)</span>; <span class="citation"
+data-cites="ageint013">(<a href="index.html#ref-ageint013"
+role="doc-biblioref">013 2026</a>)</span>; <span class="citation"
+data-cites="ageint014">(<a href="index.html#ref-ageint014"
+role="doc-biblioref">014 2026</a>)</span>; <span class="citation"
+data-cites="ageint015">(<a href="index.html#ref-ageint015"
+role="doc-biblioref">015 2026</a>)</span>; <span class="citation"
+data-cites="ageint016">(<a href="index.html#ref-ageint016"
+role="doc-biblioref">016 2026</a>)</span>; <span class="citation"
+data-cites="ageint017">(<a href="index.html#ref-ageint017"
+role="doc-biblioref">017 2026</a>)</span>; <span class="citation"
+data-cites="ageint018">(<a href="index.html#ref-ageint018"
+role="doc-biblioref">018 2026</a>)</span>; <span class="citation"
+data-cites="ageint005">(<a href="index.html#ref-ageint005"
+role="doc-biblioref">005 2026</a>)</span>; <span class="citation"
+data-cites="ageint019">(<a href="index.html#ref-ageint019"
+role="doc-biblioref">019 2026</a>)</span>; <span class="citation"
+data-cites="ageint297">(<a href="index.html#ref-ageint297"
+role="doc-biblioref">297 2026</a>)</span>; <span class="citation"
+data-cites="ageint298">(<a href="index.html#ref-ageint298"
+role="doc-biblioref">298 2026</a>)</span>.</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+</body>
+</html>
