@@ -75,9 +75,14 @@ sits outside the template's render surfaces. Regenerating its catalog cannot
 repair stale reader inputs. Resolve those through the normal build and render
 workflow before indexing again.
 
-For browser integration tests, make `playwright-core` available to Node and
+For browser integration tests, make `playwright-core@1.66.1` available to Node and
 set `SHELL_BROWSER` to a local Chromium executable. Run
 `node --test atlas/tests/browser.cjs`. These tests open the local files offline
 and exercise navigation, search, print, progress transfer and storage fallback.
 See [publication readiness](publication_readiness.md) for the separate preflight.
 The atlas does not authorize a release.
+
+The committed-output CI job requires the atlas to match the reader, including
+the bytes of both PDF copies. The separate PDF quality and publication
+preflight diagnostics remain informational in standalone CI. The manuscript
+workflow exercises the offline browser before rebuilding any reader inputs.

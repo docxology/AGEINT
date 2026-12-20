@@ -15,6 +15,7 @@ on:
     paths:
       # Cover source trees (including manuscript config, preamble and templates),
       # validation inputs, and the toolchain that produces the artifacts.
+      - "atlas/**"
       - "data/**"
       - "docs/manuscript/**"
       - "docs/citation_workflow.md"
@@ -87,6 +88,17 @@ jobs:
       - name: Install pinned chrome-headless-shell for mermaid-cli
         if: steps.puppeteer-cache.outputs.cache-hit != 'true'
         run: npx --yes puppeteer browsers install chrome-headless-shell@131.0.6778.204
+
+      # Exercise the distributed reader before regenerating any of its inputs.
+      - name: Exercise the atlas offline in the pinned browser
+        shell: bash
+        run: |
+          npm install --ignore-scripts --no-fund --no-audit --prefix "$RUNNER_TEMP/atlas" playwright-core@1.66.1
+          export NODE_PATH="$RUNNER_TEMP/atlas/node_modules"
+          SHELL_BROWSER="$(find "$HOME/.cache/puppeteer/chrome-headless-shell" -type f -name chrome-headless-shell -path '*/linux-131.0.6778.204/*' -print -quit)"
+          export SHELL_BROWSER
+          test -x "$SHELL_BROWSER"
+          node --test atlas/tests/state.test.cjs atlas/tests/browser.cjs
 
       # Pin the build clock to the commit for a meaningful drift comparison.
       # All following steps require success: never validate or upload partial
