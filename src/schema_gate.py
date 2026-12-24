@@ -27,12 +27,22 @@ VISUAL_QUALITY_AUDIT_SCHEMA_VERSION = "1.0"
 #: listed here; its consumers must read it through :func:`load_json_with_schema`.
 #: Known exception: ``output/reports/artifact_manifest.json`` is written by the
 #: external build runner with no ``schema_version`` field, so it stays unlisted
-#: and reads as plain JSON. Consumers of an artifact not listed here read it
-#: directly (plain JSON with no declared schema).
+#: and reads as plain JSON. ``output/reports/manuscript_composition.json`` is
+#: also external-template output (``template-manuscript-composition-v1``) and is
+#: validated by the publication-manifest binding, not this gate. Consumers of an
+#: artifact not listed here read it directly (plain JSON with no declared schema).
 EXPECTED_SCHEMA_VERSIONS: dict[str, str] = {
     "figures/figure_registry.json": FIGURE_REGISTRY_SCHEMA_VERSION,
     "figures/visual_quality_audit.json": VISUAL_QUALITY_AUDIT_SCHEMA_VERSION,
+    "reports/agency_source_coverage.json": AUDIT_REPORT_SCHEMA_VERSION,
+    "reports/claim_calibration.json": AUDIT_REPORT_SCHEMA_VERSION,
+    "reports/current_artifact_evidence.json": AUDIT_REPORT_SCHEMA_VERSION,
+    "reports/orchestration_contract.json": AUDIT_REPORT_SCHEMA_VERSION,
+    "reports/publication_readiness.json": AUDIT_REPORT_SCHEMA_VERSION,
+    "reports/reference_quality.json": AUDIT_REPORT_SCHEMA_VERSION,
+    "reports/scholarship_quality.json": AUDIT_REPORT_SCHEMA_VERSION,
     "reports/source_metadata.json": AUDIT_REPORT_SCHEMA_VERSION,
+    "reports/source_refresh_due.json": AUDIT_REPORT_SCHEMA_VERSION,
 }
 
 

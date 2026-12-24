@@ -18,6 +18,7 @@ authorized, tabletop, or owned-lab only.
 | --- | --- |
 | `build_curriculum.py` | CLI wrapper → `src/build_pipeline.run_build()` (canonical entry point) |
 | `generate_figures.py` | Figure-only pass → `src/build_pipeline.run_build_figures()` + `src/figures/` registry |
+| `build_atlas.py` | CLI wrapper → `src/reader_atlas` offline reader atlas catalog check/regeneration |
 | `z_generate_manuscript_variables.py` | Template compatibility; delegates to full `run_build()` |
 | `setup_hook.py` | Post-clean output doc scaffolding → `src/output_docs.write_output_directory_docs()` |
 | `audit_orchestration_contract.py` | CLI wrapper → `src/orchestration_audit` for stage, audit, source-pack, and Mermaid contract reports |

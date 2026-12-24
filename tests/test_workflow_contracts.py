@@ -37,6 +37,24 @@ def _run_shell_step(step: dict, commands: str, cwd: Path) -> subprocess.Complete
     )
 
 
+def test_puppeteer_install_is_pinned_and_consistent() -> None:
+    pattern = re.compile(r"npx --yes puppeteer@(\S+) browsers install chrome-headless-shell@(\S+)")
+    pins: set[tuple[str, str]] = set()
+
+    for path in (
+        WORKFLOWS / "manuscript.yml",
+        PROJECT_ROOT / "README.md",
+        PROJECT_ROOT / "src" / "figures" / "AGENTS.md",
+    ):
+        text = path.read_text(encoding="utf-8")
+        assert "npx --yes puppeteer browsers" not in text, path
+        match = pattern.search(text)
+        assert match, path
+        pins.add(match.groups())
+
+    assert pins == {("23.11.1", "131.0.6778.204")}
+
+
 def test_manuscript_requires_rebuild_success_before_using_generated_output() -> None:
     job = _manuscript_job()
     steps = job["steps"]

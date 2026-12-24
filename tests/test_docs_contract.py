@@ -55,6 +55,38 @@ def test_docs_figure_counts_match_rendered_registry() -> None:
     assert "97 JSONL-declared" not in docs
 
 
+def test_manuscript_status_does_not_pin_a_stale_revision_or_closed_tracker() -> None:
+    status = (PROJECT_ROOT / "docs" / "manuscript" / "MANUSCRIPT_STATUS.md").read_text(encoding="utf-8")
+
+    assert "git rev-parse HEAD" not in status
+    assert "issues/23" not in status
+
+
+def _inventory_scripts(path: Path) -> set[str]:
+    names: set[str] = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"\|\s*`([^`]+\.py)`\s*\|", line)
+        if match:
+            names.add(match.group(1))
+    return names
+
+
+def test_script_inventories_match_scripts_directory() -> None:
+    actual = {path.name for path in (PROJECT_ROOT / "scripts").glob("*.py")}
+
+    for relative in ("scripts/README.md", "scripts/AGENTS.md"):
+        inventory = _inventory_scripts(PROJECT_ROOT / relative)
+        assert inventory == actual, f"{relative} inventory drift: missing={sorted(actual - inventory)} extra={sorted(inventory - actual)}"
+
+
+def test_codemeta_python_floor_matches_pyproject() -> None:
+    codemeta = json.loads((PROJECT_ROOT / "codemeta.json").read_text(encoding="utf-8"))
+    pyproject = (PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+
+    assert codemeta["runtimePlatform"] == "Python 3.11+"
+    assert 'requires-python = ">=3.11"' in pyproject
+
+
 def test_docs_headings_are_informative_outside_code_fences() -> None:
     banned = {
         "see also",
