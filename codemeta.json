@@ -6,7 +6,7 @@
   "identifier": "10.5281/zenodo.20732274",
   "codeRepository": "https://github.com/docxology/AGEINT",
   "programmingLanguage": "Python",
-  "runtimePlatform": "Python 3.10+",
+  "runtimePlatform": "Python 3.11+",
   "version": "0.1",
   "datePublished": "2026-06-17",
   "license": [

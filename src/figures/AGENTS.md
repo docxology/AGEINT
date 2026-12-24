@@ -115,7 +115,7 @@ with `CHROME_EXECUTABLE_PATH` when needed.
 One-time install:
 
 ```bash
-npx --yes puppeteer browsers install chrome-headless-shell@131.0.6778.204
+npx --yes puppeteer@23.11.1 browsers install chrome-headless-shell@131.0.6778.204
 ```
 
 Run strict figure tests: `uv run pytest tests/test_figures.py -m requires_mermaid -v`

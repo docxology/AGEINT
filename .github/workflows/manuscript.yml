@@ -87,7 +87,7 @@ jobs:
       # fall back instead of exercising the documented, tested path.
       - name: Install pinned chrome-headless-shell for mermaid-cli
         if: steps.puppeteer-cache.outputs.cache-hit != 'true'
-        run: npx --yes puppeteer browsers install chrome-headless-shell@131.0.6778.204
+        run: npx --yes puppeteer@23.11.1 browsers install chrome-headless-shell@131.0.6778.204
 
       # Exercise the distributed reader before regenerating any of its inputs.
       - name: Exercise the atlas offline in the pinned browser

@@ -17,6 +17,7 @@ contract and [`CONVENTIONS.md`](CONVENTIONS.md) for pipeline-stage rules.
 | --- | --- | --- | --- |
 | `build_curriculum.py` | Full build: data mirror, variables, BibTeX, figures, manuscript | `src/build_pipeline.run_build` | `uv run python scripts/build_curriculum.py` |
 | `generate_figures.py` | Figure-only refresh and figure registry | `src/build_pipeline.run_build_figures`, `src/figures` | `uv run python scripts/generate_figures.py` |
+| `build_atlas.py` | Offline reader atlas catalog check/regeneration | `src/reader_atlas` | `uv run --no-sync python scripts/build_atlas.py [--check]` |
 | `z_generate_manuscript_variables.py` | Template-compatibility shim (runs the full build) | `src/build_pipeline.run_build` | `uv run python scripts/z_generate_manuscript_variables.py` |
 | `setup_hook.py` | Output doc scaffolding after clean | `src/output_docs.write_output_directory_docs` | `uv run python scripts/setup_hook.py` |
 | `audit_orchestration_contract.py` | Stage, audit, source-pack, and Mermaid contract report | `src/orchestration_audit` | `uv run python scripts/audit_orchestration_contract.py [--write]` |

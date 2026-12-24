@@ -85,7 +85,7 @@ Chrome build used by the [manuscript workflow](.github/workflows/manuscript.yml)
 
 ```bash
 npm install -g @mermaid-js/mermaid-cli@12.2.0
-npx --yes puppeteer browsers install chrome-headless-shell@131.0.6778.204
+npx --yes puppeteer@23.11.1 browsers install chrome-headless-shell@131.0.6778.204
 SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
   AGEINT_REQUIRE_RENDERED_FIGURES=1 uv run python scripts/build_curriculum.py
 ```
