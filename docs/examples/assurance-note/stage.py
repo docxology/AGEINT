@@ -20,6 +20,8 @@ SECTIONS = (
 )
 METADATA = ("config.yaml", "preamble.md", "references.bib")
 ALT = "Synthetic fixture outcomes. Two records verified, one changed, and one was missing."
+FIGURE = "assurance-outcomes.png"
+STAGED_FIGURE_LINK = "../figures/assurance-outcomes.png"
 
 
 def committed_inputs():
@@ -62,6 +64,10 @@ def write_json(path, content):
     path.write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
 
 
+def rewrite_figure_link(content):
+    return content.replace(f"]({FIGURE})", f"]({STAGED_FIGURE_LINK})")
+
+
 def stage(destination):
     revision, sources = committed_inputs()
     results = evaluate(sources["fixture.json"])
@@ -95,13 +101,13 @@ def stage(destination):
     ax.set_xlim(0, 2.6)
     ax.set_xticks([0, 1, 2])
     ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig(figures / "assurance-outcomes.png", dpi=220)
+    fig.savefig(figures / FIGURE, dpi=220)
     plt.close(fig)
 
     write_json(figures / "figure_registry.json", {
         "fig:assurance-outcomes": {
             "label": "fig:assurance-outcomes",
-            "filename": "assurance-outcomes.png",
+            "filename": FIGURE,
             "caption": ALT,
             "metadata": {"alt_text": ALT},
             "generated_by": "docs/fixture.json",
@@ -110,7 +116,7 @@ def stage(destination):
     generated = output / "manuscript"
     generated.mkdir()
     for name in SECTIONS:
-        content = sources[name].decode("utf-8").replace("../../output/figures/", "../figures/")
+        content = rewrite_figure_link(sources[name].decode("utf-8"))
         (generated / name).write_text(content, encoding="utf-8")
     for name in METADATA:
         content = sources[name]

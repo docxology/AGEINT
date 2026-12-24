@@ -87,6 +87,73 @@ def test_codemeta_python_floor_matches_pyproject() -> None:
     assert 'requires-python = ">=3.11"' in pyproject
 
 
+def test_figure_guide_matches_pillow_renderers() -> None:
+    guide = (PROJECT_ROOT / "src" / "figures" / "AGENTS.md").read_text(encoding="utf-8")
+    pyproject = (PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+
+    assert "matplotlib" not in guide
+    assert "Pillow" in guide
+    assert "pillow" in pyproject
+    assert "matplotlib" not in pyproject
+
+
+def test_assurance_example_figure_link_resolves_in_repo() -> None:
+    example = PROJECT_ROOT / "docs" / "examples" / "assurance-note"
+    fragment = (example / "02_results.md").read_text(encoding="utf-8")
+    links = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", fragment)
+
+    assert links, "assurance example has no figure link"
+    for link in links:
+        assert (example / link).is_file(), f"unresolved assurance image link: {link}"
+
+
+def test_assurance_example_staging_rewrites_figure_link() -> None:
+    import importlib.util
+
+    path = PROJECT_ROOT / "docs" / "examples" / "assurance-note" / "stage.py"
+    spec = importlib.util.spec_from_file_location("_ageint_assurance_stage", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    fragment = (path.parent / "02_results.md").read_text(encoding="utf-8")
+
+    rewritten = module.rewrite_figure_link(fragment)
+
+    assert "](../figures/assurance-outcomes.png)" in rewritten
+    assert "](assurance-outcomes.png)" not in rewritten
+
+
+def test_external_runner_reports_are_not_committed() -> None:
+    reports = PROJECT_ROOT / "output" / "reports"
+    stale = [
+        "test_results.json",
+        "test_results.md",
+        "validation_report.json",
+        "validation_report.md",
+        "pipeline_report.json",
+        "pipeline_report.html",
+        "pipeline_report.md",
+        "telemetry.json",
+        "telemetry.txt",
+        "pause_recommendations.json",
+        "lessons.jsonl",
+        "lessons.md",
+        "next_run_context.md",
+        "log_summary.txt",
+        "output_statistics.json",
+        "output_statistics.txt",
+        "evidence_registry.json",
+    ]
+
+    present = [name for name in stale if (reports / name).exists()]
+    assert present == []
+    assert sorted((reports / "snapshots").glob("stage-0*.json")) == []
+
+    readme = (reports / "README.md").read_text(encoding="utf-8").lower()
+    assert "not committed" in readme
+    gitignore = (PROJECT_ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "output/reports/test_results.*" in gitignore
+
+
 def test_docs_headings_are_informative_outside_code_fences() -> None:
     banned = {
         "see also",
