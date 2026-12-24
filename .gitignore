@@ -10,6 +10,19 @@ output/.pipeline/
 output/llm/
 output/simulations/
 output/tex/
+# External template-runner reports describe a single run. Regenerate them;
+# do not commit them as current evidence (see output/reports/README.md).
+output/reports/test_results.*
+output/reports/validation_report.*
+output/reports/pipeline_report.*
+output/reports/telemetry.*
+output/reports/pause_recommendations.json
+output/reports/lessons.*
+output/reports/next_run_context.md
+output/reports/log_summary.txt
+output/reports/output_statistics.*
+output/reports/evidence_registry.json
+output/reports/snapshots/stage-0*.json
 .coverage
 coverage*.json
 htmlcov/

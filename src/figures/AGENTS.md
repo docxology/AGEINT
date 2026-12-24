@@ -11,6 +11,9 @@ inspectable if copied outside the registry. The build also writes
 `output/figures/visual_quality_audit.json`; update that audit contract and its
 tests when adding new figure quality gates.
 
+Rendering dependencies come from `pyproject.toml`: `pillow` (PIL), `pyyaml`,
+and `pypdf`. Python chart renderers draw directly with Pillow.
+
 Part modules merge at import via `figures/__init__.py`. Keep `_02_part.py`
 ≤500 lines; Mermaid and placeholder helpers live in `_02b_mermaid.py`.
 
@@ -64,7 +67,7 @@ when adding files.
 
 | Module | Role |
 | --- | --- |
-| `_03_part.py` | Core matplotlib chart renderers and figure builder dispatch |
+| `_03_part.py` | Core Pillow (PIL) chart renderers and figure builder dispatch |
 | `_03s_drawers.py` | Chart and plate drawing primitives (`_draw_bar_chart`, `_draw_loop`, `_draw_concept_plate`) |
 | `_03b_asset_renderers.py` | Historical, AI-concept, and citation-density assets |
 | `_03c_control_matrix.py` | `draw_control_matrix()`, `draw_evidence_dashboard()`, `draw_matrix()` |
