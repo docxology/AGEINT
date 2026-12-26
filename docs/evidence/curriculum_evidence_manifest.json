@@ -1,0 +1,1885 @@
+{
+  "schema_version": 1,
+  "generator": "scripts/build_curriculum_evidence_manifest.py",
+  "project": "AGEINT",
+  "manuscript_config": {
+    "path": "docs/manuscript/config.yaml",
+    "sha256": "31725edf8349dd6acc49c696a027943c6aad287387b28f809b47bd19aef56613"
+  },
+  "bibliography": {
+    "path": "docs/manuscript/references.bib",
+    "sha256": "9c8fb20b69074f6bde5ee10baaedf3b34a8cf380af32251dba2eb98674cd06aa"
+  },
+  "reading_order_sources": [
+    {
+      "path": "docs/manuscript/00_abstract.md",
+      "sha256": "075aec6c354457eaf28a4078051a846bb90c0aaff6b29a2304d9bb00a70a540e"
+    },
+    {
+      "path": "docs/manuscript/01_introduction.md",
+      "sha256": "9fdabb2f65b61fc2838268879ce5eb8670cc792946b63d1da7a5a906e124d872"
+    },
+    {
+      "path": "docs/manuscript/02_methods.md",
+      "sha256": "b7d56dce6d7b0f7723d0282279a419bcf2c7c4864b6da8431030d10dbe5265ee"
+    },
+    {
+      "path": "docs/manuscript/03_results.md",
+      "sha256": "174fdf8aae1792653f3efb468fa1e6578690bdc13bcaef480ccd4d3ae53089ae"
+    },
+    {
+      "path": "docs/manuscript/04_discussion.md",
+      "sha256": "71e0070f1730e8f26d73e335b927d372359a5b688576a49a0781e31379e47ae9"
+    },
+    {
+      "path": "docs/manuscript/99_references.md",
+      "sha256": "9b2bc5455a3c624c66b8f7a6969797dbc18577880982f7f18f8a422cbcb4a171"
+    }
+  ],
+  "curriculum_data": {
+    "metadata": {
+      "path": "data/curriculum/metadata.json",
+      "sha256": "b9c3b5aeb4bbdce261b4e9c907ffb3e290f6e34e11da98e332e1a2ad88fe195d"
+    },
+    "stats": {
+      "path": "data/curriculum/stats.json",
+      "sha256": "5775af794d68c5b3355dcfacf599355e1be3ceb6c315a5961f1793c72249a097"
+    }
+  },
+  "sections": [
+    {
+      "order": 0,
+      "kind": "front",
+      "title": "Abstract: Synthetic Analytic Tradecraft contract",
+      "relative_path": "abstract.md",
+      "section_label": "sec:abstract",
+      "template": "docs/manuscript/templates/abstract.md",
+      "template_sha256": "45706237be497a29f4d9a484edc951ae3803a2d4ac3a6eacf77952ff4633c886",
+      "token_groups": [
+        "{{CURRICULUM_APPENDIX_COUNT}}",
+        "{{CURRICULUM_CHAPTER_COUNT}}",
+        "{{CURRICULUM_PART_COUNT}}",
+        "{{CURRICULUM_PATTERN_COUNT}}",
+        "{{CURRICULUM_REFERENCE_COUNT}}",
+        "{{CURRICULUM_SOURCE_GUIDE}}",
+        "{{INTELLIGENCE_RESEARCH_ANCHOR_COUNT}}",
+        "{{SOURCE_QUALITY_ANCHOR_COUNT}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 1,
+      "kind": "front",
+      "title": "Curriculum Orientation: reader paths, evidence maps, and safety gates",
+      "relative_path": "orientation.md",
+      "section_label": "sec:curriculum_orientation",
+      "template": "docs/manuscript/templates/orientation.md",
+      "template_sha256": "197dcdd0c350e7de7f4aabee58572aeba6a88e1c595094f02f2dcb0fad9c3324",
+      "token_groups": [
+        "{{ACCESSIBILITY_REVIEW_ROWS}}",
+        "{{ADVERSARIAL_ASSURANCE_ROWS}}",
+        "{{AGEINT_PATTERN_ROWS}}",
+        "{{AGENT_INCIDENT_RESPONSE_ROWS}}",
+        "{{ASSESSMENT_INTEGRITY_ROWS}}",
+        "{{CAPSTONE_SCAFFOLD_ROWS}}",
+        "{{CURRICULUM_APPENDIX_COUNT}}",
+        "{{CURRICULUM_CHAPTER_COUNT}}",
+        "{{CURRICULUM_PART_COUNT}}",
+        "{{CURRICULUM_PART_ROWS}}",
+        "{{CURRICULUM_PATTERN_COUNT}}",
+        "{{CURRICULUM_REFERENCE_COUNT}}",
+        "{{DATA_LINEAGE_REGISTRY_ROWS}}",
+        "{{HRIA_DPIA_WORKSHEET_ROWS}}",
+        "{{INTELLIGENCE_PRACTICE_LENS_COUNT}}",
+        "{{INTELLIGENCE_PRACTICE_LENS_ROWS}}",
+        "{{INTELLIGENCE_PROFILE_ROWS}}",
+        "{{INTELLIGENCE_RESEARCH_ANCHOR_COUNT}}",
+        "{{INTELLIGENCE_RESEARCH_ROWS}}",
+        "{{INTELLIGENCE_SOURCE_LANE_ROWS}}",
+        "{{LEARNER_SUPPORT_ROWS}}",
+        "{{MODEL_DATASET_CARD_ROWS}}",
+        "{{ORIENTATION_ASSURANCE_VISUALS}}",
+        "{{ORIENTATION_OPENING_VISUALS}}",
+        "{{ORIENTATION_SOURCE_CONSTELLATION_VISUALS}}",
+        "{{ORIENTATION_TRADECRAFT_VISUALS}}",
+        "{{PROCUREMENT_OVERSIGHT_ROWS}}",
+        "{{QUESTION_BANK_ROWS}}",
+        "{{RELEASE_CHANGE_CONTROL_ROWS}}",
+        "{{REMEDIATION_BACKLOG_ROWS}}",
+        "{{RETENTION_AUDIT_ROWS}}",
+        "{{RISK_EXCEPTION_ROWS}}",
+        "{{ROLE_COMPETENCY_ROWS}}",
+        "{{SAFE_SUBSTITUTION_ROWS}}",
+        "{{SOURCE_QUALITY_ANCHOR_COUNT}}",
+        "{{TRANSPARENCY_NOTICE_ROWS}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 2,
+      "kind": "front",
+      "title": "Method & Assurance Reference: claim evidence, safety gates, and refresh duties",
+      "relative_path": "method-assurance-reference.md",
+      "section_label": "sec:method-assurance-reference",
+      "template": "docs/manuscript/templates/method_assurance_reference.md",
+      "template_sha256": "8b2886776559a637cc6becdc24ee38d48a1768f69d2a04a1608448f3b03e74b7",
+      "token_groups": [
+        "{{CANONICAL_CLAIM_LEDGER_ROWS}}",
+        "{{CANONICAL_COMPETENCY_RUBRIC_ROWS}}",
+        "{{CANONICAL_MASTERY_ROWS}}",
+        "{{CANONICAL_REFRESH_TRIGGER_ROWS}}",
+        "{{CANONICAL_SAFETY_BOUNDARY}}",
+        "{{CAPSTONE_SCAFFOLD_ROWS}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "part",
+      "title": "FOUNDATIONS OF INTELLIGENCE TRADECRAFT",
+      "relative_path": "parts/foundations-of-intelligence-tradecraft/unit_intro.md",
+      "section_label": "sec:part-foundations-of-intelligence-tradecraft",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 4,
+      "kind": "chapter",
+      "title": "The Nature of Intelligence",
+      "relative_path": "parts/foundations-of-intelligence-tradecraft/the-nature-of-intelligence.md",
+      "section_label": "sec:chapter-the-nature-of-intelligence",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "chapter",
+      "title": "Intelligence Community Architectures",
+      "relative_path": "parts/foundations-of-intelligence-tradecraft/intelligence-community-architectures.md",
+      "section_label": "sec:chapter-intelligence-community-architectures",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 6,
+      "kind": "chapter",
+      "title": "Tradecraft: Core Principles",
+      "relative_path": "parts/foundations-of-intelligence-tradecraft/tradecraft-core-principles.md",
+      "section_label": "sec:chapter-tradecraft-core-principles",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 7,
+      "kind": "part",
+      "title": "HUMAN INTELLIGENCE (HUMINT)",
+      "relative_path": "parts/human-intelligence-humint/unit_intro.md",
+      "section_label": "sec:part-human-intelligence-humint",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 8,
+      "kind": "chapter",
+      "title": "Agent Recruitment",
+      "relative_path": "parts/human-intelligence-humint/agent-recruitment.md",
+      "section_label": "sec:chapter-agent-recruitment",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 9,
+      "kind": "chapter",
+      "title": "Agent Handling and Management",
+      "relative_path": "parts/human-intelligence-humint/agent-handling-and-management.md",
+      "section_label": "sec:chapter-agent-handling-and-management",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 10,
+      "kind": "chapter",
+      "title": "Source Protection and CI Integration",
+      "relative_path": "parts/human-intelligence-humint/source-protection-and-ci-integration.md",
+      "section_label": "sec:chapter-source-protection-and-ci-integration",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 11,
+      "kind": "part",
+      "title": "SIGNALS INTELLIGENCE (SIGINT)",
+      "relative_path": "parts/signals-intelligence-sigint/unit_intro.md",
+      "section_label": "sec:part-signals-intelligence-sigint",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 12,
+      "kind": "chapter",
+      "title": "SIGINT Fundamentals",
+      "relative_path": "parts/signals-intelligence-sigint/sigint-fundamentals.md",
+      "section_label": "sec:chapter-sigint-fundamentals",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 13,
+      "kind": "chapter",
+      "title": "Modern SIGINT and Cryptography",
+      "relative_path": "parts/signals-intelligence-sigint/modern-sigint-and-cryptography.md",
+      "section_label": "sec:chapter-modern-sigint-and-cryptography",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 14,
+      "kind": "part",
+      "title": "OPEN SOURCE INTELLIGENCE (OSINT)",
+      "relative_path": "parts/open-source-intelligence-osint/unit_intro.md",
+      "section_label": "sec:part-open-source-intelligence-osint",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 15,
+      "kind": "chapter",
+      "title": "OSINT Foundations",
+      "relative_path": "parts/open-source-intelligence-osint/osint-foundations.md",
+      "section_label": "sec:chapter-osint-foundations",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 16,
+      "kind": "chapter",
+      "title": "OSINT Techniques and Tools",
+      "relative_path": "parts/open-source-intelligence-osint/osint-techniques-and-tools.md",
+      "section_label": "sec:chapter-osint-techniques-and-tools",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 17,
+      "kind": "chapter",
+      "title": "GEOINT and Imagery Intelligence",
+      "relative_path": "parts/open-source-intelligence-osint/geoint-and-imagery-intelligence.md",
+      "section_label": "sec:chapter-geoint-and-imagery-intelligence",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 18,
+      "kind": "part",
+      "title": "TECHNICAL INTELLIGENCE AND CYBER OPERATIONS",
+      "relative_path": "parts/technical-intelligence-and-cyber-operations/unit_intro.md",
+      "section_label": "sec:part-technical-intelligence-and-cyber-operations",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 19,
+      "kind": "chapter",
+      "title": "Cyber Intelligence Fundamentals",
+      "relative_path": "parts/technical-intelligence-and-cyber-operations/cyber-intelligence-fundamentals.md",
+      "section_label": "sec:chapter-cyber-intelligence-fundamentals",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 20,
+      "kind": "chapter",
+      "title": "Advanced Persistent Threats (APTs)",
+      "relative_path": "parts/technical-intelligence-and-cyber-operations/advanced-persistent-threats-apts.md",
+      "section_label": "sec:chapter-advanced-persistent-threats-apts",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 21,
+      "kind": "chapter",
+      "title": "Supply Chain Intelligence Attacks",
+      "relative_path": "parts/technical-intelligence-and-cyber-operations/supply-chain-intelligence-attacks.md",
+      "section_label": "sec:chapter-supply-chain-intelligence-attacks",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 22,
+      "kind": "chapter",
+      "title": "Electronic and Emanations Intelligence",
+      "relative_path": "parts/technical-intelligence-and-cyber-operations/electronic-and-emanations-intelligence.md",
+      "section_label": "sec:chapter-electronic-and-emanations-intelligence",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 23,
+      "kind": "part",
+      "title": "IMAGERY AND FINANCIAL INTELLIGENCE",
+      "relative_path": "parts/imagery-and-financial-intelligence/unit_intro.md",
+      "section_label": "sec:part-imagery-and-financial-intelligence",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 24,
+      "kind": "chapter",
+      "title": "Imagery Intelligence (IMINT)",
+      "relative_path": "parts/imagery-and-financial-intelligence/imagery-intelligence-imint.md",
+      "section_label": "sec:chapter-imagery-intelligence-imint",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 25,
+      "kind": "chapter",
+      "title": "Financial Intelligence (FININT)",
+      "relative_path": "parts/imagery-and-financial-intelligence/financial-intelligence-finint.md",
+      "section_label": "sec:chapter-financial-intelligence-finint",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 26,
+      "kind": "part",
+      "title": "PSYCHOLOGICAL OPERATIONS AND INFLUENCE",
+      "relative_path": "parts/psychological-operations-and-influence/unit_intro.md",
+      "section_label": "sec:part-psychological-operations-and-influence",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 27,
+      "kind": "chapter",
+      "title": "PSYOP and MISO Doctrine",
+      "relative_path": "parts/psychological-operations-and-influence/psyop-and-miso-doctrine.md",
+      "section_label": "sec:chapter-psyop-and-miso-doctrine",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 28,
+      "kind": "chapter",
+      "title": "Active Measures and Disinformation",
+      "relative_path": "parts/psychological-operations-and-influence/active-measures-and-disinformation.md",
+      "section_label": "sec:chapter-active-measures-and-disinformation",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 29,
+      "kind": "chapter",
+      "title": "Social Engineering",
+      "relative_path": "parts/psychological-operations-and-influence/social-engineering.md",
+      "section_label": "sec:chapter-social-engineering",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 30,
+      "kind": "chapter",
+      "title": "Information Warfare and Cognitive Security",
+      "relative_path": "parts/psychological-operations-and-influence/information-warfare-and-cognitive-security.md",
+      "section_label": "sec:chapter-information-warfare-and-cognitive-security",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 31,
+      "kind": "part",
+      "title": "COUNTERINTELLIGENCE",
+      "relative_path": "parts/counterintelligence/unit_intro.md",
+      "section_label": "sec:part-counterintelligence",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 32,
+      "kind": "chapter",
+      "title": "Counterintelligence Fundamentals",
+      "relative_path": "parts/counterintelligence/counterintelligence-fundamentals.md",
+      "section_label": "sec:chapter-counterintelligence-fundamentals",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 33,
+      "kind": "chapter",
+      "title": "Counterintelligence Against Non-State Actors",
+      "relative_path": "parts/counterintelligence/counterintelligence-against-non-state-actors.md",
+      "section_label": "sec:chapter-counterintelligence-against-non-state-actors",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 34,
+      "kind": "part",
+      "title": "GRAY ZONE, HYBRID WARFARE, AND NON-STATE ACTORS",
+      "relative_path": "parts/gray-zone-hybrid-warfare-and-non-state-actors/unit_intro.md",
+      "section_label": "sec:part-gray-zone-hybrid-warfare-and-non-state-actors",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 35,
+      "kind": "chapter",
+      "title": "Gray Zone Warfare",
+      "relative_path": "parts/gray-zone-hybrid-warfare-and-non-state-actors/gray-zone-warfare.md",
+      "section_label": "sec:chapter-gray-zone-warfare",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 36,
+      "kind": "chapter",
+      "title": "Non-State Actor Intelligence",
+      "relative_path": "parts/gray-zone-hybrid-warfare-and-non-state-actors/non-state-actor-intelligence.md",
+      "section_label": "sec:chapter-non-state-actor-intelligence",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 37,
+      "kind": "chapter",
+      "title": "Irregular Warfare and Special Operations",
+      "relative_path": "parts/gray-zone-hybrid-warfare-and-non-state-actors/irregular-warfare-and-special-operations.md",
+      "section_label": "sec:chapter-irregular-warfare-and-special-operations",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 38,
+      "kind": "part",
+      "title": "HISTORICAL INTELLIGENCE SERVICES",
+      "relative_path": "parts/historical-intelligence-services/unit_intro.md",
+      "section_label": "sec:part-historical-intelligence-services",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 39,
+      "kind": "chapter",
+      "title": "Soviet and Russian Intelligence",
+      "relative_path": "parts/historical-intelligence-services/soviet-and-russian-intelligence.md",
+      "section_label": "sec:chapter-soviet-and-russian-intelligence",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 40,
+      "kind": "chapter",
+      "title": "American Intelligence History",
+      "relative_path": "parts/historical-intelligence-services/american-intelligence-history.md",
+      "section_label": "sec:chapter-american-intelligence-history",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 41,
+      "kind": "chapter",
+      "title": "British and Allied Intelligence",
+      "relative_path": "parts/historical-intelligence-services/british-and-allied-intelligence.md",
+      "section_label": "sec:chapter-british-and-allied-intelligence",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 42,
+      "kind": "chapter",
+      "title": "Israeli and Continental Services",
+      "relative_path": "parts/historical-intelligence-services/israeli-and-continental-services.md",
+      "section_label": "sec:chapter-israeli-and-continental-services",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 43,
+      "kind": "part",
+      "title": "AGEINT \u2014 AGENTIC INTELLIGENCE",
+      "relative_path": "parts/ageint-agentic-intelligence/unit_intro.md",
+      "section_label": "sec:part-ageint-agentic-intelligence",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 44,
+      "kind": "chapter",
+      "title": "Foundations of AGEINT",
+      "relative_path": "parts/ageint-agentic-intelligence/foundations-of-ageint.md",
+      "section_label": "sec:chapter-foundations-of-ageint",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 45,
+      "kind": "chapter",
+      "title": "AGEINT Design Patterns and Archetypes",
+      "relative_path": "parts/ageint-agentic-intelligence/ageint-design-patterns-and-archetypes.md",
+      "section_label": "sec:chapter-ageint-design-patterns-and-archetypes",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 46,
+      "kind": "chapter",
+      "title": "AGEINT Frameworks and Infrastructure",
+      "relative_path": "parts/ageint-agentic-intelligence/ageint-frameworks-and-infrastructure.md",
+      "section_label": "sec:chapter-ageint-frameworks-and-infrastructure",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 47,
+      "kind": "chapter",
+      "title": "AGEINT Security and Adversarial Considerations",
+      "relative_path": "parts/ageint-agentic-intelligence/ageint-security-and-adversarial-considerations.md",
+      "section_label": "sec:chapter-ageint-security-and-adversarial-considerations",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 48,
+      "kind": "chapter",
+      "title": "Active Inference and AGEINT",
+      "relative_path": "parts/ageint-agentic-intelligence/active-inference-and-ageint.md",
+      "section_label": "sec:chapter-active-inference-and-ageint",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 49,
+      "kind": "chapter",
+      "title": "AGEINT Python Code Library",
+      "relative_path": "parts/ageint-agentic-intelligence/ageint-python-code-library.md",
+      "section_label": "sec:chapter-ageint-python-code-library",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 50,
+      "kind": "part",
+      "title": "COGNITIVE SECURITY",
+      "relative_path": "parts/cognitive-security/unit_intro.md",
+      "section_label": "sec:part-cognitive-security",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 51,
+      "kind": "chapter",
+      "title": "Cognitive Security: Foundations and Definitions",
+      "relative_path": "parts/cognitive-security/cognitive-security-foundations-and-definitions.md",
+      "section_label": "sec:chapter-cognitive-security-foundations-and-definitions",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 52,
+      "kind": "chapter",
+      "title": "Neurocognitive Mechanisms of Cognitive Security",
+      "relative_path": "parts/cognitive-security/neurocognitive-mechanisms-of-cognitive-security.md",
+      "section_label": "sec:chapter-neurocognitive-mechanisms-of-cognitive-security",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 53,
+      "kind": "chapter",
+      "title": "Psychological Inoculation and Prebunking",
+      "relative_path": "parts/cognitive-security/psychological-inoculation-and-prebunking.md",
+      "section_label": "sec:chapter-psychological-inoculation-and-prebunking",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 54,
+      "kind": "chapter",
+      "title": "Cognitive Security Operations",
+      "relative_path": "parts/cognitive-security/cognitive-security-operations.md",
+      "section_label": "sec:chapter-cognitive-security-operations",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 55,
+      "kind": "part",
+      "title": "EPISTEMIC RIGOR AND ANALYTIC TRADECRAFT",
+      "relative_path": "parts/epistemic-rigor-and-analytic-tradecraft/unit_intro.md",
+      "section_label": "sec:part-epistemic-rigor-and-analytic-tradecraft",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 56,
+      "kind": "chapter",
+      "title": "Structured Analytic Techniques (SATs)",
+      "relative_path": "parts/epistemic-rigor-and-analytic-tradecraft/structured-analytic-techniques-sats.md",
+      "section_label": "sec:chapter-structured-analytic-techniques-sats",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 57,
+      "kind": "chapter",
+      "title": "Advanced Analysis Methods",
+      "relative_path": "parts/epistemic-rigor-and-analytic-tradecraft/advanced-analysis-methods.md",
+      "section_label": "sec:chapter-advanced-analysis-methods",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 58,
+      "kind": "part",
+      "title": "PRODUCTIVITY INTELLIGENCE AND COGNITIVE PERFORMANCE",
+      "relative_path": "parts/productivity-intelligence-and-cognitive-performance/unit_intro.md",
+      "section_label": "sec:part-productivity-intelligence-and-cognitive-performance",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 59,
+      "kind": "chapter",
+      "title": "The Intelligent Operator as Cognitive Athlete",
+      "relative_path": "parts/productivity-intelligence-and-cognitive-performance/the-intelligent-operator-as-cognitive-athlete.md",
+      "section_label": "sec:chapter-the-intelligent-operator-as-cognitive-athlete",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 60,
+      "kind": "chapter",
+      "title": "Information Architecture for Intelligence Work",
+      "relative_path": "parts/productivity-intelligence-and-cognitive-performance/information-architecture-for-intelligence-work.md",
+      "section_label": "sec:chapter-information-architecture-for-intelligence-work",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 61,
+      "kind": "part",
+      "title": "INDUSTRIAL AND CYBER-PHYSICAL INTELLIGENCE",
+      "relative_path": "parts/industrial-and-cyber-physical-intelligence/unit_intro.md",
+      "section_label": "sec:part-industrial-and-cyber-physical-intelligence",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 62,
+      "kind": "chapter",
+      "title": "Industrial Control Systems (ICS) and Operational Technology",
+      "relative_path": "parts/industrial-and-cyber-physical-intelligence/industrial-control-systems-ics-and-operational-technology.md",
+      "section_label": "sec:chapter-industrial-control-systems-ics-and-operational-technology",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 63,
+      "kind": "chapter",
+      "title": "MITRE ATT&CK for ICS",
+      "relative_path": "parts/industrial-and-cyber-physical-intelligence/mitre-att-ck-for-ics.md",
+      "section_label": "sec:chapter-mitre-att-ck-for-ics",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 64,
+      "kind": "chapter",
+      "title": "Historical ICS Cyber Incidents: Intelligence Analysis",
+      "relative_path": "parts/industrial-and-cyber-physical-intelligence/historical-ics-cyber-incidents-intelligence-analysis.md",
+      "section_label": "sec:chapter-historical-ics-cyber-incidents-intelligence-analysis",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 65,
+      "kind": "chapter",
+      "title": "Threat Intelligence Sharing for Critical Infrastructure",
+      "relative_path": "parts/industrial-and-cyber-physical-intelligence/threat-intelligence-sharing-for-critical-infrastructure.md",
+      "section_label": "sec:chapter-threat-intelligence-sharing-for-critical-infrastructure",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 66,
+      "kind": "chapter",
+      "title": "AGEINT Applied to ICS and Cyber-Physical Intelligence",
+      "relative_path": "parts/industrial-and-cyber-physical-intelligence/ageint-applied-to-ics-and-cyber-physical-intelligence.md",
+      "section_label": "sec:chapter-ageint-applied-to-ics-and-cyber-physical-intelligence",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 67,
+      "kind": "part",
+      "title": "LEGAL, ETHICAL, AND OVERSIGHT FRAMEWORKS",
+      "relative_path": "parts/legal-ethical-and-oversight-frameworks/unit_intro.md",
+      "section_label": "sec:part-legal-ethical-and-oversight-frameworks",
+      "template": "docs/manuscript/templates/part.md",
+      "template_sha256": "64d950fff4396ca71cdb70b30a62a336c648ed3a50101a636bbb070ad60383a0",
+      "token_groups": [
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_SUMMARY}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 68,
+      "kind": "chapter",
+      "title": "Legal Authorities and Constraints",
+      "relative_path": "parts/legal-ethical-and-oversight-frameworks/legal-authorities-and-constraints.md",
+      "section_label": "sec:chapter-legal-authorities-and-constraints",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 69,
+      "kind": "chapter",
+      "title": "Ethics of Intelligence and Cognitive Security",
+      "relative_path": "parts/legal-ethical-and-oversight-frameworks/ethics-of-intelligence-and-cognitive-security.md",
+      "section_label": "sec:chapter-ethics-of-intelligence-and-cognitive-security",
+      "template": "docs/manuscript/templates/chapter.md",
+      "template_sha256": "610b1c0834f1cb690800645051587d08b46815d3428b628f9d281283e385fb12",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_CROSSREFS}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_NAV_PROSE}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py",
+        "tests/test_curriculum.py"
+      ]
+    },
+    {
+      "order": 70,
+      "kind": "appendix",
+      "title": "Python OSINT Library",
+      "relative_path": "appendices/python-osint-library.md",
+      "section_label": "sec:appendix-python-osint-library",
+      "template": "docs/manuscript/templates/appendix.md",
+      "template_sha256": "50242cf035dd4a3960540b2cd5cd65a7c0077f62b186e153590b14926e078071",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 71,
+      "kind": "appendix",
+      "title": "LangChain/LangGraph AGEINT Patterns",
+      "relative_path": "appendices/langchain-langgraph-ageint-patterns.md",
+      "section_label": "sec:appendix-langchain-langgraph-ageint-patterns",
+      "template": "docs/manuscript/templates/appendix.md",
+      "template_sha256": "50242cf035dd4a3960540b2cd5cd65a7c0077f62b186e153590b14926e078071",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 72,
+      "kind": "appendix",
+      "title": "CrewAI Multi-Agent Operations",
+      "relative_path": "appendices/crewai-multi-agent-operations.md",
+      "section_label": "sec:appendix-crewai-multi-agent-operations",
+      "template": "docs/manuscript/templates/appendix.md",
+      "template_sha256": "50242cf035dd4a3960540b2cd5cd65a7c0077f62b186e153590b14926e078071",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 73,
+      "kind": "appendix",
+      "title": "AutoGen and MCP Patterns",
+      "relative_path": "appendices/autogen-and-mcp-patterns.md",
+      "section_label": "sec:appendix-autogen-and-mcp-patterns",
+      "template": "docs/manuscript/templates/appendix.md",
+      "template_sha256": "50242cf035dd4a3960540b2cd5cd65a7c0077f62b186e153590b14926e078071",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 74,
+      "kind": "appendix",
+      "title": "Cryptographic Methods",
+      "relative_path": "appendices/cryptographic-methods.md",
+      "section_label": "sec:appendix-cryptographic-methods",
+      "template": "docs/manuscript/templates/appendix.md",
+      "template_sha256": "50242cf035dd4a3960540b2cd5cd65a7c0077f62b186e153590b14926e078071",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 75,
+      "kind": "appendix",
+      "title": "ATT&CK and Kill Chain Mapping Templates",
+      "relative_path": "appendices/att-ck-and-kill-chain-mapping-templates.md",
+      "section_label": "sec:appendix-att-ck-and-kill-chain-mapping-templates",
+      "template": "docs/manuscript/templates/appendix.md",
+      "template_sha256": "50242cf035dd4a3960540b2cd5cd65a7c0077f62b186e153590b14926e078071",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 76,
+      "kind": "appendix",
+      "title": "Cognitive Security and Inoculation Methods",
+      "relative_path": "appendices/cognitive-security-and-inoculation-methods.md",
+      "section_label": "sec:appendix-cognitive-security-and-inoculation-methods",
+      "template": "docs/manuscript/templates/appendix.md",
+      "template_sha256": "50242cf035dd4a3960540b2cd5cd65a7c0077f62b186e153590b14926e078071",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 77,
+      "kind": "appendix",
+      "title": "Source Verification and Claim Ledger Workbook",
+      "relative_path": "appendices/source-verification-and-claim-ledger-workbook.md",
+      "section_label": "sec:appendix-source-verification-and-claim-ledger-workbook",
+      "template": "docs/manuscript/templates/appendix.md",
+      "template_sha256": "50242cf035dd4a3960540b2cd5cd65a7c0077f62b186e153590b14926e078071",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 78,
+      "kind": "appendix",
+      "title": "Instructor Capstone, Rubric, and Red-Team Review Pack",
+      "relative_path": "appendices/instructor-capstone-rubric-and-red-team-review-pack.md",
+      "section_label": "sec:appendix-instructor-capstone-rubric-and-red-team-review-pack",
+      "template": "docs/manuscript/templates/appendix.md",
+      "template_sha256": "50242cf035dd4a3960540b2cd5cd65a7c0077f62b186e153590b14926e078071",
+      "token_groups": [
+        "{{SECTION_BODY}}",
+        "{{SECTION_LABEL}}",
+        "{{SECTION_ROWS}}",
+        "{{SECTION_TITLE}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 79,
+      "kind": "bibliography",
+      "title": "Bibliography Atlas: source keys, refresh evidence, and citation workflow",
+      "relative_path": "bibliography-atlas.md",
+      "section_label": "sec:bibliography_atlas",
+      "template": "docs/manuscript/templates/bibliography_atlas.md",
+      "template_sha256": "94df0bc749c74915f4d878cb87745de50f88f6250d3b74eb44f4990ea1ebdecd",
+      "token_groups": [
+        "{{BIBLIOGRAPHY_ATLAS_ROWS}}",
+        "{{CITATION_WORKFLOW_GUIDE}}",
+        "{{CURRENT_SOURCE_UPDATE_ROWS}}",
+        "{{SOURCE_REFRESH_ROWS}}",
+        "{{VISUAL_SYNTHESIS}}"
+      ],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    },
+    {
+      "order": 80,
+      "kind": "references",
+      "title": "References",
+      "relative_path": "references.md",
+      "section_label": "",
+      "template": "docs/manuscript/templates/references.md",
+      "template_sha256": "d1badb1ddbb38e77b6f84e707c9d2dbb8761cd6de0c618ce4f19920f3cb858da",
+      "token_groups": [],
+      "validation_tests": [
+        "tests/test_manuscript_manifest.py",
+        "tests/test_manuscript_inventory_quality.py",
+        "tests/test_manuscript_crossrefs.py"
+      ]
+    }
+  ]
+}

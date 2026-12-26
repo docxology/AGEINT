@@ -39,6 +39,11 @@ jobs:
       - name: Ruff check
         run: uv run --no-sync ruff check src tests scripts
 
+      - name: Check generated API index and curriculum evidence manifest
+        run: |
+          uv run --no-sync python scripts/build_api_docs.py --check
+          uv run --no-sync python scripts/build_curriculum_evidence_manifest.py --check
+
   test:
     name: "Test (py${{ matrix.python-version }})"
     runs-on: ubuntu-latest

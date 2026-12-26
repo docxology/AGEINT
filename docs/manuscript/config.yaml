@@ -102,3 +102,7 @@ files:
   - 03_results.md
   - 04_discussion.md
   - 99_references.md
+
+provenance:
+  evidence_manifest: "docs/evidence/curriculum_evidence_manifest.json"
+  generator: "scripts/build_curriculum_evidence_manifest.py"
