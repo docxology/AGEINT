@@ -1,4 +1,4 @@
-# Documentation index — compliance-AGEINT
+# Documentation index — AGEINT
 
 | Document | Purpose |
 | --- | --- |
