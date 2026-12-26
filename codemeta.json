@@ -7,7 +7,7 @@
   "codeRepository": "https://github.com/docxology/AGEINT",
   "programmingLanguage": "Python",
   "runtimePlatform": "Python 3.11+",
-  "version": "0.1",
+  "version": "0.1.0",
   "datePublished": "2026-06-17",
   "license": [
     "https://spdx.org/licenses/CC-BY-4.0",

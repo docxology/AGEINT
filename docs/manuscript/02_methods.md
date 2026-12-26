@@ -1,0 +1,3 @@
+# Methods and repository structure
+
+The maintained manuscript source directory is `docs/manuscript/` (configuration, preamble, tokenized templates under `templates/`, and eighteen generated bibliography shards). `scripts/build_curriculum.py` regenerates the numbered manuscript tree under `output/manuscript/`; generated output is disposable and never hand-edited. The source modules under `src/` implement curriculum sharding, manifest and variable injection, publication-readiness checks, citation workflow, and rendered-reference auditing. Tests under `tests/` cover these surfaces, including manuscript quality, build integrity, claim calibration, and rendered-reference audits.

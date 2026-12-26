@@ -72,3 +72,7 @@ copied back). See [`../rendering_pipeline.md`](../rendering_pipeline.md) for the
 full stage list and validation commands. There is no root `manuscript/`
 duplicate in this repository: `output/manuscript/` is generated, and this
 directory is the only maintained manuscript source.
+
+## Standard reading-order sources
+
+The six files listed in `config.yaml` `files` (`00_abstract.md`, `01_introduction.md`, `02_methods.md`, `03_results.md`, `04_discussion.md`, `99_references.md`) are the repository-level record required by the docxology public-repository standard. They summarize purpose, structure, and verification without duplicating or replacing the generated numbered textbook under `output/manuscript/`. `references.bib` holds repository-level citations only; the eighteen `references-*.bib` shards remain the canonical bibliography for the full build.

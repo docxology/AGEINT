@@ -2,7 +2,7 @@
 paper:
   title: "AGEINT: Agentic Intelligence"
   subtitle: "A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence"
-  version: "0.1"
+  version: "0.1.0"
   date: "2026-06-17"
 
 book:
@@ -93,3 +93,12 @@ project_config:
     runtime_variables: "output/data/manuscript_variables.json"
     counts_are_generated: true
     safety_posture: "defensive, educational, accountable, evidence-bounded, legally compliant"
+
+# Standard reading-order sources (docs/manuscript/README.md); full generated book remains under output/manuscript/.
+files:
+  - 00_abstract.md
+  - 01_introduction.md
+  - 02_methods.md
+  - 03_results.md
+  - 04_discussion.md
+  - 99_references.md

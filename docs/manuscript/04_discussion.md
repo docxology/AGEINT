@@ -1,0 +1,3 @@
+# Discussion and limitations
+
+The standard reading-order record under `docs/manuscript/` improves discoverability and conformance with the docxology public-repository standard; it does not replace the full generated textbook or certify its claims. The adversarial-assurance, citation-provenance, offline-assurance, and accessibility-rights reviews in `docs/` retain their own scope and limitations. Publication metadata in `docs/manuscript/config.yaml` records the Zenodo concept DOI `10.5281/zenodo.20732274` and version DOI `10.5281/zenodo.20732275`; a local build is not a new publication decision.
