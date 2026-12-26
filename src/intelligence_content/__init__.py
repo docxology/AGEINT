@@ -84,6 +84,8 @@ from .topic_entries import safe_topic_entries  # noqa: E402
 from .topic_lessons import resolve_topic_lesson_fields, resolve_topic_misconception  # noqa: E402
 from .topic_rotation import template_index  # noqa: E402
 
+__version__ = "0.1.0"
+
 __all__ = [
     "ResearchAnchor",
     "IntelligenceProfile",
