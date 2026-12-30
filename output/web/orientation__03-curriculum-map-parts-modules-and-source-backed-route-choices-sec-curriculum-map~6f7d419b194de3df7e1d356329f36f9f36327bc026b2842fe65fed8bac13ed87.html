@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,9 +807,7 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h2 data-number="2.4" id="sec:curriculum-map"><span
-class="header-section-number">2.4</span> Curriculum map: parts, modules,
-and source-backed route choices</h2>
+<h2 data-number="2.4" id="sec:curriculum-map"><span class="header-section-number">2.4</span> Curriculum map: parts, modules, and source-backed route choices</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table style="width:99%;" data-responsive-table="true">
 <colgroup>
 <col style="width: 45%" />
@@ -795,155 +827,115 @@ and source-backed route choices</h2>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Foundations of Intelligence
-Tradecraft</td>
-<td style="text-align: left;"><a
-href="foundations-of-intelligence-tradecraft__unit_intro~ec8bb8213c70a9be5b22e56fd81371d730d7a26278b2607171d2f08b897b0c22.html#sec:part-foundations-of-intelligence-tradecraft">Section 4</a></td>
+<td style="text-align: left;">Foundations of Intelligence Tradecraft</td>
+<td style="text-align: left;"><a href="foundations-of-intelligence-tradecraft__unit_intro~ec8bb8213c70a9be5b22e56fd81371d730d7a26278b2607171d2f08b897b0c22.html#sec:part-foundations-of-intelligence-tradecraft">Section 4</a></td>
 <td style="text-align: right;">3</td>
-<td style="text-align: left;"><a
-href="foundations-of-intelligence-tradecraft__unit_intro~ec8bb8213c70a9be5b22e56fd81371d730d7a26278b2607171d2f08b897b0c22.html#fig:part-foundations-of-intelligence-tradecraft-module-map">Figure 30</a></td>
+<td style="text-align: left;"><a href="foundations-of-intelligence-tradecraft__unit_intro~ec8bb8213c70a9be5b22e56fd81371d730d7a26278b2607171d2f08b897b0c22.html#fig:part-foundations-of-intelligence-tradecraft-module-map">Figure 30</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
 <td style="text-align: left;">Human Intelligence (HUMINT)</td>
-<td style="text-align: left;"><a
-href="human-intelligence-humint__unit_intro~e037782a6ef8eea2734b9a297fb0b349418d3a076052158376fb6b92cdfa8fce.html#sec:part-human-intelligence-humint">Section 8</a></td>
+<td style="text-align: left;"><a href="human-intelligence-humint__unit_intro~e037782a6ef8eea2734b9a297fb0b349418d3a076052158376fb6b92cdfa8fce.html#sec:part-human-intelligence-humint">Section 8</a></td>
 <td style="text-align: right;">3</td>
-<td style="text-align: left;"><a
-href="human-intelligence-humint__unit_intro~e037782a6ef8eea2734b9a297fb0b349418d3a076052158376fb6b92cdfa8fce.html#fig:part-human-intelligence-humint-module-map">Figure 36</a></td>
+<td style="text-align: left;"><a href="human-intelligence-humint__unit_intro~e037782a6ef8eea2734b9a297fb0b349418d3a076052158376fb6b92cdfa8fce.html#fig:part-human-intelligence-humint-module-map">Figure 36</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
 <td style="text-align: left;">Signals Intelligence (SIGINT)</td>
-<td style="text-align: left;"><a
-href="signals-intelligence-sigint__unit_intro~b275bae86a602a0d36adef65f0a378d2f49b82e0de9be342693f22eab67a1e78.html#sec:part-signals-intelligence-sigint">Section 12</a></td>
+<td style="text-align: left;"><a href="signals-intelligence-sigint__unit_intro~b275bae86a602a0d36adef65f0a378d2f49b82e0de9be342693f22eab67a1e78.html#sec:part-signals-intelligence-sigint">Section 12</a></td>
 <td style="text-align: right;">2</td>
-<td style="text-align: left;"><a
-href="signals-intelligence-sigint__unit_intro~b275bae86a602a0d36adef65f0a378d2f49b82e0de9be342693f22eab67a1e78.html#fig:part-signals-intelligence-sigint-module-map">Figure 41</a></td>
+<td style="text-align: left;"><a href="signals-intelligence-sigint__unit_intro~b275bae86a602a0d36adef65f0a378d2f49b82e0de9be342693f22eab67a1e78.html#fig:part-signals-intelligence-sigint-module-map">Figure 41</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
 <td style="text-align: left;">Open Source Intelligence (OSINT)</td>
-<td style="text-align: left;"><a
-href="open-source-intelligence-osint__unit_intro~5a8bd031538a4a01c1dc3f8b6c7c15a823300f56b7850ab277a4e5ee2f7c5667.html#sec:part-open-source-intelligence-osint">Section 15</a></td>
+<td style="text-align: left;"><a href="open-source-intelligence-osint__unit_intro~5a8bd031538a4a01c1dc3f8b6c7c15a823300f56b7850ab277a4e5ee2f7c5667.html#sec:part-open-source-intelligence-osint">Section 15</a></td>
 <td style="text-align: right;">3</td>
-<td style="text-align: left;"><a
-href="open-source-intelligence-osint__unit_intro~5a8bd031538a4a01c1dc3f8b6c7c15a823300f56b7850ab277a4e5ee2f7c5667.html#fig:part-open-source-intelligence-osint-module-map">Figure 45</a></td>
+<td style="text-align: left;"><a href="open-source-intelligence-osint__unit_intro~5a8bd031538a4a01c1dc3f8b6c7c15a823300f56b7850ab277a4e5ee2f7c5667.html#fig:part-open-source-intelligence-osint-module-map">Figure 45</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
-<td style="text-align: left;">Technical Intelligence and Cyber
-Operations</td>
-<td style="text-align: left;"><a
-href="technical-intelligence-and-cyber-operations__unit_intro~9362730b159cea4523dc52a0eb982c6277307a68f1b82693c9df182a3e131dd7.html#sec:part-technical-intelligence-and-cyber-operations">Section 19</a></td>
+<td style="text-align: left;">Technical Intelligence and Cyber Operations</td>
+<td style="text-align: left;"><a href="technical-intelligence-and-cyber-operations__unit_intro~9362730b159cea4523dc52a0eb982c6277307a68f1b82693c9df182a3e131dd7.html#sec:part-technical-intelligence-and-cyber-operations">Section 19</a></td>
 <td style="text-align: right;">4</td>
-<td style="text-align: left;"><a
-href="technical-intelligence-and-cyber-operations__unit_intro~9362730b159cea4523dc52a0eb982c6277307a68f1b82693c9df182a3e131dd7.html#fig:part-technical-intelligence-and-cyber-operations-module-map">Figure 52</a></td>
+<td style="text-align: left;"><a href="technical-intelligence-and-cyber-operations__unit_intro~9362730b159cea4523dc52a0eb982c6277307a68f1b82693c9df182a3e131dd7.html#fig:part-technical-intelligence-and-cyber-operations-module-map">Figure 52</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
 <td style="text-align: left;">Imagery and Financial Intelligence</td>
-<td style="text-align: left;"><a
-href="imagery-and-financial-intelligence__unit_intro~b800446d9efc372e10a3a0ef3a49ad218527a634034310a7b0181eceda43d11d.html#sec:part-imagery-and-financial-intelligence">Section 24</a></td>
+<td style="text-align: left;"><a href="imagery-and-financial-intelligence__unit_intro~b800446d9efc372e10a3a0ef3a49ad218527a634034310a7b0181eceda43d11d.html#sec:part-imagery-and-financial-intelligence">Section 24</a></td>
 <td style="text-align: right;">2</td>
-<td style="text-align: left;"><a
-href="imagery-and-financial-intelligence__unit_intro~b800446d9efc372e10a3a0ef3a49ad218527a634034310a7b0181eceda43d11d.html#fig:part-imagery-and-financial-intelligence-module-map">Figure 58</a></td>
+<td style="text-align: left;"><a href="imagery-and-financial-intelligence__unit_intro~b800446d9efc372e10a3a0ef3a49ad218527a634034310a7b0181eceda43d11d.html#fig:part-imagery-and-financial-intelligence-module-map">Figure 58</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
-<td style="text-align: left;">Psychological Operations and
-Influence</td>
-<td style="text-align: left;"><a
-href="psychological-operations-and-influence__unit_intro~ae8a283e2f1dd7abf4d13113a6dfb919783af9c05f0b44f9fdc05ac43a0e68ae.html#sec:part-psychological-operations-and-influence">Section 27</a></td>
+<td style="text-align: left;">Psychological Operations and Influence</td>
+<td style="text-align: left;"><a href="psychological-operations-and-influence__unit_intro~ae8a283e2f1dd7abf4d13113a6dfb919783af9c05f0b44f9fdc05ac43a0e68ae.html#sec:part-psychological-operations-and-influence">Section 27</a></td>
 <td style="text-align: right;">4</td>
-<td style="text-align: left;"><a
-href="psychological-operations-and-influence__unit_intro~ae8a283e2f1dd7abf4d13113a6dfb919783af9c05f0b44f9fdc05ac43a0e68ae.html#fig:part-psychological-operations-and-influence-module-map">Figure 64</a></td>
+<td style="text-align: left;"><a href="psychological-operations-and-influence__unit_intro~ae8a283e2f1dd7abf4d13113a6dfb919783af9c05f0b44f9fdc05ac43a0e68ae.html#fig:part-psychological-operations-and-influence-module-map">Figure 64</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
 <td style="text-align: left;">Counterintelligence</td>
-<td style="text-align: left;"><a
-href="counterintelligence__unit_intro~91cce43e7f511ad7a3afc86639787cf2a44cdfe48188025e6d31eaa37eb3de48.html#sec:part-counterintelligence">Section 32</a></td>
+<td style="text-align: left;"><a href="counterintelligence__unit_intro~91cce43e7f511ad7a3afc86639787cf2a44cdfe48188025e6d31eaa37eb3de48.html#sec:part-counterintelligence">Section 32</a></td>
 <td style="text-align: right;">2</td>
-<td style="text-align: left;"><a
-href="counterintelligence__unit_intro~91cce43e7f511ad7a3afc86639787cf2a44cdfe48188025e6d31eaa37eb3de48.html#fig:part-counterintelligence-module-map">Figure 70</a></td>
+<td style="text-align: left;"><a href="counterintelligence__unit_intro~91cce43e7f511ad7a3afc86639787cf2a44cdfe48188025e6d31eaa37eb3de48.html#fig:part-counterintelligence-module-map">Figure 70</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
-<td style="text-align: left;">Gray Zone, Hybrid Warfare, and Non-state
-Actors</td>
-<td style="text-align: left;"><a
-href="gray-zone-hybrid-warfare-and-non-state-actors__unit_intro~348bb15df9adac8dc147a3d68b8ea17a9ebb49f22d0fe8f2a9b773e954739ecd.html#sec:part-gray-zone-hybrid-warfare-and-non-state-actors">Section 35</a></td>
+<td style="text-align: left;">Gray Zone, Hybrid Warfare, and Non-state Actors</td>
+<td style="text-align: left;"><a href="gray-zone-hybrid-warfare-and-non-state-actors__unit_intro~348bb15df9adac8dc147a3d68b8ea17a9ebb49f22d0fe8f2a9b773e954739ecd.html#sec:part-gray-zone-hybrid-warfare-and-non-state-actors">Section 35</a></td>
 <td style="text-align: right;">3</td>
-<td style="text-align: left;"><a
-href="gray-zone-hybrid-warfare-and-non-state-actors__unit_intro~348bb15df9adac8dc147a3d68b8ea17a9ebb49f22d0fe8f2a9b773e954739ecd.html#fig:part-gray-zone-hybrid-warfare-and-non-state-actors-module-map">Figure 74</a></td>
+<td style="text-align: left;"><a href="gray-zone-hybrid-warfare-and-non-state-actors__unit_intro~348bb15df9adac8dc147a3d68b8ea17a9ebb49f22d0fe8f2a9b773e954739ecd.html#fig:part-gray-zone-hybrid-warfare-and-non-state-actors-module-map">Figure 74</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
 <td style="text-align: left;">Historical Intelligence Services</td>
-<td style="text-align: left;"><a
-href="historical-intelligence-services__unit_intro~31f95472bef976a754944ca239bcd6f330581eb2bb896392a32407d3dea64c80.html#sec:part-historical-intelligence-services">Section 39</a></td>
+<td style="text-align: left;"><a href="historical-intelligence-services__unit_intro~31f95472bef976a754944ca239bcd6f330581eb2bb896392a32407d3dea64c80.html#sec:part-historical-intelligence-services">Section 39</a></td>
 <td style="text-align: right;">4</td>
-<td style="text-align: left;"><a
-href="historical-intelligence-services__unit_intro~31f95472bef976a754944ca239bcd6f330581eb2bb896392a32407d3dea64c80.html#fig:part-historical-intelligence-services-module-map">Figure 79</a></td>
+<td style="text-align: left;"><a href="historical-intelligence-services__unit_intro~31f95472bef976a754944ca239bcd6f330581eb2bb896392a32407d3dea64c80.html#fig:part-historical-intelligence-services-module-map">Figure 79</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
 <td style="text-align: left;">AGEINT — Agentic Intelligence</td>
-<td style="text-align: left;"><a
-href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#sec:part-ageint-agentic-intelligence">Section 44</a></td>
+<td style="text-align: left;"><a href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#sec:part-ageint-agentic-intelligence">Section 44</a></td>
 <td style="text-align: right;">6</td>
-<td style="text-align: left;"><a
-href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#fig:part-ageint-agentic-intelligence-module-map">Figure 85</a></td>
+<td style="text-align: left;"><a href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#fig:part-ageint-agentic-intelligence-module-map">Figure 85</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
 <td style="text-align: left;">Cognitive Security</td>
-<td style="text-align: left;"><a
-href="cognitive-security__unit_intro~13ef8c0d213e0cfb34a7ac212641cdd92227d7676d2ce39750e4c735dae905df.html#sec:part-cognitive-security">Section 51</a></td>
+<td style="text-align: left;"><a href="cognitive-security__unit_intro~13ef8c0d213e0cfb34a7ac212641cdd92227d7676d2ce39750e4c735dae905df.html#sec:part-cognitive-security">Section 51</a></td>
 <td style="text-align: right;">4</td>
-<td style="text-align: left;"><a
-href="cognitive-security__unit_intro~13ef8c0d213e0cfb34a7ac212641cdd92227d7676d2ce39750e4c735dae905df.html#fig:part-cognitive-security-module-map">Figure 107</a></td>
+<td style="text-align: left;"><a href="cognitive-security__unit_intro~13ef8c0d213e0cfb34a7ac212641cdd92227d7676d2ce39750e4c735dae905df.html#fig:part-cognitive-security-module-map">Figure 107</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
-<td style="text-align: left;">Epistemic Rigor and Analytic
-Tradecraft</td>
-<td style="text-align: left;"><a
-href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#sec:part-epistemic-rigor-and-analytic-tradecraft">Section 56</a></td>
+<td style="text-align: left;">Epistemic Rigor and Analytic Tradecraft</td>
+<td style="text-align: left;"><a href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#sec:part-epistemic-rigor-and-analytic-tradecraft">Section 56</a></td>
 <td style="text-align: right;">2</td>
-<td style="text-align: left;"><a
-href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#fig:part-epistemic-rigor-and-analytic-tradecraft-module-map">Figure 116</a></td>
+<td style="text-align: left;"><a href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#fig:part-epistemic-rigor-and-analytic-tradecraft-module-map">Figure 116</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
-<td style="text-align: left;">Productivity Intelligence and Cognitive
-Performance</td>
-<td style="text-align: left;"><a
-href="productivity-intelligence-and-cognitive-performance__unit_intro~fe3148d210b98d4c05f5b0e48651d6ee27795ff44dba271dbc413b91956e88c8.html#sec:part-productivity-intelligence-and-cognitive-performance">Section 59</a></td>
+<td style="text-align: left;">Productivity Intelligence and Cognitive Performance</td>
+<td style="text-align: left;"><a href="productivity-intelligence-and-cognitive-performance__unit_intro~fe3148d210b98d4c05f5b0e48651d6ee27795ff44dba271dbc413b91956e88c8.html#sec:part-productivity-intelligence-and-cognitive-performance">Section 59</a></td>
 <td style="text-align: right;">2</td>
-<td style="text-align: left;"><a
-href="productivity-intelligence-and-cognitive-performance__unit_intro~fe3148d210b98d4c05f5b0e48651d6ee27795ff44dba271dbc413b91956e88c8.html#fig:part-productivity-intelligence-and-cognitive-performance-module-map">Figure 129</a></td>
+<td style="text-align: left;"><a href="productivity-intelligence-and-cognitive-performance__unit_intro~fe3148d210b98d4c05f5b0e48651d6ee27795ff44dba271dbc413b91956e88c8.html#fig:part-productivity-intelligence-and-cognitive-performance-module-map">Figure 129</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
-<td style="text-align: left;">Industrial and Cyber-physical
-Intelligence</td>
-<td style="text-align: left;"><a
-href="industrial-and-cyber-physical-intelligence__unit_intro~a5a654ae6c4e384f404ca2f7ef0a2b6d5dd3f538d3d1a68581bab9ec79176cbd.html#sec:part-industrial-and-cyber-physical-intelligence">Section 62</a></td>
+<td style="text-align: left;">Industrial and Cyber-physical Intelligence</td>
+<td style="text-align: left;"><a href="industrial-and-cyber-physical-intelligence__unit_intro~a5a654ae6c4e384f404ca2f7ef0a2b6d5dd3f538d3d1a68581bab9ec79176cbd.html#sec:part-industrial-and-cyber-physical-intelligence">Section 62</a></td>
 <td style="text-align: right;">5</td>
-<td style="text-align: left;"><a
-href="industrial-and-cyber-physical-intelligence__unit_intro~a5a654ae6c4e384f404ca2f7ef0a2b6d5dd3f538d3d1a68581bab9ec79176cbd.html#fig:part-industrial-and-cyber-physical-intelligence-module-map">Figure 134</a></td>
+<td style="text-align: left;"><a href="industrial-and-cyber-physical-intelligence__unit_intro~a5a654ae6c4e384f404ca2f7ef0a2b6d5dd3f538d3d1a68581bab9ec79176cbd.html#fig:part-industrial-and-cyber-physical-intelligence-module-map">Figure 134</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 <tr>
-<td style="text-align: left;">Legal, Ethical, and Oversight
-Frameworks</td>
-<td style="text-align: left;"><a
-href="legal-ethical-and-oversight-frameworks__unit_intro~8da08eb81ecee3a86b8161a84b589999ffd2fb95a2646d098f5a2080df51a2ed.html#sec:part-legal-ethical-and-oversight-frameworks">Section 68</a></td>
+<td style="text-align: left;">Legal, Ethical, and Oversight Frameworks</td>
+<td style="text-align: left;"><a href="legal-ethical-and-oversight-frameworks__unit_intro~8da08eb81ecee3a86b8161a84b589999ffd2fb95a2646d098f5a2080df51a2ed.html#sec:part-legal-ethical-and-oversight-frameworks">Section 68</a></td>
 <td style="text-align: right;">2</td>
-<td style="text-align: left;"><a
-href="legal-ethical-and-oversight-frameworks__unit_intro~8da08eb81ecee3a86b8161a84b589999ffd2fb95a2646d098f5a2080df51a2ed.html#fig:part-legal-ethical-and-oversight-frameworks-module-map">Figure 143</a></td>
+<td style="text-align: left;"><a href="legal-ethical-and-oversight-frameworks__unit_intro~8da08eb81ecee3a86b8161a84b589999ffd2fb95a2646d098f5a2080df51a2ed.html#fig:part-legal-ethical-and-oversight-frameworks-module-map">Figure 143</a></td>
 <td style="text-align: left;">parsed source guide</td>
 </tr>
 </tbody>

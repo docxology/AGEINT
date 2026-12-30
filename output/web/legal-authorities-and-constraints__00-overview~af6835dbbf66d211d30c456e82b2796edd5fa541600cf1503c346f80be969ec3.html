@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,143 +807,35 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="69"
-id="sec:chapter-legal-authorities-and-constraints"><span
-class="header-section-number">69</span> Legal Authorities and
-Constraints</h1>
-<h3 data-number="69.0.1"
-id="legal-authorities-and-constraints-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">69.0.1</span> Legal Authorities and
-Constraints figures and course links: visual evidence, source flow, and
-navigation</h3>
-<p>The module uses <a
-href="#fig:legal-authority-approval-gate">Figure 145</a> and <a
-href="legal-ethical-and-oversight-frameworks__unit_intro~8da08eb81ecee3a86b8161a84b589999ffd2fb95a2646d098f5a2080df51a2ed.html#fig:part-legal-ethical-and-oversight-frameworks-module-map">Figure 143</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="legal-ethical-and-oversight-frameworks__unit_intro~8da08eb81ecee3a86b8161a84b589999ffd2fb95a2646d098f5a2080df51a2ed.html#sec:part-legal-ethical-and-oversight-frameworks">Section 68</a>,
-<a
-href="ethics-of-intelligence-and-cognitive-security__00-overview~2c42d51828f4268aa9c55b1f2068b43bca8c0ac8670fefc4ba58044e3a7d4018.html#sec:chapter-ethics-of-intelligence-and-cognitive-security">Section 70</a>.</p>
+<h1 data-number="69" id="sec:chapter-legal-authorities-and-constraints"><span class="header-section-number">69</span> Legal Authorities and Constraints</h1>
+<h3 data-number="69.0.1" id="legal-authorities-and-constraints-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">69.0.1</span> Legal Authorities and Constraints figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:legal-authority-approval-gate">Figure 145</a> and <a href="legal-ethical-and-oversight-frameworks__unit_intro~8da08eb81ecee3a86b8161a84b589999ffd2fb95a2646d098f5a2080df51a2ed.html#fig:part-legal-ethical-and-oversight-frameworks-module-map">Figure 143</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="legal-ethical-and-oversight-frameworks__unit_intro~8da08eb81ecee3a86b8161a84b589999ffd2fb95a2646d098f5a2080df51a2ed.html#sec:part-legal-ethical-and-oversight-frameworks">Section 68</a>, <a href="ethics-of-intelligence-and-cognitive-security__00-overview~2c42d51828f4268aa9c55b1f2068b43bca8c0ac8670fefc4ba58044e3a7d4018.html#sec:chapter-ethics-of-intelligence-and-cognitive-security">Section 70</a>.</p>
 <figure id="fig:legal-authority-approval-gate">
-<a class="figure-full-size-link" href="../figures/mermaid/legal-authority-approval-gate.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 145, This diagram teaches the sequence of legal checkpoints that gate an intelligence activity…"><img src="../figures/mermaid/legal-authority-approval-gate.png"
-alt="A decision flow where a proposed activity passes an Authorization gate and a Proportionality-and-necessity gate; a no at either gate routes to Denied, while passing both leads to Minimization, Approval, Conduct under constraints, Oversight by IG, court and legislature, and finally an Audit trail, with a dashed feedback edge from Oversight back to Minimization when an issue is found." aria-details="fig-legal-authority-approval-gate-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 145: This diagram teaches the
-sequence of legal checkpoints that gate an intelligence activity, from
-lawful authorization and proportionality through minimization, approval,
-oversight, and a retained audit trail. The captioned view belongs to the
-legal ethical and oversight frameworks / legal authorities and
-constraints section and should be read as a map of Legal-Authority
-Approval Gate authorization to audit for an intelligence collection
-activity, Proposed activity state purpose and collection method, Denied
-no lawful basis, activity stops, and Minimization scope limits and
-data-handling rules, not as a capability score or live-task
-instruction.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/legal-authority-approval-gate.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 145, This diagram teaches the sequence of legal checkpoints that gate an intelligence activity…"><img src="../figures/mermaid/legal-authority-approval-gate.png" alt="A decision flow where a proposed activity passes an Authorization gate and a Proportionality-and-necessity gate; a no at either gate routes to Denied, while passing both leads to Minimization, Approval, Conduct under constraints, Oversight by IG, court and legislature, and finally an Audit trail, with a dashed feedback edge from Oversight back to Minimization when an issue is found." aria-details="fig-legal-authority-approval-gate-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 145: This diagram teaches the sequence of legal checkpoints that gate an intelligence activity, from lawful authorization and proportionality through minimization, approval, oversight, and a retained audit trail. The captioned view belongs to the legal ethical and oversight frameworks / legal authorities and constraints section and should be read as a map of Legal-Authority Approval Gate authorization to audit for an intelligence collection activity, Proposed activity state purpose and collection method, Denied no lawful basis, activity stops, and Minimization scope limits and data-handling rules, not as a capability score or live-task instruction.</figcaption>
 <details id="fig-legal-authority-approval-gate-long-description" class="figure-long-description" data-figure-label="fig:legal-authority-approval-gate"><summary>Detailed description of figure legal authority approval gate</summary><p>This process-flow figure is assigned to the legal ethical and oversight frameworks / legal authorities and constraints section and should be read as an accessible equivalent for Legal-Authority Approval Gate: Authorization to Audit. The short alternative identifies the figure as: A decision flow where a proposed activity passes an Authorization gate and a Proportionality-and-necessity gate; a no at either gate routes to Denied, while passing both leads to Minimization, Approval, Conduct under constraints, Oversight by IG, court and legislature, and finally an Audit trail, with a dashed feedback edge from Oversight back to Minimization when an issue is found. The full visual conveys Legal-Authority Approval Gate authorization to audit for an intelligence collection activity, Proposed activity state purpose and collection method, Denied no lawful basis, activity stops, Minimization scope limits and data-handling rules, Approval documented authority and conditions, Conduct under defined constraints, Oversight IG, court, and legislative review, and Audit trail retained record for accountability. The caption explains the reader task as follows: This diagram teaches the sequence of legal checkpoints that gate an intelligence activity, from lawful authorization and proportionality through minimization, approval, oversight, and a retained audit trail. The captioned view belongs to the legal ethical and oversight frameworks / legal authorities and constraints section and should be read as a map of Legal-Authority Approval Gate authorization to audit for an intelligence collection activity, Proposed activity state purpose and collection method, Denied no lawful basis, activity stops, and Minimization scope limits and data-handling rules, not as a capability score or live-task instruction. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Legal, Ethical, and Oversight
-Architecture</strong> lane through a bounded, source-backed coursebook
-chapter. <span class="citation" data-cites="ageint234">(<a
-href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span
-class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
-<h2 data-number="69.1"
-id="legal-ethical-and-oversight-architecture-frame-for-legal-authorities-and-constraints-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">69.1</span> Legal, Ethical, and Oversight
-Architecture frame for Legal Authorities and Constraints: source
-context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-legal-authorities-and-constraints">Section 69</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
-<h3 data-number="69.1.1"
-id="legal-authorities-and-constraints-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">69.1.1</span> Legal Authorities and
-Constraints orientation: reader task, conceptual primer, outcomes, and
-vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-legal-authorities-and-constraints">Section 69</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
-<h3 data-number="69.1.2"
-id="legal-authorities-and-constraints-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">69.1.2</span> Legal Authorities and
-Constraints conceptual primer: source context, core model, and reader
-task</h3>
-<p>This chapter teaches legal and oversight architecture as design
-constraint: authority, rights, auditability, proportionality,
-transparency, and redress shape what work may proceed. The chapter uses
-<strong>Oversight-and-Rights Lens</strong> to connect definitions,
-evidence tests, practice artifacts, and review gates for
-<strong>Executive Order 12333: United States Intelligence Activities;
-FISA and Surveillance Law</strong>.</p>
-<p>The central distinction is to separate having a capability from
-having authority and accountable review. Core topics include
-<strong>Executive Order 12333: United States Intelligence Activities;
-FISA and Surveillance Law; Intelligence Community Directives: Full Index
-(IRP/FAS)</strong>. Each topic covers meaning, evidentiary support,
-common misconceptions, and safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_odni_eo_12333">(<a
-href="index.html#ref-official_odni_eo_12333" role="doc-biblioref">National
-Archives and Records Administration 1981</a>)</span>; <span
-class="citation" data-cites="official_nsa_fisa">(<a
-href="index.html#ref-official_nsa_fisa" role="doc-biblioref">National Security
-Agency 2026b</a>)</span>; <span class="citation"
-data-cites="official_eu_ai_act">(<a href="index.html#ref-official_eu_ai_act"
-role="doc-biblioref">European Union 2024</a>)</span>. Technical,
-theoretical, or empirical statements require direct domain sources and
-are limited to what those sources establish. <span class="citation"
-data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>; <span class="citation"
-data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the <strong>Oversight-and-Rights
-Lens</strong> distinction through topic lessons on <strong>Executive
-Order 12333: United States Intelligence Activities</strong> with
-evidence and misconception checks, then assemble an
-<strong>authority-and-impact register with approvals, limits, public
-notice, audit owners, and review dates</strong> with safety and rights
-gates.</p>
-<h3 data-number="69.1.3"
-id="legal-authorities-and-constraints-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">69.1.3</span> Legal Authorities and
-Constraints learning outcomes: analytic moves, evidence duties, and
-transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-legal-authorities-and-constraints">Section 69</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Legal, Ethical, and Oversight Architecture</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
+<h2 data-number="69.1" id="legal-ethical-and-oversight-architecture-frame-for-legal-authorities-and-constraints-source-context-topic-focus-and-reader-task"><span class="header-section-number">69.1</span> Legal, Ethical, and Oversight Architecture frame for Legal Authorities and Constraints: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-legal-authorities-and-constraints">Section 69</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
+<h3 data-number="69.1.1" id="legal-authorities-and-constraints-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">69.1.1</span> Legal Authorities and Constraints orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-legal-authorities-and-constraints">Section 69</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
+<h3 data-number="69.1.2" id="legal-authorities-and-constraints-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">69.1.2</span> Legal Authorities and Constraints conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches legal and oversight architecture as design constraint: authority, rights, auditability, proportionality, transparency, and redress shape what work may proceed. The chapter uses <strong>Oversight-and-Rights Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>Executive Order 12333: United States Intelligence Activities; FISA and Surveillance Law</strong>.</p>
+<p>The central distinction is to separate having a capability from having authority and accountable review. Core topics include <strong>Executive Order 12333: United States Intelligence Activities; FISA and Surveillance Law; Intelligence Community Directives: Full Index (IRP/FAS)</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_odni_eo_12333">(<a href="index.html#ref-official_odni_eo_12333" role="doc-biblioref">National Archives and Records Administration 1981</a>)</span>; <span class="citation" data-cites="official_nsa_fisa">(<a href="index.html#ref-official_nsa_fisa" role="doc-biblioref">National Security Agency 2026b</a>)</span>; <span class="citation" data-cites="official_eu_ai_act">(<a href="index.html#ref-official_eu_ai_act" role="doc-biblioref">European Union 2024</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Oversight-and-Rights Lens</strong> distinction through topic lessons on <strong>Executive Order 12333: United States Intelligence Activities</strong> with evidence and misconception checks, then assemble an <strong>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</strong> with safety and rights gates.</p>
+<h3 data-number="69.1.3" id="legal-authorities-and-constraints-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">69.1.3</span> Legal Authorities and Constraints learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-legal-authorities-and-constraints">Section 69</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>Executive Order 12333: United States Intelligence
-Activities and FISA and Surveillance Law</strong> to <strong>Legal,
-Ethical, and Oversight Architecture</strong> by naming shared
-vocabulary, evidence burden, and audience-facing caveats.</li>
-<li>Build an <strong>authority-and-impact register with approvals,
-limits, public notice, audit owners, and review dates</strong> that
-keeps observation, inference, uncertainty, source quality, reviewer
-decision, and refresh trigger separate.</li>
-<li>Apply the key distinction: separate having a capability from having
-authority and accountable review; show where an apparently useful
-shortcut would cross that line.</li>
-<li>Diagnose failure modes such as authority laundering through tools,
-missing audit trails, privacy overreach, and treating governance as a
-static checklist, then write one recovery move for each failure mode
-that preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: governance content
-supports lawful design, education, and review; it does not justify
-unauthorized collection or deployment.</li>
+<li>Connect <strong>Executive Order 12333: United States Intelligence Activities and FISA and Surveillance Law</strong> to <strong>Legal, Ethical, and Oversight Architecture</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build an <strong>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate having a capability from having authority and accountable review; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as authority laundering through tools, missing audit trails, privacy overreach, and treating governance as a static checklist, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: governance content supports lawful design, education, and review; it does not justify unauthorized collection or deployment.</li>
 </ul>
-<h3 data-number="69.1.4"
-id="legal-authorities-and-constraints-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">69.1.4</span> Legal Authorities and
-Constraints core vocabulary: source terms, method roles, and safety
-limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-legal-authorities-and-constraints">Section 69</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
+<h3 data-number="69.1.4" id="legal-authorities-and-constraints-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">69.1.4</span> Legal Authorities and Constraints core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-legal-authorities-and-constraints">Section 69</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -928,8 +854,7 @@ role="doc-biblioref">234 2026</a>)</span>.</p>
 </tr>
 <tr>
 <td>Proportionality</td>
-<td>the test that a method is no more intrusive than the need
-justifies</td>
+<td>the test that a method is no more intrusive than the need justifies</td>
 </tr>
 <tr>
 <td>Oversight</td>
@@ -941,8 +866,7 @@ justifies</td>
 </tr>
 <tr>
 <td>Audit trail</td>
-<td>retained evidence that enables later review of decisions and
-outputs</td>
+<td>retained evidence that enables later review of decisions and outputs</td>
 </tr>
 <tr>
 <td>Executive Order 12333: United States…</td>

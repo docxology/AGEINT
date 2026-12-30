@@ -398,13 +398,19 @@ def run_build(project_root: Path = PROJECT_ROOT, *, regenerate_source_template_l
 
         variables = generate_variables(root)
         bibtex_files = reference_bibtex_files(curriculum.references)
-        write_bibtex_files(root / "docs" / "manuscript", bibtex_files)
+        source_manuscript = root / "docs" / "manuscript"
+        write_bibtex_files(source_manuscript, bibtex_files, preserve_source=True)
         variables_path = save_variables(variables, output / "data" / "manuscript_variables.json")
         figure_registry_path = render_figures(root, curriculum, allow_placeholder_figures=allow_placeholder_figures)
         figure_registry = load_figure_registry(figure_registry_path)["figures"]
         output_manuscript = render_manuscript(root, curriculum, variables, figure_registry)
         render_evidence_transit_map(root, curriculum, figure_count=len(figure_registry), generated_markdown_files=_generated_markdown_file_count(output_manuscript))
         write_bibtex_files(output_manuscript, bibtex_files)
+        # Stage 03 copies every source bibliography. Bind the standard reader's
+        # bibliography before stamping so the renderer leaves those bytes intact.
+        authored = source_manuscript / "references.bib"
+        if authored.is_file():
+            (output_manuscript / authored.name).write_bytes(authored.read_bytes())
         # Gate: published counts must match a fresh re-count of the source data
         # and the figure registry, or the build fails on drift.
         verify_published_counts(root, curriculum_stats=curriculum.stats, figure_count=len(figure_registry))

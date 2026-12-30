@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 import pytest
+import yaml
 
 from curriculum import load_curriculum
 from manuscript_manifest._heading_titles import chapter_scaffold_titles
@@ -33,13 +34,18 @@ RETIRED_TOC_SUFFIXES = (
 )
 
 
-def test_source_uses_neutral_template_library_without_numbered_modules() -> None:
+def test_numbered_files_are_only_the_standard_reader_and_book_uses_neutral_templates() -> None:
     payload = load_curriculum(DATA).payload
     template_names = {path.name for path in TEMPLATES.glob("*.md") if path.name not in {"AGENTS.md", "README.md"}}
 
     assert template_names == {"abstract.md", "appendix.md", "bibliography_atlas.md", "chapter.md", "method_assurance_reference.md", "orientation.md", "part.md", "references.md"}
     assert payload["stats"]["chapters"] == 51
-    assert not list(MANUSCRIPT.glob("[0-9][0-9]_*.md"))
+    # The short standard reader has its own ordered sources. The full book
+    # continues to derive every module from the neutral template library.
+    standard = yaml.safe_load((MANUSCRIPT / "config.yaml").read_text(encoding="utf-8"))["files"]
+    assert standard == ["00_abstract.md", "01_introduction.md", "02_methods.md", "03_results.md", "04_discussion.md", "99_references.md"]
+    assert sorted(path.name for path in MANUSCRIPT.glob("[0-9][0-9]_*.md")) == standard
+    assert not list(TEMPLATES.glob("[0-9][0-9]_*.md"))
 
     chapter_template = (TEMPLATES / "chapter.md").read_text(encoding="utf-8")
     assert "{{SECTION_TITLE}}" in chapter_template

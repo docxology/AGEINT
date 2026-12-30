@@ -84,7 +84,12 @@ def build_manifest(project_root: Path) -> dict[str, object]:
 
 
 def render_manifest(project_root: Path) -> str:
-    return json.dumps(build_manifest(project_root), indent=2) + "\n"
+    """Keep one record per line for readable diffs and bounded inventories."""
+    manifest = build_manifest(project_root)
+    sections = manifest.pop("sections")
+    header = json.dumps(manifest, indent=2).removesuffix("\n}")
+    rows = ",\n".join("    " + json.dumps(section) for section in sections)
+    return header + ',\n  "sections": [\n' + rows + "\n  ]\n}\n"
 
 
 def main(argv: list[str] | None = None) -> int:

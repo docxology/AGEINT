@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,95 +807,17 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h3 data-number="28.3.4"
-id="psyop-and-miso-doctrine-governance-boundary-synthesis-agent-assistance-rules-rights-and-assurance-gates"><span
-class="header-section-number">28.3.4</span> PSYOP and MISO Doctrine
-governance boundary: synthesis, agent-assistance rules, rights, and
-assurance gates</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; <span
-class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
-<h3 data-number="28.3.5"
-id="psyop-and-miso-doctrine-analytic-synthesis-source-backed-claims-and-forbidden-leaps"><span
-class="header-section-number">28.3.5</span> PSYOP and MISO Doctrine
-analytic synthesis: source-backed claims and forbidden leaps</h3>
-<p><strong>Triangulation anchors.</strong> In module 18’s
-governance-boundary section, directly verified anchors for the
-<strong>Cognitive Security and Influence Resilience</strong> lane
-include <span class="citation"
-data-cites="official_cisa_foreign_influence">(<a
-href="index.html#ref-official_cisa_foreign_influence"
-role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
-2024b</a>)</span>; <span class="citation"
-data-cites="official_nato_counter_information_threats">(<a
-href="index.html#ref-official_nato_counter_information_threats"
-role="doc-biblioref">North Atlantic Treaty Organization
-2026b</a>)</span>; <span class="citation"
-data-cites="official_cisa_election_security_influence">(<a
-href="index.html#ref-official_cisa_election_security_influence"
-role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
-2026c</a>)</span>; <span class="citation"
-data-cites="official_nato_hybrid_threats">(<a
-href="index.html#ref-official_nato_hybrid_threats" role="doc-biblioref">North
-Atlantic Treaty Organization 2026a</a>)</span>. Use them to test
-source-guide claims, method boundaries, governance constraints, and
-safety gates without replacing the module’s <code>ageintNNN</code>
-provenance.</p>
-<p>Research lane: <strong>Cognitive Security and Influence
-Resilience</strong> for <strong>Cognitive influence-analysis case review
-using sample materials; Military Information Support Operations (MISO):
-JP 3-13.2</strong>. <span class="citation" data-cites="ageint238">(<a
-href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
-class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span>.</p>
-<p><strong>Curriculum topic spine:</strong> <strong>Cognitive
-influence-analysis case review using sample materials</strong>,
-<strong>Military Information Support Operations (MISO): JP
-3-13.2</strong>, <strong>Tactical PSYOP TTP: Cognitive
-influence-analysis case review using sample materials</strong>.
-<strong>Verified anchor cluster:</strong> <span class="citation"
-data-cites="official_cisa_foreign_influence">(<a
-href="index.html#ref-official_cisa_foreign_influence"
-role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
-2024b</a>)</span>; <span class="citation"
-data-cites="official_nato_counter_information_threats">(<a
-href="index.html#ref-official_nato_counter_information_threats"
-role="doc-biblioref">North Atlantic Treaty Organization
-2026b</a>)</span>; <span class="citation"
-data-cites="official_cisa_election_security_influence">(<a
-href="index.html#ref-official_cisa_election_security_influence"
-role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
-2026c</a>)</span>; <span class="citation"
-data-cites="official_nato_hybrid_threats">(<a
-href="index.html#ref-official_nato_hybrid_threats" role="doc-biblioref">North
-Atlantic Treaty Organization 2026a</a>)</span>; <span class="citation"
-data-cites="official_oecd_disinformation_misinformation">(<a
-href="index.html#ref-official_oecd_disinformation_misinformation"
-role="doc-biblioref">OECD 2026b</a>)</span>; <span class="citation"
-data-cites="scholarly_gcsp_cognitive_security">(<a
-href="index.html#ref-scholarly_gcsp_cognitive_security"
-role="doc-biblioref">Geneva Centre for Security Policy 2025</a>)</span>;
-<span class="citation" data-cites="official_ic_ai_ethics_framework">(<a
-href="index.html#ref-official_ic_ai_ethics_framework" role="doc-biblioref">United
-States Intelligence Community 2020a</a>)</span>.</p>
-<p><strong>Conceptual depth:</strong> protecting attention, belief
-formation, and decision quality without turning resilience education
-into manipulation.</p>
-<p><strong>Method stack:</strong> claim decomposition, narrative
-provenance, inoculation framing, bias checks, audience-risk review, and
-after-action learning.</p>
-<p><strong>Composability contract:</strong> separate descriptive
-analysis, normative assessment, response options, and protected-audience
-considerations.</p>
-<p><strong>Known failure modes:</strong> counter-messaging as
-manipulation, overclaiming intent, pathologizing audiences, and
-collapsing uncertainty into moral certainty.</p>
-<p><strong>Defensive boundary:</strong> practice uses benign simulations
-and resilience education; it does not create persuasion campaigns,
-impersonation, or deception plans. Applied to <strong>Cognitive
-influence-analysis case review using sample materials; Military
-Information Support Operations (MISO): JP 3-13.2</strong>.</p>
+<h3 data-number="28.3.4" id="psyop-and-miso-doctrine-governance-boundary-synthesis-agent-assistance-rules-rights-and-assurance-gates"><span class="header-section-number">28.3.4</span> PSYOP and MISO Doctrine governance boundary: synthesis, agent-assistance rules, rights, and assurance gates</h3>
+<p><strong>Evidence anchor.</strong> <a href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
+<h3 data-number="28.3.5" id="psyop-and-miso-doctrine-analytic-synthesis-source-backed-claims-and-forbidden-leaps"><span class="header-section-number">28.3.5</span> PSYOP and MISO Doctrine analytic synthesis: source-backed claims and forbidden leaps</h3>
+<p><strong>Triangulation anchors.</strong> In module 18’s governance-boundary section, directly verified anchors for the <strong>Cognitive Security and Influence Resilience</strong> lane include <span class="citation" data-cites="official_cisa_foreign_influence">(<a href="index.html#ref-official_cisa_foreign_influence" role="doc-biblioref">Cybersecurity and Infrastructure Security Agency 2024b</a>)</span>; <span class="citation" data-cites="official_nato_counter_information_threats">(<a href="index.html#ref-official_nato_counter_information_threats" role="doc-biblioref">North Atlantic Treaty Organization 2026b</a>)</span>; <span class="citation" data-cites="official_cisa_election_security_influence">(<a href="index.html#ref-official_cisa_election_security_influence" role="doc-biblioref">Cybersecurity and Infrastructure Security Agency 2026c</a>)</span>; <span class="citation" data-cites="official_nato_hybrid_threats">(<a href="index.html#ref-official_nato_hybrid_threats" role="doc-biblioref">North Atlantic Treaty Organization 2026a</a>)</span>. Use them to test source-guide claims, method boundaries, governance constraints, and safety gates without replacing the module’s <code>ageintNNN</code> provenance.</p>
+<p>Research lane: <strong>Cognitive Security and Influence Resilience</strong> for <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations (MISO): JP 3-13.2</strong>. <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>.</p>
+<p><strong>Curriculum topic spine:</strong> <strong>Cognitive influence-analysis case review using sample materials</strong>, <strong>Military Information Support Operations (MISO): JP 3-13.2</strong>, <strong>Tactical PSYOP TTP: Cognitive influence-analysis case review using sample materials</strong>. <strong>Verified anchor cluster:</strong> <span class="citation" data-cites="official_cisa_foreign_influence">(<a href="index.html#ref-official_cisa_foreign_influence" role="doc-biblioref">Cybersecurity and Infrastructure Security Agency 2024b</a>)</span>; <span class="citation" data-cites="official_nato_counter_information_threats">(<a href="index.html#ref-official_nato_counter_information_threats" role="doc-biblioref">North Atlantic Treaty Organization 2026b</a>)</span>; <span class="citation" data-cites="official_cisa_election_security_influence">(<a href="index.html#ref-official_cisa_election_security_influence" role="doc-biblioref">Cybersecurity and Infrastructure Security Agency 2026c</a>)</span>; <span class="citation" data-cites="official_nato_hybrid_threats">(<a href="index.html#ref-official_nato_hybrid_threats" role="doc-biblioref">North Atlantic Treaty Organization 2026a</a>)</span>; <span class="citation" data-cites="official_oecd_disinformation_misinformation">(<a href="index.html#ref-official_oecd_disinformation_misinformation" role="doc-biblioref">OECD 2026b</a>)</span>; <span class="citation" data-cites="scholarly_gcsp_cognitive_security">(<a href="index.html#ref-scholarly_gcsp_cognitive_security" role="doc-biblioref">Geneva Centre for Security Policy 2025</a>)</span>; <span class="citation" data-cites="official_ic_ai_ethics_framework">(<a href="index.html#ref-official_ic_ai_ethics_framework" role="doc-biblioref">United States Intelligence Community 2020a</a>)</span>.</p>
+<p><strong>Conceptual depth:</strong> protecting attention, belief formation, and decision quality without turning resilience education into manipulation.</p>
+<p><strong>Method stack:</strong> claim decomposition, narrative provenance, inoculation framing, bias checks, audience-risk review, and after-action learning.</p>
+<p><strong>Composability contract:</strong> separate descriptive analysis, normative assessment, response options, and protected-audience considerations.</p>
+<p><strong>Known failure modes:</strong> counter-messaging as manipulation, overclaiming intent, pathologizing audiences, and collapsing uncertainty into moral certainty.</p>
+<p><strong>Defensive boundary:</strong> practice uses benign simulations and resilience education; it does not create persuasion campaigns, impersonation, or deception plans. Applied to <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations (MISO): JP 3-13.2</strong>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -875,152 +831,49 @@ Information Support Operations (MISO): JP 3-13.2</strong>.</p>
 </thead>
 <tbody>
 <tr>
-<td><span class="citation"
-data-cites="official_cisa_foreign_influence">(<a
-href="index.html#ref-official_cisa_foreign_influence"
-role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
-2024b</a>)</span></td>
-<td>Official CISA guidance on foreign influence operations targeting
-critical infrastructure. Checked as of 2026-05-21; role:
-source_quality_anchor.</td>
+<td><span class="citation" data-cites="official_cisa_foreign_influence">(<a href="index.html#ref-official_cisa_foreign_influence" role="doc-biblioref">Cybersecurity and Infrastructure Security Agency 2024b</a>)</span></td>
+<td>Official CISA guidance on foreign influence operations targeting critical infrastructure. Checked as of 2026-05-21; role: source_quality_anchor.</td>
 </tr>
 <tr>
-<td><span class="citation"
-data-cites="official_nato_counter_information_threats">(<a
-href="index.html#ref-official_nato_counter_information_threats"
-role="doc-biblioref">North Atlantic Treaty Organization
-2026b</a>)</span></td>
-<td>Official NATO counter-information-threat guidance. Checked as of
-2026-05-21; role: source_quality_anchor.</td>
+<td><span class="citation" data-cites="official_nato_counter_information_threats">(<a href="index.html#ref-official_nato_counter_information_threats" role="doc-biblioref">North Atlantic Treaty Organization 2026b</a>)</span></td>
+<td>Official NATO counter-information-threat guidance. Checked as of 2026-05-21; role: source_quality_anchor.</td>
 </tr>
 <tr>
-<td><span class="citation"
-data-cites="official_cisa_election_security_influence">(<a
-href="index.html#ref-official_cisa_election_security_influence"
-role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
-2026c</a>)</span></td>
-<td>Official CISA election-security source for public-resilience,
-foreign-influence awareness, rumor control, and defensive communication
-framing. Checked as of 2026-05-21; role: curriculum_anchor.</td>
+<td><span class="citation" data-cites="official_cisa_election_security_influence">(<a href="index.html#ref-official_cisa_election_security_influence" role="doc-biblioref">Cybersecurity and Infrastructure Security Agency 2026c</a>)</span></td>
+<td>Official CISA election-security source for public-resilience, foreign-influence awareness, rumor control, and defensive communication framing. Checked as of 2026-05-21; role: curriculum_anchor.</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="official_nato_hybrid_threats">(<a
-href="index.html#ref-official_nato_hybrid_threats" role="doc-biblioref">North
-Atlantic Treaty Organization 2026a</a>)</span></td>
-<td>Official NATO source for hybrid-threat resilience across cyber,
-information, economic, political, and military pressure. Checked as of
-2026-05-21; role: curriculum_anchor.</td>
+<td><span class="citation" data-cites="official_nato_hybrid_threats">(<a href="index.html#ref-official_nato_hybrid_threats" role="doc-biblioref">North Atlantic Treaty Organization 2026a</a>)</span></td>
+<td>Official NATO source for hybrid-threat resilience across cyber, information, economic, political, and military pressure. Checked as of 2026-05-21; role: curriculum_anchor.</td>
 </tr>
 <tr>
-<td><span class="citation"
-data-cites="official_oecd_disinformation_misinformation">(<a
-href="index.html#ref-official_oecd_disinformation_misinformation"
-role="doc-biblioref">OECD 2026b</a>)</span></td>
-<td>Official OECD policy source for information integrity, governance
-responses, public trust, and democratic resilience. Checked as of
-2026-05-21; role: curriculum_anchor.</td>
+<td><span class="citation" data-cites="official_oecd_disinformation_misinformation">(<a href="index.html#ref-official_oecd_disinformation_misinformation" role="doc-biblioref">OECD 2026b</a>)</span></td>
+<td>Official OECD policy source for information integrity, governance responses, public trust, and democratic resilience. Checked as of 2026-05-21; role: curriculum_anchor.</td>
 </tr>
 <tr>
-<td><span class="citation"
-data-cites="scholarly_gcsp_cognitive_security">(<a
-href="index.html#ref-scholarly_gcsp_cognitive_security"
-role="doc-biblioref">Geneva Centre for Security Policy
-2025</a>)</span></td>
-<td>Policy-scholarship source for cognitive security, information
-literacy, critical thinking, and whole-of-society resilience. Checked as
-of 2026-05-21; role: curriculum_anchor.</td>
+<td><span class="citation" data-cites="scholarly_gcsp_cognitive_security">(<a href="index.html#ref-scholarly_gcsp_cognitive_security" role="doc-biblioref">Geneva Centre for Security Policy 2025</a>)</span></td>
+<td>Policy-scholarship source for cognitive security, information literacy, critical thinking, and whole-of-society resilience. Checked as of 2026-05-21; role: curriculum_anchor.</td>
 </tr>
 <tr>
-<td><span class="citation"
-data-cites="official_ic_ai_ethics_framework">(<a
-href="index.html#ref-official_ic_ai_ethics_framework" role="doc-biblioref">United
-States Intelligence Community 2020a</a>)</span></td>
-<td>Official IC framework for AI goals, authorities, human judgment,
-bias mitigation, testing, documentation, explainability, and review.
-Checked as of 2026-05-21; role: curriculum_anchor.</td>
+<td><span class="citation" data-cites="official_ic_ai_ethics_framework">(<a href="index.html#ref-official_ic_ai_ethics_framework" role="doc-biblioref">United States Intelligence Community 2020a</a>)</span></td>
+<td>Official IC framework for AI goals, authorities, human judgment, bias mitigation, testing, documentation, explainability, and review. Checked as of 2026-05-21; role: curriculum_anchor.</td>
 </tr>
 </tbody>
 </table></div>
-<h4 data-number="28.3.5.1"
-id="psyop-and-miso-doctrine-evidence-standard-and-citation-floor-source-families-and-discovery-limits"><span
-class="header-section-number">28.3.5.1</span> PSYOP and MISO Doctrine
-evidence standard and citation floor: source families and discovery
-limits</h4>
-<p>Official guidance supplies governance, safety, and legal constraints
-for the <strong>Cognitive Security and Influence Resilience</strong>
-lane; scholarly or policy-scholarship sources supply explanatory frames;
-source-guide citations preserve the inherited AGEINT bibliography.
-Perplexity-assisted discovery is allowed during maintenance, but the
-manuscript citation itself must resolve to a direct source URL in
-<code>references-*.bib</code>. Local checks start with <span
-class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
-data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span>.</p>
-<h3 data-number="28.3.6"
-id="psyop-and-miso-doctrine-agentic-boundary-assist-approve-block-and-record"><span
-class="header-section-number">28.3.6</span> PSYOP and MISO Doctrine
-agentic boundary: assist, approve, block, and record</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; <span
-class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
-<p>AGEINT translation is bounded by the <strong>Cognitive Security and
-Influence Resilience</strong> lane. Agents may organize sources,
-retrieve context, compare alternatives, draft checklists, summarize
-evidence, simulate benign scenarios, and audit reasoning. They do not
-initiate unauthorized collection, exploitation, covert targeting,
-manipulation, or cyber-physical action; examples stay tied to
-<strong>Cognitive influence-analysis case review using sample materials;
-Military Information Support Operations: JP 3-13.2</strong>.</p>
-<h4 data-number="28.3.6.1"
-id="psyop-and-miso-doctrine-permitted-defensive-utility-curriculum-uses-and-safe-outputs"><span
-class="header-section-number">28.3.6.1</span> PSYOP and MISO Doctrine
-permitted defensive utility: curriculum uses and safe outputs</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; <span
-class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
-<p>The defensive utility is curriculum design, tabletop preparation,
-risk assessment, governance review, source evaluation, and resilience
-planning. Work products fit the current unit’s education, policy review,
-lab exercises, and accountable defensive analysis for <strong>Cognitive
-influence-analysis case review using sample materials; Military
-Information Support Operations: JP 3-13.2</strong>.</p>
-<h4 data-number="28.3.6.2"
-id="psyop-and-miso-doctrine-excluded-operational-boundary-blocked-actions-and-stop-rules"><span
-class="header-section-number">28.3.6.2</span> PSYOP and MISO Doctrine
-excluded operational boundary: blocked actions and stop rules</h4>
-<p>Keep all practice accountable, synthetic, defensive, logged,
-reversible, and evidence-bounded while working from <span
-class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>; <span class="citation"
-data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span> and <strong>Cognitive
-influence-analysis case review using sample materials; Military
-Information Support Operations: JP 3-13.2</strong>. Do not convert it
-into live targeting, evasion, exploitation, covert collection,
-manipulation, or unsafe cyber-physical action.</p>
-<h3 data-number="28.3.7"
-id="psyop-and-miso-doctrine-governance-assurance-authority-rights-evidence-and-human-review"><span
-class="header-section-number">28.3.7</span> PSYOP and MISO Doctrine
-governance assurance: authority, rights, evidence, and human review</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; <span
-class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
-<p>Governance is practiced as a gate on the <strong>Cognitive Security
-and Influence Resilience</strong> lane. Learners use the
-<strong>Cognitive-Resilience Lens</strong> to decide who is accountable
-for the exercise, which evidence is sufficient, what rights and access
-issues remain, and when an agent-assisted artifact must stop for human
-review while using <strong>Cognitive influence-analysis case review
-using sample materials; Military Information Support Operations: JP
-3-13.2</strong>.</p>
-<h4 data-number="28.3.7.1"
-id="psyop-and-miso-doctrine-governance-card-gates-retained-evidence-and-review-owner"><span
-class="header-section-number">28.3.7.1</span> PSYOP and MISO Doctrine
-governance card: gates, retained evidence, and review owner</h4>
+<h4 data-number="28.3.5.1" id="psyop-and-miso-doctrine-evidence-standard-and-citation-floor-source-families-and-discovery-limits"><span class="header-section-number">28.3.5.1</span> PSYOP and MISO Doctrine evidence standard and citation floor: source families and discovery limits</h4>
+<p>Official guidance supplies governance, safety, and legal constraints for the <strong>Cognitive Security and Influence Resilience</strong> lane; scholarly or policy-scholarship sources supply explanatory frames; source-guide citations preserve the inherited AGEINT bibliography. Perplexity-assisted discovery is allowed during maintenance, but the manuscript citation itself must resolve to a direct source URL in <code>references-*.bib</code>. Local checks start with <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>.</p>
+<h3 data-number="28.3.6" id="psyop-and-miso-doctrine-agentic-boundary-assist-approve-block-and-record"><span class="header-section-number">28.3.6</span> PSYOP and MISO Doctrine agentic boundary: assist, approve, block, and record</h3>
+<p><strong>Evidence anchor.</strong> <a href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>AGEINT translation is bounded by the <strong>Cognitive Security and Influence Resilience</strong> lane. Agents may organize sources, retrieve context, compare alternatives, draft checklists, summarize evidence, simulate benign scenarios, and audit reasoning. They do not initiate unauthorized collection, exploitation, covert targeting, manipulation, or cyber-physical action; examples stay tied to <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations: JP 3-13.2</strong>.</p>
+<h4 data-number="28.3.6.1" id="psyop-and-miso-doctrine-permitted-defensive-utility-curriculum-uses-and-safe-outputs"><span class="header-section-number">28.3.6.1</span> PSYOP and MISO Doctrine permitted defensive utility: curriculum uses and safe outputs</h4>
+<p><strong>Evidence anchor.</strong> <a href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>The defensive utility is curriculum design, tabletop preparation, risk assessment, governance review, source evaluation, and resilience planning. Work products fit the current unit’s education, policy review, lab exercises, and accountable defensive analysis for <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations: JP 3-13.2</strong>.</p>
+<h4 data-number="28.3.6.2" id="psyop-and-miso-doctrine-excluded-operational-boundary-blocked-actions-and-stop-rules"><span class="header-section-number">28.3.6.2</span> PSYOP and MISO Doctrine excluded operational boundary: blocked actions and stop rules</h4>
+<p>Keep all practice accountable, synthetic, defensive, logged, reversible, and evidence-bounded while working from <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span> and <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations: JP 3-13.2</strong>. Do not convert it into live targeting, evasion, exploitation, covert collection, manipulation, or unsafe cyber-physical action.</p>
+<h3 data-number="28.3.7" id="psyop-and-miso-doctrine-governance-assurance-authority-rights-evidence-and-human-review"><span class="header-section-number">28.3.7</span> PSYOP and MISO Doctrine governance assurance: authority, rights, evidence, and human review</h3>
+<p><strong>Evidence anchor.</strong> <a href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>Governance is practiced as a gate on the <strong>Cognitive Security and Influence Resilience</strong> lane. Learners use the <strong>Cognitive-Resilience Lens</strong> to decide who is accountable for the exercise, which evidence is sufficient, what rights and access issues remain, and when an agent-assisted artifact must stop for human review while using <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations: JP 3-13.2</strong>.</p>
+<h4 data-number="28.3.7.1" id="psyop-and-miso-doctrine-governance-card-gates-retained-evidence-and-review-owner"><span class="header-section-number">28.3.7.1</span> PSYOP and MISO Doctrine governance card: gates, retained evidence, and review owner</h4>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -1037,71 +890,36 @@ governance card: gates, retained evidence, and review owner</h4>
 <tbody>
 <tr>
 <td>Authority</td>
-<td>The exercise has a lawful, educational, or defensive purpose and
-named reviewer.</td>
+<td>The exercise has a lawful, educational, or defensive purpose and named reviewer.</td>
 <td>scope card, excluded-action list, and reviewer initials</td>
 </tr>
 <tr>
 <td>Evidence</td>
-<td>Claims in this module remain tied to guide citations or verified
-anchors starting with <span class="citation" data-cites="ageint238">(<a
-href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
-class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span>.</td>
-<td>claim ledger, source descriptors, caveats, and confidence
-language</td>
+<td>Claims in this module remain tied to guide citations or verified anchors starting with <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>.</td>
+<td>claim ledger, source descriptors, caveats, and confidence language</td>
 </tr>
 <tr>
 <td>Rights and access</td>
-<td>Privacy, accessibility, learner support, and affected-group impacts
-are considered before reuse.</td>
+<td>Privacy, accessibility, learner support, and affected-group impacts are considered before reuse.</td>
 <td>rights note, accommodation path, and unresolved-risk owner</td>
 </tr>
 <tr>
 <td>Agent control</td>
-<td>Any agent assistance stays bounded to retrieval, comparison,
-drafting, simulation, critique, or audit.</td>
-<td>tool allowlist, prompt/output record, stop condition, and rollback
-note</td>
+<td>Any agent assistance stays bounded to retrieval, comparison, drafting, simulation, critique, or audit.</td>
+<td>tool allowlist, prompt/output record, stop condition, and rollback note</td>
 </tr>
 <tr>
 <td>Assurance</td>
-<td>The artifact is challenged against <strong>Cognitive Security and
-Influence Resilience</strong> failure modes and the
-<strong>Cognitive-Resilience Lens</strong> safety check.</td>
-<td>failure-mode note, remediation item, retest result, and refresh
-trigger</td>
+<td>The artifact is challenged against <strong>Cognitive Security and Influence Resilience</strong> failure modes and the <strong>Cognitive-Resilience Lens</strong> safety check.</td>
+<td>failure-mode note, remediation item, retest result, and refresh trigger</td>
 </tr>
 </tbody>
 </table></div>
-<h4 data-number="28.3.7.2"
-id="psyop-and-miso-doctrine-evidence-package-handoff-appendices-records-and-reuse"><span
-class="header-section-number">28.3.7.2</span> PSYOP and MISO Doctrine
-evidence package handoff: appendices, records, and reuse</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; <span
-class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
-<p>Detailed model/data cards, transparency notices, retention rows,
-release gates, risk exceptions, incident drills, procurement checks, and
-learner-support workflows live in the generated appendices and
-source-support docs. The local <strong>Cognitive-Resilience
-Lens</strong> evidence gate stays compact enough to apply during
-reading, practice, and revision for <strong>Cognitive influence-analysis
-case review using sample materials; Military Information Support
-Operations: JP 3-13.2</strong>.</p>
-<h4 data-number="28.3.7.3"
-id="psyop-and-miso-doctrine-current-source-assurance-verified-anchors-and-local-artifact-fit"><span
-class="header-section-number">28.3.7.3</span> PSYOP and MISO Doctrine
-current-source assurance: verified anchors and local artifact fit</h4>
-<p>The source assurance check ties the current verified anchor set to
-the local chapter artifact instead of relying on discovery summaries,
-here covering <strong>Cognitive influence-analysis case review using
-sample materials; Military Information Support Operations: JP
-3-13.2</strong>. <span class="citation" data-cites="ageint238">(<a
-href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
-class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span>.</p>
+<h4 data-number="28.3.7.2" id="psyop-and-miso-doctrine-evidence-package-handoff-appendices-records-and-reuse"><span class="header-section-number">28.3.7.2</span> PSYOP and MISO Doctrine evidence package handoff: appendices, records, and reuse</h4>
+<p><strong>Evidence anchor.</strong> <a href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>Detailed model/data cards, transparency notices, retention rows, release gates, risk exceptions, incident drills, procurement checks, and learner-support workflows live in the generated appendices and source-support docs. The local <strong>Cognitive-Resilience Lens</strong> evidence gate stays compact enough to apply during reading, practice, and revision for <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations: JP 3-13.2</strong>.</p>
+<h4 data-number="28.3.7.3" id="psyop-and-miso-doctrine-current-source-assurance-verified-anchors-and-local-artifact-fit"><span class="header-section-number">28.3.7.3</span> PSYOP and MISO Doctrine current-source assurance: verified anchors and local artifact fit</h4>
+<p>The source assurance check ties the current verified anchor set to the local chapter artifact instead of relying on discovery summaries, here covering <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations: JP 3-13.2</strong>. <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -1117,66 +935,33 @@ role="doc-biblioref">239 2026</a>)</span>.</p>
 </thead>
 <tbody>
 <tr>
-<td>What does the module inherit from
-<code>official_cisa_foreign_influence</code> for <strong>Cognitive
-influence-analysis case review using sample materials; Military
-Information Support Operations: JP 3-13.2</strong>?</td>
-<td>Preparing for and Mitigating Foreign Influence Operations; lane
-<code>source_quality_spine</code>; checked 2026-05-21.</td>
-<td>narrative-risk map with provenance, uncertainty, audience harms, and
-response options; Official CISA guidance on foreign influence operations
-targeting critical infrastructure.</td>
+<td>What does the module inherit from <code>official_cisa_foreign_influence</code> for <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations: JP 3-13.2</strong>?</td>
+<td>Preparing for and Mitigating Foreign Influence Operations; lane <code>source_quality_spine</code>; checked 2026-05-21.</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and response options; Official CISA guidance on foreign influence operations targeting critical infrastructure.</td>
 </tr>
 <tr>
-<td>What does the module inherit from
-<code>official_nato_counter_information_threats</code> for
-<strong>Cognitive influence-analysis case review using sample materials;
-Military Information Support Operations: JP 3-13.2</strong>?</td>
-<td>Countering Information Threats; lane
-<code>source_quality_spine</code>; checked 2026-05-21.</td>
-<td>narrative-risk map with provenance, uncertainty, audience harms, and
-response options; Official NATO counter-information-threat
-guidance.</td>
+<td>What does the module inherit from <code>official_nato_counter_information_threats</code> for <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations: JP 3-13.2</strong>?</td>
+<td>Countering Information Threats; lane <code>source_quality_spine</code>; checked 2026-05-21.</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and response options; Official NATO counter-information-threat guidance.</td>
 </tr>
 <tr>
-<td>What does the module inherit from
-<code>official_cisa_election_security_influence</code> for
-<strong>Cognitive influence-analysis case review using sample materials;
-Military Information Support Operations: JP 3-13.2</strong>?</td>
-<td>Election Security; lane <code>cognitive_influence_security</code>;
-checked 2026-05-21.</td>
-<td>narrative-risk map with provenance, uncertainty, audience harms, and
-response options; Official CISA election-security source for
-public-resilience, foreign-influence awareness, rumor control, and
-defensive communication framing.</td>
+<td>What does the module inherit from <code>official_cisa_election_security_influence</code> for <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations: JP 3-13.2</strong>?</td>
+<td>Election Security; lane <code>cognitive_influence_security</code>; checked 2026-05-21.</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and response options; Official CISA election-security source for public-resilience, foreign-influence awareness, rumor control, and defensive communication framing.</td>
 </tr>
 <tr>
-<td>What does the module inherit from
-<code>official_nato_hybrid_threats</code> for <strong>Cognitive
-influence-analysis case review using sample materials; Military
-Information Support Operations: JP 3-13.2</strong>?</td>
-<td>Countering Hybrid Threats; lane
-<code>cognitive_influence_security</code>; checked 2026-05-21.</td>
-<td>narrative-risk map with provenance, uncertainty, audience harms, and
-response options; Official NATO source for hybrid-threat resilience
-across cyber, information, economic, political, and military
-pressure.</td>
+<td>What does the module inherit from <code>official_nato_hybrid_threats</code> for <strong>Cognitive influence-analysis case review using sample materials; Military Information Support Operations: JP 3-13.2</strong>?</td>
+<td>Countering Hybrid Threats; lane <code>cognitive_influence_security</code>; checked 2026-05-21.</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and response options; Official NATO source for hybrid-threat resilience across cyber, information, economic, political, and military pressure.</td>
 </tr>
 <tr>
 <td>How is Perplexity handled here?</td>
-<td>Discovery and second-opinion notes are not citable authority unless
-converted into direct official, standards-body, public-domain, or
-scholarly anchors.</td>
-<td>Claim ledger records the direct URL, checked date, source lane,
-refresh trigger, and reviewer.</td>
+<td>Discovery and second-opinion notes are not citable authority unless converted into direct official, standards-body, public-domain, or scholarly anchors.</td>
+<td>Claim ledger records the direct URL, checked date, source lane, refresh trigger, and reviewer.</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Where this sits.</strong> This module’s overview is <a
-href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; return to
-the curriculum atlas <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>
-for the reader paths, evidence map, and safety gates that govern this
-module.</p>
+<p><strong>Where this sits.</strong> This module’s overview is <a href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>; return to the curriculum atlas <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a> for the reader paths, evidence map, and safety gates that govern this module.</p>
 </main>
 </body>
 </html>

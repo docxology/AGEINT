@@ -2,13 +2,13 @@
 paper:
   title: "AGEINT: Agentic Intelligence"
   subtitle: "A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence"
-  version: "0.1"
-  date: "2026-06-17"
+  version: "2026.12.30"
+  date: "2026-12-30"
 
 book:
   title: "AGEINT: Agentic Intelligence"
   subtitle: "A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence"
-  edition: "0.1"
+  edition: "2026.12.30 (development)"
   year: "2026"
   license: "CC BY 4.0"
   code_license: "Apache-2.0"
@@ -25,15 +25,12 @@ authors:
     corresponding: true
 
 publication:
-  doi: "10.5281/zenodo.20732274"
+  release_status: "unreleased"
+  intended_version: "2026.12.30"
+  last_published_version: "0.1.0"
   repository_url: "https://github.com/docxology/AGEINT"
   repository_label: "docxology/AGEINT"
-  journal: "Zenodo"
-  volume: ""
-  pages: ""
-  year: "2026"
-  version_doi: "10.5281/zenodo.20732275"
-  version_record: "https://zenodo.org/records/20732275"
+  suggested_citation: "Daniel Ari Friedman. AGEINT, development snapshot 2026.12.30. Cite the source commit used."
 
 keywords:
   - agentic intelligence
@@ -87,6 +84,19 @@ project_config:
     runtime_variables: "output/data/manuscript_variables.json"
     counts_are_generated: true
     safety_posture: "defensive, educational, accountable, evidence-bounded, legally compliant"
+
+# Standard reading-order sources (docs/manuscript/README.md); full generated book remains under output/manuscript/.
+files:
+  - 00_abstract.md
+  - 01_introduction.md
+  - 02_methods.md
+  - 03_results.md
+  - 04_discussion.md
+  - 99_references.md
+
+provenance:
+  evidence_manifest: "docs/evidence/curriculum_evidence_manifest.json"
+  generator: "scripts/build_curriculum_evidence_manifest.py"
 
 figures:
   registry: ../figures/figure_registry.json

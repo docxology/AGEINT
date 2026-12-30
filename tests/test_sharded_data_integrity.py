@@ -76,7 +76,9 @@ def test_split_bibtex_files_cover_runtime_citation_keys(built_output: Path) -> N
     generated_files = {path.name: path.read_text(encoding="utf-8") for path in output_manuscript.glob("*.bib")}
     generated_keys = {match.group("label") for text in generated_files.values() for match in BIB_ENTRY_RE.finditer(text)}
 
-    assert set(expected_files) == set(generated_files)
+    authored = PROJECT_ROOT / "docs" / "manuscript" / "references.bib"
+    assert generated_files.pop(authored.name) == authored.read_text(encoding="utf-8")
+    assert generated_files == expected_files
     assert set(curriculum.citation_keys()) <= generated_keys
     assert "official_oecd_agentic_ai" in generated_keys
 

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,97 +807,24 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="19"
-id="sec:part-technical-intelligence-and-cyber-operations"><span
-class="header-section-number">19</span> TECHNICAL INTELLIGENCE AND CYBER
-OPERATIONS</h1>
-<h2 data-number="19.1"
-id="technical-intelligence-and-cyber-operations-learning-spine-and-source-route-unit-purpose-module-order-and-evidence-handoff"><span
-class="header-section-number">19.1</span> TECHNICAL INTELLIGENCE AND
-CYBER OPERATIONS learning spine and source route: unit purpose, module
-order, and evidence handoff</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:part-technical-intelligence-and-cyber-operations">Section 19</a>;
-<span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>.</p>
-<h3 data-number="19.1.1"
-id="defensive-cyber-intelligence-normalization-discipline-spine-domain-question-and-learning-focus"><span
-class="header-section-number">19.1.1</span> defensive cyber intelligence
-normalization discipline spine: domain question and learning focus</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:part-technical-intelligence-and-cyber-operations">Section 19</a>;
-<span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>.</p>
-<p>This unit teaches <strong>defensive cyber intelligence
-normalization</strong>. Technical intelligence lessons normalize
-incidents, indicators, TTPs, supply-chain evidence, and sharing rules
-for defense and assurance.</p>
-<h3 data-number="19.1.2"
-id="defensive-cyber-intelligence-normalization-source-use-contract-citation-roles-and-evidence-limits"><span
-class="header-section-number">19.1.2</span> defensive cyber intelligence
-normalization source-use contract: citation roles and evidence
-limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:part-technical-intelligence-and-cyber-operations">Section 19</a>;
-<span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>.</p>
-<p>Use MITRE, NIST, CISA, STIX, and TAXII anchors for defensive
-taxonomy, secure development, sharing, and incident learning.</p>
-<h3 data-number="19.1.3"
-id="defensive-cyber-intelligence-normalization-practice-artifact-recurring-packet-and-retained-evidence"><span
-class="header-section-number">19.1.3</span> defensive cyber intelligence
-normalization practice artifact: recurring packet and retained
-evidence</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:part-technical-intelligence-and-cyber-operations">Section 19</a>;
-<span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>.</p>
-<p>The recurring practice artifact is a <strong>defensive CTI evidence
-packet</strong> that draws on indicator context, TTP mapping, handling
-rule, and remediation owner. The unit keeps its learning spine explicit.
-Learners classify evidence defensively, state confidence, map controls,
-and preserve sharing restrictions.</p>
-<h3 data-number="19.1.4"
-id="defensive-cyber-intelligence-normalization-safety-boundary-accountable-synthetic-and-evidence-bounded-limits"><span
-class="header-section-number">19.1.4</span> defensive cyber intelligence
-normalization safety boundary: accountable, synthetic, and
-evidence-bounded limits</h3>
-<p>No exploit, persistence, evasion, scanning, or production response
-instructions.</p>
-<p>This unit introduces the part’s governing question, evidence
-artifacts, source-support spine, and capstone thread before the
-individual modules begin. <span class="citation"
-data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>; <span class="citation"
-data-cites="ageint261">(<a href="index.html#ref-ageint261"
-role="doc-biblioref">261 2026</a>)</span>.</p>
-<p>Learners carry one unit capstone thread through the part: define an
-accountable intelligence question, bind it to source-quality
-constraints, produce a reviewable artifact, test the artifact against
-failure modes, and hand it off with enough context for another analyst
-or instructor to audit. The capstone remains public, synthetic, or
-owned-lab throughout; its first source anchors are <span
-class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>; <span class="citation"
-data-cites="ageint261">(<a href="index.html#ref-ageint261"
-role="doc-biblioref">261 2026</a>)</span>.</p>
-<p>This unit’s deliverables are a source-canon card, claim/evidence
-ledger, safe-practice lab packet, failure-mode note, instructor rubric,
-and debrief memo. The full source-lane and evidence-package ledgers
-appear in the orientation and appendices; this unit introduction keeps
-only the learner-facing spine for <span class="citation"
-data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>; <span class="citation"
-data-cites="ageint261">(<a href="index.html#ref-ageint261"
-role="doc-biblioref">261 2026</a>)</span>.</p>
-<p>This unit’s safety gates are scope authorization, rights review, data
-provenance, tool allowlisting, human oversight, rollback, and
-evidence-bounded output. A missing gate turns the activity into a
-tabletop, audit, or written governance exercise until the gate is
-restored against <span class="citation" data-cites="ageint258">(<a
-href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span
-class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261"
-role="doc-biblioref">261 2026</a>)</span>.</p>
+<h1 data-number="19" id="sec:part-technical-intelligence-and-cyber-operations"><span class="header-section-number">19</span> TECHNICAL INTELLIGENCE AND CYBER OPERATIONS</h1>
+<h2 data-number="19.1" id="technical-intelligence-and-cyber-operations-learning-spine-and-source-route-unit-purpose-module-order-and-evidence-handoff"><span class="header-section-number">19.1</span> TECHNICAL INTELLIGENCE AND CYBER OPERATIONS learning spine and source route: unit purpose, module order, and evidence handoff</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:part-technical-intelligence-and-cyber-operations">Section 19</a>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>.</p>
+<h3 data-number="19.1.1" id="defensive-cyber-intelligence-normalization-discipline-spine-domain-question-and-learning-focus"><span class="header-section-number">19.1.1</span> defensive cyber intelligence normalization discipline spine: domain question and learning focus</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:part-technical-intelligence-and-cyber-operations">Section 19</a>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>.</p>
+<p>This unit teaches <strong>defensive cyber intelligence normalization</strong>. Technical intelligence lessons normalize incidents, indicators, TTPs, supply-chain evidence, and sharing rules for defense and assurance.</p>
+<h3 data-number="19.1.2" id="defensive-cyber-intelligence-normalization-source-use-contract-citation-roles-and-evidence-limits"><span class="header-section-number">19.1.2</span> defensive cyber intelligence normalization source-use contract: citation roles and evidence limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:part-technical-intelligence-and-cyber-operations">Section 19</a>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>.</p>
+<p>Use MITRE, NIST, CISA, STIX, and TAXII anchors for defensive taxonomy, secure development, sharing, and incident learning.</p>
+<h3 data-number="19.1.3" id="defensive-cyber-intelligence-normalization-practice-artifact-recurring-packet-and-retained-evidence"><span class="header-section-number">19.1.3</span> defensive cyber intelligence normalization practice artifact: recurring packet and retained evidence</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:part-technical-intelligence-and-cyber-operations">Section 19</a>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>.</p>
+<p>The recurring practice artifact is a <strong>defensive CTI evidence packet</strong> that draws on indicator context, TTP mapping, handling rule, and remediation owner. The unit keeps its learning spine explicit. Learners classify evidence defensively, state confidence, map controls, and preserve sharing restrictions.</p>
+<h3 data-number="19.1.4" id="defensive-cyber-intelligence-normalization-safety-boundary-accountable-synthetic-and-evidence-bounded-limits"><span class="header-section-number">19.1.4</span> defensive cyber intelligence normalization safety boundary: accountable, synthetic, and evidence-bounded limits</h3>
+<p>No exploit, persistence, evasion, scanning, or production response instructions.</p>
+<p>This unit introduces the part’s governing question, evidence artifacts, source-support spine, and capstone thread before the individual modules begin. <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span>.</p>
+<p>Learners carry one unit capstone thread through the part: define an accountable intelligence question, bind it to source-quality constraints, produce a reviewable artifact, test the artifact against failure modes, and hand it off with enough context for another analyst or instructor to audit. The capstone remains public, synthetic, or owned-lab throughout; its first source anchors are <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span>.</p>
+<p>This unit’s deliverables are a source-canon card, claim/evidence ledger, safe-practice lab packet, failure-mode note, instructor rubric, and debrief memo. The full source-lane and evidence-package ledgers appear in the orientation and appendices; this unit introduction keeps only the learner-facing spine for <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span>.</p>
+<p>This unit’s safety gates are scope authorization, rights review, data provenance, tool allowlisting, human oversight, rollback, and evidence-bounded output. A missing gate turns the activity into a tabletop, audit, or written governance exercise until the gate is restored against <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span>.</p>
 <p>Capstone thread:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
@@ -886,8 +847,7 @@ role="doc-biblioref">261 2026</a>)</span>.</p>
 </tr>
 <tr>
 <td>Source canon</td>
-<td>source-lane map with guide citations, verified anchors, and refresh
-dates</td>
+<td>source-lane map with guide citations, verified anchors, and refresh dates</td>
 <td>citation keys resolve and source identity lock remains stable</td>
 </tr>
 <tr>
@@ -897,94 +857,34 @@ dates</td>
 </tr>
 <tr>
 <td>Safe lab</td>
-<td>synthetic or public dataset packet, tool allowlist, and stop
-conditions</td>
-<td>no live target, private data, external action, or unsafe
-cyber-physical step</td>
+<td>synthetic or public dataset packet, tool allowlist, and stop conditions</td>
+<td>no live target, private data, external action, or unsafe cyber-physical step</td>
 </tr>
 <tr>
 <td>Assurance</td>
-<td>evaluation rubric, failure-mode drill, rights map, and remediation
-note</td>
+<td>evaluation rubric, failure-mode drill, rights map, and remediation note</td>
 <td>human reviewer signs off before presentation or reuse</td>
 </tr>
 <tr>
 <td>Debrief</td>
-<td>capstone memo with lessons, residual risk, refresh triggers, and
-handoff owner</td>
+<td>capstone memo with lessons, residual risk, refresh triggers, and handoff owner</td>
 <td>all unresolved questions and future approvals are explicit</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Research lane:</strong> Governed Intelligence Cycle and
-Dissemination Architecture. Core anchors: <span class="citation"
-data-cites="official_intelligence_gov_how_ic_works">(<a
-href="index.html#ref-official_intelligence_gov_how_ic_works"
-role="doc-biblioref">United States Intelligence Community
-2026</a>)</span>; <span class="citation"
-data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
-role="doc-biblioref">Office of the Director of National Intelligence
-2015</a>)</span>; <span class="citation"
-data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
-role="doc-biblioref">Office of the Director of National Intelligence
-2026c</a>)</span>. Conceptual focus: treating the intelligence cycle as
-a governed information system whose collection, processing, analysis,
-dissemination, evaluation, marking, and records obligations stay
-explicit. Composability contract: requirements, data provenance,
-analytic judgments, markings, dissemination permissions, records
-obligations, and feedback remain separable artifacts. <strong>Practice
-lens:</strong> Dissemination-and-Marking Control Lens; Which audience,
-release authority, marking vocabulary, records duty, and feedback loop
-governs this intelligence artifact? <span class="citation"
-data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>; <span class="citation"
-data-cites="ageint261">(<a href="index.html#ref-ageint261"
-role="doc-biblioref">261 2026</a>)</span>.</p>
-<h3 data-number="19.1.5"
-id="technical-intelligence-and-cyber-operations-visual-navigation-and-module-map-evidence-flow-order-and-safety-cues"><span
-class="header-section-number">19.1.5</span> TECHNICAL INTELLIGENCE AND
-CYBER OPERATIONS visual navigation and module map: evidence flow, order,
-and safety cues</h3>
-<p>The unit uses <a
-href="#fig:part-technical-intelligence-and-cyber-operations-module-map">Figure 52</a>
-and <a href="#fig:part-techint-cyber-defensive-stack">Figure 53</a> to
-map its evidence flow, safety boundaries, review artifacts, and refresh
-cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="geoint-and-imagery-intelligence__00-overview~63cf1c66e03e4704af5528c8260e704d295ec51f7c01a4370b5d89a122624d32.html#sec:chapter-geoint-and-imagery-intelligence">Section 18</a>, <a
-href="cyber-intelligence-fundamentals__00-overview~7c6cd384233e6b3847c71784057ca69a4b969ff0ab72d97220c19e7461209afb.html#sec:chapter-cyber-intelligence-fundamentals">Section 20</a>.</p>
-<figure
-id="fig:part-technical-intelligence-and-cyber-operations-module-map">
-<a class="figure-full-size-link" href="../figures/mermaid/part-technical-intelligence-and-cyber-operations-module-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 52, The unit module map traces the part’s chapters as a linear reading sequence."><img
-src="../figures/mermaid/part-technical-intelligence-and-cyber-operations-module-map.png"
-alt="Flow chart of TECHNICAL INTELLIGENCE AND CYBER OPERATIONS chapter titles in reading order. Labeled content highlights 4 module nodes in the unit&#x27;s ordered, source-backed reading sequence from its first module to its last, with the visual tied back to the technical intelligence and cyber operations section." aria-details="fig-part-technical-intelligence-and-cyber-operations-module-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 52: The unit module map traces the
-part’s chapters as a linear reading sequence. It is anchored to the
-technical intelligence and cyber operations section; use it to inspect 4
-module nodes in the unit’s ordered, source-backed reading sequence from
-its first module to its last while preserving the distinction between
-curriculum structure, evidence boundary, and accountable
-practice.</figcaption>
+<p><strong>Research lane:</strong> Governed Intelligence Cycle and Dissemination Architecture. Core anchors: <span class="citation" data-cites="official_intelligence_gov_how_ic_works">(<a href="index.html#ref-official_intelligence_gov_how_ic_works" role="doc-biblioref">United States Intelligence Community 2026</a>)</span>; <span class="citation" data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the Director of National Intelligence 2015</a>)</span>; <span class="citation" data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204" role="doc-biblioref">Office of the Director of National Intelligence 2026c</a>)</span>. Conceptual focus: treating the intelligence cycle as a governed information system whose collection, processing, analysis, dissemination, evaluation, marking, and records obligations stay explicit. Composability contract: requirements, data provenance, analytic judgments, markings, dissemination permissions, records obligations, and feedback remain separable artifacts. <strong>Practice lens:</strong> Dissemination-and-Marking Control Lens; Which audience, release authority, marking vocabulary, records duty, and feedback loop governs this intelligence artifact? <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span>.</p>
+<h3 data-number="19.1.5" id="technical-intelligence-and-cyber-operations-visual-navigation-and-module-map-evidence-flow-order-and-safety-cues"><span class="header-section-number">19.1.5</span> TECHNICAL INTELLIGENCE AND CYBER OPERATIONS visual navigation and module map: evidence flow, order, and safety cues</h3>
+<p>The unit uses <a href="#fig:part-technical-intelligence-and-cyber-operations-module-map">Figure 52</a> and <a href="#fig:part-techint-cyber-defensive-stack">Figure 53</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="geoint-and-imagery-intelligence__00-overview~63cf1c66e03e4704af5528c8260e704d295ec51f7c01a4370b5d89a122624d32.html#sec:chapter-geoint-and-imagery-intelligence">Section 18</a>, <a href="cyber-intelligence-fundamentals__00-overview~7c6cd384233e6b3847c71784057ca69a4b969ff0ab72d97220c19e7461209afb.html#sec:chapter-cyber-intelligence-fundamentals">Section 20</a>.</p>
+<figure id="fig:part-technical-intelligence-and-cyber-operations-module-map">
+<a class="figure-full-size-link" href="../figures/mermaid/part-technical-intelligence-and-cyber-operations-module-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 52, The unit module map traces the part’s chapters as a linear reading sequence."><img src="../figures/mermaid/part-technical-intelligence-and-cyber-operations-module-map.png" alt="Flow chart of TECHNICAL INTELLIGENCE AND CYBER OPERATIONS chapter titles in reading order. Labeled content highlights 4 module nodes in the unit&#x27;s ordered, source-backed reading sequence from its first module to its last, with the visual tied back to the technical intelligence and cyber operations section." aria-details="fig-part-technical-intelligence-and-cyber-operations-module-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 52: The unit module map traces the part’s chapters as a linear reading sequence. It is anchored to the technical intelligence and cyber operations section; use it to inspect 4 module nodes in the unit’s ordered, source-backed reading sequence from its first module to its last while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-part-technical-intelligence-and-cyber-operations-module-map-long-description" class="figure-long-description" data-figure-label="fig:part-technical-intelligence-and-cyber-operations-module-map"><summary>Detailed description of figure part technical intelligence and cyber operations module map</summary><p>This process-flow figure is assigned to the technical intelligence and cyber operations section and should be read as an accessible equivalent for TECHNICAL INTELLIGENCE AND CYBER OPERATIONS Module Map. The short alternative identifies the figure as: Flow chart of TECHNICAL INTELLIGENCE AND CYBER OPERATIONS chapter titles in reading order. Labeled content highlights 4 module nodes in the unit&#x27;s ordered, source-backed reading sequence from its first module to its last, with the visual tied back to the technical intelligence and cyber operations section. The full visual conveys 4 module nodes in the unit&#x27;s ordered, source-backed reading sequence from its first module to its last. The caption explains the reader task as follows: The TECHNICAL INTELLIGENCE AND CYBER OPERATIONS module map traces the part&#x27;s chapters as a linear reading sequence. It is anchored to the technical intelligence and cyber operations section; use it to inspect 4 module nodes in the unit&#x27;s ordered, source-backed reading sequence from its first module to its last while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:part-techint-cyber-defensive-stack">
-<a class="figure-full-size-link" href="../figures/mermaid/part-techint-cyber-defensive-stack.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 53, Each technical-collection discipline in this Part feeds a shared defensive pipeline that…"><img
-src="../figures/mermaid/part-techint-cyber-defensive-stack.png"
-alt="Layered flowchart showing four technical disciplines (Cyber Intelligence, APTs, Supply-Chain, Emanations) feeding into a defensive analysis layer of indicator context, taxonomy mapping, and attribution uncertainty, which flows up to a governance layer of handling rules, sharing limits, and assurance controls." aria-details="fig-part-techint-cyber-defensive-stack-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 53: Each technical-collection
-discipline in this Part feeds a shared defensive pipeline that turns raw
-signals into governed detection, attribution, and assurance products.
-Its reader value is to make Collection Disciplines (Ch12-15), Ch12 Cyber
-Intelligence, Ch13 APTs: Threat Actors, and Ch14 Supply-Chain Assurance
-visible at a glance, with the technical intelligence and cyber
-operations section as the source section and defensive review as the
-boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/part-techint-cyber-defensive-stack.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 53, Each technical-collection discipline in this Part feeds a shared defensive pipeline that…"><img src="../figures/mermaid/part-techint-cyber-defensive-stack.png" alt="Layered flowchart showing four technical disciplines (Cyber Intelligence, APTs, Supply-Chain, Emanations) feeding into a defensive analysis layer of indicator context, taxonomy mapping, and attribution uncertainty, which flows up to a governance layer of handling rules, sharing limits, and assurance controls." aria-details="fig-part-techint-cyber-defensive-stack-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 53: Each technical-collection discipline in this Part feeds a shared defensive pipeline that turns raw signals into governed detection, attribution, and assurance products. Its reader value is to make Collection Disciplines (Ch12-15), Ch12 Cyber Intelligence, Ch13 APTs: Threat Actors, and Ch14 Supply-Chain Assurance visible at a glance, with the technical intelligence and cyber operations section as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-part-techint-cyber-defensive-stack-long-description" class="figure-long-description" data-figure-label="fig:part-techint-cyber-defensive-stack"><summary>Detailed description of figure part techint cyber defensive stack</summary><p>This process-flow figure is assigned to the technical intelligence and cyber operations section and should be read as an accessible equivalent for Technical Intelligence and Cyber Operations: The Defensive Assurance Stack. The short alternative identifies the figure as: Layered flowchart showing four technical disciplines (Cyber Intelligence, APTs, Supply-Chain, Emanations) feeding into a defensive analysis layer of indicator context, taxonomy mapping, and attribution uncertainty, which flows up to a governance layer of handling rules, sharing limits, and assurance controls. The full visual conveys Collection Disciplines (Ch12-15), Ch12 Cyber Intelligence, Ch13 APTs: Threat Actors, Ch14 Supply-Chain Assurance, Ch15 Emanations and TEMPEST, Defensive Analysis Layer, Indicator Context, and Taxonomy Mapping. The caption explains the reader task as follows: Each technical-collection discipline in this Part feeds a shared defensive pipeline that turns raw signals into governed detection, attribution, and assurance products. Its reader value is to make Collection Disciplines (Ch12-15), Ch12 Cyber Intelligence, Ch13 APTs: Threat Actors, and Ch14 Supply-Chain Assurance visible at a glance, with the technical intelligence and cyber operations section as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<h3 data-number="19.1.6"
-id="technical-intelligence-and-cyber-operations-module-roster-and-source-lane-inventory-citations-lanes-and-learner-route"><span
-class="header-section-number">19.1.6</span> TECHNICAL INTELLIGENCE AND
-CYBER OPERATIONS module roster and source-lane inventory: citations,
-lanes, and learner route</h3>
+<h3 data-number="19.1.6" id="technical-intelligence-and-cyber-operations-module-roster-and-source-lane-inventory-citations-lanes-and-learner-route"><span class="header-section-number">19.1.6</span> TECHNICAL INTELLIGENCE AND CYBER OPERATIONS module roster and source-lane inventory: citations, lanes, and learner route</h3>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -1001,177 +901,23 @@ lanes, and learner route</h3>
 <tbody>
 <tr>
 <td>Cyber Intelligence Fundamentals</td>
-<td><a
-href="cyber-intelligence-fundamentals__00-overview~7c6cd384233e6b3847c71784057ca69a4b969ff0ab72d97220c19e7461209afb.html#sec:chapter-cyber-intelligence-fundamentals">Section 20</a></td>
-<td><span class="citation" data-cites="ageint258">(<a
-href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span
-class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261"
-role="doc-biblioref">261 2026</a>)</span>; <span class="citation"
-data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>; <span class="citation"
-data-cites="ageint280">(<a href="index.html#ref-ageint280"
-role="doc-biblioref">280 2026</a>)</span>; <span class="citation"
-data-cites="ageint281">(<a href="index.html#ref-ageint281"
-role="doc-biblioref">281 2026</a>)</span>; <span class="citation"
-data-cites="ageint282">(<a href="index.html#ref-ageint282"
-role="doc-biblioref">282 2026</a>)</span>; <span class="citation"
-data-cites="ageint292">(<a href="index.html#ref-ageint292"
-role="doc-biblioref">292 2026</a>)</span>; <span class="citation"
-data-cites="ageint295">(<a href="index.html#ref-ageint295"
-role="doc-biblioref">295 2026</a>)</span>; <span class="citation"
-data-cites="ageint296">(<a href="index.html#ref-ageint296"
-role="doc-biblioref">296 2026</a>)</span>; <span class="citation"
-data-cites="ageint061">(<a href="index.html#ref-ageint061"
-role="doc-biblioref">061 2026</a>)</span>; <span class="citation"
-data-cites="ageint062">(<a href="index.html#ref-ageint062"
-role="doc-biblioref">062 2026</a>)</span>; <span class="citation"
-data-cites="ageint063">(<a href="index.html#ref-ageint063"
-role="doc-biblioref">063 2026</a>)</span>; <span class="citation"
-data-cites="ageint064">(<a href="index.html#ref-ageint064"
-role="doc-biblioref">064 2026</a>)</span>; <span class="citation"
-data-cites="ageint065">(<a href="index.html#ref-ageint065"
-role="doc-biblioref">065 2026</a>)</span>; <span class="citation"
-data-cites="ageint300">(<a href="index.html#ref-ageint300"
-role="doc-biblioref">300 2026</a>)</span>; <span class="citation"
-data-cites="ageint303">(<a href="index.html#ref-ageint303"
-role="doc-biblioref">303 2026</a>)</span>; <span class="citation"
-data-cites="ageint304">(<a href="index.html#ref-ageint304"
-role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
-data-cites="ageint066">(<a href="index.html#ref-ageint066"
-role="doc-biblioref">066 2026</a>)</span>; <span class="citation"
-data-cites="ageint067">(<a href="index.html#ref-ageint067"
-role="doc-biblioref">067 2026</a>)</span>; <span class="citation"
-data-cites="ageint068">(<a href="index.html#ref-ageint068"
-role="doc-biblioref">068 2026</a>)</span>; <span class="citation"
-data-cites="ageint069">(<a href="index.html#ref-ageint069"
-role="doc-biblioref">069 2026</a>)</span>; <span class="citation"
-data-cites="ageint009">(<a href="index.html#ref-ageint009"
-role="doc-biblioref">009 2026</a>)</span>; <span class="citation"
-data-cites="ageint070">(<a href="index.html#ref-ageint070"
-role="doc-biblioref">070 2026</a>)</span>; <span class="citation"
-data-cites="ageint071">(<a href="index.html#ref-ageint071"
-role="doc-biblioref">071 2026</a>)</span>.</td>
+<td><a href="cyber-intelligence-fundamentals__00-overview~7c6cd384233e6b3847c71784057ca69a4b969ff0ab72d97220c19e7461209afb.html#sec:chapter-cyber-intelligence-fundamentals">Section 20</a></td>
+<td><span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span>; <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>; <span class="citation" data-cites="ageint280">(<a href="index.html#ref-ageint280" role="doc-biblioref">280 2026</a>)</span>; <span class="citation" data-cites="ageint281">(<a href="index.html#ref-ageint281" role="doc-biblioref">281 2026</a>)</span>; <span class="citation" data-cites="ageint282">(<a href="index.html#ref-ageint282" role="doc-biblioref">282 2026</a>)</span>; <span class="citation" data-cites="ageint292">(<a href="index.html#ref-ageint292" role="doc-biblioref">292 2026</a>)</span>; <span class="citation" data-cites="ageint295">(<a href="index.html#ref-ageint295" role="doc-biblioref">295 2026</a>)</span>; <span class="citation" data-cites="ageint296">(<a href="index.html#ref-ageint296" role="doc-biblioref">296 2026</a>)</span>; <span class="citation" data-cites="ageint061">(<a href="index.html#ref-ageint061" role="doc-biblioref">061 2026</a>)</span>; <span class="citation" data-cites="ageint062">(<a href="index.html#ref-ageint062" role="doc-biblioref">062 2026</a>)</span>; <span class="citation" data-cites="ageint063">(<a href="index.html#ref-ageint063" role="doc-biblioref">063 2026</a>)</span>; <span class="citation" data-cites="ageint064">(<a href="index.html#ref-ageint064" role="doc-biblioref">064 2026</a>)</span>; <span class="citation" data-cites="ageint065">(<a href="index.html#ref-ageint065" role="doc-biblioref">065 2026</a>)</span>; <span class="citation" data-cites="ageint300">(<a href="index.html#ref-ageint300" role="doc-biblioref">300 2026</a>)</span>; <span class="citation" data-cites="ageint303">(<a href="index.html#ref-ageint303" role="doc-biblioref">303 2026</a>)</span>; <span class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304" role="doc-biblioref">304 2026</a>)</span>; <span class="citation" data-cites="ageint066">(<a href="index.html#ref-ageint066" role="doc-biblioref">066 2026</a>)</span>; <span class="citation" data-cites="ageint067">(<a href="index.html#ref-ageint067" role="doc-biblioref">067 2026</a>)</span>; <span class="citation" data-cites="ageint068">(<a href="index.html#ref-ageint068" role="doc-biblioref">068 2026</a>)</span>; <span class="citation" data-cites="ageint069">(<a href="index.html#ref-ageint069" role="doc-biblioref">069 2026</a>)</span>; <span class="citation" data-cites="ageint009">(<a href="index.html#ref-ageint009" role="doc-biblioref">009 2026</a>)</span>; <span class="citation" data-cites="ageint070">(<a href="index.html#ref-ageint070" role="doc-biblioref">070 2026</a>)</span>; <span class="citation" data-cites="ageint071">(<a href="index.html#ref-ageint071" role="doc-biblioref">071 2026</a>)</span>.</td>
 </tr>
 <tr>
 <td>Advanced Persistent Threats (APTs)</td>
-<td><a
-href="advanced-persistent-threats-apts__00-overview~cf1130bda8faa1be1a55651a8c172ccf1c792b29940f34f60c4aebf946f41d47.html#sec:chapter-advanced-persistent-threats-apts">Section 21</a></td>
-<td><span class="citation" data-cites="ageint237">(<a
-href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span
-class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>; <span class="citation"
-data-cites="ageint261">(<a href="index.html#ref-ageint261"
-role="doc-biblioref">261 2026</a>)</span>; <span class="citation"
-data-cites="ageint273">(<a href="index.html#ref-ageint273"
-role="doc-biblioref">273 2026</a>)</span>; <span class="citation"
-data-cites="ageint276">(<a href="index.html#ref-ageint276"
-role="doc-biblioref">276 2026</a>)</span>; <span class="citation"
-data-cites="ageint285">(<a href="index.html#ref-ageint285"
-role="doc-biblioref">285 2026</a>)</span>; <span class="citation"
-data-cites="ageint286">(<a href="index.html#ref-ageint286"
-role="doc-biblioref">286 2026</a>)</span>; <span class="citation"
-data-cites="ageint290">(<a href="index.html#ref-ageint290"
-role="doc-biblioref">290 2026</a>)</span>; <span class="citation"
-data-cites="ageint294">(<a href="index.html#ref-ageint294"
-role="doc-biblioref">294 2026</a>)</span>; <span class="citation"
-data-cites="ageint072">(<a href="index.html#ref-ageint072"
-role="doc-biblioref">072 2026</a>)</span>; <span class="citation"
-data-cites="ageint069">(<a href="index.html#ref-ageint069"
-role="doc-biblioref">069 2026</a>)</span>; <span class="citation"
-data-cites="ageint071">(<a href="index.html#ref-ageint071"
-role="doc-biblioref">071 2026</a>)</span>; <span class="citation"
-data-cites="ageint300">(<a href="index.html#ref-ageint300"
-role="doc-biblioref">300 2026</a>)</span>; <span class="citation"
-data-cites="ageint303">(<a href="index.html#ref-ageint303"
-role="doc-biblioref">303 2026</a>)</span>; <span class="citation"
-data-cites="ageint304">(<a href="index.html#ref-ageint304"
-role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
-data-cites="ageint309">(<a href="index.html#ref-ageint309"
-role="doc-biblioref">309 2026</a>)</span>; <span class="citation"
-data-cites="ageint310">(<a href="index.html#ref-ageint310"
-role="doc-biblioref">310 2026</a>)</span>.</td>
+<td><a href="advanced-persistent-threats-apts__00-overview~cf1130bda8faa1be1a55651a8c172ccf1c792b29940f34f60c4aebf946f41d47.html#sec:chapter-advanced-persistent-threats-apts">Section 21</a></td>
+<td><span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span>; <span class="citation" data-cites="ageint273">(<a href="index.html#ref-ageint273" role="doc-biblioref">273 2026</a>)</span>; <span class="citation" data-cites="ageint276">(<a href="index.html#ref-ageint276" role="doc-biblioref">276 2026</a>)</span>; <span class="citation" data-cites="ageint285">(<a href="index.html#ref-ageint285" role="doc-biblioref">285 2026</a>)</span>; <span class="citation" data-cites="ageint286">(<a href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span>; <span class="citation" data-cites="ageint290">(<a href="index.html#ref-ageint290" role="doc-biblioref">290 2026</a>)</span>; <span class="citation" data-cites="ageint294">(<a href="index.html#ref-ageint294" role="doc-biblioref">294 2026</a>)</span>; <span class="citation" data-cites="ageint072">(<a href="index.html#ref-ageint072" role="doc-biblioref">072 2026</a>)</span>; <span class="citation" data-cites="ageint069">(<a href="index.html#ref-ageint069" role="doc-biblioref">069 2026</a>)</span>; <span class="citation" data-cites="ageint071">(<a href="index.html#ref-ageint071" role="doc-biblioref">071 2026</a>)</span>; <span class="citation" data-cites="ageint300">(<a href="index.html#ref-ageint300" role="doc-biblioref">300 2026</a>)</span>; <span class="citation" data-cites="ageint303">(<a href="index.html#ref-ageint303" role="doc-biblioref">303 2026</a>)</span>; <span class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304" role="doc-biblioref">304 2026</a>)</span>; <span class="citation" data-cites="ageint309">(<a href="index.html#ref-ageint309" role="doc-biblioref">309 2026</a>)</span>; <span class="citation" data-cites="ageint310">(<a href="index.html#ref-ageint310" role="doc-biblioref">310 2026</a>)</span>.</td>
 </tr>
 <tr>
 <td>Supply Chain Intelligence Attacks</td>
-<td><a
-href="supply-chain-intelligence-attacks__00-overview~3ceb84dc31b06d23ccf987592406a8d7a42fef9724f44d69de2f814e725184c6.html#sec:chapter-supply-chain-intelligence-attacks">Section 22</a></td>
-<td><span class="citation" data-cites="ageint258">(<a
-href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span
-class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>; <span class="citation"
-data-cites="ageint268">(<a href="index.html#ref-ageint268"
-role="doc-biblioref">268 2026</a>)</span>; <span class="citation"
-data-cites="ageint274">(<a href="index.html#ref-ageint274"
-role="doc-biblioref">274 2026</a>)</span>; <span class="citation"
-data-cites="ageint278">(<a href="index.html#ref-ageint278"
-role="doc-biblioref">278 2026</a>)</span>; <span class="citation"
-data-cites="ageint280">(<a href="index.html#ref-ageint280"
-role="doc-biblioref">280 2026</a>)</span>; <span class="citation"
-data-cites="ageint287">(<a href="index.html#ref-ageint287"
-role="doc-biblioref">287 2026</a>)</span>; <span class="citation"
-data-cites="ageint288">(<a href="index.html#ref-ageint288"
-role="doc-biblioref">288 2026</a>)</span>; <span class="citation"
-data-cites="ageint295">(<a href="index.html#ref-ageint295"
-role="doc-biblioref">295 2026</a>)</span>; <span class="citation"
-data-cites="ageint073">(<a href="index.html#ref-ageint073"
-role="doc-biblioref">073 2026</a>)</span>; <span class="citation"
-data-cites="ageint074">(<a href="index.html#ref-ageint074"
-role="doc-biblioref">074 2026</a>)</span>; <span class="citation"
-data-cites="ageint075">(<a href="index.html#ref-ageint075"
-role="doc-biblioref">075 2026</a>)</span>; <span class="citation"
-data-cites="ageint076">(<a href="index.html#ref-ageint076"
-role="doc-biblioref">076 2026</a>)</span>; <span class="citation"
-data-cites="ageint077">(<a href="index.html#ref-ageint077"
-role="doc-biblioref">077 2026</a>)</span>; <span class="citation"
-data-cites="ageint297">(<a href="index.html#ref-ageint297"
-role="doc-biblioref">297 2026</a>)</span>; <span class="citation"
-data-cites="ageint298">(<a href="index.html#ref-ageint298"
-role="doc-biblioref">298 2026</a>)</span>; <span class="citation"
-data-cites="ageint300">(<a href="index.html#ref-ageint300"
-role="doc-biblioref">300 2026</a>)</span>; <span class="citation"
-data-cites="ageint304">(<a href="index.html#ref-ageint304"
-role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
-data-cites="ageint306">(<a href="index.html#ref-ageint306"
-role="doc-biblioref">306 2026</a>)</span>.</td>
+<td><a href="supply-chain-intelligence-attacks__00-overview~3ceb84dc31b06d23ccf987592406a8d7a42fef9724f44d69de2f814e725184c6.html#sec:chapter-supply-chain-intelligence-attacks">Section 22</a></td>
+<td><span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>; <span class="citation" data-cites="ageint268">(<a href="index.html#ref-ageint268" role="doc-biblioref">268 2026</a>)</span>; <span class="citation" data-cites="ageint274">(<a href="index.html#ref-ageint274" role="doc-biblioref">274 2026</a>)</span>; <span class="citation" data-cites="ageint278">(<a href="index.html#ref-ageint278" role="doc-biblioref">278 2026</a>)</span>; <span class="citation" data-cites="ageint280">(<a href="index.html#ref-ageint280" role="doc-biblioref">280 2026</a>)</span>; <span class="citation" data-cites="ageint287">(<a href="index.html#ref-ageint287" role="doc-biblioref">287 2026</a>)</span>; <span class="citation" data-cites="ageint288">(<a href="index.html#ref-ageint288" role="doc-biblioref">288 2026</a>)</span>; <span class="citation" data-cites="ageint295">(<a href="index.html#ref-ageint295" role="doc-biblioref">295 2026</a>)</span>; <span class="citation" data-cites="ageint073">(<a href="index.html#ref-ageint073" role="doc-biblioref">073 2026</a>)</span>; <span class="citation" data-cites="ageint074">(<a href="index.html#ref-ageint074" role="doc-biblioref">074 2026</a>)</span>; <span class="citation" data-cites="ageint075">(<a href="index.html#ref-ageint075" role="doc-biblioref">075 2026</a>)</span>; <span class="citation" data-cites="ageint076">(<a href="index.html#ref-ageint076" role="doc-biblioref">076 2026</a>)</span>; <span class="citation" data-cites="ageint077">(<a href="index.html#ref-ageint077" role="doc-biblioref">077 2026</a>)</span>; <span class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>; <span class="citation" data-cites="ageint298">(<a href="index.html#ref-ageint298" role="doc-biblioref">298 2026</a>)</span>; <span class="citation" data-cites="ageint300">(<a href="index.html#ref-ageint300" role="doc-biblioref">300 2026</a>)</span>; <span class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304" role="doc-biblioref">304 2026</a>)</span>; <span class="citation" data-cites="ageint306">(<a href="index.html#ref-ageint306" role="doc-biblioref">306 2026</a>)</span>.</td>
 </tr>
 <tr>
 <td>Electronic and Emanations Intelligence</td>
-<td><a
-href="electronic-and-emanations-intelligence__00-overview~360db2bf4461800eea380c632583f5150a6c70f39f5b6b2209c0c845171a0295.html#sec:chapter-electronic-and-emanations-intelligence">Section 23</a></td>
-<td><span class="citation" data-cites="ageint255">(<a
-href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span
-class="citation" data-cites="ageint256">(<a href="index.html#ref-ageint256"
-role="doc-biblioref">256 2026</a>)</span>; <span class="citation"
-data-cites="ageint261">(<a href="index.html#ref-ageint261"
-role="doc-biblioref">261 2026</a>)</span>; <span class="citation"
-data-cites="ageint279">(<a href="index.html#ref-ageint279"
-role="doc-biblioref">279 2026</a>)</span>; <span class="citation"
-data-cites="ageint282">(<a href="index.html#ref-ageint282"
-role="doc-biblioref">282 2026</a>)</span>; <span class="citation"
-data-cites="ageint284">(<a href="index.html#ref-ageint284"
-role="doc-biblioref">284 2026</a>)</span>; <span class="citation"
-data-cites="ageint289">(<a href="index.html#ref-ageint289"
-role="doc-biblioref">289 2026</a>)</span>; <span class="citation"
-data-cites="ageint291">(<a href="index.html#ref-ageint291"
-role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
-data-cites="ageint296">(<a href="index.html#ref-ageint296"
-role="doc-biblioref">296 2026</a>)</span>; <span class="citation"
-data-cites="ageint035">(<a href="index.html#ref-ageint035"
-role="doc-biblioref">035 2026</a>)</span>; <span class="citation"
-data-cites="ageint078">(<a href="index.html#ref-ageint078"
-role="doc-biblioref">078 2026</a>)</span>; <span class="citation"
-data-cites="ageint300">(<a href="index.html#ref-ageint300"
-role="doc-biblioref">300 2026</a>)</span>; <span class="citation"
-data-cites="ageint303">(<a href="index.html#ref-ageint303"
-role="doc-biblioref">303 2026</a>)</span>; <span class="citation"
-data-cites="ageint304">(<a href="index.html#ref-ageint304"
-role="doc-biblioref">304 2026</a>)</span>; <span class="citation"
-data-cites="ageint305">(<a href="index.html#ref-ageint305"
-role="doc-biblioref">305 2026</a>)</span>; <span class="citation"
-data-cites="ageint302">(<a href="index.html#ref-ageint302"
-role="doc-biblioref">302 2026</a>)</span>; <span class="citation"
-data-cites="ageint297">(<a href="index.html#ref-ageint297"
-role="doc-biblioref">297 2026</a>)</span>.</td>
+<td><a href="electronic-and-emanations-intelligence__00-overview~360db2bf4461800eea380c632583f5150a6c70f39f5b6b2209c0c845171a0295.html#sec:chapter-electronic-and-emanations-intelligence">Section 23</a></td>
+<td><span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span class="citation" data-cites="ageint256">(<a href="index.html#ref-ageint256" role="doc-biblioref">256 2026</a>)</span>; <span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span>; <span class="citation" data-cites="ageint279">(<a href="index.html#ref-ageint279" role="doc-biblioref">279 2026</a>)</span>; <span class="citation" data-cites="ageint282">(<a href="index.html#ref-ageint282" role="doc-biblioref">282 2026</a>)</span>; <span class="citation" data-cites="ageint284">(<a href="index.html#ref-ageint284" role="doc-biblioref">284 2026</a>)</span>; <span class="citation" data-cites="ageint289">(<a href="index.html#ref-ageint289" role="doc-biblioref">289 2026</a>)</span>; <span class="citation" data-cites="ageint291">(<a href="index.html#ref-ageint291" role="doc-biblioref">291 2026</a>)</span>; <span class="citation" data-cites="ageint296">(<a href="index.html#ref-ageint296" role="doc-biblioref">296 2026</a>)</span>; <span class="citation" data-cites="ageint035">(<a href="index.html#ref-ageint035" role="doc-biblioref">035 2026</a>)</span>; <span class="citation" data-cites="ageint078">(<a href="index.html#ref-ageint078" role="doc-biblioref">078 2026</a>)</span>; <span class="citation" data-cites="ageint300">(<a href="index.html#ref-ageint300" role="doc-biblioref">300 2026</a>)</span>; <span class="citation" data-cites="ageint303">(<a href="index.html#ref-ageint303" role="doc-biblioref">303 2026</a>)</span>; <span class="citation" data-cites="ageint304">(<a href="index.html#ref-ageint304" role="doc-biblioref">304 2026</a>)</span>; <span class="citation" data-cites="ageint305">(<a href="index.html#ref-ageint305" role="doc-biblioref">305 2026</a>)</span>; <span class="citation" data-cites="ageint302">(<a href="index.html#ref-ageint302" role="doc-biblioref">302 2026</a>)</span>; <span class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>.</td>
 </tr>
 </tbody>
 </table></div>

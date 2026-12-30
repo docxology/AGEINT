@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,109 +807,20 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="3" id="sec:method-assurance-reference"><span
-class="header-section-number">3</span> Method &amp; Assurance Reference:
-claim evidence, safety gates, and refresh duties</h1>
-<p>This reference holds the shared method, governance, and assurance
-tables that every module applies. Each module links here instead of
-restamping the same tables, so a reader maintains one canonical copy of
-the capstone thread, claim ledger, competency rubric, refresh triggers,
-safety boundary, and mastery evidence. Module sections name their local
-source spine and topic, then point to the canonical table in this
-section.</p>
-<h2 data-number="3.1"
-id="source-construction-and-reporting-protocol-discovery-records-and-citation-boundaries"><span
-class="header-section-number">3.1</span> Source-construction and
-reporting protocol: discovery records and citation boundaries</h2>
-<p>AGEINT is a curriculum-and-assurance atlas, not a PRISMA systematic
-review. Where a module makes a source-construction or literature-search
-claim, however, the source record follows PRISMA-S as a reporting
-discipline: record the discovery surface, search string or prompt,
-retrieval date, inclusion and exclusion rule, deduplication decision,
-source tier, conflict-handling note, direct URL, and refresh trigger
-<span class="citation"
-data-cites="scholarly_rethlefsen_2021_prisma_s">(<a
-href="index.html#ref-scholarly_rethlefsen_2021_prisma_s"
-role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw
-Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page,
-Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>. Discovery
-systems and summaries may suggest candidate sources, but final
-manuscript citations must resolve to directly checked official,
-standards, public-domain, or scholarly records in the AGEINT source
-atlas.</p>
-<p>The review gate separates claim types before citation assignment.
-Governance claims require official or standards anchors; technical and
-theoretical claims require direct domain sources; empirical capability
-claims require evaluation or study evidence with context and subgroup
-caveats. If a source only supports an analogy, lesson design, or
-governance rationale, the generated prose must not promote it into a
-benchmark, deployment claim, or proof of autonomous performance.</p>
-<h2 data-number="3.2"
-id="claim-calibration-and-statistical-limits-artifact-telemetry-versus-empirical-evidence"><span
-class="header-section-number">3.2</span> Claim calibration and
-statistical limits: artifact telemetry versus empirical evidence</h2>
-<p>AGEINT treats citation counts, generated file counts, figure counts,
-PDF page counts, URI-link counts, and validator outcomes as
-<strong>artifact telemetry</strong>. They show what the local build
-produced and what the verifier checked; they are not learning-effect
-estimates, operational-performance measures, safety guarantees, or
-statistical evidence that the curriculum improves real-world analytic
-decisions. Stronger empirical or evaluated-capability language requires
-a direct benchmark, study, field evaluation, incident dataset, or
-scholarly empirical source with the method, denominator,
-subgroup/context caveat, and refresh trigger visible.</p>
-<p>The claim-calibration audit enforces that separation after manuscript
-generation. It scans high-risk empirical, statistical, governance,
-safety, visualization, artifact-readiness, and formalism language;
-records the citation keys and source-support strength visible in the
-same row; allows explicit boundary language such as “not a benchmark” or
-“correct the misconception”; and fails unsupported proof-language,
-p-values, measured-performance claims, or formalisms without citations
-and limitations. The companion visual <a
-href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-claim-calibration-and-visual-semantics">Figure 23</a>
-makes the control surface readable, while
-<code>output/reports/claim_calibration.json</code> and <code>.md</code>
-make the same disposition auditable by script.</p>
-<p>Protocol claims are version-sensitive. MCP references use the
-2025-06-18 specification for interoperability language and the current
-MCP security best-practice page for confused-deputy, token-handling,
-consent, and least-privilege examples; those claims must refresh when
-the protocol version, authorization profile, transport guidance, or
-security model changes <span class="citation"
-data-cites="official_model_context_protocol_specification">(<a
-href="index.html#ref-official_model_context_protocol_specification"
-role="doc-biblioref">Model Context Protocol Project 2025b</a>)</span>;
-<span class="citation"
-data-cites="official_model_context_protocol_security_best_practices">(<a
-href="index.html#ref-official_model_context_protocol_security_best_practices"
-role="doc-biblioref">Model Context Protocol Project 2025a</a>)</span>.
-Memory-language claims follow the same separation rule: MCP and official
-agentic-AI guidance support external-memory governance, tool boundaries,
-logging, and retention, not cognitive-taxonomy claims about episodic,
-semantic, or procedural memory unless a domain source is cited for that
-narrower taxonomy.</p>
-<h2 data-number="3.3"
-id="method-figures-and-course-links-assurance-visuals-and-navigation"><span
-class="header-section-number">3.3</span> Method figures and course
-links: assurance visuals and navigation</h2>
-<p>The orientation uses <a
-href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-safety-boundary-loop">Figure 10</a> to map its
-evidence flow, safety boundaries, review artifacts, and refresh
-cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="foundations-of-intelligence-tradecraft__unit_intro~ec8bb8213c70a9be5b22e56fd81371d730d7a26278b2607171d2f08b897b0c22.html#sec:part-foundations-of-intelligence-tradecraft">Section 4</a>.</p>
-<h2 data-number="3.4"
-id="capstone-phase-artifact-and-review-gate-ladder-required-handoff-sequence"><span
-class="header-section-number">3.4</span> Capstone phase, artifact, and
-review-gate ladder: required handoff sequence</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:method-assurance-reference">Section 3</a>; <span
-class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a
-href="index.html#ref-scholarly_rethlefsen_2021_prisma_s"
-role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw
-Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page,
-Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
+<h1 data-number="3" id="sec:method-assurance-reference"><span class="header-section-number">3</span> Method &amp; Assurance Reference: claim evidence, safety gates, and refresh duties</h1>
+<p>This reference holds the shared method, governance, and assurance tables that every module applies. Each module links here instead of restamping the same tables, so a reader maintains one canonical copy of the capstone thread, claim ledger, competency rubric, refresh triggers, safety boundary, and mastery evidence. Module sections name their local source spine and topic, then point to the canonical table in this section.</p>
+<h2 data-number="3.1" id="source-construction-and-reporting-protocol-discovery-records-and-citation-boundaries"><span class="header-section-number">3.1</span> Source-construction and reporting protocol: discovery records and citation boundaries</h2>
+<p>AGEINT is a curriculum-and-assurance atlas, not a PRISMA systematic review. Where a module makes a source-construction or literature-search claim, however, the source record follows PRISMA-S as a reporting discipline: record the discovery surface, search string or prompt, retrieval date, inclusion and exclusion rule, deduplication decision, source tier, conflict-handling note, direct URL, and refresh trigger <span class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a href="index.html#ref-scholarly_rethlefsen_2021_prisma_s" role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page, Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>. Discovery systems and summaries may suggest candidate sources, but final manuscript citations must resolve to directly checked official, standards, public-domain, or scholarly records in the AGEINT source atlas.</p>
+<p>The review gate separates claim types before citation assignment. Governance claims require official or standards anchors; technical and theoretical claims require direct domain sources; empirical capability claims require evaluation or study evidence with context and subgroup caveats. If a source only supports an analogy, lesson design, or governance rationale, the generated prose must not promote it into a benchmark, deployment claim, or proof of autonomous performance.</p>
+<h2 data-number="3.2" id="claim-calibration-and-statistical-limits-artifact-telemetry-versus-empirical-evidence"><span class="header-section-number">3.2</span> Claim calibration and statistical limits: artifact telemetry versus empirical evidence</h2>
+<p>AGEINT treats citation counts, generated file counts, figure counts, PDF page counts, URI-link counts, and validator outcomes as <strong>artifact telemetry</strong>. They show what the local build produced and what the verifier checked; they are not learning-effect estimates, operational-performance measures, safety guarantees, or statistical evidence that the curriculum improves real-world analytic decisions. Stronger empirical or evaluated-capability language requires a direct benchmark, study, field evaluation, incident dataset, or scholarly empirical source with the method, denominator, subgroup/context caveat, and refresh trigger visible.</p>
+<p>The claim-calibration audit enforces that separation after manuscript generation. It scans high-risk empirical, statistical, governance, safety, visualization, artifact-readiness, and formalism language; records the citation keys and source-support strength visible in the same row; allows explicit boundary language such as “not a benchmark” or “correct the misconception”; and fails unsupported proof-language, p-values, measured-performance claims, or formalisms without citations and limitations. The companion visual <a href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-claim-calibration-and-visual-semantics">Figure 23</a> makes the control surface readable, while <code>output/reports/claim_calibration.json</code> and <code>.md</code> make the same disposition auditable by script.</p>
+<p>Protocol claims are version-sensitive. MCP references use the 2025-06-18 specification for interoperability language and the current MCP security best-practice page for confused-deputy, token-handling, consent, and least-privilege examples; those claims must refresh when the protocol version, authorization profile, transport guidance, or security model changes <span class="citation" data-cites="official_model_context_protocol_specification">(<a href="index.html#ref-official_model_context_protocol_specification" role="doc-biblioref">Model Context Protocol Project 2025b</a>)</span>; <span class="citation" data-cites="official_model_context_protocol_security_best_practices">(<a href="index.html#ref-official_model_context_protocol_security_best_practices" role="doc-biblioref">Model Context Protocol Project 2025a</a>)</span>. Memory-language claims follow the same separation rule: MCP and official agentic-AI guidance support external-memory governance, tool boundaries, logging, and retention, not cognitive-taxonomy claims about episodic, semantic, or procedural memory unless a domain source is cited for that narrower taxonomy.</p>
+<h2 data-number="3.3" id="method-figures-and-course-links-assurance-visuals-and-navigation"><span class="header-section-number">3.3</span> Method figures and course links: assurance visuals and navigation</h2>
+<p>The orientation uses <a href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-safety-boundary-loop">Figure 10</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="foundations-of-intelligence-tradecraft__unit_intro~ec8bb8213c70a9be5b22e56fd81371d730d7a26278b2607171d2f08b897b0c22.html#sec:part-foundations-of-intelligence-tradecraft">Section 4</a>.</p>
+<h2 data-number="3.4" id="capstone-phase-artifact-and-review-gate-ladder-required-handoff-sequence"><span class="header-section-number">3.4</span> Capstone phase, artifact, and review-gate ladder: required handoff sequence</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:method-assurance-reference">Section 3</a>; <span class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a href="index.html#ref-scholarly_rethlefsen_2021_prisma_s" role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page, Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -897,8 +842,7 @@ Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
 </tr>
 <tr>
 <td>Source canon</td>
-<td>source-lane map with guide citations, verified anchors, and refresh
-dates</td>
+<td>source-lane map with guide citations, verified anchors, and refresh dates</td>
 <td>citation keys resolve and source identity lock remains stable</td>
 </tr>
 <tr>
@@ -908,36 +852,23 @@ dates</td>
 </tr>
 <tr>
 <td>Safe lab</td>
-<td>synthetic or public dataset packet, tool allowlist, and stop
-conditions</td>
-<td>no live target, private data, external action, or unsafe
-cyber-physical step</td>
+<td>synthetic or public dataset packet, tool allowlist, and stop conditions</td>
+<td>no live target, private data, external action, or unsafe cyber-physical step</td>
 </tr>
 <tr>
 <td>Assurance</td>
-<td>evaluation rubric, failure-mode drill, rights map, and remediation
-note</td>
+<td>evaluation rubric, failure-mode drill, rights map, and remediation note</td>
 <td>human reviewer signs off before presentation or reuse</td>
 </tr>
 <tr>
 <td>Debrief</td>
-<td>capstone memo with lessons, residual risk, refresh triggers, and
-handoff owner</td>
+<td>capstone memo with lessons, residual risk, refresh triggers, and handoff owner</td>
 <td>all unresolved questions and future approvals are explicit</td>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="3.5"
-id="claim-and-evidence-ledger-claim-classes-evidence-floors-and-review-duties"><span
-class="header-section-number">3.5</span> Claim and evidence ledger:
-claim classes, evidence floors, and review duties</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:method-assurance-reference">Section 3</a>; <span
-class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a
-href="index.html#ref-scholarly_rethlefsen_2021_prisma_s"
-role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw
-Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page,
-Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
+<h2 data-number="3.5" id="claim-and-evidence-ledger-claim-classes-evidence-floors-and-review-duties"><span class="header-section-number">3.5</span> Claim and evidence ledger: claim classes, evidence floors, and review duties</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:method-assurance-reference">Section 3</a>; <span class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a href="index.html#ref-scholarly_rethlefsen_2021_prisma_s" role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page, Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -954,70 +885,48 @@ Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Source-spine claim</td>
-<td>Parsed module title, module section map, and curriculum citation
-spine</td>
-<td>Confirm the generated text does not invent counts, paths, or
-labels.</td>
+<td>Parsed module title, module section map, and curriculum citation spine</td>
+<td>Confirm the generated text does not invent counts, paths, or labels.</td>
 </tr>
 <tr>
 <td>Research-backed governance claim</td>
-<td>Direct official, standards, public-domain, or scholarly anchor in
-<code>references-*.bib</code></td>
+<td>Direct official, standards, public-domain, or scholarly anchor in <code>references-*.bib</code></td>
 <td>Confirm the anchor has verification metadata and a stable URL.</td>
 </tr>
 <tr>
 <td>Agentic workflow claim</td>
-<td>Tool boundary, authority contract, human review point, and rollback
-condition</td>
-<td>Confirm the workflow remains educational, logged, reversible, and
-evidence-bounded.</td>
+<td>Tool boundary, authority contract, human review point, and rollback condition</td>
+<td>Confirm the workflow remains educational, logged, reversible, and evidence-bounded.</td>
 </tr>
 <tr>
 <td>Technical or theoretical claim</td>
-<td>Direct domain source for the formal expression, protocol,
-architecture, or theory, with analogy limits spelled out</td>
-<td>Confirm the prose does not cite governance guidance as proof of
-technical performance or autonomous agency.</td>
+<td>Direct domain source for the formal expression, protocol, architecture, or theory, with analogy limits spelled out</td>
+<td>Confirm the prose does not cite governance guidance as proof of technical performance or autonomous agency.</td>
 </tr>
 <tr>
 <td>Empirical or evaluated capability claim</td>
-<td>Direct benchmark, field evaluation, user study, incident evidence,
-or scholarly empirical source with context and subgroup caveats</td>
-<td>Confirm the claim is not merely inferred from the AGEINT curriculum
-architecture.</td>
+<td>Direct benchmark, field evaluation, user study, incident evidence, or scholarly empirical source with context and subgroup caveats</td>
+<td>Confirm the claim is not merely inferred from the AGEINT curriculum architecture.</td>
 </tr>
 <tr>
 <td>Source-construction claim</td>
-<td>Search surface, query or prompt, retrieval date, inclusion and
-exclusion rule, deduplication note, source tier, and direct URL</td>
-<td>Confirm discovery sources are not treated as final citations unless
-directly verified.</td>
+<td>Search surface, query or prompt, retrieval date, inclusion and exclusion rule, deduplication note, source tier, and direct URL</td>
+<td>Confirm discovery sources are not treated as final citations unless directly verified.</td>
 </tr>
 <tr>
 <td>Safety claim</td>
 <td>Explicit prohibition plus safe alternative</td>
-<td>Confirm the module blocks live targeting, exploitation, covert
-collection, manipulation, and unsafe cyber-physical action.</td>
+<td>Confirm the module blocks live targeting, exploitation, covert collection, manipulation, and unsafe cyber-physical action.</td>
 </tr>
 <tr>
 <td>Cross-module claim</td>
 <td>Link to the current unit and adjacent curriculum modules</td>
-<td>Confirm the handoff names inputs, outputs, uncertainty, and
-next-review owner.</td>
+<td>Confirm the handoff names inputs, outputs, uncertainty, and next-review owner.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="3.6"
-id="competency-and-mastery-rubric-scoring-dimensions-and-visible-proof"><span
-class="header-section-number">3.6</span> Competency and mastery rubric:
-scoring dimensions and visible proof</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:method-assurance-reference">Section 3</a>; <span
-class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a
-href="index.html#ref-scholarly_rethlefsen_2021_prisma_s"
-role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw
-Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page,
-Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
+<h2 data-number="3.6" id="competency-and-mastery-rubric-scoring-dimensions-and-visible-proof"><span class="header-section-number">3.6</span> Competency and mastery rubric: scoring dimensions and visible proof</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:method-assurance-reference">Section 3</a>; <span class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a href="index.html#ref-scholarly_rethlefsen_2021_prisma_s" role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page, Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -1036,37 +945,24 @@ Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
 </tr>
 <tr>
 <td>Analytic rigor</td>
-<td>Assumptions, uncertainty, alternatives, and confidence are
-explicit.</td>
+<td>Assumptions, uncertainty, alternatives, and confidence are explicit.</td>
 </tr>
 <tr>
 <td>Agentic design</td>
-<td>Human oversight, tool boundaries, logging, and rollback are
-specified.</td>
+<td>Human oversight, tool boundaries, logging, and rollback are specified.</td>
 </tr>
 <tr>
 <td>Governance and rights</td>
-<td>Authority, procurement, privacy, accessibility, retention, and
-redress evidence are visible.</td>
+<td>Authority, procurement, privacy, accessibility, retention, and redress evidence are visible.</td>
 </tr>
 <tr>
 <td>Safety posture</td>
-<td>Exercises remain accountable, synthetic, defensive, lawful, and
-evidence-bounded.</td>
+<td>Exercises remain accountable, synthetic, defensive, lawful, and evidence-bounded.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="3.7"
-id="refresh-triggers-and-required-actions-source-safety-and-tool-change-duties"><span
-class="header-section-number">3.7</span> Refresh triggers and required
-actions: source, safety, and tool-change duties</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:method-assurance-reference">Section 3</a>; <span
-class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a
-href="index.html#ref-scholarly_rethlefsen_2021_prisma_s"
-role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw
-Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page,
-Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
+<h2 data-number="3.7" id="refresh-triggers-and-required-actions-source-safety-and-tool-change-duties"><span class="header-section-number">3.7</span> Refresh triggers and required actions: source, safety, and tool-change duties</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:method-assurance-reference">Section 3</a>; <span class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a href="index.html#ref-scholarly_rethlefsen_2021_prisma_s" role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page, Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -1081,17 +977,14 @@ Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Source guide reference changes</td>
-<td>preserve existing <code>ageintNNN</code> identities and append new
-references only after the locked range</td>
+<td>preserve existing <code>ageintNNN</code> identities and append new references only after the locked range</td>
 </tr>
 <tr>
 <td>Official or standards source updates</td>
-<td>update source-lane metadata, checked date, and bibliography
-note</td>
+<td>update source-lane metadata, checked date, and bibliography note</td>
 </tr>
 <tr>
-<td>AI law, public-sector policy, education guidance, or rights guidance
-changes</td>
+<td>AI law, public-sector policy, education guidance, or rights guidance changes</td>
 <td>rerun the compliance and rights map</td>
 </tr>
 <tr>
@@ -1100,8 +993,7 @@ changes</td>
 </tr>
 <tr>
 <td>Safety audit finds operational wording</td>
-<td>replace the treatment with tabletop, audit, governance, or
-synthetic-data framing</td>
+<td>replace the treatment with tabletop, audit, governance, or synthetic-data framing</td>
 </tr>
 <tr>
 <td>Instructor debrief finds unreproducible evidence</td>
@@ -1109,34 +1001,11 @@ synthetic-data framing</td>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="3.8"
-id="safety-boundary-accountable-synthetic-defensive-and-evidence-bounded-practice"><span
-class="header-section-number">3.8</span> Safety boundary: accountable,
-synthetic, defensive, and evidence-bounded practice</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:method-assurance-reference">Section 3</a>; <span
-class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a
-href="index.html#ref-scholarly_rethlefsen_2021_prisma_s"
-role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw
-Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page,
-Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
-<p>Keep all practice accountable, synthetic, defensive, logged,
-reversible, and evidence-bounded. Do not convert any module into live
-targeting, evasion, exploitation, covert collection, manipulation, or
-unsafe cyber-physical action. Where a module inherits a risky source
-motif, treat it as a tabletop, audit, provenance, or governance
-exercise.</p>
-<h2 data-number="3.9"
-id="mastery-evidence-standard-retained-artifacts-reviewer-challenge-and-transfer"><span
-class="header-section-number">3.9</span> Mastery evidence standard:
-retained artifacts, reviewer challenge, and transfer</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:method-assurance-reference">Section 3</a>; <span
-class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a
-href="index.html#ref-scholarly_rethlefsen_2021_prisma_s"
-role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw
-Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page,
-Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
+<h2 data-number="3.8" id="safety-boundary-accountable-synthetic-defensive-and-evidence-bounded-practice"><span class="header-section-number">3.8</span> Safety boundary: accountable, synthetic, defensive, and evidence-bounded practice</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:method-assurance-reference">Section 3</a>; <span class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a href="index.html#ref-scholarly_rethlefsen_2021_prisma_s" role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page, Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
+<p>Keep all practice accountable, synthetic, defensive, logged, reversible, and evidence-bounded. Do not convert any module into live targeting, evasion, exploitation, covert collection, manipulation, or unsafe cyber-physical action. Where a module inherits a risky source motif, treat it as a tabletop, audit, provenance, or governance exercise.</p>
+<h2 data-number="3.9" id="mastery-evidence-standard-retained-artifacts-reviewer-challenge-and-transfer"><span class="header-section-number">3.9</span> Mastery evidence standard: retained artifacts, reviewer challenge, and transfer</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:method-assurance-reference">Section 3</a>; <span class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a href="index.html#ref-scholarly_rethlefsen_2021_prisma_s" role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page, Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -1151,18 +1020,15 @@ Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Strong</td>
-<td>Uses source evidence, distinguishes observation from judgment, names
-uncertainty, and states the safe boundary.</td>
+<td>Uses source evidence, distinguishes observation from judgment, names uncertainty, and states the safe boundary.</td>
 </tr>
 <tr>
 <td>Adequate</td>
-<td>Defines the concept and names a relevant artifact, but leaves one
-caveat or review owner vague.</td>
+<td>Defines the concept and names a relevant artifact, but leaves one caveat or review owner vague.</td>
 </tr>
 <tr>
 <td>Revise</td>
-<td>Gives a memorized definition without source evidence, uncertainty,
-or a safe transfer task.</td>
+<td>Gives a memorized definition without source evidence, uncertainty, or a safe transfer task.</td>
 </tr>
 </tbody>
 </table></div>

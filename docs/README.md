@@ -2,6 +2,15 @@
 
 AGEINT is a modular, evidence-bounded curriculum for Agentic Intelligence: atlas, library, course, textbook, cookbook, and playbook. The repository builds a semantic manuscript, registry-backed figures, generated BibTeX, and auditable runtime variables from a standalone checkout.
 
+## Curriculum inventory
+
+The [published counts check](../src/published_counts_gate.py) compares the source shards and the figure registry with the measured scope.
+
+| Collection | Records |
+| --- | ---: |
+| Curated research anchors | 462 |
+| Source-guide references | 312 |
+
 ## Start here
 
 - [README.md](../README.md) — project overview, citation, and checkout instructions.

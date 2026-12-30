@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,147 +807,35 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="65"
-id="sec:chapter-historical-ics-cyber-incidents-intelligence-analysis"><span
-class="header-section-number">65</span> Historical ICS Cyber Incidents:
-Intelligence Analysis</h1>
-<h3 data-number="65.0.1"
-id="historical-ics-cyber-incidents-intelligence-analysis-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">65.0.1</span> Historical ICS Cyber
-Incidents: Intelligence Analysis figures and course links: visual
-evidence, source flow, and navigation</h3>
-<p>The module uses <a
-href="#fig:historical-ics-incident-analysis-framework">Figure 139</a>
-and <a
-href="industrial-and-cyber-physical-intelligence__unit_intro~a5a654ae6c4e384f404ca2f7ef0a2b6d5dd3f538d3d1a68581bab9ec79176cbd.html#fig:part-industrial-and-cyber-physical-intelligence-module-map">Figure 134</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="industrial-and-cyber-physical-intelligence__unit_intro~a5a654ae6c4e384f404ca2f7ef0a2b6d5dd3f538d3d1a68581bab9ec79176cbd.html#sec:part-industrial-and-cyber-physical-intelligence">Section 62</a>,
-<a href="mitre-att-ck-for-ics__00-overview~2cd19e2acb1f56a6e7dab78ec64ab7a5f3afefec87937019c37742f7cfd203df.html#sec:chapter-mitre-att-ck-for-ics">Section 64</a>, <a
-href="threat-intelligence-sharing-for-critical-infrastructure__00-overview~52d59345b958688cae481cbd28f6a27e209e4acd11f9a18597e98f1fb49eb13c.html#sec:chapter-threat-intelligence-sharing-for-critical-infrastructure">Section 66</a>.</p>
+<h1 data-number="65" id="sec:chapter-historical-ics-cyber-incidents-intelligence-analysis"><span class="header-section-number">65</span> Historical ICS Cyber Incidents: Intelligence Analysis</h1>
+<h3 data-number="65.0.1" id="historical-ics-cyber-incidents-intelligence-analysis-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">65.0.1</span> Historical ICS Cyber Incidents: Intelligence Analysis figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:historical-ics-incident-analysis-framework">Figure 139</a> and <a href="industrial-and-cyber-physical-intelligence__unit_intro~a5a654ae6c4e384f404ca2f7ef0a2b6d5dd3f538d3d1a68581bab9ec79176cbd.html#fig:part-industrial-and-cyber-physical-intelligence-module-map">Figure 134</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="industrial-and-cyber-physical-intelligence__unit_intro~a5a654ae6c4e384f404ca2f7ef0a2b6d5dd3f538d3d1a68581bab9ec79176cbd.html#sec:part-industrial-and-cyber-physical-intelligence">Section 62</a>, <a href="mitre-att-ck-for-ics__00-overview~2cd19e2acb1f56a6e7dab78ec64ab7a5f3afefec87937019c37742f7cfd203df.html#sec:chapter-mitre-att-ck-for-ics">Section 64</a>, <a href="threat-intelligence-sharing-for-critical-infrastructure__00-overview~52d59345b958688cae481cbd28f6a27e209e4acd11f9a18597e98f1fb49eb13c.html#sec:chapter-threat-intelligence-sharing-for-critical-infrastructure">Section 66</a>.</p>
 <figure id="fig:historical-ics-incident-analysis-framework">
-<a class="figure-full-size-link" href="../figures/mermaid/historical-ics-incident-analysis-framework.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 139, A learning framework that turns a studied historical incident into reconstructed timeline…"><img
-src="../figures/mermaid/historical-ics-incident-analysis-framework.png"
-alt="Flowchart of a framework for analyzing a historical ICS cyber incident. Select a documented public incident, then gather verified open sources with provenance. This feeds reconstruction of an incident timeline and a parallel mapping of engineering state and consequence. Both converge on identifying the safety and detection failure points, then deriving the bounded lesson learned. A reviewer check for overclaiming and attribution caution either loops back to sources or proceeds to mapping the lesson to a durable defensive control and a tabletop inject, ending with a recorded refresh trigger." aria-details="fig-historical-ics-incident-analysis-framework-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 139: A learning framework that
-turns a studied historical incident into reconstructed timeline,
-engineering consequence, lesson, and durable defensive control. In the
-industrial and cyber physical intelligence / historical ics cyber
-incidents intelligence analysis section, it lets readers compare Select
-documented public incident, Gather verified open sources with
-provenance, Reconstruct incident timeline, and Map engineering state and
-consequence so the visual functions as a traceable course aid rather
-than an unscoped assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/historical-ics-incident-analysis-framework.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 139, A learning framework that turns a studied historical incident into reconstructed timeline…"><img src="../figures/mermaid/historical-ics-incident-analysis-framework.png" alt="Flowchart of a framework for analyzing a historical ICS cyber incident. Select a documented public incident, then gather verified open sources with provenance. This feeds reconstruction of an incident timeline and a parallel mapping of engineering state and consequence. Both converge on identifying the safety and detection failure points, then deriving the bounded lesson learned. A reviewer check for overclaiming and attribution caution either loops back to sources or proceeds to mapping the lesson to a durable defensive control and a tabletop inject, ending with a recorded refresh trigger." aria-details="fig-historical-ics-incident-analysis-framework-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 139: A learning framework that turns a studied historical incident into reconstructed timeline, engineering consequence, lesson, and durable defensive control. In the industrial and cyber physical intelligence / historical ics cyber incidents intelligence analysis section, it lets readers compare Select documented public incident, Gather verified open sources with provenance, Reconstruct incident timeline, and Map engineering state and consequence so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-historical-ics-incident-analysis-framework-long-description" class="figure-long-description" data-figure-label="fig:historical-ics-incident-analysis-framework"><summary>Detailed description of figure historical ics incident analysis framework</summary><p>This process-flow figure is assigned to the industrial and cyber physical intelligence / historical ics cyber incidents intelligence analysis section and should be read as an accessible equivalent for Historical ICS Incident Analysis Framework. The short alternative identifies the figure as: Flowchart of a framework for analyzing a historical ICS cyber incident. Select a documented public incident, then gather verified open sources with provenance. This feeds reconstruction of an incident timeline and a parallel mapping of engineering state and consequence. Both converge on identifying the safety and detection failure points, then deriving the bounded lesson learned. A reviewer check for overclaiming and attribution caution either loops back to sources or proceeds to mapping the lesson to a durable defensive control and a tabletop inject, ending with a recorded refresh trigger. The full visual conveys Select documented public incident, Gather verified open sources with provenance, Reconstruct incident timeline, Map engineering state and consequence, Identify safety and detection failure points, Derive bounded lesson learned, Map lesson to durable defensive control, and Build tabletop inject from lesson. The caption explains the reader task as follows: A learning framework that turns a studied historical incident into reconstructed timeline, engineering consequence, lesson, and durable defensive control. In the industrial and cyber physical intelligence / historical ics cyber incidents intelligence analysis section, it lets readers compare Select documented public incident, Gather verified open sources with provenance, Reconstruct incident timeline, and Map engineering state and consequence so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>ICS/OT Cyber-Physical Defense and
-Tabletop Readiness</strong> lane through a bounded, source-backed
-coursebook chapter. <span class="citation" data-cites="ageint252">(<a
-href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>; <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
-<h2 data-number="65.1"
-id="icsot-cyber-physical-defense-and-tabletop-readiness-frame-for-historical-ics-cyber-incidents-intelligence-analysis-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">65.1</span> ICS/OT Cyber-Physical Defense
-and Tabletop Readiness frame for Historical ICS Cyber Incidents:
-Intelligence Analysis: source context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-historical-ics-cyber-incidents-intelligence-analysis">Section 65</a>;
-<span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>.</p>
-<h3 data-number="65.1.1"
-id="historical-ics-cyber-incidents-intelligence-analysis-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">65.1.1</span> Historical ICS Cyber
-Incidents: Intelligence Analysis orientation: reader task, conceptual
-primer, outcomes, and vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-historical-ics-cyber-incidents-intelligence-analysis">Section 65</a>;
-<span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>.</p>
-<h3 data-number="65.1.2"
-id="historical-ics-cyber-incidents-intelligence-analysis-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">65.1.2</span> Historical ICS Cyber
-Incidents: Intelligence Analysis conceptual primer: source context, core
-model, and reader task</h3>
-<p>This chapter teaches ICS/OT intelligence as safety-aware defensive
-reasoning: asset state, engineering consequence, operator decision, and
-recovery evidence matter as much as cyber indicators. The chapter uses
-<strong>Cyber-Physical Readiness Lens</strong> to connect definitions,
-evidence tests, practice artifacts, and review gates for
-<strong>Evaluation Framework for ICS Cyber Incidents; The Cyber-Physical
-Six: Stuxnet, BlackEnergy, CrashOverride, Trisis, Irongate,
-Havex</strong>.</p>
-<p>The central distinction is to separate cyber analysis from unsafe
-process control or live operational action. Core topics include
-<strong>Evaluation Framework for ICS Cyber Incidents (ScienceDirect
-2021); The Cyber-Physical Six: Stuxnet, BlackEnergy, CrashOverride,
-Trisis, Irongate, Havex; Stuxnet: First Cyber-Physical Weapon —
-Operation Olympic Games</strong>. Each topic covers meaning, evidentiary
-support, common misconceptions, and safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_nist_csf_2">(<a href="index.html#ref-official_nist_csf_2"
-role="doc-biblioref">National Institute of Standards and Technology
-2024i</a>)</span>; <span class="citation"
-data-cites="official_nist_sp_800_160r1">(<a
-href="index.html#ref-official_nist_sp_800_160r1" role="doc-biblioref">National
-Institute of Standards and Technology 2022b</a>)</span>; <span
-class="citation" data-cites="official_nist_sp_800_82r3">(<a
-href="index.html#ref-official_nist_sp_800_82r3" role="doc-biblioref">National
-Institute of Standards and Technology 2024e</a>)</span>. Technical,
-theoretical, or empirical statements require direct domain sources and
-are limited to what those sources establish. <span class="citation"
-data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>; <span class="citation"
-data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the <strong>Cyber-Physical
-Readiness Lens</strong> distinction through topic lessons on
-<strong>Evaluation Framework for ICS Cyber Incidents (ScienceDirect
-2021)</strong> with evidence and misconception checks, then assemble a
-<strong>tabletop packet with OT asset inventory, architecture record,
-consequences, injects, and debrief rubric</strong> with safety and
-rights gates.</p>
-<h3 data-number="65.1.3"
-id="historical-ics-cyber-incidents-intelligence-analysis-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">65.1.3</span> Historical ICS Cyber
-Incidents: Intelligence Analysis learning outcomes: analytic moves,
-evidence duties, and transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-historical-ics-cyber-incidents-intelligence-analysis">Section 65</a>;
-<span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>.</p>
+<p>This module teaches the <strong>ICS/OT Cyber-Physical Defense and Tabletop Readiness</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
+<h2 data-number="65.1" id="icsot-cyber-physical-defense-and-tabletop-readiness-frame-for-historical-ics-cyber-incidents-intelligence-analysis-source-context-topic-focus-and-reader-task"><span class="header-section-number">65.1</span> ICS/OT Cyber-Physical Defense and Tabletop Readiness frame for Historical ICS Cyber Incidents: Intelligence Analysis: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-historical-ics-cyber-incidents-intelligence-analysis">Section 65</a>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>.</p>
+<h3 data-number="65.1.1" id="historical-ics-cyber-incidents-intelligence-analysis-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">65.1.1</span> Historical ICS Cyber Incidents: Intelligence Analysis orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-historical-ics-cyber-incidents-intelligence-analysis">Section 65</a>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>.</p>
+<h3 data-number="65.1.2" id="historical-ics-cyber-incidents-intelligence-analysis-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">65.1.2</span> Historical ICS Cyber Incidents: Intelligence Analysis conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches ICS/OT intelligence as safety-aware defensive reasoning: asset state, engineering consequence, operator decision, and recovery evidence matter as much as cyber indicators. The chapter uses <strong>Cyber-Physical Readiness Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>Evaluation Framework for ICS Cyber Incidents; The Cyber-Physical Six: Stuxnet, BlackEnergy, CrashOverride, Trisis, Irongate, Havex</strong>.</p>
+<p>The central distinction is to separate cyber analysis from unsafe process control or live operational action. Core topics include <strong>Evaluation Framework for ICS Cyber Incidents (ScienceDirect 2021); The Cyber-Physical Six: Stuxnet, BlackEnergy, CrashOverride, Trisis, Irongate, Havex; Stuxnet: First Cyber-Physical Weapon — Operation Olympic Games</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_nist_csf_2">(<a href="index.html#ref-official_nist_csf_2" role="doc-biblioref">National Institute of Standards and Technology 2024i</a>)</span>; <span class="citation" data-cites="official_nist_sp_800_160r1">(<a href="index.html#ref-official_nist_sp_800_160r1" role="doc-biblioref">National Institute of Standards and Technology 2022b</a>)</span>; <span class="citation" data-cites="official_nist_sp_800_82r3">(<a href="index.html#ref-official_nist_sp_800_82r3" role="doc-biblioref">National Institute of Standards and Technology 2024e</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Cyber-Physical Readiness Lens</strong> distinction through topic lessons on <strong>Evaluation Framework for ICS Cyber Incidents (ScienceDirect 2021)</strong> with evidence and misconception checks, then assemble a <strong>tabletop packet with OT asset inventory, architecture record, consequences, injects, and debrief rubric</strong> with safety and rights gates.</p>
+<h3 data-number="65.1.3" id="historical-ics-cyber-incidents-intelligence-analysis-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">65.1.3</span> Historical ICS Cyber Incidents: Intelligence Analysis learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-historical-ics-cyber-incidents-intelligence-analysis">Section 65</a>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>Evaluation Framework for ICS Cyber Incidents
-(ScienceDirect 2021) and The Cyber-Physical Six: Stuxnet, BlackEnergy,
-CrashOverride, Trisis, Irongate, Havex</strong> to <strong>ICS/OT
-Cyber-Physical Defense and Tabletop Readiness</strong> by naming shared
-vocabulary, evidence burden, and audience-facing caveats.</li>
-<li>Build a <strong>tabletop packet with OT asset inventory,
-architecture record, consequences, injects, and debrief rubric</strong>
-that keeps observation, inference, uncertainty, source quality, reviewer
-decision, and refresh trigger separate.</li>
-<li>Apply the key distinction: separate cyber analysis from unsafe
-process control or live operational action; show where an apparently
-useful shortcut would cross that line.</li>
-<li>Diagnose failure modes such as IT-first assumptions, unsafe
-automation, untested shutdown logic, poor remote-access control, and
-missing after-action learning, then write one recovery move for each
-failure mode that preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: all ICS work remains
-tabletop, lab, or accountable defensive review; no exploitation, unsafe
-process manipulation, or live control actions.</li>
+<li>Connect <strong>Evaluation Framework for ICS Cyber Incidents (ScienceDirect 2021) and The Cyber-Physical Six: Stuxnet, BlackEnergy, CrashOverride, Trisis, Irongate, Havex</strong> to <strong>ICS/OT Cyber-Physical Defense and Tabletop Readiness</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build a <strong>tabletop packet with OT asset inventory, architecture record, consequences, injects, and debrief rubric</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate cyber analysis from unsafe process control or live operational action; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as IT-first assumptions, unsafe automation, untested shutdown logic, poor remote-access control, and missing after-action learning, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: all ICS work remains tabletop, lab, or accountable defensive review; no exploitation, unsafe process manipulation, or live control actions.</li>
 </ul>
-<h3 data-number="65.1.4"
-id="historical-ics-cyber-incidents-intelligence-analysis-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">65.1.4</span> Historical ICS Cyber
-Incidents: Intelligence Analysis core vocabulary: source terms, method
-roles, and safety limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-historical-ics-cyber-incidents-intelligence-analysis">Section 65</a>;
-<span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>.</p>
+<h3 data-number="65.1.4" id="historical-ics-cyber-incidents-intelligence-analysis-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">65.1.4</span> Historical ICS Cyber Incidents: Intelligence Analysis core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-historical-ics-cyber-incidents-intelligence-analysis">Section 65</a>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -928,13 +850,11 @@ role="doc-biblioref">252 2026</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Engineering state</td>
-<td>the physical or process condition that gives cyber evidence safety
-meaning</td>
+<td>the physical or process condition that gives cyber evidence safety meaning</td>
 </tr>
 <tr>
 <td>Consequence</td>
-<td>the operational, safety, environmental, or service effect of a
-condition</td>
+<td>the operational, safety, environmental, or service effect of a condition</td>
 </tr>
 <tr>
 <td>Defense in depth</td>
@@ -942,13 +862,11 @@ condition</td>
 </tr>
 <tr>
 <td>Tabletop inject</td>
-<td>a synthetic event used to rehearse decisions without touching live
-systems</td>
+<td>a synthetic event used to rehearse decisions without touching live systems</td>
 </tr>
 <tr>
 <td>Recovery evidence</td>
-<td>proof that a safe state, service, or learning objective was
-restored</td>
+<td>proof that a safe state, service, or learning objective was restored</td>
 </tr>
 <tr>
 <td>Evaluation Framework for ICS Cyber Incidents…</td>

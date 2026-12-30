@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,34 +807,9 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h2 data-number="2.7" id="sec:analysis-validation-protocol"><span
-class="header-section-number">2.7</span> Analysis validation protocol:
-claim classes, evidence packets, and failure modes</h2>
-<p>The manuscript now treats analysis validation as a reader-facing
-method, not a private build habit. Each major claim class must name the
-evidence packet that would make it reviewable, the validation question a
-reviewer should ask, and the failure mode that would force warning or
-remediation. The analysis validation matrix <a
-href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-analysis-validation-matrix">Figure 20</a> is the
-compact visual form of that protocol: design guidance needs a source
-family and caveat; empirical or evaluation claims need a study, metric,
-or benchmark; governance claims need law, standard, or rights-impact
-support; figure claims need registry text, rendered pixels, and
-link-safe PDF output; artifact-readiness claims need fresh builds and
-current audits; reviewer dispositions need a task ledger and negative
-control.</p>
-<p>The claim-calibration verifier adds the machine-checkable edge to
-that protocol <a
-href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-claim-calibration-and-visual-semantics">Figure 23</a>.
-Artifact telemetry such as citation counts, figure counts, page counts,
-link counts, and validator pass states is useful readiness evidence, but
-it is not a statistical result, learning-outcome estimate,
-operational-performance benchmark, or universal safety claim. The audit
-therefore fails unsupported proof-language, measured-performance claims,
-p-value or significance language, and decorative formalisms without
-direct support and limitation text, while allowing explicit boundary
-language and misconception checks that warn the reader what a source
-cannot establish.</p>
+<h2 data-number="2.7" id="sec:analysis-validation-protocol"><span class="header-section-number">2.7</span> Analysis validation protocol: claim classes, evidence packets, and failure modes</h2>
+<p>The manuscript now treats analysis validation as a reader-facing method, not a private build habit. Each major claim class must name the evidence packet that would make it reviewable, the validation question a reviewer should ask, and the failure mode that would force warning or remediation. The analysis validation matrix <a href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-analysis-validation-matrix">Figure 20</a> is the compact visual form of that protocol: design guidance needs a source family and caveat; empirical or evaluation claims need a study, metric, or benchmark; governance claims need law, standard, or rights-impact support; figure claims need registry text, rendered pixels, and link-safe PDF output; artifact-readiness claims need fresh builds and current audits; reviewer dispositions need a task ledger and negative control.</p>
+<p>The claim-calibration verifier adds the machine-checkable edge to that protocol <a href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-claim-calibration-and-visual-semantics">Figure 23</a>. Artifact telemetry such as citation counts, figure counts, page counts, link counts, and validator pass states is useful readiness evidence, but it is not a statistical result, learning-outcome estimate, operational-performance benchmark, or universal safety claim. The audit therefore fails unsupported proof-language, measured-performance claims, p-value or significance language, and decorative formalisms without direct support and limitation text, while allowing explicit boundary language and misconception checks that warn the reader what a source cannot establish.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 25%" />
@@ -819,36 +828,31 @@ cannot establish.</p>
 <tbody>
 <tr>
 <td>Design guidance</td>
-<td>Is the claim framed as proposed guidance rather than measured
-performance?</td>
+<td>Is the claim framed as proposed guidance rather than measured performance?</td>
 <td>source-family support, caveat, and bounded conclusion</td>
 <td>architecture prose is promoted into empirical proof</td>
 </tr>
 <tr>
 <td>Empirical or evaluation claim</td>
-<td>Does a cited study, metric, benchmark, or evaluation source directly
-support the claim?</td>
+<td>Does a cited study, metric, benchmark, or evaluation source directly support the claim?</td>
 <td>method source, limitation note, and refresh trigger</td>
 <td>measured language appears without direct evaluation evidence</td>
 </tr>
 <tr>
 <td>Governance or rights claim</td>
-<td>Which law, standard, public guidance, or rights-impact source
-constrains the advice?</td>
+<td>Which law, standard, public guidance, or rights-impact source constrains the advice?</td>
 <td>source lane, affected group, owner, residual risk</td>
 <td>compliance language appears as unsupported assurance</td>
 </tr>
 <tr>
 <td>Figure or visualization claim</td>
-<td>Does the visual carry readable text, alt text, provenance, and an
-inspectable source section?</td>
+<td>Does the visual carry readable text, alt text, provenance, and an inspectable source section?</td>
 <td>registry row, PNG metadata, caption, long description</td>
 <td>a figure works only as decoration or inaccessible evidence</td>
 </tr>
 <tr>
 <td>Artifact readiness claim</td>
-<td>Are manuscript, citations, figures, references, and PDF links from
-the same rebuild?</td>
+<td>Are manuscript, citations, figures, references, and PDF links from the same rebuild?</td>
 <td>artifact-evidence manifest, rendered-reference audit, PDF audit</td>
 <td>stale output or Markdown-file links certify as ready</td>
 </tr>
@@ -860,20 +864,10 @@ the same rebuild?</td>
 </tr>
 </tbody>
 </table></div>
-<p>The assurance cockpit visual summarizes how a reader should interpret
-local build telemetry: useful for routing review effort, but bounded by
-the generated audits that carry the authoritative pass, warn, or block
-state. See <a href="#fig:ageint-assurance-cockpit">Figure 4</a>.</p>
+<p>The assurance cockpit visual summarizes how a reader should interpret local build telemetry: useful for routing review effort, but bounded by the generated audits that carry the authoritative pass, warn, or block state. See <a href="#fig:ageint-assurance-cockpit">Figure 4</a>.</p>
 <figure id="fig:ageint-assurance-cockpit">
-<a class="figure-full-size-link" href="../figures/python/ageint-assurance-cockpit.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Audit-tile orientation cockpit for local readiness."><img src="../figures/python/ageint-assurance-cockpit.png"
-alt="Cockpit dashboard with audit status tiles for AGEINT build freshness, reference quality, source metadata, figure quality, readiness stack, and publication boundary. Labeled content highlights build freshness, reference quality, source metadata, figure quality, artifact evidence, source refresh, template validator, and publication boundary indicators, with the limit that dashboard telemetry is schematic orientation and authoritative status lives in generated audits, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-assurance-cockpit-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 4: Audit-tile orientation cockpit
-for local readiness. It groups build freshness, reference quality,
-source metadata, refresh posture, figure quality, and the
-publication-readiness boundary into reader-facing tiles that route
-review effort to the right verifier. The tiles are schematic orientation
-only; authoritative status — the pass, warn, or block state — lives in
-the generated audits, not in this figure.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-assurance-cockpit.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Audit-tile orientation cockpit for local readiness."><img src="../figures/python/ageint-assurance-cockpit.png" alt="Cockpit dashboard with audit status tiles for AGEINT build freshness, reference quality, source metadata, figure quality, readiness stack, and publication boundary. Labeled content highlights build freshness, reference quality, source metadata, figure quality, artifact evidence, source refresh, template validator, and publication boundary indicators, with the limit that dashboard telemetry is schematic orientation and authoritative status lives in generated audits, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-assurance-cockpit-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 4: Audit-tile orientation cockpit for local readiness. It groups build freshness, reference quality, source metadata, refresh posture, figure quality, and the publication-readiness boundary into reader-facing tiles that route review effort to the right verifier. The tiles are schematic orientation only; authoritative status — the pass, warn, or block state — lives in the generated audits, not in this figure.</figcaption>
 <details id="fig-ageint-assurance-cockpit-long-description" class="figure-long-description" data-figure-label="fig:ageint-assurance-cockpit"><summary>Detailed description of figure ageint assurance cockpit</summary><p>This diagram is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Assurance Cockpit. The short alternative identifies the figure as: Cockpit dashboard with audit status tiles for AGEINT build freshness, reference quality, source metadata, figure quality, readiness stack, and publication boundary. Labeled content highlights build freshness, reference quality, source metadata, figure quality, artifact evidence, source refresh, template validator, and publication boundary indicators, with the limit that dashboard telemetry is schematic orientation and authoritative status lives in generated audits, with the visual tied back to the curriculum orientation. The full visual conveys build freshness, reference quality, source metadata, figure quality, artifact evidence, source refresh, template validator, and publication boundary indicators, with the limit that dashboard telemetry is schematic orientation and authoritative status lives in generated audits. The caption explains the reader task as follows: Audit-tile orientation cockpit for local readiness. It groups build freshness, reference quality, source metadata, refresh posture, figure quality, and the publication-readiness boundary into reader-facing tiles that route review effort to the right verifier. The tiles are schematic orientation only; authoritative status — the pass, warn, or block state — lives in the generated audits, not in this figure. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 </main>
 </body>

@@ -10,11 +10,10 @@
 
 ## Repo type and version
 
-AGEINT is a modular curriculum and manuscript repository. The maintained
-manuscript configuration sits at `docs/manuscript/config.yaml` and records
-paper/book version `0.1`, edition `0.1`, year `2026`. The build produces a
-numbered resolved manuscript under `output/manuscript/`; that tree is generated,
-not authored source.
+The [manuscript configuration](config.yaml) identifies snapshot
+`2026.12.30` as a development edition. The six numbered summary files
+describe the project. The build writes the full textbook from the
+curriculum and templates into `output/manuscript/`.
 
 ## Scope
 
@@ -58,9 +57,7 @@ render before relying on it for a new revision.
 
 ## Publication decision
 
-From `docs/manuscript/config.yaml`, the recorded publication block names Zenodo
-as the journal and lists DOI `10.5281/zenodo.20732274` (version DOI
-`10.5281/zenodo.20732275`) with repository `docxology/AGEINT`. This status file
-repeats those configured values only; it invents no venue, DOI, or release
-state. A successful local build is not by itself a publication or release
-decision.
+The development edition is unreleased and carries no DOI. The
+[archived configuration](../releases/v0.1.0/pre-calver-config.yaml) records
+the published book’s concept DOI `10.5281/zenodo.20732274` and version DOI
+`10.5281/zenodo.20732275`. A local build makes no publication decision.

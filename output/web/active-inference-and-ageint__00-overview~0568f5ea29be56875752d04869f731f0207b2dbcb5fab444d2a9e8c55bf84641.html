@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,161 +807,39 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="49" id="sec:chapter-active-inference-and-ageint"><span
-class="header-section-number">49</span> Active Inference and AGEINT</h1>
-<h3 data-number="49.0.1"
-id="active-inference-and-ageint-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">49.0.1</span> Active Inference and AGEINT
-figures and course links: visual evidence, source flow, and
-navigation</h3>
-<p>The module uses <a
-href="#fig:active-inference-perception-action-loop">Figure 104</a>, <a
-href="#fig:ageint-active-inference-boundary-stack">Figure 105</a>, and
-<a href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#fig:part-ageint-agentic-intelligence-module-map">Figure 85</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#sec:part-ageint-agentic-intelligence">Section 44</a>, <a
-href="ageint-security-and-adversarial-considerations__00-overview~5ec23a5a06097ea1e52e5cd0c355300a725ff2d008368270a771289715797ce1.html#sec:chapter-ageint-security-and-adversarial-considerations">Section 48</a>,
-<a href="ageint-python-code-library__00-overview~6b3e013339f30b924838afdc8bcad448c326490005a8ee9ae153c9a7e4dee7b5.html#sec:chapter-ageint-python-code-library">Section 50</a>.</p>
+<h1 data-number="49" id="sec:chapter-active-inference-and-ageint"><span class="header-section-number">49</span> Active Inference and AGEINT</h1>
+<h3 data-number="49.0.1" id="active-inference-and-ageint-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">49.0.1</span> Active Inference and AGEINT figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:active-inference-perception-action-loop">Figure 104</a>, <a href="#fig:ageint-active-inference-boundary-stack">Figure 105</a>, and <a href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#fig:part-ageint-agentic-intelligence-module-map">Figure 85</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#sec:part-ageint-agentic-intelligence">Section 44</a>, <a href="ageint-security-and-adversarial-considerations__00-overview~5ec23a5a06097ea1e52e5cd0c355300a725ff2d008368270a771289715797ce1.html#sec:chapter-ageint-security-and-adversarial-considerations">Section 48</a>, <a href="ageint-python-code-library__00-overview~6b3e013339f30b924838afdc8bcad448c326490005a8ee9ae153c9a7e4dee7b5.html#sec:chapter-ageint-python-code-library">Section 50</a>.</p>
 <figure id="fig:active-inference-perception-action-loop">
-<a class="figure-full-size-link" href="../figures/mermaid/active-inference-perception-action-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 104, Conceptual teaching schematic for one active-inference interpretation of perception, belief…"><img
-src="../figures/mermaid/active-inference-perception-action-loop.png"
-alt="A conceptual loop. A generative model produces predictions, which are compared against sensory observations to compute prediction error or free energy. The error branches to perceptual inference that updates beliefs and to policy selection that may choose an action, with a governance caveat that the schematic is a theory analogy rather than deployment evidence." aria-details="fig-active-inference-perception-action-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 104: Conceptual teaching schematic
-for one active-inference interpretation of perception, belief updating,
-policy selection, and action; it is not validated AGEINT agent
-architecture or proof of autonomous performance. It is anchored to the
-ageint agentic intelligence / active inference and ageint section; use
-it to inspect A . A generative model produces predictions, which are
-compared against sensory observations to compute prediction error or
-free energy. The error branches to perceptual inference that updates
-beliefs, to policy selection that may choose an action, and with a
-governance caveat that the schematic is a theory analogy rather than
-deployment evidence. teaching schematic for one active-inference
-interpretation of perception while preserving the distinction between
-curriculum structure, evidence boundary, and accountable
-practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/active-inference-perception-action-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 104, Conceptual teaching schematic for one active-inference interpretation of perception, belief…"><img src="../figures/mermaid/active-inference-perception-action-loop.png" alt="A conceptual loop. A generative model produces predictions, which are compared against sensory observations to compute prediction error or free energy. The error branches to perceptual inference that updates beliefs and to policy selection that may choose an action, with a governance caveat that the schematic is a theory analogy rather than deployment evidence." aria-details="fig-active-inference-perception-action-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 104: Conceptual teaching schematic for one active-inference interpretation of perception, belief updating, policy selection, and action; it is not validated AGEINT agent architecture or proof of autonomous performance. It is anchored to the ageint agentic intelligence / active inference and ageint section; use it to inspect A . A generative model produces predictions, which are compared against sensory observations to compute prediction error or free energy. The error branches to perceptual inference that updates beliefs, to policy selection that may choose an action, and with a governance caveat that the schematic is a theory analogy rather than deployment evidence. teaching schematic for one active-inference interpretation of perception while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-active-inference-perception-action-loop-long-description" class="figure-long-description" data-figure-label="fig:active-inference-perception-action-loop"><summary>Detailed description of figure active inference perception action loop</summary><p>This process-flow figure is assigned to the ageint agentic intelligence / active inference and ageint section and should be read as an accessible equivalent for Active Inference Perception-Action Loop. The short alternative identifies the figure as: A conceptual loop. A generative model produces predictions, which are compared against sensory observations to compute prediction error or free energy. The error branches to perceptual inference that updates beliefs and to policy selection that may choose an action, with a governance caveat that the schematic is a theory analogy rather than deployment evidence. The full visual conveys A . A generative model produces predictions, which are compared against sensory observations to compute prediction error or free energy. The error branches to perceptual inference that updates beliefs, to policy selection that may choose an action, with a governance caveat that the schematic is a theory analogy rather than deployment evidence. teaching schematic for one active-inference interpretation of perception, belief updating, policy selection, and it is not validated AGEINT agent architecture or proof of autonomous performance. The caption explains the reader task as follows: Conceptual teaching schematic for one active-inference interpretation of perception, belief updating, policy selection, and action; it is not validated AGEINT agent architecture or proof of autonomous performance. It is anchored to the ageint agentic intelligence / active inference and ageint section; use it to inspect A . A generative model produces predictions, which are compared against sensory observations to compute prediction error or free energy. The error branches to perceptual inference that updates beliefs, to policy selection that may choose an action, and with a governance caveat that the schematic is a theory analogy rather than deployment evidence. teaching schematic for one active-inference interpretation of perception while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-active-inference-boundary-stack">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-active-inference-boundary-stack.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 105, Conceptual schematic separating active-inference theory, pedagogical analogy, agent-design…"><img
-src="../figures/mermaid/ageint-active-inference-boundary-stack.png"
-alt="Mermaid stack separating theory source, analogy layer, design heuristic, governance control, and empirical evidence with a stop gate for unsupported transfer claims. Labeled content highlights Theory source, Pedagogical analogy, Design heuristic, Governance control, and Evidence or evaluation artifact, with the visual tied back to the ageint agentic intelligence / active inference and ageint section." aria-details="fig-ageint-active-inference-boundary-stack-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 105: Conceptual schematic
-separating active-inference theory, pedagogical analogy, agent-design
-heuristic, governance control, and empirical evidence so the manuscript
-does not overclaim theory transfer. In the ageint agentic intelligence /
-active inference and ageint section, it lets readers compare Theory
-source, Pedagogical analogy, Design heuristic, and Governance control so
-the visual functions as a traceable course aid rather than an unscoped
-assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-active-inference-boundary-stack.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 105, Conceptual schematic separating active-inference theory, pedagogical analogy, agent-design…"><img src="../figures/mermaid/ageint-active-inference-boundary-stack.png" alt="Mermaid stack separating theory source, analogy layer, design heuristic, governance control, and empirical evidence with a stop gate for unsupported transfer claims. Labeled content highlights Theory source, Pedagogical analogy, Design heuristic, Governance control, and Evidence or evaluation artifact, with the visual tied back to the ageint agentic intelligence / active inference and ageint section." aria-details="fig-ageint-active-inference-boundary-stack-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 105: Conceptual schematic separating active-inference theory, pedagogical analogy, agent-design heuristic, governance control, and empirical evidence so the manuscript does not overclaim theory transfer. In the ageint agentic intelligence / active inference and ageint section, it lets readers compare Theory source, Pedagogical analogy, Design heuristic, and Governance control so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-ageint-active-inference-boundary-stack-long-description" class="figure-long-description" data-figure-label="fig:ageint-active-inference-boundary-stack"><summary>Detailed description of figure ageint active inference boundary stack</summary><p>This diagram is assigned to the ageint agentic intelligence / active inference and ageint section and should be read as an accessible equivalent for Active Inference Boundary Stack. The short alternative identifies the figure as: Mermaid stack separating theory source, analogy layer, design heuristic, governance control, and empirical evidence with a stop gate for unsupported transfer claims. Labeled content highlights Theory source, Pedagogical analogy, Design heuristic, Governance control, and Evidence or evaluation artifact, with the visual tied back to the ageint agentic intelligence / active inference and ageint section. The full visual conveys Theory source, Pedagogical analogy, Design heuristic, Governance control, Evidence or evaluation artifact, Do not imply direct proof, Revise unsupported transfer claim, and Bounded claim allowed. The caption explains the reader task as follows: Conceptual schematic separating active-inference theory, pedagogical analogy, agent-design heuristic, governance control, and empirical evidence so the manuscript does not overclaim theory transfer. In the ageint agentic intelligence / active inference and ageint section, it lets readers compare Theory source, Pedagogical analogy, Design heuristic, and Governance control so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Active-Inference Theory and Governed
-Agent Analogy</strong> lane through a bounded, source-backed coursebook
-chapter. <span class="citation" data-cites="ageint247">(<a
-href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>; <span
-class="citation" data-cites="ageint248">(<a href="index.html#ref-ageint248"
-role="doc-biblioref">248 2026</a>)</span>.</p>
-<h2 data-number="49.1"
-id="active-inference-theory-and-governed-agent-analogy-frame-for-active-inference-and-ageint-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">49.1</span> Active-Inference Theory and
-Governed Agent Analogy frame for Active Inference and AGEINT: source
-context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-active-inference-and-ageint">Section 49</a>; <span
-class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247"
-role="doc-biblioref">247 2026</a>)</span>.</p>
-<h3 data-number="49.1.1"
-id="active-inference-and-ageint-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">49.1.1</span> Active Inference and AGEINT
-orientation: reader task, conceptual primer, outcomes, and
-vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-active-inference-and-ageint">Section 49</a>; <span
-class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247"
-role="doc-biblioref">247 2026</a>)</span>.</p>
-<h3 data-number="49.1.2"
-id="active-inference-and-ageint-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">49.1.2</span> Active Inference and AGEINT
-conceptual primer: source context, core model, and reader task</h3>
-<p>This chapter teaches agentic AI as delegated action under control:
-identity, authority, tool permissions, memory, logs, stop conditions,
-and recoverability define what an agent may do. The chapter uses
-<strong>Active-Inference Boundary Lens</strong> to connect definitions,
-evidence tests, practice artifacts, and review gates for <strong>The
-Free Energy Principle and Predictive Processing; Active Inference as
-Computational Model of Intelligence Agent Behavior</strong>.</p>
-<p>The central distinction is to separate agent assistance from
-autonomous external action. Core topics include <strong>The Free Energy
-Principle and Predictive Processing; Active Inference as Computational
-Model of Intelligence Agent Behavior; Shared Protentions in Multi-Agent
-Active Inference</strong>. Each topic covers meaning, evidentiary
-support, common misconceptions, and safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="scholarly_friston_2010_fep">(<a
-href="index.html#ref-scholarly_friston_2010_fep" role="doc-biblioref">Friston, K.
-2010</a>)</span>; <span class="citation"
-data-cites="scholarly_buckley_2017_fep_mathematical_review">(<a
-href="index.html#ref-scholarly_buckley_2017_fep_mathematical_review"
-role="doc-biblioref">Christopher L. Buckley, Chang Sub Kim, Simon
-McGregor, and Anil K. Seth 2017</a>)</span>; <span class="citation"
-data-cites="scholarly_friston_2017_active_inference_process">(<a
-href="index.html#ref-scholarly_friston_2017_active_inference_process"
-role="doc-biblioref">Friston, K., FitzGerald, T., Rigoli, F.,
-Schwartenbeck, P., &amp; Pezzulo, G. 2017</a>)</span>. Technical,
-theoretical, or empirical statements require direct domain sources and
-are limited to what those sources establish. <span class="citation"
-data-cites="ageint247">(<a href="index.html#ref-ageint247"
-role="doc-biblioref">247 2026</a>)</span>; <span class="citation"
-data-cites="ageint248">(<a href="index.html#ref-ageint248"
-role="doc-biblioref">248 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the <strong>Active-Inference
-Boundary Lens</strong> distinction through topic lessons on <strong>The
-Free Energy Principle and Predictive Processing</strong> with evidence
-and misconception checks, then assemble a <strong>theory-to-governance
-card with source, analogy limit, assumption, reviewer, and stop
-condition</strong> with safety and rights gates.</p>
-<h3 data-number="49.1.3"
-id="active-inference-and-ageint-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">49.1.3</span> Active Inference and AGEINT
-learning outcomes: analytic moves, evidence duties, and transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-active-inference-and-ageint">Section 49</a>; <span
-class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247"
-role="doc-biblioref">247 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Active-Inference Theory and Governed Agent Analogy</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>; <span class="citation" data-cites="ageint248">(<a href="index.html#ref-ageint248" role="doc-biblioref">248 2026</a>)</span>.</p>
+<h2 data-number="49.1" id="active-inference-theory-and-governed-agent-analogy-frame-for-active-inference-and-ageint-source-context-topic-focus-and-reader-task"><span class="header-section-number">49.1</span> Active-Inference Theory and Governed Agent Analogy frame for Active Inference and AGEINT: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-active-inference-and-ageint">Section 49</a>; <span class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>.</p>
+<h3 data-number="49.1.1" id="active-inference-and-ageint-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">49.1.1</span> Active Inference and AGEINT orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-active-inference-and-ageint">Section 49</a>; <span class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>.</p>
+<h3 data-number="49.1.2" id="active-inference-and-ageint-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">49.1.2</span> Active Inference and AGEINT conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches agentic AI as delegated action under control: identity, authority, tool permissions, memory, logs, stop conditions, and recoverability define what an agent may do. The chapter uses <strong>Active-Inference Boundary Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>The Free Energy Principle and Predictive Processing; Active Inference as Computational Model of Intelligence Agent Behavior</strong>.</p>
+<p>The central distinction is to separate agent assistance from autonomous external action. Core topics include <strong>The Free Energy Principle and Predictive Processing; Active Inference as Computational Model of Intelligence Agent Behavior; Shared Protentions in Multi-Agent Active Inference</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="scholarly_friston_2010_fep">(<a href="index.html#ref-scholarly_friston_2010_fep" role="doc-biblioref">Friston, K. 2010</a>)</span>; <span class="citation" data-cites="scholarly_buckley_2017_fep_mathematical_review">(<a href="index.html#ref-scholarly_buckley_2017_fep_mathematical_review" role="doc-biblioref">Christopher L. Buckley, Chang Sub Kim, Simon McGregor, and Anil K. Seth 2017</a>)</span>; <span class="citation" data-cites="scholarly_friston_2017_active_inference_process">(<a href="index.html#ref-scholarly_friston_2017_active_inference_process" role="doc-biblioref">Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P., &amp; Pezzulo, G. 2017</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>; <span class="citation" data-cites="ageint248">(<a href="index.html#ref-ageint248" role="doc-biblioref">248 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Active-Inference Boundary Lens</strong> distinction through topic lessons on <strong>The Free Energy Principle and Predictive Processing</strong> with evidence and misconception checks, then assemble a <strong>theory-to-governance card with source, analogy limit, assumption, reviewer, and stop condition</strong> with safety and rights gates.</p>
+<h3 data-number="49.1.3" id="active-inference-and-ageint-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">49.1.3</span> Active Inference and AGEINT learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-active-inference-and-ageint">Section 49</a>; <span class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>The Free Energy Principle and Predictive Processing
-and Active Inference as Computational Model of Intelligence Agent
-Behavior</strong> to <strong>Active-Inference Theory and Governed Agent
-Analogy</strong> by naming shared vocabulary, evidence burden, and
-audience-facing caveats.</li>
-<li>Build a <strong>theory-to-governance card with source, analogy
-limit, assumption, reviewer, and stop condition</strong> that keeps
-observation, inference, uncertainty, source quality, reviewer decision,
-and refresh trigger separate.</li>
-<li>Apply the key distinction: separate agent assistance from autonomous
-external action; show where an apparently useful shortcut would cross
-that line.</li>
-<li>Diagnose failure modes such as treating a formal theory as product
-evidence, using analogy as architecture proof, citing policy guidance
-for mathematical claims, and letting autonomy language outrun evaluation
-evidence, then write one recovery move for each failure mode that
-preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: active-inference
-material stays theoretical and classroom bounded; it does not prove
-autonomous action, intent detection, operational performance, or
-deployment without explicit authority and review.</li>
+<li>Connect <strong>The Free Energy Principle and Predictive Processing and Active Inference as Computational Model of Intelligence Agent Behavior</strong> to <strong>Active-Inference Theory and Governed Agent Analogy</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build a <strong>theory-to-governance card with source, analogy limit, assumption, reviewer, and stop condition</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate agent assistance from autonomous external action; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as treating a formal theory as product evidence, using analogy as architecture proof, citing policy guidance for mathematical claims, and letting autonomy language outrun evaluation evidence, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: active-inference material stays theoretical and classroom bounded; it does not prove autonomous action, intent detection, operational performance, or deployment without explicit authority and review.</li>
 </ul>
-<h3 data-number="49.1.4"
-id="active-inference-and-ageint-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">49.1.4</span> Active Inference and AGEINT
-core vocabulary: source terms, method roles, and safety limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-active-inference-and-ageint">Section 49</a>; <span
-class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247"
-role="doc-biblioref">247 2026</a>)</span>.</p>
+<h3 data-number="49.1.4" id="active-inference-and-ageint-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">49.1.4</span> Active Inference and AGEINT core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-active-inference-and-ageint">Section 49</a>; <span class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -942,8 +854,7 @@ role="doc-biblioref">247 2026</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Agent identity</td>
-<td>the named software actor, role, and authorization context for a
-run</td>
+<td>the named software actor, role, and authorization context for a run</td>
 </tr>
 <tr>
 <td>Tool allowlist</td>
@@ -955,33 +866,27 @@ run</td>
 </tr>
 <tr>
 <td>Bounded autonomy</td>
-<td>the documented ceiling on what an agent may decide or request
-without review</td>
+<td>the documented ceiling on what an agent may decide or request without review</td>
 </tr>
 <tr>
 <td>Recoverability</td>
-<td>the path back to a known-safe state after a bad output or action
-request</td>
+<td>the path back to a known-safe state after a bad output or action request</td>
 </tr>
 <tr>
 <td>AI incident</td>
-<td>a logged event where an AI system creates or plausibly creates harm
-or loss of control</td>
+<td>a logged event where an AI system creates or plausibly creates harm or loss of control</td>
 </tr>
 <tr>
 <td>Prompt injection</td>
-<td>untrusted content that attempts to override instructions or
-authority boundaries</td>
+<td>untrusted content that attempts to override instructions or authority boundaries</td>
 </tr>
 <tr>
 <td>Pattern registry</td>
-<td>the catalog of approved agent behaviors, prompts, and evaluation
-hooks</td>
+<td>the catalog of approved agent behaviors, prompts, and evaluation hooks</td>
 </tr>
 <tr>
 <td>Adversarial eval</td>
-<td>structured tests that probe agent misuse, injection, and
-over-delegation before release</td>
+<td>structured tests that probe agent misuse, injection, and over-delegation before release</td>
 </tr>
 <tr>
 <td>The Free Energy Principle and Predictive…</td>

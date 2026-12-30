@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,144 +807,35 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="17" id="sec:chapter-osint-techniques-and-tools"><span
-class="header-section-number">17</span> OSINT Techniques and Tools</h1>
-<h3 data-number="17.0.1"
-id="osint-techniques-and-tools-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">17.0.1</span> OSINT Techniques and Tools
-figures and course links: visual evidence, source flow, and
-navigation</h3>
-<p>The module uses <a
-href="#fig:osint-provenance-verification-workflow">Figure 48</a> and <a
-href="open-source-intelligence-osint__unit_intro~5a8bd031538a4a01c1dc3f8b6c7c15a823300f56b7850ab277a4e5ee2f7c5667.html#fig:part-open-source-intelligence-osint-module-map">Figure 45</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="open-source-intelligence-osint__unit_intro~5a8bd031538a4a01c1dc3f8b6c7c15a823300f56b7850ab277a4e5ee2f7c5667.html#sec:part-open-source-intelligence-osint">Section 15</a>, <a
-href="osint-foundations__00-overview~46dcd755a191f48a0ee98ce3a05b494985e6728bea3bd28070a2a45902135115.html#sec:chapter-osint-foundations">Section 16</a>, <a
-href="geoint-and-imagery-intelligence__00-overview~63cf1c66e03e4704af5528c8260e704d295ec51f7c01a4370b5d89a122624d32.html#sec:chapter-geoint-and-imagery-intelligence">Section 18</a>.</p>
+<h1 data-number="17" id="sec:chapter-osint-techniques-and-tools"><span class="header-section-number">17</span> OSINT Techniques and Tools</h1>
+<h3 data-number="17.0.1" id="osint-techniques-and-tools-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">17.0.1</span> OSINT Techniques and Tools figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:osint-provenance-verification-workflow">Figure 48</a> and <a href="open-source-intelligence-osint__unit_intro~5a8bd031538a4a01c1dc3f8b6c7c15a823300f56b7850ab277a4e5ee2f7c5667.html#fig:part-open-source-intelligence-osint-module-map">Figure 45</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="open-source-intelligence-osint__unit_intro~5a8bd031538a4a01c1dc3f8b6c7c15a823300f56b7850ab277a4e5ee2f7c5667.html#sec:part-open-source-intelligence-osint">Section 15</a>, <a href="osint-foundations__00-overview~46dcd755a191f48a0ee98ce3a05b494985e6728bea3bd28070a2a45902135115.html#sec:chapter-osint-foundations">Section 16</a>, <a href="geoint-and-imagery-intelligence__00-overview~63cf1c66e03e4704af5528c8260e704d295ec51f7c01a4370b5d89a122624d32.html#sec:chapter-geoint-and-imagery-intelligence">Section 18</a>.</p>
 <figure id="fig:osint-provenance-verification-workflow">
-<a class="figure-full-size-link" href="../figures/mermaid/osint-provenance-verification-workflow.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 48, The OSINT provenance sequence makes the governance screen explicit: tool class, provenance…"><img
-src="../figures/mermaid/osint-provenance-verification-workflow.png"
-alt="Sequence diagram showing a public-source discovery question passing through tool-class governance, provenance and legality checks, identity-exposure and reproducibility checks, minimization review, privacy-drift review, and either a documented matrix or blocked-use note." aria-details="fig-osint-provenance-verification-workflow-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 48: The OSINT provenance sequence
-makes the governance screen explicit: tool class, provenance, legality,
-identity exposure, reproducibility, minimization, privacy drift, and
-reviewer approval are checked before reuse. The captioned view belongs
-to the open source intelligence osint / osint techniques and tools
-section and should be read as a map of public-source question,
-tool-class governance screen, provenance and legality check,
-identity-exposure check, reproducibility check, corroboration and
-minimization review, privacy-drift check, reviewer approval, documented
-matrix or blocked-use note, not as a capability score or live-task
-instruction.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/osint-provenance-verification-workflow.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 48, The OSINT provenance sequence makes the governance screen explicit: tool class, provenance…"><img src="../figures/mermaid/osint-provenance-verification-workflow.png" alt="Sequence diagram showing a public-source discovery question passing through tool-class governance, provenance and legality checks, identity-exposure and reproducibility checks, minimization review, privacy-drift review, and either a documented matrix or blocked-use note." aria-details="fig-osint-provenance-verification-workflow-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 48: The OSINT provenance sequence makes the governance screen explicit: tool class, provenance, legality, identity exposure, reproducibility, minimization, privacy drift, and reviewer approval are checked before reuse. The captioned view belongs to the open source intelligence osint / osint techniques and tools section and should be read as a map of public-source question, tool-class governance screen, provenance and legality check, identity-exposure check, reproducibility check, corroboration and minimization review, privacy-drift check, reviewer approval, documented matrix or blocked-use note, not as a capability score or live-task instruction.</figcaption>
 <details id="fig-osint-provenance-verification-workflow-long-description" class="figure-long-description" data-figure-label="fig:osint-provenance-verification-workflow"><summary>Detailed description of figure osint provenance verification workflow</summary><p>This matrix-style figure is assigned to the open source intelligence osint / osint techniques and tools section and should be read as an accessible equivalent for OSINT Provenance Verification Sequence for Tool-Class Governance. The short alternative identifies the figure as: Sequence diagram showing a public-source discovery question passing through tool-class governance, provenance and legality checks, identity-exposure and reproducibility checks, minimization review, privacy-drift review, and either a documented matrix or blocked-use note. The full visual conveys public-source question, tool-class governance screen, provenance and legality check, identity-exposure check, reproducibility check, corroboration and minimization review, privacy-drift check, reviewer approval, documented matrix or blocked-use note. The caption explains the reader task as follows: The OSINT provenance sequence makes the governance screen explicit: tool class, provenance, legality, identity exposure, reproducibility, minimization, privacy drift, and reviewer approval are checked before reuse. The captioned view belongs to the open source intelligence osint / osint techniques and tools section and should be read as a map of public-source question, tool-class governance screen, provenance and legality check, identity-exposure check, reproducibility check, corroboration and minimization review, privacy-drift check, reviewer approval, documented matrix or blocked-use note, not as a capability score or live-task instruction. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Open-Source and Geospatial
-Intelligence Integrity</strong> lane through a bounded, source-backed
-coursebook chapter. <span class="citation" data-cites="ageint251">(<a
-href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span
-class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>.</p>
-<h2 data-number="17.1"
-id="open-source-and-geospatial-intelligence-integrity-frame-for-osint-techniques-and-tools-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">17.1</span> Open-Source and Geospatial
-Intelligence Integrity frame for OSINT Techniques and Tools: source
-context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-osint-techniques-and-tools">Section 17</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
-<h3 data-number="17.1.1"
-id="osint-techniques-and-tools-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">17.1.1</span> OSINT Techniques and Tools
-orientation: reader task, conceptual primer, outcomes, and
-vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-osint-techniques-and-tools">Section 17</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
-<h3 data-number="17.1.2"
-id="osint-techniques-and-tools-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">17.1.2</span> OSINT Techniques and Tools
-conceptual primer: source context, core model, and reader task</h3>
-<p>This chapter teaches OSINT and GEOINT as public-source reasoning
-disciplines: availability does not equal reliability, relevance,
-legality, or ethical reuse. The chapter uses
-<strong>Requirements-to-Evidence Lens</strong> to connect definitions,
-evidence tests, practice artifacts, and review gates for
-<strong>Search-exposure provenance review using instructor-provided
-records; Social-source provenance and minimization review using toy
-records</strong>.</p>
-<p>The central distinction is to separate discovery from collection
-expansion, and map or media interpretation from targeting. Core topics
-include <strong>Search-exposure provenance review using
-instructor-provided records; Social-source provenance and minimization
-review using toy records; Graph-analysis provenance review using
-instructor-provided records</strong>. Each topic covers meaning,
-evidentiary support, common misconceptions, and safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_ic_osint_strategy">(<a
-href="index.html#ref-official_ic_osint_strategy" role="doc-biblioref">Office of
-the Director of National Intelligence and Central Intelligence Agency
-2024</a>)</span>; <span class="citation"
-data-cites="official_state_osint_strategy">(<a
-href="index.html#ref-official_state_osint_strategy" role="doc-biblioref">United
-States Department of State 2024</a>)</span>; <span class="citation"
-data-cites="official_iso_19157_data_quality">(<a
-href="index.html#ref-official_iso_19157_data_quality"
-role="doc-biblioref">International Organization for Standardization
-2013</a>)</span>. Technical, theoretical, or empirical statements
-require direct domain sources and are limited to what those sources
-establish. <span class="citation" data-cites="ageint251">(<a
-href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span
-class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the
-<strong>Requirements-to-Evidence Lens</strong> distinction through topic
-lessons on <strong>Search-exposure provenance review using
-instructor-provided records</strong> with evidence and misconception
-checks, then assemble a <strong>requirements matrix with source
-descriptors, caveats, and collection limits</strong> with safety and
-rights gates.</p>
-<h3 data-number="17.1.3"
-id="osint-techniques-and-tools-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">17.1.3</span> OSINT Techniques and Tools
-learning outcomes: analytic moves, evidence duties, and transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-osint-techniques-and-tools">Section 17</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Open-Source and Geospatial Intelligence Integrity</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>.</p>
+<h2 data-number="17.1" id="open-source-and-geospatial-intelligence-integrity-frame-for-osint-techniques-and-tools-source-context-topic-focus-and-reader-task"><span class="header-section-number">17.1</span> Open-Source and Geospatial Intelligence Integrity frame for OSINT Techniques and Tools: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-osint-techniques-and-tools">Section 17</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
+<h3 data-number="17.1.1" id="osint-techniques-and-tools-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">17.1.1</span> OSINT Techniques and Tools orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-osint-techniques-and-tools">Section 17</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
+<h3 data-number="17.1.2" id="osint-techniques-and-tools-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">17.1.2</span> OSINT Techniques and Tools conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches OSINT and GEOINT as public-source reasoning disciplines: availability does not equal reliability, relevance, legality, or ethical reuse. The chapter uses <strong>Requirements-to-Evidence Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>Search-exposure provenance review using instructor-provided records; Social-source provenance and minimization review using toy records</strong>.</p>
+<p>The central distinction is to separate discovery from collection expansion, and map or media interpretation from targeting. Core topics include <strong>Search-exposure provenance review using instructor-provided records; Social-source provenance and minimization review using toy records; Graph-analysis provenance review using instructor-provided records</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_ic_osint_strategy">(<a href="index.html#ref-official_ic_osint_strategy" role="doc-biblioref">Office of the Director of National Intelligence and Central Intelligence Agency 2024</a>)</span>; <span class="citation" data-cites="official_state_osint_strategy">(<a href="index.html#ref-official_state_osint_strategy" role="doc-biblioref">United States Department of State 2024</a>)</span>; <span class="citation" data-cites="official_iso_19157_data_quality">(<a href="index.html#ref-official_iso_19157_data_quality" role="doc-biblioref">International Organization for Standardization 2013</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Requirements-to-Evidence Lens</strong> distinction through topic lessons on <strong>Search-exposure provenance review using instructor-provided records</strong> with evidence and misconception checks, then assemble a <strong>requirements matrix with source descriptors, caveats, and collection limits</strong> with safety and rights gates.</p>
+<h3 data-number="17.1.3" id="osint-techniques-and-tools-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">17.1.3</span> OSINT Techniques and Tools learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-osint-techniques-and-tools">Section 17</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>Search-exposure provenance review using
-instructor-provided records and Social-source provenance and
-minimization review using toy records</strong> to <strong>Open-Source
-and Geospatial Intelligence Integrity</strong> by naming shared
-vocabulary, evidence burden, and audience-facing caveats.</li>
-<li>Build a <strong>requirements matrix with source descriptors,
-caveats, and collection limits</strong> that keeps observation,
-inference, uncertainty, source quality, reviewer decision, and refresh
-trigger separate.</li>
-<li>Apply the key distinction: separate discovery from collection
-expansion, and map or media interpretation from targeting; show where an
-apparently useful shortcut would cross that line.</li>
-<li>Diagnose failure modes such as privacy drift, stale data, context
-collapse, platform bias, over-collection, and mistaking availability for
-reliability, then write one recovery move for each failure mode that
-preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: OSINT work uses lawful
-public, owned-lab, or explicitly approved sources and avoids doxxing,
-harassment, live tracking, or operational targeting.</li>
+<li>Connect <strong>Search-exposure provenance review using instructor-provided records and Social-source provenance and minimization review using toy records</strong> to <strong>Open-Source and Geospatial Intelligence Integrity</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build a <strong>requirements matrix with source descriptors, caveats, and collection limits</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate discovery from collection expansion, and map or media interpretation from targeting; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as privacy drift, stale data, context collapse, platform bias, over-collection, and mistaking availability for reliability, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: OSINT work uses lawful public, owned-lab, or explicitly approved sources and avoids doxxing, harassment, live tracking, or operational targeting.</li>
 </ul>
-<h3 data-number="17.1.4"
-id="osint-techniques-and-tools-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">17.1.4</span> OSINT Techniques and Tools
-core vocabulary: source terms, method roles, and safety limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-osint-techniques-and-tools">Section 17</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
+<h3 data-number="17.1.4" id="osint-techniques-and-tools-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">17.1.4</span> OSINT Techniques and Tools core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-osint-techniques-and-tools">Section 17</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -933,18 +858,15 @@ role="doc-biblioref">251 2026</a>)</span>.</p>
 </tr>
 <tr>
 <td>Recency</td>
-<td>the time relationship between source creation, discovery, and
-claim</td>
+<td>the time relationship between source creation, discovery, and claim</td>
 </tr>
 <tr>
 <td>Geospatial quality</td>
-<td>accuracy, completeness, temporal fitness, and usability of location
-data</td>
+<td>accuracy, completeness, temporal fitness, and usability of location data</td>
 </tr>
 <tr>
 <td>Minimization</td>
-<td>limiting retained information to what the accountable question
-requires</td>
+<td>limiting retained information to what the accountable question requires</td>
 </tr>
 <tr>
 <td>Search-exposure provenance review using…</td>

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,337 +807,108 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h2 data-number="2.34"
-id="sec:orientation-figures-and-course-links"><span
-class="header-section-number">2.34</span> Orientation figures and course
-links: visual evidence, source flow, and navigation</h2>
-<p>The orientation uses <a
-href="#fig:ageint-curriculum-map">Figure 5</a>, <a
-href="#fig:ageint-claim-evidence-fit-map">Figure 6</a>, <a
-href="#fig:ageint-synthetic-content-provenance-boundary">Figure 7</a>,
-<a
-href="#fig:ageint-si-tradecraft-opsec-cogsec-convergence">Figure 8</a>,
-<a href="#fig:ageint-citation-density">Figure 9</a>, <a
-href="#fig:ageint-safety-boundary-loop">Figure 10</a>, <a
-href="#fig:ageint-section-composability-matrix">Figure 11</a>, <a
-href="#fig:ageint-ai-compliance-map">Figure 12</a>, <a
-href="#fig:ageint-accessibility-workflow">Figure 13</a>, <a
-href="#fig:ageint-visual-accessibility-contract">Figure 14</a>, <a
-href="#fig:ageint-visual-quality-audit-dashboard">Figure 15</a>, <a
-href="#fig:ageint-artifact-evidence-control-loop">Figure 16</a>, <a
-href="#fig:ageint-scholarship-triangulation-map">Figure 17</a>, <a
-href="#fig:ageint-graphical-abstract">Figure 18</a>, <a
-href="#fig:ageint-synthetic-tradecraft-method-contract">Figure 19</a>,
-<a href="#fig:ageint-analysis-validation-matrix">Figure 20</a>, <a
-href="#fig:ageint-analysis-validation-family-coverage">Figure 21</a>, <a
-href="#fig:ageint-source-metadata-integrity">Figure 22</a>, <a
-href="#fig:ageint-claim-calibration-and-visual-semantics">Figure 23</a>,
-<a href="#fig:ageint-procurement-oversight-loop">Figure 24</a>, <a
-href="#fig:ageint-public-ai-register-lifecycle">Figure 25</a>, <a
-href="#fig:ageint-model-dataset-card">Figure 26</a>, <a
-href="#fig:ageint-agentic-intelligence-boundary">Figure 27</a>, <a
-href="#fig:ageint-transparency-notice-flow">Figure 28</a>, and <a
-href="#fig:ageint-visual-provenance-plate">Figure 29</a> to map its
-evidence flow, safety boundaries, review artifacts, and refresh
-cues.</p>
-<p>Navigation links: <a href="manuscript__abstract.html#sec:abstract">Section 1</a>, <a
-href="manuscript__method-assurance-reference.html#sec:method-assurance-reference">Section 3</a>.</p>
+<h2 data-number="2.34" id="sec:orientation-figures-and-course-links"><span class="header-section-number">2.34</span> Orientation figures and course links: visual evidence, source flow, and navigation</h2>
+<p>The orientation uses <a href="#fig:ageint-curriculum-map">Figure 5</a>, <a href="#fig:ageint-claim-evidence-fit-map">Figure 6</a>, <a href="#fig:ageint-synthetic-content-provenance-boundary">Figure 7</a>, <a href="#fig:ageint-si-tradecraft-opsec-cogsec-convergence">Figure 8</a>, <a href="#fig:ageint-citation-density">Figure 9</a>, <a href="#fig:ageint-safety-boundary-loop">Figure 10</a>, <a href="#fig:ageint-section-composability-matrix">Figure 11</a>, <a href="#fig:ageint-ai-compliance-map">Figure 12</a>, <a href="#fig:ageint-accessibility-workflow">Figure 13</a>, <a href="#fig:ageint-visual-accessibility-contract">Figure 14</a>, <a href="#fig:ageint-visual-quality-audit-dashboard">Figure 15</a>, <a href="#fig:ageint-artifact-evidence-control-loop">Figure 16</a>, <a href="#fig:ageint-scholarship-triangulation-map">Figure 17</a>, <a href="#fig:ageint-graphical-abstract">Figure 18</a>, <a href="#fig:ageint-synthetic-tradecraft-method-contract">Figure 19</a>, <a href="#fig:ageint-analysis-validation-matrix">Figure 20</a>, <a href="#fig:ageint-analysis-validation-family-coverage">Figure 21</a>, <a href="#fig:ageint-source-metadata-integrity">Figure 22</a>, <a href="#fig:ageint-claim-calibration-and-visual-semantics">Figure 23</a>, <a href="#fig:ageint-procurement-oversight-loop">Figure 24</a>, <a href="#fig:ageint-public-ai-register-lifecycle">Figure 25</a>, <a href="#fig:ageint-model-dataset-card">Figure 26</a>, <a href="#fig:ageint-agentic-intelligence-boundary">Figure 27</a>, <a href="#fig:ageint-transparency-notice-flow">Figure 28</a>, and <a href="#fig:ageint-visual-provenance-plate">Figure 29</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="manuscript__abstract.html#sec:abstract">Section 1</a>, <a href="manuscript__method-assurance-reference.html#sec:method-assurance-reference">Section 3</a>.</p>
 <figure id="fig:ageint-curriculum-map">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-curriculum-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, The curriculum map links AGEINT parts into a source-backed learning sequence."><img src="../figures/mermaid/ageint-curriculum-map.png"
-alt="Mermaid diagram showing AGEINT curriculum parts. Labeled content highlights 16 part nodes, source-backed module counts, and the reading path from tradecraft foundations through oversight frameworks, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-curriculum-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 5: The curriculum map links AGEINT
-parts into a source-backed learning sequence. The captioned view belongs
-to the curriculum orientation and should be read as a map of 16 part
-nodes, source-backed module counts, and the reading path from tradecraft
-foundations through oversight frameworks, not as a capability score or
-live-task instruction.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-curriculum-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, The curriculum map links AGEINT parts into a source-backed learning sequence."><img src="../figures/mermaid/ageint-curriculum-map.png" alt="Mermaid diagram showing AGEINT curriculum parts. Labeled content highlights 16 part nodes, source-backed module counts, and the reading path from tradecraft foundations through oversight frameworks, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-curriculum-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 5: The curriculum map links AGEINT parts into a source-backed learning sequence. The captioned view belongs to the curriculum orientation and should be read as a map of 16 part nodes, source-backed module counts, and the reading path from tradecraft foundations through oversight frameworks, not as a capability score or live-task instruction.</figcaption>
 <details id="fig-ageint-curriculum-map-long-description" class="figure-long-description" data-figure-label="fig:ageint-curriculum-map"><summary>Detailed description of figure ageint curriculum map</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Curriculum Map. The short alternative identifies the figure as: Mermaid diagram showing AGEINT curriculum parts. Labeled content highlights 16 part nodes, source-backed module counts, and the reading path from tradecraft foundations through oversight frameworks, with the visual tied back to the curriculum orientation. The full visual conveys 16 part nodes, source-backed module counts, and the reading path from tradecraft foundations through oversight frameworks. The caption explains the reader task as follows: The curriculum map links AGEINT parts into a source-backed learning sequence. The captioned view belongs to the curriculum orientation and should be read as a map of 16 part nodes, source-backed module counts, and the reading path from tradecraft foundations through oversight frameworks, not as a capability score or live-task instruction. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-claim-evidence-fit-map">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-claim-evidence-fit-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, The claim-evidence quadrant helps reviewers distinguish low-risk definitional claims…"><img src="../figures/mermaid/ageint-claim-evidence-fit-map.png"
-alt="Quadrant chart with evidence directness on the horizontal axis and claim strength on the vertical axis, placing definitions, governance duties, artifact-derived charts, and theory analogies in different review zones." aria-details="fig-ageint-claim-evidence-fit-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 6: The claim-evidence quadrant
-helps reviewers distinguish low-risk definitional claims, governance
-duties, artifact-derived evidence, and high-caveat theory analogies
-before a manuscript sentence is treated as reviewable. Its reader value
-is to make x-axis evidence directness from indirect to direct, y-axis
-claim strength from descriptive to consequential, definition claims fit
-official or standard sources, and governance duties require policy or
-law text visible at a glance, with the curriculum orientation as the
-source section and defensive review as the boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-claim-evidence-fit-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, The claim-evidence quadrant helps reviewers distinguish low-risk definitional claims…"><img src="../figures/mermaid/ageint-claim-evidence-fit-map.png" alt="Quadrant chart with evidence directness on the horizontal axis and claim strength on the vertical axis, placing definitions, governance duties, artifact-derived charts, and theory analogies in different review zones." aria-details="fig-ageint-claim-evidence-fit-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 6: The claim-evidence quadrant helps reviewers distinguish low-risk definitional claims, governance duties, artifact-derived evidence, and high-caveat theory analogies before a manuscript sentence is treated as reviewable. Its reader value is to make x-axis evidence directness from indirect to direct, y-axis claim strength from descriptive to consequential, definition claims fit official or standard sources, and governance duties require policy or law text visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-ageint-claim-evidence-fit-map-long-description" class="figure-long-description" data-figure-label="fig:ageint-claim-evidence-fit-map"><summary>Detailed description of figure ageint claim evidence fit map</summary><p>This data-visualization figure is assigned to the curriculum orientation and should be read as an accessible equivalent for Claim-Evidence Fit Quadrant for AGEINT Manuscript Review. The short alternative identifies the figure as: Quadrant chart with evidence directness on the horizontal axis and claim strength on the vertical axis, placing definitions, governance duties, artifact-derived charts, and theory analogies in different review zones. The full visual conveys x-axis evidence directness from indirect to direct, y-axis claim strength from descriptive to consequential, definition claims fit official or standard sources, governance duties require policy or law text, artifact-derived charts require parsed registry data, and theory analogies require scholarly support plus caveats. The caption explains the reader task as follows: The claim-evidence quadrant helps reviewers distinguish low-risk definitional claims, governance duties, artifact-derived evidence, and high-caveat theory analogies before a manuscript sentence is treated as reviewable. Its reader value is to make x-axis evidence directness from indirect to direct, y-axis claim strength from descriptive to consequential, definition claims fit official or standard sources, and governance duties require policy or law text visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-synthetic-content-provenance-boundary">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-synthetic-content-provenance-boundary.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Source-backed conceptual schematic using NIST AI 100-4 to separate provenance, labeling…"><img
-src="../figures/mermaid/ageint-synthetic-content-provenance-boundary.png"
-alt="Mermaid diagram showing synthetic content intake, provenance metadata, label or watermark, detection check, audit record, affected-party redress, and a stop path for unverifiable media claims." aria-details="fig-ageint-synthetic-content-provenance-boundary-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 7: Source-backed conceptual
-schematic using NIST AI 100-4 to separate provenance, labeling,
-detection, testing, audit, and redress duties for generated visual and
-media claims. The captioned view belongs to the curriculum orientation
-and should be read as a map of Generated or altered content, Provenance
-metadata, Label / watermark when applicable, and Detection or review not
-proof of truth, not as a capability score or live-task
-instruction.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-synthetic-content-provenance-boundary.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Source-backed conceptual schematic using NIST AI 100-4 to separate provenance, labeling…"><img src="../figures/mermaid/ageint-synthetic-content-provenance-boundary.png" alt="Mermaid diagram showing synthetic content intake, provenance metadata, label or watermark, detection check, audit record, affected-party redress, and a stop path for unverifiable media claims." aria-details="fig-ageint-synthetic-content-provenance-boundary-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 7: Source-backed conceptual schematic using NIST AI 100-4 to separate provenance, labeling, detection, testing, audit, and redress duties for generated visual and media claims. The captioned view belongs to the curriculum orientation and should be read as a map of Generated or altered content, Provenance metadata, Label / watermark when applicable, and Detection or review not proof of truth, not as a capability score or live-task instruction.</figcaption>
 <details id="fig-ageint-synthetic-content-provenance-boundary-long-description" class="figure-long-description" data-figure-label="fig:ageint-synthetic-content-provenance-boundary"><summary>Detailed description of figure ageint synthetic content provenance boundary</summary><p>This diagram is assigned to the curriculum orientation and should be read as an accessible equivalent for Synthetic Content Provenance Boundary. The short alternative identifies the figure as: Mermaid diagram showing synthetic content intake, provenance metadata, label or watermark, detection check, audit record, affected-party redress, and a stop path for unverifiable media claims. The full visual conveys Generated or altered content, Provenance metadata, Label / watermark when applicable, Detection or review not proof of truth, Audit + maintenance NIST AI 100-4, Disclosure and redress where people are affected, Unknown source or missing chain, and Do not use as standalone evidence. The caption explains the reader task as follows: Source-backed conceptual schematic using NIST AI 100-4 to separate provenance, labeling, detection, testing, audit, and redress duties for generated visual and media claims. The captioned view belongs to the curriculum orientation and should be read as a map of Generated or altered content, Provenance metadata, Label / watermark when applicable, and Detection or review not proof of truth, not as a capability score or live-task instruction. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-si-tradecraft-opsec-cogsec-convergence">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-si-tradecraft-opsec-cogsec-convergence.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Source-backed architecture map showing four separate review lanes"><img
-src="../figures/mermaid/ageint-si-tradecraft-opsec-cogsec-convergence.png"
-alt="Mermaid architecture diagram with four domain lanes, required review evidence, a central claim and safety gate, an allowed source-backed classroom artifact, reader comparison cues, and stop or revise conditions for unsupported efficacy, autonomy, manipulation, or live targeting." aria-details="fig-ageint-si-tradecraft-opsec-cogsec-convergence-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 8: Source-backed architecture map
-showing four separate review lanes for synthetic intelligence, analytic
-tradecraft, OPSEC and zero-trust controls, and cognitive-security
-safeguards. The central gate requires direct source support, metadata,
-refresh evidence, and safety-boundary evidence before an allowed
-classroom artifact can be treated as source-backed; unsupported
-efficacy, autonomous judgment, manipulation, or live-target claims must
-stop or be revised.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-si-tradecraft-opsec-cogsec-convergence.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Source-backed architecture map showing four separate review lanes"><img src="../figures/mermaid/ageint-si-tradecraft-opsec-cogsec-convergence.png" alt="Mermaid architecture diagram with four domain lanes, required review evidence, a central claim and safety gate, an allowed source-backed classroom artifact, reader comparison cues, and stop or revise conditions for unsupported efficacy, autonomy, manipulation, or live targeting." aria-details="fig-ageint-si-tradecraft-opsec-cogsec-convergence-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 8: Source-backed architecture map showing four separate review lanes for synthetic intelligence, analytic tradecraft, OPSEC and zero-trust controls, and cognitive-security safeguards. The central gate requires direct source support, metadata, refresh evidence, and safety-boundary evidence before an allowed classroom artifact can be treated as source-backed; unsupported efficacy, autonomous judgment, manipulation, or live-target claims must stop or be revised.</figcaption>
 <details id="fig-ageint-si-tradecraft-opsec-cogsec-convergence-long-description" class="figure-long-description" data-figure-label="fig:ageint-si-tradecraft-opsec-cogsec-convergence"><summary>Detailed description of figure ageint si tradecraft opsec cogsec convergence</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for Synthetic Intelligence Tradecraft OPSEC Cognitive Security Convergence. The short alternative identifies the figure as: Mermaid architecture diagram with four domain lanes, required review evidence, a central claim and safety gate, an allowed source-backed classroom artifact, reader comparison cues, and stop or revise conditions for unsupported efficacy, autonomy, manipulation, or live targeting. The full visual conveys Four domain lanes, Synthetic intelligence LLM support synthetic media AI-DSS caveats, Analytic tradecraft sources assumptions alternatives confidence, OPSEC / zero trust critical information least privilege logs, Cognitive security provenance prebunking resilience limits, Required review evidence, Direct source support, and Lane + tier metadata. The caption explains the reader task as follows: Source-backed architecture map showing four separate review lanes for synthetic intelligence, analytic tradecraft, OPSEC and zero-trust controls, and cognitive-security safeguards. The central gate requires direct source support, metadata, refresh evidence, and safety-boundary evidence before an allowed classroom artifact can be treated as source-backed; unsupported efficacy, autonomous judgment, manipulation, or live-target claims must stop or be revised. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-citation-density">
-<a class="figure-full-size-link" href="../figures/python/ageint-citation-density.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Method-backed audit chart reporting direct external citation counts per generated module"><img src="../figures/python/ageint-citation-density.png"
-alt="Bar chart of direct citation counts by generated AGEINT module, used as a source-review workload signal rather than capability evidence. Labeled content highlights citation density categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-citation-density-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 9: Method-backed audit chart
-reporting direct external citation counts per generated module; labels,
-denominators, and counting rule come from the curriculum parser. In the
-curriculum orientation, it lets readers compare citation density
-categories, denominators, evidence lanes, limitations, and reviewer-use
-cautions so the visual functions as a traceable course aid rather than
-an unscoped assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-citation-density.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Method-backed audit chart reporting direct external citation counts per generated module"><img src="../figures/python/ageint-citation-density.png" alt="Bar chart of direct citation counts by generated AGEINT module, used as a source-review workload signal rather than capability evidence. Labeled content highlights citation density categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-citation-density-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 9: Method-backed audit chart reporting direct external citation counts per generated module; labels, denominators, and counting rule come from the curriculum parser. In the curriculum orientation, it lets readers compare citation density categories, denominators, evidence lanes, limitations, and reviewer-use cautions so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-ageint-citation-density-long-description" class="figure-long-description" data-figure-label="fig:ageint-citation-density"><summary>Detailed description of figure ageint citation density</summary><p>This data-visualization figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Citation Density. The short alternative identifies the figure as: Bar chart of direct citation counts by generated AGEINT module, used as a source-review workload signal rather than capability evidence. Labeled content highlights citation density categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the curriculum orientation. The full visual conveys citation density categories, denominators, evidence lanes, limitations, and reviewer-use cautions. The caption explains the reader task as follows: Method-backed audit chart reporting direct external citation counts per generated module; labels, denominators, and counting rule come from the curriculum parser. In the curriculum orientation, it lets readers compare citation density categories, denominators, evidence lanes, limitations, and reviewer-use cautions so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-safety-boundary-loop">
-<a class="figure-full-size-link" href="../figures/python/ageint-safety-boundary-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Conceptual governance schematic showing how accountable review, synthetic fixtures, human…"><img src="../figures/python/ageint-safety-boundary-loop.png"
-alt="Loop diagram showing defensive safety gates around AGEINT practice. Labeled content highlights safety boundary loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-safety-boundary-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 10: Conceptual governance
-schematic showing how accountable review, synthetic fixtures, human
-oversight, logging, and evidence-bounded practice stay connected. In the
-curriculum orientation, it lets readers compare safety boundary loop
-steps, decision gates, owner handoffs, refresh triggers, and closure
-evidence so the visual functions as a traceable course aid rather than
-an unscoped assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-safety-boundary-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Conceptual governance schematic showing how accountable review, synthetic fixtures, human…"><img src="../figures/python/ageint-safety-boundary-loop.png" alt="Loop diagram showing defensive safety gates around AGEINT practice. Labeled content highlights safety boundary loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-safety-boundary-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 10: Conceptual governance schematic showing how accountable review, synthetic fixtures, human oversight, logging, and evidence-bounded practice stay connected. In the curriculum orientation, it lets readers compare safety boundary loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-ageint-safety-boundary-loop-long-description" class="figure-long-description" data-figure-label="fig:ageint-safety-boundary-loop"><summary>Detailed description of figure ageint safety boundary loop</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Safety Boundary Loop. The short alternative identifies the figure as: Loop diagram showing defensive safety gates around AGEINT practice. Labeled content highlights safety boundary loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys safety boundary loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence. The caption explains the reader task as follows: Conceptual governance schematic showing how accountable review, synthetic fixtures, human oversight, logging, and evidence-bounded practice stay connected. In the curriculum orientation, it lets readers compare safety boundary loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-section-composability-matrix">
-<a class="figure-full-size-link" href="../figures/python/ageint-section-composability-matrix.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, The section composability matrix shows which reusable curriculum artifacts support each part."><img src="../figures/python/ageint-section-composability-matrix.png"
-alt="Matrix of AGEINT parts and reusable artifact types. Labeled content highlights section composability matrix fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-section-composability-matrix-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 11: The section composability
-matrix shows which reusable curriculum artifacts support each part. It
-is anchored to the curriculum orientation; use it to inspect section
-composability matrix fields, row and column obligations, source records,
-reviewer decisions, and closure evidence while preserving the
-distinction between curriculum structure, evidence boundary, and
-accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-section-composability-matrix.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, The section composability matrix shows which reusable curriculum artifacts support each part."><img src="../figures/python/ageint-section-composability-matrix.png" alt="Matrix of AGEINT parts and reusable artifact types. Labeled content highlights section composability matrix fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-section-composability-matrix-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 11: The section composability matrix shows which reusable curriculum artifacts support each part. It is anchored to the curriculum orientation; use it to inspect section composability matrix fields, row and column obligations, source records, reviewer decisions, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-section-composability-matrix-long-description" class="figure-long-description" data-figure-label="fig:ageint-section-composability-matrix"><summary>Detailed description of figure ageint section composability matrix</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Section Composability Matrix. The short alternative identifies the figure as: Matrix of AGEINT parts and reusable artifact types. Labeled content highlights section composability matrix fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys section composability matrix fields, row and column obligations, source records, reviewer decisions, and closure evidence. The caption explains the reader task as follows: The section composability matrix shows which reusable curriculum artifacts support each part. It is anchored to the curriculum orientation; use it to inspect section composability matrix fields, row and column obligations, source records, reviewer decisions, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-ai-compliance-map">
-<a class="figure-full-size-link" href="../figures/python/ageint-ai-compliance-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, Conceptual compliance matrix with rows as governance lanes"><img src="../figures/python/ageint-ai-compliance-map.png"
-alt="Conceptual matrix mapping governance lanes to source, rights, assurance, artifact, and refresh obligations. Labeled content highlights ai compliance map fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-ai-compliance-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 12: Conceptual compliance matrix
-with rows as governance lanes and columns as source, rights, assurance,
-artifact, and refresh obligations; color groups cells only. Its reader
-value is to make ai compliance map fields, row and column obligations,
-source records, reviewer decisions, and closure evidence visible at a
-glance, with the curriculum orientation as the source section and
-defensive review as the boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-ai-compliance-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, Conceptual compliance matrix with rows as governance lanes"><img src="../figures/python/ageint-ai-compliance-map.png" alt="Conceptual matrix mapping governance lanes to source, rights, assurance, artifact, and refresh obligations. Labeled content highlights ai compliance map fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-ai-compliance-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 12: Conceptual compliance matrix with rows as governance lanes and columns as source, rights, assurance, artifact, and refresh obligations; color groups cells only. Its reader value is to make ai compliance map fields, row and column obligations, source records, reviewer decisions, and closure evidence visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-ageint-ai-compliance-map-long-description" class="figure-long-description" data-figure-label="fig:ageint-ai-compliance-map"><summary>Detailed description of figure ageint ai compliance map</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT AI Compliance Map. The short alternative identifies the figure as: Conceptual matrix mapping governance lanes to source, rights, assurance, artifact, and refresh obligations. Labeled content highlights ai compliance map fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys ai compliance map fields, row and column obligations, source records, reviewer decisions, and closure evidence. The caption explains the reader task as follows: Conceptual compliance matrix with rows as governance lanes and columns as source, rights, assurance, artifact, and refresh obligations; color groups cells only. Its reader value is to make ai compliance map fields, row and column obligations, source records, reviewer decisions, and closure evidence visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-accessibility-workflow">
-<a class="figure-full-size-link" href="../figures/python/ageint-accessibility-workflow.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, The accessibility workflow joins WCAG, UDL, remediation, and refresh evidence."><img src="../figures/python/ageint-accessibility-workflow.png"
-alt="Loop diagram for AGEINT accessibility and UDL review. Labeled content highlights accessibility workflow steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-accessibility-workflow-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 13: The accessibility workflow
-joins WCAG, UDL, remediation, and refresh evidence. In the curriculum
-orientation, it lets readers compare accessibility workflow steps,
-decision gates, owner handoffs, refresh triggers, and closure evidence
-so the visual functions as a traceable course aid rather than an
-unscoped assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-accessibility-workflow.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, The accessibility workflow joins WCAG, UDL, remediation, and refresh evidence."><img src="../figures/python/ageint-accessibility-workflow.png" alt="Loop diagram for AGEINT accessibility and UDL review. Labeled content highlights accessibility workflow steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-accessibility-workflow-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 13: The accessibility workflow joins WCAG, UDL, remediation, and refresh evidence. In the curriculum orientation, it lets readers compare accessibility workflow steps, decision gates, owner handoffs, refresh triggers, and closure evidence so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-ageint-accessibility-workflow-long-description" class="figure-long-description" data-figure-label="fig:ageint-accessibility-workflow"><summary>Detailed description of figure ageint accessibility workflow</summary><p>This process-flow figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Accessibility Workflow. The short alternative identifies the figure as: Loop diagram for AGEINT accessibility and UDL review. Labeled content highlights accessibility workflow steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys accessibility workflow steps, decision gates, owner handoffs, refresh triggers, and closure evidence. The caption explains the reader task as follows: The accessibility workflow joins WCAG, UDL, remediation, and refresh evidence. In the curriculum orientation, it lets readers compare accessibility workflow steps, decision gates, owner handoffs, refresh triggers, and closure evidence so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-visual-accessibility-contract">
-<a class="figure-full-size-link" href="../figures/python/ageint-visual-accessibility-contract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, Source-backed accessibility contract mapping W3C WAI complex-image guidance, WCAG 2.2…"><img src="../figures/python/ageint-visual-accessibility-contract.png"
-alt="Matrix showing how short alt text, long descriptions, captions, direct visual labels, provenance, and rendered-output audits make AGEINT figures accessible and traceable. Labeled content highlights visual accessibility contract labels, source records, review gates, refresh cues, and reader-use boundaries, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-visual-accessibility-contract-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 14: Source-backed accessibility
-contract mapping W3C WAI complex-image guidance, WCAG 2.2
-non-text-content requirements, Section508 alternative-text and PDF
-checking guidance, and USWDS data-visualization guidance to AGEINT’s
-generated figure registry. It shows how each figure carries a caption,
-short alt text, long description, source section, provenance, and
-rendered-artifact validation before PDF or web use.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-visual-accessibility-contract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, Source-backed accessibility contract mapping W3C WAI complex-image guidance, WCAG 2.2…"><img src="../figures/python/ageint-visual-accessibility-contract.png" alt="Matrix showing how short alt text, long descriptions, captions, direct visual labels, provenance, and rendered-output audits make AGEINT figures accessible and traceable. Labeled content highlights visual accessibility contract labels, source records, review gates, refresh cues, and reader-use boundaries, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-visual-accessibility-contract-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 14: Source-backed accessibility contract mapping W3C WAI complex-image guidance, WCAG 2.2 non-text-content requirements, Section508 alternative-text and PDF checking guidance, and USWDS data-visualization guidance to AGEINT’s generated figure registry. It shows how each figure carries a caption, short alt text, long description, source section, provenance, and rendered-artifact validation before PDF or web use.</figcaption>
 <details id="fig-ageint-visual-accessibility-contract-long-description" class="figure-long-description" data-figure-label="fig:ageint-visual-accessibility-contract"><summary>Detailed description of figure ageint visual accessibility contract</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Visual Accessibility Contract. The short alternative identifies the figure as: Matrix showing how short alt text, long descriptions, captions, direct visual labels, provenance, and rendered-output audits make AGEINT figures accessible and traceable. Labeled content highlights visual accessibility contract labels, source records, review gates, refresh cues, and reader-use boundaries, with the visual tied back to the curriculum orientation. The full visual conveys visual accessibility contract labels, source records, review gates, refresh cues, and reader-use boundaries. The caption explains the reader task as follows: Source-backed accessibility contract mapping W3C WAI complex-image guidance, WCAG 2.2 non-text-content requirements, Section508 alternative-text and PDF checking guidance, and USWDS data-visualization guidance to AGEINT&#x27;s generated figure registry. It shows how each figure carries a caption, short alt text, long description, source section, provenance, and rendered-artifact validation before PDF or web use. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-visual-quality-audit-dashboard">
-<a class="figure-full-size-link" href="../figures/python/ageint-visual-quality-audit-dashboard.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, Machine-checkable dashboard for the generated figure pipeline."><img
-src="../figures/python/ageint-visual-quality-audit-dashboard.png"
-alt="Matrix-style dashboard listing AGEINT figure quality gates for readable assets, layout, reader text, metadata, provenance, and PDF or web link safety. Labeled content highlights visual quality audit dashboard fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-visual-quality-audit-dashboard-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 15: Machine-checkable dashboard
-for the generated figure pipeline. It summarizes the quality gates that
-every AGEINT visual must pass: readable PNG assets, square-normalized
-layout, informative captions, short alt text, long descriptions,
-embedded PNG metadata, local provenance, and rendered-output link
-safety. The companion machine-readable artifact is
-<code>output/figures/visual_quality_audit.json</code>.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-visual-quality-audit-dashboard.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, Machine-checkable dashboard for the generated figure pipeline."><img src="../figures/python/ageint-visual-quality-audit-dashboard.png" alt="Matrix-style dashboard listing AGEINT figure quality gates for readable assets, layout, reader text, metadata, provenance, and PDF or web link safety. Labeled content highlights visual quality audit dashboard fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-visual-quality-audit-dashboard-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 15: Machine-checkable dashboard for the generated figure pipeline. It summarizes the quality gates that every AGEINT visual must pass: readable PNG assets, square-normalized layout, informative captions, short alt text, long descriptions, embedded PNG metadata, local provenance, and rendered-output link safety. The companion machine-readable artifact is <code>output/figures/visual_quality_audit.json</code>.</figcaption>
 <details id="fig-ageint-visual-quality-audit-dashboard-long-description" class="figure-long-description" data-figure-label="fig:ageint-visual-quality-audit-dashboard"><summary>Detailed description of figure ageint visual quality audit dashboard</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Visual Quality Audit Dashboard. The short alternative identifies the figure as: Matrix-style dashboard listing AGEINT figure quality gates for readable assets, layout, reader text, metadata, provenance, and PDF or web link safety. Labeled content highlights visual quality audit dashboard fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys visual quality audit dashboard fields, row and column obligations, source records, reviewer decisions, and closure evidence. The caption explains the reader task as follows: Machine-checkable dashboard for the generated figure pipeline. It summarizes the quality gates that every AGEINT visual must pass: readable PNG assets, square-normalized layout, informative captions, short alt text, long descriptions, embedded PNG metadata, local provenance, and rendered-output link safety. The companion machine-readable artifact is `output/figures/visual_quality_audit.json`. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-artifact-evidence-control-loop">
-<a class="figure-full-size-link" href="../figures/python/ageint-artifact-evidence-control-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, Source-backed control-loop figure showing how AGEINT binds source-owned inputs, rebuilt…"><img
-src="../figures/python/ageint-artifact-evidence-control-loop.png"
-alt="Control matrix linking AGEINT source inputs, build outputs, citation counts, figure checks, PDF links, and evidence reports to validators and negative controls. Labeled content highlights artifact evidence control loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-artifact-evidence-control-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 16: Source-backed control-loop
-figure showing how AGEINT binds source-owned inputs, rebuilt manuscript
-files, citation inventory, figure registry metadata, PDF annotation
-audits, and current evidence reports so validators cannot certify a
-stale or partially copied artifact as complete. It is anchored to the
-curriculum orientation; use it to inspect artifact evidence control loop
-steps, decision gates, owner handoffs, refresh triggers, and closure
-evidence while preserving the distinction between curriculum structure,
-evidence boundary, and accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-artifact-evidence-control-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, Source-backed control-loop figure showing how AGEINT binds source-owned inputs, rebuilt…"><img src="../figures/python/ageint-artifact-evidence-control-loop.png" alt="Control matrix linking AGEINT source inputs, build outputs, citation counts, figure checks, PDF links, and evidence reports to validators and negative controls. Labeled content highlights artifact evidence control loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-artifact-evidence-control-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 16: Source-backed control-loop figure showing how AGEINT binds source-owned inputs, rebuilt manuscript files, citation inventory, figure registry metadata, PDF annotation audits, and current evidence reports so validators cannot certify a stale or partially copied artifact as complete. It is anchored to the curriculum orientation; use it to inspect artifact evidence control loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-artifact-evidence-control-loop-long-description" class="figure-long-description" data-figure-label="fig:ageint-artifact-evidence-control-loop"><summary>Detailed description of figure ageint artifact evidence control loop</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Artifact Evidence Control Loop. The short alternative identifies the figure as: Control matrix linking AGEINT source inputs, build outputs, citation counts, figure checks, PDF links, and evidence reports to validators and negative controls. Labeled content highlights artifact evidence control loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys artifact evidence control loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence. The caption explains the reader task as follows: Source-backed control-loop figure showing how AGEINT binds source-owned inputs, rebuilt manuscript files, citation inventory, figure registry metadata, PDF annotation audits, and current evidence reports so validators cannot certify a stale or partially copied artifact as complete. It is anchored to the curriculum orientation; use it to inspect artifact evidence control loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-scholarship-triangulation-map">
-<a class="figure-full-size-link" href="../figures/python/ageint-scholarship-triangulation-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, The scholarship triangulation map shows how generated AGEINT sections move from citation…"><img src="../figures/python/ageint-scholarship-triangulation-map.png"
-alt="Control matrix linking claim-bearing generated sections, source-guide citations, official and standards anchors, scholarly anchors, and hard-fail or review-warning verifier outcomes. Labeled content highlights scholarship triangulation map fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-scholarship-triangulation-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 17: The scholarship triangulation
-map shows how generated AGEINT sections move from citation presence
-through source-family classification, thin-support gates, single-family
-review warnings, and current artifact-evidence reports. Its reader value
-is to make scholarship triangulation map fields, row and column
-obligations, source records, reviewer decisions, and closure evidence
-visible at a glance, with the curriculum orientation as the source
-section and defensive review as the boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-scholarship-triangulation-map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, The scholarship triangulation map shows how generated AGEINT sections move from citation…"><img src="../figures/python/ageint-scholarship-triangulation-map.png" alt="Control matrix linking claim-bearing generated sections, source-guide citations, official and standards anchors, scholarly anchors, and hard-fail or review-warning verifier outcomes. Labeled content highlights scholarship triangulation map fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-scholarship-triangulation-map-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 17: The scholarship triangulation map shows how generated AGEINT sections move from citation presence through source-family classification, thin-support gates, single-family review warnings, and current artifact-evidence reports. Its reader value is to make scholarship triangulation map fields, row and column obligations, source records, reviewer decisions, and closure evidence visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-ageint-scholarship-triangulation-map-long-description" class="figure-long-description" data-figure-label="fig:ageint-scholarship-triangulation-map"><summary>Detailed description of figure ageint scholarship triangulation map</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Scholarship Triangulation Map. The short alternative identifies the figure as: Control matrix linking claim-bearing generated sections, source-guide citations, official and standards anchors, scholarly anchors, and hard-fail or review-warning verifier outcomes. Labeled content highlights scholarship triangulation map fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys scholarship triangulation map fields, row and column obligations, source records, reviewer decisions, and closure evidence. The caption explains the reader task as follows: The scholarship triangulation map shows how generated AGEINT sections move from citation presence through source-family classification, thin-support gates, single-family review warnings, and current artifact-evidence reports. Its reader value is to make scholarship triangulation map fields, row and column obligations, source records, reviewer decisions, and closure evidence visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-graphical-abstract">
-<a class="figure-full-size-link" href="../figures/python/ageint-graphical-abstract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 18, The Synthetic Tradecraft System Atlas replaces the former graphical abstract with a…"><img src="../figures/python/ageint-graphical-abstract.png"
-alt="Square system atlas for AGEINT. A dark source spine anchors locked reference keys and verified sources at the bottom. Discipline lanes for HUMINT, SIGINT, OSINT, GEOINT, FININT, cyber, cognitive security, and governance feed a central Synthetic Analytic Tradecraft core. Above it, bounded agentic assistance can retrieve, reason, structure, and hand off, but cannot approve external action. Around the system, verification and safety gates check citations, figures, metadata, PDF links, rights, and human review before any product is trusted." aria-details="fig-ageint-graphical-abstract-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 18: The Synthetic Tradecraft
-System Atlas replaces the former graphical abstract with a
-governed-system view of AGEINT. It shows the source spine as the
-evidence floor; intelligence disciplines as collection and context
-lanes; Synthetic Analytic Tradecraft as the central claim-making
-contract; bounded agentic assistance as a limited support layer; and
-verification, safety, and human-review gates as the outer assurance
-ring. The figure is a curriculum architecture map, not a claim that
-AGEINT has measured field capability or learning outcomes.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-graphical-abstract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 18, The Synthetic Tradecraft System Atlas replaces the former graphical abstract with a…"><img src="../figures/python/ageint-graphical-abstract.png" alt="Square system atlas for AGEINT. A dark source spine anchors locked reference keys and verified sources at the bottom. Discipline lanes for HUMINT, SIGINT, OSINT, GEOINT, FININT, cyber, cognitive security, and governance feed a central Synthetic Analytic Tradecraft core. Above it, bounded agentic assistance can retrieve, reason, structure, and hand off, but cannot approve external action. Around the system, verification and safety gates check citations, figures, metadata, PDF links, rights, and human review before any product is trusted." aria-details="fig-ageint-graphical-abstract-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 18: The Synthetic Tradecraft System Atlas replaces the former graphical abstract with a governed-system view of AGEINT. It shows the source spine as the evidence floor; intelligence disciplines as collection and context lanes; Synthetic Analytic Tradecraft as the central claim-making contract; bounded agentic assistance as a limited support layer; and verification, safety, and human-review gates as the outer assurance ring. The figure is a curriculum architecture map, not a claim that AGEINT has measured field capability or learning outcomes.</figcaption>
 <details id="fig-ageint-graphical-abstract-long-description" class="figure-long-description" data-figure-label="fig:ageint-graphical-abstract"><summary>Detailed description of figure ageint graphical abstract</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Synthetic Tradecraft System Atlas. The short alternative identifies the figure as: Square system atlas for AGEINT. A dark source spine anchors locked reference keys and verified sources at the bottom. Discipline lanes for HUMINT, SIGINT, OSINT, GEOINT, FININT, cyber, cognitive security, and governance feed a central Synthetic Analytic Tradecraft core. Above it, bounded agentic assistance can retrieve, reason, structure, and hand off, but cannot approve external action. Around the system, verification and safety gates check citations, figures, metadata, PDF links, rights, and human review before any product is trusted. The full visual conveys graphical abstract atlas labels, source records, review gates, refresh cues, and reader-use boundaries. The caption explains the reader task as follows: The Synthetic Tradecraft System Atlas replaces the former graphical abstract with a governed-system view of AGEINT. It shows the source spine as the evidence floor; intelligence disciplines as collection and context lanes; Synthetic Analytic Tradecraft as the central claim-making contract; bounded agentic assistance as a limited support layer; and verification, safety, and human-review gates as the outer assurance ring. The figure is a curriculum architecture map, not a claim that AGEINT has measured field capability or learning outcomes. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-synthetic-tradecraft-method-contract">
-<a class="figure-full-size-link" href="../figures/python/ageint-synthetic-tradecraft-method-contract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 19, The method-contract figure makes AGEINT’s Synthetic Analytic Tradecraft claim falsifiable."><img
-src="../figures/python/ageint-synthetic-tradecraft-method-contract.png"
-alt="Control matrix connecting source families, synthetic fixtures, analytic claim fields, negative controls, reviewer challenge, and artifact evidence for AGEINT Synthetic Analytic Tradecraft. Labeled content highlights synthetic tradecraft method contract labels, source records, review gates, refresh cues, and reader-use boundaries, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-synthetic-tradecraft-method-contract-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 19: The method-contract figure
-makes AGEINT’s Synthetic Analytic Tradecraft claim falsifiable. It links
-source-family triangulation, synthetic fixtures, analytic field
-separation, negative-control testing, reviewer challenge, and
-artifact-evidence reports so early manuscript claims remain method
-commitments rather than prestige language. Its reader value is to make
-synthetic tradecraft method contract labels, source records, review
-gates, refresh cues, and reader-use boundaries visible at a glance, with
-the curriculum orientation as the source section and defensive review as
-the boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-synthetic-tradecraft-method-contract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 19, The method-contract figure makes AGEINT’s Synthetic Analytic Tradecraft claim falsifiable."><img src="../figures/python/ageint-synthetic-tradecraft-method-contract.png" alt="Control matrix connecting source families, synthetic fixtures, analytic claim fields, negative controls, reviewer challenge, and artifact evidence for AGEINT Synthetic Analytic Tradecraft. Labeled content highlights synthetic tradecraft method contract labels, source records, review gates, refresh cues, and reader-use boundaries, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-synthetic-tradecraft-method-contract-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 19: The method-contract figure makes AGEINT’s Synthetic Analytic Tradecraft claim falsifiable. It links source-family triangulation, synthetic fixtures, analytic field separation, negative-control testing, reviewer challenge, and artifact-evidence reports so early manuscript claims remain method commitments rather than prestige language. Its reader value is to make synthetic tradecraft method contract labels, source records, review gates, refresh cues, and reader-use boundaries visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-ageint-synthetic-tradecraft-method-contract-long-description" class="figure-long-description" data-figure-label="fig:ageint-synthetic-tradecraft-method-contract"><summary>Detailed description of figure ageint synthetic tradecraft method contract</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for Synthetic Analytic Tradecraft Method Contract. The short alternative identifies the figure as: Control matrix connecting source families, synthetic fixtures, analytic claim fields, negative controls, reviewer challenge, and artifact evidence for AGEINT Synthetic Analytic Tradecraft. Labeled content highlights synthetic tradecraft method contract labels, source records, review gates, refresh cues, and reader-use boundaries, with the visual tied back to the curriculum orientation. The full visual conveys synthetic tradecraft method contract labels, source records, review gates, refresh cues, and reader-use boundaries. The caption explains the reader task as follows: The method-contract figure makes AGEINT&#x27;s Synthetic Analytic Tradecraft claim falsifiable. It links source-family triangulation, synthetic fixtures, analytic field separation, negative-control testing, reviewer challenge, and artifact-evidence reports so early manuscript claims remain method commitments rather than prestige language. Its reader value is to make synthetic tradecraft method contract labels, source records, review gates, refresh cues, and reader-use boundaries visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-analysis-validation-matrix">
-<a class="figure-full-size-link" href="../figures/python/ageint-analysis-validation-matrix.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 20, The analysis-validation matrix makes the manuscript’s scholarship"><img src="../figures/python/ageint-analysis-validation-matrix.png"
-alt="Matrix connecting AGEINT claim classes to evidence packets, validation questions, failure conditions, and reviewer dispositions for manuscript analysis validation. Labeled content highlights analysis validation matrix fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-analysis-validation-matrix-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 20: The analysis-validation matrix
-makes the manuscript’s scholarship and assurance claims reviewable by
-class. It separates design guidance, empirical or evaluation claims,
-governance claims, figure/readability claims, rendered-artifact
-readiness claims, and reviewer disposition claims so each one has a
-required evidence packet, validation question, failure condition, and
-remediation path.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-analysis-validation-matrix.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 20, The analysis-validation matrix makes the manuscript’s scholarship"><img src="../figures/python/ageint-analysis-validation-matrix.png" alt="Matrix connecting AGEINT claim classes to evidence packets, validation questions, failure conditions, and reviewer dispositions for manuscript analysis validation. Labeled content highlights analysis validation matrix fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-analysis-validation-matrix-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 20: The analysis-validation matrix makes the manuscript’s scholarship and assurance claims reviewable by class. It separates design guidance, empirical or evaluation claims, governance claims, figure/readability claims, rendered-artifact readiness claims, and reviewer disposition claims so each one has a required evidence packet, validation question, failure condition, and remediation path.</figcaption>
 <details id="fig-ageint-analysis-validation-matrix-long-description" class="figure-long-description" data-figure-label="fig:ageint-analysis-validation-matrix"><summary>Detailed description of figure ageint analysis validation matrix</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Analysis Validation Matrix. The short alternative identifies the figure as: Matrix connecting AGEINT claim classes to evidence packets, validation questions, failure conditions, and reviewer dispositions for manuscript analysis validation. Labeled content highlights analysis validation matrix fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys analysis validation matrix fields, row and column obligations, source records, reviewer decisions, and closure evidence. The caption explains the reader task as follows: The analysis-validation matrix makes the manuscript&#x27;s scholarship and assurance claims reviewable by class. It separates design guidance, empirical or evaluation claims, governance claims, figure/readability claims, rendered-artifact readiness claims, and reviewer disposition claims so each one has a required evidence packet, validation question, failure condition, and remediation path. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-analysis-validation-family-coverage">
-<a class="figure-full-size-link" href="../figures/python/ageint-analysis-validation-family-coverage.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 21, The analysis-validation family-coverage figure closes the gap between method prose"><img
-src="../figures/python/ageint-analysis-validation-family-coverage.png"
-alt="Matrix mapping AGEINT claim-bearing manuscript families to analysis validation lanes, evidence signals, and failure signals. Labeled content highlights analysis validation family coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-analysis-validation-family-coverage-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 21: The analysis-validation
-family-coverage figure closes the gap between method prose and generated
-manuscript structure. It maps each claim-bearing manuscript family to a
-canonical analysis-validation lane, the evidence signal that should be
-present, and the failure signal that should block local readiness if a
-family becomes claim-bearing without a review class.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-analysis-validation-family-coverage.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 21, The analysis-validation family-coverage figure closes the gap between method prose"><img src="../figures/python/ageint-analysis-validation-family-coverage.png" alt="Matrix mapping AGEINT claim-bearing manuscript families to analysis validation lanes, evidence signals, and failure signals. Labeled content highlights analysis validation family coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-analysis-validation-family-coverage-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 21: The analysis-validation family-coverage figure closes the gap between method prose and generated manuscript structure. It maps each claim-bearing manuscript family to a canonical analysis-validation lane, the evidence signal that should be present, and the failure signal that should block local readiness if a family becomes claim-bearing without a review class.</figcaption>
 <details id="fig-ageint-analysis-validation-family-coverage-long-description" class="figure-long-description" data-figure-label="fig:ageint-analysis-validation-family-coverage"><summary>Detailed description of figure ageint analysis validation family coverage</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Analysis Validation Family Coverage. The short alternative identifies the figure as: Matrix mapping AGEINT claim-bearing manuscript families to analysis validation lanes, evidence signals, and failure signals. Labeled content highlights analysis validation family coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the curriculum orientation. The full visual conveys analysis validation family coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions. The caption explains the reader task as follows: The analysis-validation family-coverage figure closes the gap between method prose and generated manuscript structure. It maps each claim-bearing manuscript family to a canonical analysis-validation lane, the evidence signal that should be present, and the failure signal that should block local readiness if a family becomes claim-bearing without a review class. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-source-metadata-integrity">
-<a class="figure-full-size-link" href="../figures/python/ageint-source-metadata-integrity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 22, The source metadata integrity figure makes the anchor-lane hardening contract visible to…"><img src="../figures/python/ageint-source-metadata-integrity.png"
-alt="Dashboard showing AGEINT source metadata coverage across the local anchor denominator, explicit source lanes and tiers, refresh cadence fields, reviewer action cues, and fail-closed artifact-evidence checks." aria-details="fig-ageint-source-metadata-integrity-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 22: The source metadata integrity
-figure makes the anchor-lane hardening contract visible to reviewers. It
-separates curated intelligence anchors, source-quality support anchors,
-explicit lane and tier fields, refresh cadence evidence, denominator
-context, reviewer action, and the artifact-evidence manifest failure
-path so source rows cannot silently fall back to broad domain or
-source-type semantics while the rendered PDF still appears locally
-ready. Read it as local metadata telemetry, not a quality score for the
-cited sources.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-source-metadata-integrity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 22, The source metadata integrity figure makes the anchor-lane hardening contract visible to…"><img src="../figures/python/ageint-source-metadata-integrity.png" alt="Dashboard showing AGEINT source metadata coverage across the local anchor denominator, explicit source lanes and tiers, refresh cadence fields, reviewer action cues, and fail-closed artifact-evidence checks." aria-details="fig-ageint-source-metadata-integrity-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 22: The source metadata integrity figure makes the anchor-lane hardening contract visible to reviewers. It separates curated intelligence anchors, source-quality support anchors, explicit lane and tier fields, refresh cadence evidence, denominator context, reviewer action, and the artifact-evidence manifest failure path so source rows cannot silently fall back to broad domain or source-type semantics while the rendered PDF still appears locally ready. Read it as local metadata telemetry, not a quality score for the cited sources.</figcaption>
 <details id="fig-ageint-source-metadata-integrity-long-description" class="figure-long-description" data-figure-label="fig:ageint-source-metadata-integrity"><summary>Detailed description of figure ageint source metadata integrity</summary><p>This data-visualization figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Source Metadata Integrity. The short alternative identifies the figure as: Dashboard showing AGEINT source metadata coverage across the local anchor denominator, explicit source lanes and tiers, refresh cadence fields, reviewer action cues, and fail-closed artifact-evidence checks. The full visual conveys source metadata denominator, explicit lane and tier fields, checked_as_of and refresh-cadence evidence, source_metadata_ok failure path, reviewer metadata checks, and the limit that the counts are local telemetry rather than source-quality scores. The caption explains the reader task as follows: The source metadata integrity figure makes the anchor-lane hardening contract visible to reviewers. It separates curated intelligence anchors, source-quality support anchors, explicit lane and tier fields, refresh cadence evidence, denominator context, reviewer action, and the artifact-evidence manifest failure path so source rows cannot silently fall back to broad domain or source-type semantics while the rendered PDF still appears locally ready. Read it as local metadata telemetry, not a quality score for the cited sources. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-claim-calibration-and-visual-semantics">
-<a class="figure-full-size-link" href="../figures/python/ageint-claim-calibration-and-visual-semantics.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 23, The claim-calibration verifier figure makes the final RedTeam/Science hardening layer…"><img
-src="../figures/python/ageint-claim-calibration-and-visual-semantics.png"
-alt="Dashboard linking claim calibration, source-support strength, formalism limits, visualization semantics, negative controls, denominator context, reviewer action cues, and the artifact-evidence manifest gate. Labeled content highlights claim-calibration triggers, required evidence lanes, weak-source separation, formalism limits, visual-semantic metadata, fail-closed artifact gates, reviewer revision actions, and the limit that the map is not a capability score or measured performance claim, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-claim-calibration-and-visual-semantics-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 23: The claim-calibration verifier
-figure makes the final RedTeam/Science hardening layer visible:
-high-risk manuscript claims are separated into empirical, governance,
-visualization, artifact-readiness, safety, and formalism lanes; each
-lane must show direct support or explicit boundary language; weak
-source-guide context cannot carry measured-performance or statistical
-claims alone; and figure metadata must state semantic role, evidence
-role, quantitative status, denominator, counting rule, reviewer action,
-and interpretation limit before the artifact-evidence manifest can pass.
-Compare the local manuscript, registry, source-support, and report
-surfaces as reviewer inputs; do not read the visual as a score,
-benchmark, or empirical performance claim.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-claim-calibration-and-visual-semantics.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 23, The claim-calibration verifier figure makes the final RedTeam/Science hardening layer…"><img src="../figures/python/ageint-claim-calibration-and-visual-semantics.png" alt="Dashboard linking claim calibration, source-support strength, formalism limits, visualization semantics, negative controls, denominator context, reviewer action cues, and the artifact-evidence manifest gate. Labeled content highlights claim-calibration triggers, required evidence lanes, weak-source separation, formalism limits, visual-semantic metadata, fail-closed artifact gates, reviewer revision actions, and the limit that the map is not a capability score or measured performance claim, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-claim-calibration-and-visual-semantics-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 23: The claim-calibration verifier figure makes the final RedTeam/Science hardening layer visible: high-risk manuscript claims are separated into empirical, governance, visualization, artifact-readiness, safety, and formalism lanes; each lane must show direct support or explicit boundary language; weak source-guide context cannot carry measured-performance or statistical claims alone; and figure metadata must state semantic role, evidence role, quantitative status, denominator, counting rule, reviewer action, and interpretation limit before the artifact-evidence manifest can pass. Compare the local manuscript, registry, source-support, and report surfaces as reviewer inputs; do not read the visual as a score, benchmark, or empirical performance claim.</figcaption>
 <details id="fig-ageint-claim-calibration-and-visual-semantics-long-description" class="figure-long-description" data-figure-label="fig:ageint-claim-calibration-and-visual-semantics"><summary>Detailed description of figure ageint claim calibration and visual semantics</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Claim Calibration and Visual Semantics. The short alternative identifies the figure as: Dashboard linking claim calibration, source-support strength, formalism limits, visualization semantics, negative controls, denominator context, reviewer action cues, and the artifact-evidence manifest gate. Labeled content highlights claim-calibration triggers, required evidence lanes, weak-source separation, formalism limits, visual-semantic metadata, fail-closed artifact gates, reviewer revision actions, and the limit that the map is not a capability score or measured performance claim, with the visual tied back to the curriculum orientation. The full visual conveys claim-calibration triggers, required evidence lanes, weak-source separation, formalism limits, visual-semantic metadata, fail-closed artifact gates, reviewer revision actions, and the limit that the map is not a capability score or measured performance claim. The caption explains the reader task as follows: The claim-calibration verifier figure makes the final RedTeam/Science hardening layer visible: high-risk manuscript claims are separated into empirical, governance, visualization, artifact-readiness, safety, and formalism lanes; each lane must show direct support or explicit boundary language; weak source-guide context cannot carry measured-performance or statistical claims alone; and figure metadata must state semantic role, evidence role, quantitative status, denominator, counting rule, reviewer action, and interpretation limit before the artifact-evidence manifest can pass. Compare the local manuscript, registry, source-support, and report surfaces as reviewer inputs; do not read the visual as a score, benchmark, or empirical performance claim. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-procurement-oversight-loop">
-<a class="figure-full-size-link" href="../figures/python/ageint-procurement-oversight-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 24, The procurement oversight loop connects need, transparency, criteria, contract controls"><img src="../figures/python/ageint-procurement-oversight-loop.png"
-alt="Loop diagram for AGEINT procurement and vendor oversight. Labeled content highlights procurement oversight loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-procurement-oversight-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 24: The procurement oversight loop
-connects need, transparency, criteria, contract controls, and lifecycle
-monitoring. It is anchored to the curriculum orientation; use it to
-inspect procurement oversight loop steps, decision gates, owner
-handoffs, refresh triggers, and closure evidence while preserving the
-distinction between curriculum structure, evidence boundary, and
-accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-procurement-oversight-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 24, The procurement oversight loop connects need, transparency, criteria, contract controls"><img src="../figures/python/ageint-procurement-oversight-loop.png" alt="Loop diagram for AGEINT procurement and vendor oversight. Labeled content highlights procurement oversight loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-procurement-oversight-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 24: The procurement oversight loop connects need, transparency, criteria, contract controls, and lifecycle monitoring. It is anchored to the curriculum orientation; use it to inspect procurement oversight loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-procurement-oversight-loop-long-description" class="figure-long-description" data-figure-label="fig:ageint-procurement-oversight-loop"><summary>Detailed description of figure ageint procurement oversight loop</summary><p>This process-flow figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Procurement Oversight Loop. The short alternative identifies the figure as: Loop diagram for AGEINT procurement and vendor oversight. Labeled content highlights procurement oversight loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys procurement oversight loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence. The caption explains the reader task as follows: The procurement oversight loop connects need, transparency, criteria, contract controls, and lifecycle monitoring. It is anchored to the curriculum orientation; use it to inspect procurement oversight loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-public-ai-register-lifecycle">
-<a class="figure-full-size-link" href="../figures/python/ageint-public-ai-register-lifecycle.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 25, The public AI register lifecycle keeps use-case purpose, impact review, publication, feedback"><img src="../figures/python/ageint-public-ai-register-lifecycle.png"
-alt="Loop diagram for AGEINT public AI register and transparency lifecycle. Labeled content highlights public ai register lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-public-ai-register-lifecycle-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 25: The public AI register
-lifecycle keeps use-case purpose, impact review, publication, feedback,
-and refresh visible. Its reader value is to make public ai register
-lifecycle steps, decision gates, owner handoffs, refresh triggers, and
-closure evidence visible at a glance, with the curriculum orientation as
-the source section and defensive review as the boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-public-ai-register-lifecycle.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 25, The public AI register lifecycle keeps use-case purpose, impact review, publication, feedback"><img src="../figures/python/ageint-public-ai-register-lifecycle.png" alt="Loop diagram for AGEINT public AI register and transparency lifecycle. Labeled content highlights public ai register lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-public-ai-register-lifecycle-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 25: The public AI register lifecycle keeps use-case purpose, impact review, publication, feedback, and refresh visible. Its reader value is to make public ai register lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-ageint-public-ai-register-lifecycle-long-description" class="figure-long-description" data-figure-label="fig:ageint-public-ai-register-lifecycle"><summary>Detailed description of figure ageint public ai register lifecycle</summary><p>This process-flow figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Public AI Register Lifecycle. The short alternative identifies the figure as: Loop diagram for AGEINT public AI register and transparency lifecycle. Labeled content highlights public ai register lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys public ai register lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence. The caption explains the reader task as follows: The public AI register lifecycle keeps use-case purpose, impact review, publication, feedback, and refresh visible. Its reader value is to make public ai register lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-model-dataset-card">
-<a class="figure-full-size-link" href="../figures/python/ageint-model-dataset-card.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 26, The model and dataset card keeps purpose, provenance, collection process, evaluation…"><img src="../figures/python/ageint-model-dataset-card.png"
-alt="Matrix showing AGEINT model-card and dataset-card fields for intended use, provenance, composition limits, evaluation caveats, lifecycle controls, and review gates. Labeled content highlights model dataset card fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-model-dataset-card-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 26: The model and dataset card
-keeps purpose, provenance, collection process, evaluation caveats,
-lifecycle controls, and review ownership visible for model and dataset
-claims. It is anchored to the curriculum orientation; use it to inspect
-model dataset card fields, row and column obligations, source records,
-reviewer decisions, and closure evidence while preserving the
-distinction between curriculum structure, evidence boundary, and
-accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-model-dataset-card.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 26, The model and dataset card keeps purpose, provenance, collection process, evaluation…"><img src="../figures/python/ageint-model-dataset-card.png" alt="Matrix showing AGEINT model-card and dataset-card fields for intended use, provenance, composition limits, evaluation caveats, lifecycle controls, and review gates. Labeled content highlights model dataset card fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-model-dataset-card-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 26: The model and dataset card keeps purpose, provenance, collection process, evaluation caveats, lifecycle controls, and review ownership visible for model and dataset claims. It is anchored to the curriculum orientation; use it to inspect model dataset card fields, row and column obligations, source records, reviewer decisions, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-model-dataset-card-long-description" class="figure-long-description" data-figure-label="fig:ageint-model-dataset-card"><summary>Detailed description of figure ageint model dataset card</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Model and Dataset Card. The short alternative identifies the figure as: Matrix showing AGEINT model-card and dataset-card fields for intended use, provenance, composition limits, evaluation caveats, lifecycle controls, and review gates. Labeled content highlights model dataset card fields, row and column obligations, source records, reviewer decisions, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys model dataset card fields, row and column obligations, source records, reviewer decisions, and closure evidence. The caption explains the reader task as follows: The model and dataset card keeps purpose, provenance, collection process, evaluation caveats, lifecycle controls, and review ownership visible for model and dataset claims. It is anchored to the curriculum orientation; use it to inspect model dataset card fields, row and column obligations, source records, reviewer decisions, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-agentic-intelligence-boundary">
-<a class="figure-full-size-link" href="../figures/python/ageint-agentic-intelligence-boundary.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 27, The boundary-control matrix shows how purpose, tool permissions, data access, human review…"><img src="../figures/python/ageint-agentic-intelligence-boundary.png"
-alt="Matrix showing AGEINT agentic boundary controls across assist, approve, block, and recover states. Labeled content highlights agentic intelligence boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-agentic-intelligence-boundary-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 27: The boundary-control matrix
-shows how purpose, tool permissions, data access, human review, logging,
-and rollback constrain agentic assistance before any external action can
-occur. In the curriculum orientation, it lets readers compare agentic
-intelligence boundary categories, denominators, evidence lanes,
-limitations, and reviewer-use cautions so the visual functions as a
-traceable course aid rather than an unscoped assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-agentic-intelligence-boundary.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 27, The boundary-control matrix shows how purpose, tool permissions, data access, human review…"><img src="../figures/python/ageint-agentic-intelligence-boundary.png" alt="Matrix showing AGEINT agentic boundary controls across assist, approve, block, and recover states. Labeled content highlights agentic intelligence boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-agentic-intelligence-boundary-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 27: The boundary-control matrix shows how purpose, tool permissions, data access, human review, logging, and rollback constrain agentic assistance before any external action can occur. In the curriculum orientation, it lets readers compare agentic intelligence boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-ageint-agentic-intelligence-boundary-long-description" class="figure-long-description" data-figure-label="fig:ageint-agentic-intelligence-boundary"><summary>Detailed description of figure ageint agentic intelligence boundary</summary><p>This matrix-style figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Agentic Intelligence Boundary Controls. The short alternative identifies the figure as: Matrix showing AGEINT agentic boundary controls across assist, approve, block, and recover states. Labeled content highlights agentic intelligence boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the curriculum orientation. The full visual conveys agentic intelligence boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions. The caption explains the reader task as follows: The boundary-control matrix shows how purpose, tool permissions, data access, human review, logging, and rollback constrain agentic assistance before any external action can occur. In the curriculum orientation, it lets readers compare agentic intelligence boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-transparency-notice-flow">
-<a class="figure-full-size-link" href="../figures/python/ageint-transparency-notice-flow.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 28, The transparency notice flow links public purpose, tool"><img src="../figures/python/ageint-transparency-notice-flow.png"
-alt="Loop diagram for AGEINT transparency notice preparation. Labeled content highlights transparency notice flow steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-transparency-notice-flow-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 28: The transparency notice flow
-links public purpose, tool and data summary, impact review, and
-publication decisions. The captioned view belongs to the curriculum
-orientation and should be read as a map of transparency notice flow
-steps, decision gates, owner handoffs, refresh triggers, and closure
-evidence, not as a capability score or live-task
-instruction.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-transparency-notice-flow.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 28, The transparency notice flow links public purpose, tool"><img src="../figures/python/ageint-transparency-notice-flow.png" alt="Loop diagram for AGEINT transparency notice preparation. Labeled content highlights transparency notice flow steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-transparency-notice-flow-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 28: The transparency notice flow links public purpose, tool and data summary, impact review, and publication decisions. The captioned view belongs to the curriculum orientation and should be read as a map of transparency notice flow steps, decision gates, owner handoffs, refresh triggers, and closure evidence, not as a capability score or live-task instruction.</figcaption>
 <details id="fig-ageint-transparency-notice-flow-long-description" class="figure-long-description" data-figure-label="fig:ageint-transparency-notice-flow"><summary>Detailed description of figure ageint transparency notice flow</summary><p>This process-flow figure is assigned to the curriculum orientation and should be read as an accessible equivalent for AGEINT Transparency Notice Flow. The short alternative identifies the figure as: Loop diagram for AGEINT transparency notice preparation. Labeled content highlights transparency notice flow steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the curriculum orientation. The full visual conveys transparency notice flow steps, decision gates, owner handoffs, refresh triggers, and closure evidence. The caption explains the reader task as follows: The transparency notice flow links public purpose, tool and data summary, impact review, and publication decisions. The captioned view belongs to the curriculum orientation and should be read as a map of transparency notice flow steps, decision gates, owner handoffs, refresh triggers, and closure evidence, not as a capability score or live-task instruction. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-visual-provenance-plate">
-<a class="figure-full-size-link" href="../figures/ai/ageint-visual-provenance-plate.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 29, Deterministic teaching plate showing how AGEINT visual assets preserve local source…"><img src="../figures/ai/ageint-visual-provenance-plate.png"
-alt="Deterministic teaching plate with local source, renderer, hash record, caption and alt text, and reviewer check zones connected into a provenance record. Labeled content highlights Local source, Renderer, Hash record, Caption and alt text, and Reviewer check, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-visual-provenance-plate-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 29: Deterministic teaching plate
-showing how AGEINT visual assets preserve local source, renderer, hash,
-caption, and review metadata before manuscript use. Its reader value is
-to make Local source, Renderer, Hash record, and Caption and alt text
-visible at a glance, with the curriculum orientation as the source
-section and defensive review as the boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/ai/ageint-visual-provenance-plate.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 29, Deterministic teaching plate showing how AGEINT visual assets preserve local source…"><img src="../figures/ai/ageint-visual-provenance-plate.png" alt="Deterministic teaching plate with local source, renderer, hash record, caption and alt text, and reviewer check zones connected into a provenance record. Labeled content highlights Local source, Renderer, Hash record, Caption and alt text, and Reviewer check, with the visual tied back to the curriculum orientation." aria-details="fig-ageint-visual-provenance-plate-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 29: Deterministic teaching plate showing how AGEINT visual assets preserve local source, renderer, hash, caption, and review metadata before manuscript use. Its reader value is to make Local source, Renderer, Hash record, and Caption and alt text visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-ageint-visual-provenance-plate-long-description" class="figure-long-description" data-figure-label="fig:ageint-visual-provenance-plate"><summary>Detailed description of figure ageint visual provenance plate</summary><p>This synthetic concept plate is assigned to the curriculum orientation and should be read as an accessible equivalent for Visual Provenance Teaching Plate. The short alternative identifies the figure as: Deterministic teaching plate with local source, renderer, hash record, caption and alt text, and reviewer check zones connected into a provenance record. Labeled content highlights Local source, Renderer, Hash record, Caption and alt text, and Reviewer check, with the visual tied back to the curriculum orientation. The full visual conveys Local source, Renderer, Hash record, Caption and alt text, and Reviewer check. The caption explains the reader task as follows: Deterministic teaching plate showing how AGEINT visual assets preserve local source, renderer, hash, caption, and review metadata before manuscript use. Its reader value is to make Local source, Renderer, Hash record, and Caption and alt text visible at a glance, with the curriculum orientation as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 </main>
 </body>

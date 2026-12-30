@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,187 +807,42 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h2 data-number="26.3"
-id="financial-intelligence-finint-assurance-handoff-evidence-governance-refresh-and-capstone"><span
-class="header-section-number">26.3</span> Financial Intelligence
-(FININT) assurance handoff: evidence, governance, refresh, and
-capstone</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
-<h3 data-number="26.3.1"
-id="financial-intelligence-finint-evidence-contract-source-spine-verified-anchors-transfer-architecture-and-claim-limits"><span
-class="header-section-number">26.3.1</span> Financial Intelligence
-(FININT) evidence contract: source spine, verified anchors, transfer
-architecture, and claim limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
-<h3 data-number="26.3.2"
-id="financial-intelligence-finint-transfer-architecture-module-inputs-outputs-and-review-boundary"><span
-class="header-section-number">26.3.2</span> Financial Intelligence
-(FININT) transfer architecture: module inputs, outputs, and review
-boundary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
-<h4 data-number="26.3.2.1"
-id="financial-intelligence-finint-lineage-and-source-tradition-profile-concepts-and-first-anchors"><span
-class="header-section-number">26.3.2.1</span> Financial Intelligence
-(FININT) lineage and source tradition: profile, concepts, and first
-anchors</h4>
-<p>This sits in the <strong>Financial Intelligence and Economic-Security
-Due Diligence</strong> lineage: defensive economic intelligence that
-links financial-crime signals, sanctions programs, export controls,
-beneficial-ownership uncertainty, and supply-chain due diligence to
-lawful compliance and policy analysis. <span class="citation"
-data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>; <span class="citation"
-data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>.</p>
-<h4 data-number="26.3.2.2"
-id="financial-intelligence-finint-working-model-inputs-constraints-transforms-outputs-and-oversight"><span
-class="header-section-number">26.3.2.2</span> Financial Intelligence
-(FININT) working model: inputs, constraints, transforms, outputs, and
-oversight</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
-<p>The work is modeled as inputs, constraints, transforms, outputs,
-feedback, and oversight for <strong>FININT Foundations: Collection,
-Analysis, Reporting; Financial due-diligence typology exercise using
-synthetic records and compliance boundaries</strong>, with provenance
-and reviewability throughout.</p>
-<h4 data-number="26.3.2.3"
-id="financial-intelligence-finint-knowledge-architecture-inputs-transforms-outputs-and-failure-checks"><span
-class="header-section-number">26.3.2.3</span> Financial Intelligence
-(FININT) knowledge architecture: inputs, transforms, outputs, and
-failure checks</h4>
+<h2 data-number="26.3" id="financial-intelligence-finint-assurance-handoff-evidence-governance-refresh-and-capstone"><span class="header-section-number">26.3</span> Financial Intelligence (FININT) assurance handoff: evidence, governance, refresh, and capstone</h2>
+<p><strong>Evidence anchor.</strong> <a href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
+<h3 data-number="26.3.1" id="financial-intelligence-finint-evidence-contract-source-spine-verified-anchors-transfer-architecture-and-claim-limits"><span class="header-section-number">26.3.1</span> Financial Intelligence (FININT) evidence contract: source spine, verified anchors, transfer architecture, and claim limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
+<h3 data-number="26.3.2" id="financial-intelligence-finint-transfer-architecture-module-inputs-outputs-and-review-boundary"><span class="header-section-number">26.3.2</span> Financial Intelligence (FININT) transfer architecture: module inputs, outputs, and review boundary</h3>
+<p><strong>Evidence anchor.</strong> <a href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
+<h4 data-number="26.3.2.1" id="financial-intelligence-finint-lineage-and-source-tradition-profile-concepts-and-first-anchors"><span class="header-section-number">26.3.2.1</span> Financial Intelligence (FININT) lineage and source tradition: profile, concepts, and first anchors</h4>
+<p>This sits in the <strong>Financial Intelligence and Economic-Security Due Diligence</strong> lineage: defensive economic intelligence that links financial-crime signals, sanctions programs, export controls, beneficial-ownership uncertainty, and supply-chain due diligence to lawful compliance and policy analysis. <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>.</p>
+<h4 data-number="26.3.2.2" id="financial-intelligence-finint-working-model-inputs-constraints-transforms-outputs-and-oversight"><span class="header-section-number">26.3.2.2</span> Financial Intelligence (FININT) working model: inputs, constraints, transforms, outputs, and oversight</h4>
+<p><strong>Evidence anchor.</strong> <a href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
+<p>The work is modeled as inputs, constraints, transforms, outputs, feedback, and oversight for <strong>FININT Foundations: Collection, Analysis, Reporting; Financial due-diligence typology exercise using synthetic records and compliance boundaries</strong>, with provenance and reviewability throughout.</p>
+<h4 data-number="26.3.2.3" id="financial-intelligence-finint-knowledge-architecture-inputs-transforms-outputs-and-failure-checks"><span class="header-section-number">26.3.2.3</span> Financial Intelligence (FININT) knowledge architecture: inputs, transforms, outputs, and failure checks</h4>
 <ul>
-<li><strong>Inputs:</strong> source materials, domain constraints,
-learner questions, verified anchors, and artifact requirements. <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>; <span class="citation"
-data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>.</li>
-<li><strong>Transforms:</strong> evidence normalization, structured
-reasoning, source evaluation, governance review, and handoff
-preparation.</li>
-<li><strong>Outputs:</strong> annotated map, decision memo, rubric,
-tabletop packet, or audit artifact.</li>
-<li><strong>Failure modes:</strong> over-automation, misplaced
-confidence, policy drift, and confusing simulation with deployment.</li>
+<li><strong>Inputs:</strong> source materials, domain constraints, learner questions, verified anchors, and artifact requirements. <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>.</li>
+<li><strong>Transforms:</strong> evidence normalization, structured reasoning, source evaluation, governance review, and handoff preparation.</li>
+<li><strong>Outputs:</strong> annotated map, decision memo, rubric, tabletop packet, or audit artifact.</li>
+<li><strong>Failure modes:</strong> over-automation, misplaced confidence, policy drift, and confusing simulation with deployment.</li>
 </ul>
-<h4 data-number="26.3.2.4"
-id="financial-intelligence-finint-transfer-contracts-authority-evidence-tools-and-auditable-output"><span
-class="header-section-number">26.3.2.4</span> Financial Intelligence
-(FININT) transfer contracts: authority, evidence, tools, and auditable
-output</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
+<h4 data-number="26.3.2.4" id="financial-intelligence-finint-transfer-contracts-authority-evidence-tools-and-auditable-output"><span class="header-section-number">26.3.2.4</span> Financial Intelligence (FININT) transfer contracts: authority, evidence, tools, and auditable output</h4>
+<p><strong>Evidence anchor.</strong> <a href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
 <ul>
-<li><strong>Authority contract:</strong> define why the work is being
-practiced, who reviews it, and which actions are excluded for
-<strong>FININT Foundations: Collection, Analysis, Reporting; Financial
-due-diligence typology exercise using synthetic records and compliance
-boundaries</strong>.</li>
-<li><strong>Evidence contract:</strong> keep the <strong>Financial
-Intelligence and Economic-Security Due Diligence</strong> source
-descriptors, transformations, claims, uncertainty, and confidence
-separable.</li>
-<li><strong>Tool contract:</strong> bind any agent assistance to
-explicit tools, permissions, budgets, logging, and rollback
-conditions.</li>
-<li><strong>Output contract:</strong> render the chapter artifact as
-annotated map, decision memo, rubric, tabletop packet, or audit artifact
-that another reviewer can audit.</li>
+<li><strong>Authority contract:</strong> define why the work is being practiced, who reviews it, and which actions are excluded for <strong>FININT Foundations: Collection, Analysis, Reporting; Financial due-diligence typology exercise using synthetic records and compliance boundaries</strong>.</li>
+<li><strong>Evidence contract:</strong> keep the <strong>Financial Intelligence and Economic-Security Due Diligence</strong> source descriptors, transformations, claims, uncertainty, and confidence separable.</li>
+<li><strong>Tool contract:</strong> bind any agent assistance to explicit tools, permissions, budgets, logging, and rollback conditions.</li>
+<li><strong>Output contract:</strong> render the chapter artifact as annotated map, decision memo, rubric, tabletop packet, or audit artifact that another reviewer can audit.</li>
 </ul>
-<h4 data-number="26.3.2.5"
-id="financial-intelligence-finint-profile-emphasis-and-local-focus-method-stack-and-topic-cluster"><span
-class="header-section-number">26.3.2.5</span> Financial Intelligence
-(FININT) profile emphasis and local focus: method stack and topic
-cluster</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
-<p>The matched profile emphasizes defensive economic intelligence that
-links financial-crime signals, sanctions programs, export controls,
-beneficial-ownership uncertainty, and supply-chain due diligence to
-lawful compliance and policy analysis. The method stack is
-typology-to-control mapping, sanctions-program review, beneficial
-ownership uncertainty notes, export-control red-flag triage, supplier
-risk registers, and compliance-oriented analytic memos; the local topic
-cluster is <strong>FININT Foundations: Collection, Analysis, Reporting;
-Financial due-diligence typology exercise using synthetic records and
-compliance boundaries</strong>.</p>
-<h3 data-number="26.3.3"
-id="financial-intelligence-finint-evidence-spine-source-roles-citation-support-and-claim-limits"><span
-class="header-section-number">26.3.3</span> Financial Intelligence
-(FININT) evidence spine: source roles, citation support, and claim
-limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
-<p>Guide citations preserve the inherited bibliography, verified anchors
-supply lane constraints, and the <strong>Financial Intelligence and
-Economic-Security Due Diligence</strong> profile tells reviewers what
-evidence is strong enough for the module artifact built around
-<strong>FININT Foundations: Collection, Analysis, Reporting; Financial
-due-diligence typology exercise using synthetic records and compliance
-boundaries</strong>.</p>
-<h4 data-number="26.3.3.1"
-id="financial-intelligence-finint-guide-source-spine-inherited-keys-and-local-citation-roles"><span
-class="header-section-number">26.3.3.1</span> Financial Intelligence
-(FININT) guide source spine: inherited keys and local citation
-roles</h4>
-<p>Primary guide citations: <span class="citation"
-data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>; <span class="citation"
-data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>; <span class="citation"
-data-cites="ageint254">(<a href="index.html#ref-ageint254"
-role="doc-biblioref">254 2026</a>)</span>; <span class="citation"
-data-cites="ageint273">(<a href="index.html#ref-ageint273"
-role="doc-biblioref">273 2026</a>)</span>; <span class="citation"
-data-cites="ageint274">(<a href="index.html#ref-ageint274"
-role="doc-biblioref">274 2026</a>)</span>; <span class="citation"
-data-cites="ageint275">(<a href="index.html#ref-ageint275"
-role="doc-biblioref">275 2026</a>)</span>; <span class="citation"
-data-cites="ageint286">(<a href="index.html#ref-ageint286"
-role="doc-biblioref">286 2026</a>)</span>; <span class="citation"
-data-cites="ageint287">(<a href="index.html#ref-ageint287"
-role="doc-biblioref">287 2026</a>)</span>; <span class="citation"
-data-cites="ageint292">(<a href="index.html#ref-ageint292"
-role="doc-biblioref">292 2026</a>)</span>; <span class="citation"
-data-cites="ageint079">(<a href="index.html#ref-ageint079"
-role="doc-biblioref">079 2026</a>)</span>; <span class="citation"
-data-cites="ageint080">(<a href="index.html#ref-ageint080"
-role="doc-biblioref">080 2026</a>)</span>; <span class="citation"
-data-cites="ageint081">(<a href="index.html#ref-ageint081"
-role="doc-biblioref">081 2026</a>)</span>; <span class="citation"
-data-cites="ageint082">(<a href="index.html#ref-ageint082"
-role="doc-biblioref">082 2026</a>)</span>; <span class="citation"
-data-cites="ageint302">(<a href="index.html#ref-ageint302"
-role="doc-biblioref">302 2026</a>)</span>; <span class="citation"
-data-cites="ageint297">(<a href="index.html#ref-ageint297"
-role="doc-biblioref">297 2026</a>)</span>.</p>
-<h4 data-number="26.3.3.2"
-id="financial-intelligence-finint-verified-source-canon-direct-anchors-and-claim-boundaries"><span
-class="header-section-number">26.3.3.2</span> Financial Intelligence
-(FININT) verified source canon: direct anchors and claim boundaries</h4>
-<p>The source canon has three tiers; the local spine begins with <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>; <span class="citation"
-data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>.</p>
+<h4 data-number="26.3.2.5" id="financial-intelligence-finint-profile-emphasis-and-local-focus-method-stack-and-topic-cluster"><span class="header-section-number">26.3.2.5</span> Financial Intelligence (FININT) profile emphasis and local focus: method stack and topic cluster</h4>
+<p><strong>Evidence anchor.</strong> <a href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
+<p>The matched profile emphasizes defensive economic intelligence that links financial-crime signals, sanctions programs, export controls, beneficial-ownership uncertainty, and supply-chain due diligence to lawful compliance and policy analysis. The method stack is typology-to-control mapping, sanctions-program review, beneficial ownership uncertainty notes, export-control red-flag triage, supplier risk registers, and compliance-oriented analytic memos; the local topic cluster is <strong>FININT Foundations: Collection, Analysis, Reporting; Financial due-diligence typology exercise using synthetic records and compliance boundaries</strong>.</p>
+<h3 data-number="26.3.3" id="financial-intelligence-finint-evidence-spine-source-roles-citation-support-and-claim-limits"><span class="header-section-number">26.3.3</span> Financial Intelligence (FININT) evidence spine: source roles, citation support, and claim limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
+<p>Guide citations preserve the inherited bibliography, verified anchors supply lane constraints, and the <strong>Financial Intelligence and Economic-Security Due Diligence</strong> profile tells reviewers what evidence is strong enough for the module artifact built around <strong>FININT Foundations: Collection, Analysis, Reporting; Financial due-diligence typology exercise using synthetic records and compliance boundaries</strong>.</p>
+<h4 data-number="26.3.3.1" id="financial-intelligence-finint-guide-source-spine-inherited-keys-and-local-citation-roles"><span class="header-section-number">26.3.3.1</span> Financial Intelligence (FININT) guide source spine: inherited keys and local citation roles</h4>
+<p>Primary guide citations: <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>; <span class="citation" data-cites="ageint254">(<a href="index.html#ref-ageint254" role="doc-biblioref">254 2026</a>)</span>; <span class="citation" data-cites="ageint273">(<a href="index.html#ref-ageint273" role="doc-biblioref">273 2026</a>)</span>; <span class="citation" data-cites="ageint274">(<a href="index.html#ref-ageint274" role="doc-biblioref">274 2026</a>)</span>; <span class="citation" data-cites="ageint275">(<a href="index.html#ref-ageint275" role="doc-biblioref">275 2026</a>)</span>; <span class="citation" data-cites="ageint286">(<a href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span>; <span class="citation" data-cites="ageint287">(<a href="index.html#ref-ageint287" role="doc-biblioref">287 2026</a>)</span>; <span class="citation" data-cites="ageint292">(<a href="index.html#ref-ageint292" role="doc-biblioref">292 2026</a>)</span>; <span class="citation" data-cites="ageint079">(<a href="index.html#ref-ageint079" role="doc-biblioref">079 2026</a>)</span>; <span class="citation" data-cites="ageint080">(<a href="index.html#ref-ageint080" role="doc-biblioref">080 2026</a>)</span>; <span class="citation" data-cites="ageint081">(<a href="index.html#ref-ageint081" role="doc-biblioref">081 2026</a>)</span>; <span class="citation" data-cites="ageint082">(<a href="index.html#ref-ageint082" role="doc-biblioref">082 2026</a>)</span>; <span class="citation" data-cites="ageint302">(<a href="index.html#ref-ageint302" role="doc-biblioref">302 2026</a>)</span>; <span class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>.</p>
+<h4 data-number="26.3.3.2" id="financial-intelligence-finint-verified-source-canon-direct-anchors-and-claim-boundaries"><span class="header-section-number">26.3.3.2</span> Financial Intelligence (FININT) verified source canon: direct anchors and claim boundaries</h4>
+<p>The source canon has three tiers; the local spine begins with <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -970,121 +859,32 @@ role="doc-biblioref">252 2026</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Source guide</td>
-<td><span class="citation" data-cites="ageint251">(<a
-href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span
-class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>; <span class="citation"
-data-cites="ageint254">(<a href="index.html#ref-ageint254"
-role="doc-biblioref">254 2026</a>)</span>; <span class="citation"
-data-cites="ageint273">(<a href="index.html#ref-ageint273"
-role="doc-biblioref">273 2026</a>)</span>; <span class="citation"
-data-cites="ageint274">(<a href="index.html#ref-ageint274"
-role="doc-biblioref">274 2026</a>)</span>; <span class="citation"
-data-cites="ageint275">(<a href="index.html#ref-ageint275"
-role="doc-biblioref">275 2026</a>)</span>; <span class="citation"
-data-cites="ageint286">(<a href="index.html#ref-ageint286"
-role="doc-biblioref">286 2026</a>)</span>; <span class="citation"
-data-cites="ageint287">(<a href="index.html#ref-ageint287"
-role="doc-biblioref">287 2026</a>)</span>; <span class="citation"
-data-cites="ageint292">(<a href="index.html#ref-ageint292"
-role="doc-biblioref">292 2026</a>)</span>; <span class="citation"
-data-cites="ageint079">(<a href="index.html#ref-ageint079"
-role="doc-biblioref">079 2026</a>)</span>; <span class="citation"
-data-cites="ageint080">(<a href="index.html#ref-ageint080"
-role="doc-biblioref">080 2026</a>)</span>; <span class="citation"
-data-cites="ageint081">(<a href="index.html#ref-ageint081"
-role="doc-biblioref">081 2026</a>)</span>; <span class="citation"
-data-cites="ageint082">(<a href="index.html#ref-ageint082"
-role="doc-biblioref">082 2026</a>)</span>; <span class="citation"
-data-cites="ageint302">(<a href="index.html#ref-ageint302"
-role="doc-biblioref">302 2026</a>)</span>; <span class="citation"
-data-cites="ageint297">(<a href="index.html#ref-ageint297"
-role="doc-biblioref">297 2026</a>)</span>.</td>
-<td>Preserves the inherited AGEINT outline and <code>ageintNNN</code>
-keys.</td>
+<td><span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>; <span class="citation" data-cites="ageint254">(<a href="index.html#ref-ageint254" role="doc-biblioref">254 2026</a>)</span>; <span class="citation" data-cites="ageint273">(<a href="index.html#ref-ageint273" role="doc-biblioref">273 2026</a>)</span>; <span class="citation" data-cites="ageint274">(<a href="index.html#ref-ageint274" role="doc-biblioref">274 2026</a>)</span>; <span class="citation" data-cites="ageint275">(<a href="index.html#ref-ageint275" role="doc-biblioref">275 2026</a>)</span>; <span class="citation" data-cites="ageint286">(<a href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span>; <span class="citation" data-cites="ageint287">(<a href="index.html#ref-ageint287" role="doc-biblioref">287 2026</a>)</span>; <span class="citation" data-cites="ageint292">(<a href="index.html#ref-ageint292" role="doc-biblioref">292 2026</a>)</span>; <span class="citation" data-cites="ageint079">(<a href="index.html#ref-ageint079" role="doc-biblioref">079 2026</a>)</span>; <span class="citation" data-cites="ageint080">(<a href="index.html#ref-ageint080" role="doc-biblioref">080 2026</a>)</span>; <span class="citation" data-cites="ageint081">(<a href="index.html#ref-ageint081" role="doc-biblioref">081 2026</a>)</span>; <span class="citation" data-cites="ageint082">(<a href="index.html#ref-ageint082" role="doc-biblioref">082 2026</a>)</span>; <span class="citation" data-cites="ageint302">(<a href="index.html#ref-ageint302" role="doc-biblioref">302 2026</a>)</span>; <span class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span>.</td>
+<td>Preserves the inherited AGEINT outline and <code>ageintNNN</code> keys.</td>
 </tr>
 <tr>
 <td>Verified anchors</td>
-<td>Official, standards, public-domain, or scholarly sources in
-<code>references-*.bib</code></td>
-<td>Supplies governance, quality, legal, safety, and technical
-constraints.</td>
+<td>Official, standards, public-domain, or scholarly sources in <code>references-*.bib</code></td>
+<td>Supplies governance, quality, legal, safety, and technical constraints.</td>
 </tr>
 <tr>
 <td>Runtime profile</td>
 <td>The profile matched to the current unit and current module</td>
-<td>Selects the practice lens, method stack, failure modes, and
-defensive boundary for generated prose.</td>
+<td>Selects the practice lens, method stack, failure modes, and defensive boundary for generated prose.</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Triangulation anchors.</strong> In module 17’s source-canon
-section, directly verified anchors for the <strong>Financial
-Intelligence and Economic-Security Due Diligence</strong> lane include
-<span class="citation" data-cites="official_fincen_advisories">(<a
-href="index.html#ref-official_fincen_advisories" role="doc-biblioref">Financial
-Crimes Enforcement Network 2026b</a>)</span>; <span class="citation"
-data-cites="official_fincen_boi">(<a href="index.html#ref-official_fincen_boi"
-role="doc-biblioref">Financial Crimes Enforcement Network
-2026a</a>)</span>; <span class="citation"
-data-cites="official_fatf_recommendations">(<a
-href="index.html#ref-official_fatf_recommendations" role="doc-biblioref">Financial
-Action Task Force 2025</a>)</span>; <span class="citation"
-data-cites="official_ofac_sanctions_programs">(<a
-href="index.html#ref-official_ofac_sanctions_programs" role="doc-biblioref">Office
-of Foreign Assets Control 2026</a>)</span>. Use them to test
-source-guide claims, method boundaries, governance constraints, and
-safety gates without replacing the module’s <code>ageintNNN</code>
-provenance.</p>
-<p>Maintenance rule: Perplexity may suggest candidates for
-<strong>FININT Foundations: Collection, Analysis, Reporting; Financial
-due-diligence typology exercise using synthetic records and compliance
-boundaries</strong> and <span class="citation"
-data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>; <span class="citation"
-data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>, but only directly verified
-source URLs are encoded as citations.</p>
-<h4 data-number="26.3.3.3"
-id="financial-intelligence-finint-intelligence-practice-lens-evidence-artifact-and-safety-check"><span
-class="header-section-number">26.3.3.3</span> Financial Intelligence
-(FININT) intelligence practice lens: evidence artifact and safety
-check</h4>
-<p>Practice lens: <strong>Economic-Security Due-Diligence Lens</strong>
-for <strong>FININT Foundations: Collection, Analysis, Reporting;
-Financial due-diligence typology exercise using synthetic records and
-compliance boundaries</strong>. <span class="citation"
-data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>; <span class="citation"
-data-cites="ageint252">(<a href="index.html#ref-ageint252"
-role="doc-biblioref">252 2026</a>)</span>.</p>
-<p><strong>Planning question:</strong> Which financial, sanctions,
-export-control, or supplier-risk signal is being interpreted for lawful
-compliance or resilience?</p>
-<p><strong>Evidence artifact:</strong> economic-security packet with
-entity evidence, sanctions program, red flags, supplier context,
-uncertainty, and compliance boundary.</p>
-<p><strong>Validation rule:</strong> verify official list source,
-typology provenance, beneficial-ownership uncertainty, export-control
-relevance, and non-evasion framing. Applied to <strong>FININT
-Foundations: Collection, Analysis, Reporting; Financial due-diligence
-typology exercise using synthetic records and compliance
-boundaries</strong>.</p>
-<p><strong>Handoff contract:</strong> handoff separates raw source,
-entity hypothesis, compliance control, analytic judgment, and
-recommended defensive next review.</p>
-<p><strong>Safety check:</strong> exclude sanctions evasion, laundering
-methods, threshold gaming, procurement bypasses, and tailored targeting
-of real firms.</p>
-<h4 data-number="26.3.3.4"
-id="financial-intelligence-finint-runtime-to-reader-map-generated-sections-and-verifier-surfaces"><span
-class="header-section-number">26.3.3.4</span> Financial Intelligence
-(FININT) runtime-to-reader map: generated sections and verifier
-surfaces</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
+<p><strong>Triangulation anchors.</strong> In module 17’s source-canon section, directly verified anchors for the <strong>Financial Intelligence and Economic-Security Due Diligence</strong> lane include <span class="citation" data-cites="official_fincen_advisories">(<a href="index.html#ref-official_fincen_advisories" role="doc-biblioref">Financial Crimes Enforcement Network 2026b</a>)</span>; <span class="citation" data-cites="official_fincen_boi">(<a href="index.html#ref-official_fincen_boi" role="doc-biblioref">Financial Crimes Enforcement Network 2026a</a>)</span>; <span class="citation" data-cites="official_fatf_recommendations">(<a href="index.html#ref-official_fatf_recommendations" role="doc-biblioref">Financial Action Task Force 2025</a>)</span>; <span class="citation" data-cites="official_ofac_sanctions_programs">(<a href="index.html#ref-official_ofac_sanctions_programs" role="doc-biblioref">Office of Foreign Assets Control 2026</a>)</span>. Use them to test source-guide claims, method boundaries, governance constraints, and safety gates without replacing the module’s <code>ageintNNN</code> provenance.</p>
+<p>Maintenance rule: Perplexity may suggest candidates for <strong>FININT Foundations: Collection, Analysis, Reporting; Financial due-diligence typology exercise using synthetic records and compliance boundaries</strong> and <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>, but only directly verified source URLs are encoded as citations.</p>
+<h4 data-number="26.3.3.3" id="financial-intelligence-finint-intelligence-practice-lens-evidence-artifact-and-safety-check"><span class="header-section-number">26.3.3.3</span> Financial Intelligence (FININT) intelligence practice lens: evidence artifact and safety check</h4>
+<p>Practice lens: <strong>Economic-Security Due-Diligence Lens</strong> for <strong>FININT Foundations: Collection, Analysis, Reporting; Financial due-diligence typology exercise using synthetic records and compliance boundaries</strong>. <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>; <span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span>.</p>
+<p><strong>Planning question:</strong> Which financial, sanctions, export-control, or supplier-risk signal is being interpreted for lawful compliance or resilience?</p>
+<p><strong>Evidence artifact:</strong> economic-security packet with entity evidence, sanctions program, red flags, supplier context, uncertainty, and compliance boundary.</p>
+<p><strong>Validation rule:</strong> verify official list source, typology provenance, beneficial-ownership uncertainty, export-control relevance, and non-evasion framing. Applied to <strong>FININT Foundations: Collection, Analysis, Reporting; Financial due-diligence typology exercise using synthetic records and compliance boundaries</strong>.</p>
+<p><strong>Handoff contract:</strong> handoff separates raw source, entity hypothesis, compliance control, analytic judgment, and recommended defensive next review.</p>
+<p><strong>Safety check:</strong> exclude sanctions evasion, laundering methods, threshold gaming, procurement bypasses, and tailored targeting of real firms.</p>
+<h4 data-number="26.3.3.4" id="financial-intelligence-finint-runtime-to-reader-map-generated-sections-and-verifier-surfaces"><span class="header-section-number">26.3.3.4</span> Financial Intelligence (FININT) runtime-to-reader map: generated sections and verifier surfaces</h4>
+<p><strong>Evidence anchor.</strong> <a href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table style="width:99%;" data-responsive-table="true">
 <colgroup>
 <col style="width: 16%" />
@@ -1108,149 +908,95 @@ role="doc-biblioref">251 2026</a>)</span>.</p>
 <tr>
 <td>Source-lane evidence, public registers, and claim-ledger studio</td>
 <td>17.99</td>
-<td>17.99 source title transformed into safe curriculum treatment;
-original: V2 source-lane extension: bind Financial Intelligence (FININT)
-to source-lane evidence, claim-ledger review, safe substitution,
-compliance/rights mapping, instructor deliverables, and explicit refresh
-triggers</td>
+<td>17.99 source title transformed into safe curriculum treatment; original: V2 source-lane extension: bind Financial Intelligence (FININT) to source-lane evidence, claim-ledger review, safe substitution, compliance/rights mapping, instructor deliverables, and explicit refresh triggers</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
-<td>Bounded autonomy, procurement, incident-response, and assurance
-studio</td>
+<td>Bounded autonomy, procurement, incident-response, and assurance studio</td>
 <td>17.101</td>
-<td>17.101 source title transformed into safe curriculum treatment;
-original: Deep expansion: add accessibility/UDL review,
-procurement/vendor oversight, HRIA/DPIA worksheet, data-lineage
-registry, assessment-integrity protocol, agent incident drill,
-role-based competency map, and adversarial assurance cycle for Financial
-Intelligence (FININT)</td>
+<td>17.101 source title transformed into safe curriculum treatment; original: Deep expansion: add accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA worksheet, data-lineage registry, assessment-integrity protocol, agent incident drill, role-based competency map, and adversarial assurance cycle for Financial Intelligence (FININT)</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
-<td>Model-card, recoverability, retention, and learner-support evidence
-package</td>
+<td>Model-card, recoverability, retention, and learner-support evidence package</td>
 <td>17.102</td>
-<td>17.102 source title transformed into safe curriculum treatment;
-original: Evidence-package expansion: add model/dataset documentation
-cards, transparency notice, records-retention audit trail,
-release/change-control gate, risk-exception memo, learner support plan,
-instructor question bank, and remediation backlog for Financial
-Intelligence (FININT)</td>
+<td>17.102 source title transformed into safe curriculum treatment; original: Evidence-package expansion: add model/dataset documentation cards, transparency notice, records-retention audit trail, release/change-control gate, risk-exception memo, learner support plan, instructor question bank, and remediation backlog for Financial Intelligence (FININT)</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
 <td>FININT Foundations: Collection, Analysis, Reporting</td>
 <td>17.1</td>
 <td>17.1 FININT Foundations: Collection, Analysis, Reporting</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
-<td>Financial due-diligence typology exercise using synthetic records
-and compliance boundaries</td>
+<td>Financial due-diligence typology exercise using synthetic records and compliance boundaries</td>
 <td>17.2</td>
-<td>17.2 source title transformed into safe curriculum treatment;
-original: Suspicious Activity Reports (SARs) and Financial Intelligence
-Units</td>
+<td>17.2 source title transformed into safe curriculum treatment; original: Suspicious Activity Reports (SARs) and Financial Intelligence Units</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
-<td>Non-state actor indicator review with attribution caution and
-governance boundaries</td>
+<td>Non-state actor indicator review with attribution caution and governance boundaries</td>
 <td>17.3</td>
-<td>17.3 source title transformed into safe curriculum treatment;
-original: Terrorist Financing: Identification, Typologies,
-Interdiction</td>
+<td>17.3 source title transformed into safe curriculum treatment; original: Terrorist Financing: Identification, Typologies, Interdiction</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
 <td>The SWIFT System and Intelligence Collection</td>
 <td>17.4</td>
 <td>17.4 The SWIFT System and Intelligence Collection</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
 <td>Cryptocurrency as Covert Finance: Monero, Mixers, Bridges</td>
 <td>17.5</td>
 <td>17.5 Cryptocurrency as Covert Finance: Monero, Mixers, Bridges</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
 <td>Economic Warfare and FININT as a Strategic Tool</td>
 <td>17.6</td>
 <td>17.6 Economic Warfare and FININT as a Strategic Tool</td>
 <td>Economic-Security Due-Diligence Lens</td>
-<td>economic-security packet with entity evidence, sanctions program,
-red flags, supplier context, uncertainty, and compliance boundary</td>
-<td>exclude sanctions evasion, laundering methods, threshold gaming,
-procurement bypasses, and tailored targeting of real firms</td>
+<td>economic-security packet with entity evidence, sanctions program, red flags, supplier context, uncertainty, and compliance boundary</td>
+<td>exclude sanctions evasion, laundering methods, threshold gaming, procurement bypasses, and tailored targeting of real firms</td>
 </tr>
 <tr>
-<td>Financial due-diligence typology exercise using synthetic records
-and compliance boundaries</td>
+<td>Financial due-diligence typology exercise using synthetic records and compliance boundaries</td>
 <td>17.7</td>
-<td>17.7 source title transformed into safe curriculum treatment;
-original: Money Laundering Detection: Data Mining and Matching
-Techniques</td>
+<td>17.7 source title transformed into safe curriculum treatment; original: Money Laundering Detection: Data Mining and Matching Techniques</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
 <td>FININT Supporting National Security: Pillars and Methods</td>
 <td>17.8</td>
 <td>17.8 FININT Supporting National Security: Pillars and Methods</td>
 <td>Economic-Security Due-Diligence Lens</td>
-<td>economic-security packet with entity evidence, sanctions program,
-red flags, supplier context, uncertainty, and compliance boundary</td>
-<td>exclude sanctions evasion, laundering methods, threshold gaming,
-procurement bypasses, and tailored targeting of real firms</td>
+<td>economic-security packet with entity evidence, sanctions program, red flags, supplier context, uncertainty, and compliance boundary</td>
+<td>exclude sanctions evasion, laundering methods, threshold gaming, procurement bypasses, and tailored targeting of real firms</td>
 </tr>
 </tbody>
 </table></div>
-<h4 data-number="26.3.3.5"
-id="financial-intelligence-finint-reusable-subsection-contract-topic-rows-artifacts-and-safety-duties"><span
-class="header-section-number">26.3.3.5</span> Financial Intelligence
-(FININT) reusable subsection contract: topic rows, artifacts, and safety
-duties</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span
-class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251"
-role="doc-biblioref">251 2026</a>)</span>.</p>
+<h4 data-number="26.3.3.5" id="financial-intelligence-finint-reusable-subsection-contract-topic-rows-artifacts-and-safety-duties"><span class="header-section-number">26.3.3.5</span> Financial Intelligence (FININT) reusable subsection contract: topic rows, artifacts, and safety duties</h4>
+<p><strong>Evidence anchor.</strong> <a href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; <span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 25%" />
@@ -1270,83 +1016,55 @@ role="doc-biblioref">251 2026</a>)</span>.</p>
 <tr>
 <td>FININT Foundations: Collection, Analysis, Reporting</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
-<td>Financial due-diligence typology exercise using synthetic records
-and compliance boundaries</td>
+<td>Financial due-diligence typology exercise using synthetic records and compliance boundaries</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
-<td>Non-state actor indicator review with attribution caution and
-governance boundaries</td>
+<td>Non-state actor indicator review with attribution caution and governance boundaries</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
 <td>The SWIFT System and Intelligence Collection</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
 <td>Cryptocurrency as Covert Finance: Monero, Mixers, Bridges</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
 <td>Economic Warfare and FININT as a Strategic Tool</td>
 <td>Economic-Security Due-Diligence Lens</td>
-<td>economic-security packet with entity evidence, sanctions program,
-red flags, supplier context, uncertainty, and compliance boundary</td>
-<td>exclude sanctions evasion, laundering methods, threshold gaming,
-procurement bypasses, and tailored targeting of real firms</td>
+<td>economic-security packet with entity evidence, sanctions program, red flags, supplier context, uncertainty, and compliance boundary</td>
+<td>exclude sanctions evasion, laundering methods, threshold gaming, procurement bypasses, and tailored targeting of real firms</td>
 </tr>
 <tr>
-<td>Money Laundering Detection: Financial due-diligence typology
-exercise using synthetic records and compliance boundaries</td>
+<td>Money Laundering Detection: Financial due-diligence typology exercise using synthetic records and compliance boundaries</td>
 <td>Economic-Security Due-Diligence Lens</td>
-<td>economic-security packet with entity evidence, sanctions program,
-red flags, supplier context, uncertainty, and compliance boundary</td>
-<td>exclude sanctions evasion, laundering methods, threshold gaming,
-procurement bypasses, and tailored targeting of real firms</td>
+<td>economic-security packet with entity evidence, sanctions program, red flags, supplier context, uncertainty, and compliance boundary</td>
+<td>exclude sanctions evasion, laundering methods, threshold gaming, procurement bypasses, and tailored targeting of real firms</td>
 </tr>
 <tr>
 <td>FININT Supporting National Security: Pillars and Methods</td>
 <td>Economic-Security Due-Diligence Lens</td>
-<td>economic-security packet with entity evidence, sanctions program,
-red flags, supplier context, uncertainty, and compliance boundary</td>
-<td>exclude sanctions evasion, laundering methods, threshold gaming,
-procurement bypasses, and tailored targeting of real firms</td>
+<td>economic-security packet with entity evidence, sanctions program, red flags, supplier context, uncertainty, and compliance boundary</td>
+<td>exclude sanctions evasion, laundering methods, threshold gaming, procurement bypasses, and tailored targeting of real firms</td>
 </tr>
 </tbody>
 </table></div>
-<h4 data-number="26.3.3.6"
-id="financial-intelligence-finint-annotated-source-ledger-real-titles-and-local-contribution"><span
-class="header-section-number">26.3.3.6</span> Financial Intelligence
-(FININT) annotated source ledger: real titles and local
-contribution</h4>
-<p>Each source cited by this <strong>Financial Intelligence and
-Economic-Security Due Diligence</strong> module is paired below with its
-real title and a one-line note on what it contributes to <strong>FININT
-Foundations: Collection, Analysis, Reporting; Financial due-diligence
-typology exercise using synthetic records and compliance
-boundaries</strong>.</p>
+<h4 data-number="26.3.3.6" id="financial-intelligence-finint-annotated-source-ledger-real-titles-and-local-contribution"><span class="header-section-number">26.3.3.6</span> Financial Intelligence (FININT) annotated source ledger: real titles and local contribution</h4>
+<p>Each source cited by this <strong>Financial Intelligence and Economic-Security Due Diligence</strong> module is paired below with its real title and a one-line note on what it contributes to <strong>FININT Foundations: Collection, Analysis, Reporting; Financial due-diligence typology exercise using synthetic records and compliance boundaries</strong>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 25%" />
@@ -1364,219 +1082,98 @@ boundaries</strong>.</p>
 </thead>
 <tbody>
 <tr>
-<td><span class="citation" data-cites="ageint251">(<a
-href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span></td>
-<td><a
-href="https://digital-strategy.ec.europa.eu/en/policies/data-governance-act">European
-Data Governance Act</a></td>
-<td>The European Commission page explaining the Data Governance Act, an
-EU regulation that became applicable in September 2023 to build trust in
-data sharing and ease reuse of data. It outlines four mechanisms:
-facilitating reuse of protected public-sector data, establishing trusted
-data intermediaries, enabling voluntary data sharing by citizens and
-businesses, and removing barriers to cross-sector and cross-border data
-use.</td>
+<td><span class="citation" data-cites="ageint251">(<a href="index.html#ref-ageint251" role="doc-biblioref">251 2026</a>)</span></td>
+<td><a href="https://digital-strategy.ec.europa.eu/en/policies/data-governance-act">European Data Governance Act</a></td>
+<td>The European Commission page explaining the Data Governance Act, an EU regulation that became applicable in September 2023 to build trust in data sharing and ease reuse of data. It outlines four mechanisms: facilitating reuse of protected public-sector data, establishing trusted data intermediaries, enabling voluntary data sharing by citizens and businesses, and removing barriers to cross-sector and cross-border data use.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint252">(<a
-href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span></td>
-<td><a
-href="https://digital-strategy.ec.europa.eu/en/policies/data-act-explained">Data
-Act Explained</a></td>
-<td>An official European Commission explainer on the EU Data Act, which
-became applicable on 12 September 2025.</td>
+<td><span class="citation" data-cites="ageint252">(<a href="index.html#ref-ageint252" role="doc-biblioref">252 2026</a>)</span></td>
+<td><a href="https://digital-strategy.ec.europa.eu/en/policies/data-act-explained">Data Act Explained</a></td>
+<td>An official European Commission explainer on the EU Data Act, which became applicable on 12 September 2025.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint254">(<a
-href="index.html#ref-ageint254" role="doc-biblioref">254 2026</a>)</span></td>
-<td><a
-href="https://digital-strategy.ec.europa.eu/en/policies/strategy-data">A
-European Strategy for Data</a></td>
-<td>An official European Commission page outlining the European Strategy
-for Data, which aims to create a single market for data to support
-competitiveness and data sovereignty. It describes initiatives such as
-Common European Data Spaces, opening high-value public datasets, and
-investment in cloud and data-processing capacity, supported by the Data
-Governance Act and the Data Act. The page frames data sharing as a
-driver of innovation balanced with privacy and European values.</td>
+<td><span class="citation" data-cites="ageint254">(<a href="index.html#ref-ageint254" role="doc-biblioref">254 2026</a>)</span></td>
+<td><a href="https://digital-strategy.ec.europa.eu/en/policies/strategy-data">A European Strategy for Data</a></td>
+<td>An official European Commission page outlining the European Strategy for Data, which aims to create a single market for data to support competitiveness and data sovereignty. It describes initiatives such as Common European Data Spaces, opening high-value public datasets, and investment in cloud and data-processing capacity, supported by the Data Governance Act and the Data Act. The page frames data sharing as a driver of innovation balanced with privacy and European values.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint273">(<a
-href="index.html#ref-ageint273" role="doc-biblioref">273 2026</a>)</span></td>
-<td><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG 2
-Overview</a></td>
-<td>The W3C Web Accessibility Initiative overview of the Web Content
-Accessibility Guidelines (WCAG), an international standard for making
-web content accessible to people with disabilities. It explains that
-WCAG is organized around four principles (perceivable, operable,
-understandable, robust) with testable success criteria at three
-conformance levels (A, AA, AAA), and covers versions 2.0, 2.1, and
-2.2.</td>
+<td><span class="citation" data-cites="ageint273">(<a href="index.html#ref-ageint273" role="doc-biblioref">273 2026</a>)</span></td>
+<td><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG 2 Overview</a></td>
+<td>The W3C Web Accessibility Initiative overview of the Web Content Accessibility Guidelines (WCAG), an international standard for making web content accessible to people with disabilities. It explains that WCAG is organized around four principles (perceivable, operable, understandable, robust) with testable success criteria at three conformance levels (A, AA, AAA), and covers versions 2.0, 2.1, and 2.2.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint274">(<a
-href="index.html#ref-ageint274" role="doc-biblioref">274 2026</a>)</span></td>
-<td><a href="https://udlguidelines.cast.org/">CAST Universal Design for
-Learning Guidelines version 3.0</a></td>
-<td>The official CAST website for the Universal Design for Learning
-(UDL) Guidelines version 3.0, released in 2024. The framework offers
-research-based guidance for designing inclusive learning environments
-and is organized around three principles: Engagement (motivation and
-emotional support), Representation (accessible presentation of
-information), and Action and Expression (diverse means of participation
-and communication).</td>
+<td><span class="citation" data-cites="ageint274">(<a href="index.html#ref-ageint274" role="doc-biblioref">274 2026</a>)</span></td>
+<td><a href="https://udlguidelines.cast.org/">CAST Universal Design for Learning Guidelines version 3.0</a></td>
+<td>The official CAST website for the Universal Design for Learning (UDL) Guidelines version 3.0, released in 2024. The framework offers research-based guidance for designing inclusive learning environments and is organized around three principles: Engagement (motivation and emotional support), Representation (accessible presentation of information), and Action and Expression (diverse means of participation and communication).</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint275">(<a
-href="index.html#ref-ageint275" role="doc-biblioref">275 2026</a>)</span></td>
-<td><a href="https://www.ada.gov/resources/2024-03-08-web-rule/">Fact
-Sheet: New Rule on the Accessibility of Web Content and Mobile Apps
-Provided by State and Local Governments</a></td>
-<td>A US Department of Justice fact sheet explaining the 2024 ADA Title
-II rule requiring state and local governments to make their web content
-and mobile apps accessible. It establishes WCAG 2.1 Level AA as the
-technical standard, applies to entities such as schools, courts,
-libraries, and transit agencies, and sets compliance deadlines of April
-2027 for larger jurisdictions and April 2028 for smaller ones.</td>
+<td><span class="citation" data-cites="ageint275">(<a href="index.html#ref-ageint275" role="doc-biblioref">275 2026</a>)</span></td>
+<td><a href="https://www.ada.gov/resources/2024-03-08-web-rule/">Fact Sheet: New Rule on the Accessibility of Web Content and Mobile Apps Provided by State and Local Governments</a></td>
+<td>A US Department of Justice fact sheet explaining the 2024 ADA Title II rule requiring state and local governments to make their web content and mobile apps accessible. It establishes WCAG 2.1 Level AA as the technical standard, applies to entities such as schools, courts, libraries, and transit agencies, and sets compliance deadlines of April 2027 for larger jurisdictions and April 2028 for smaller ones.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint286">(<a
-href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span></td>
-<td><a href="https://arxiv.org/abs/1810.03993">Model Cards for Model
-Reporting</a></td>
-<td>The arXiv abstract for “Model Cards for Model Reporting” (2018) by
-Mitchell, Wu, Zaldivar, and colleagues, which introduces a framework for
-transparent documentation of machine learning models. Model cards are
-short accompanying documents that report a model’s benchmarked
-performance across varied conditions, including different cultural,
-demographic, and phenotypic groups, along with intended use, evaluation
-methodology, and deployment considerations.</td>
+<td><span class="citation" data-cites="ageint286">(<a href="index.html#ref-ageint286" role="doc-biblioref">286 2026</a>)</span></td>
+<td><a href="https://arxiv.org/abs/1810.03993">Model Cards for Model Reporting</a></td>
+<td>The arXiv abstract for “Model Cards for Model Reporting” (2018) by Mitchell, Wu, Zaldivar, and colleagues, which introduces a framework for transparent documentation of machine learning models. Model cards are short accompanying documents that report a model’s benchmarked performance across varied conditions, including different cultural, demographic, and phenotypic groups, along with intended use, evaluation methodology, and deployment considerations.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint287">(<a
-href="index.html#ref-ageint287" role="doc-biblioref">287 2026</a>)</span></td>
-<td><a href="https://arxiv.org/abs/1803.09010">Datasheets for
-Datasets</a></td>
-<td>A 2018 arXiv paper proposing ‘datasheets for datasets,’ a
-standardized documentation framework for machine learning datasets
-modeled on electronic component datasheets. The authors argue the field
-lacks consistent dataset documentation, which creates risk in
-high-stakes applications, and propose that datasets be accompanied by
-documentation covering motivation, composition, collection process,
-recommended uses, and test results.</td>
+<td><span class="citation" data-cites="ageint287">(<a href="index.html#ref-ageint287" role="doc-biblioref">287 2026</a>)</span></td>
+<td><a href="https://arxiv.org/abs/1803.09010">Datasheets for Datasets</a></td>
+<td>A 2018 arXiv paper proposing ‘datasheets for datasets,’ a standardized documentation framework for machine learning datasets modeled on electronic component datasheets. The authors argue the field lacks consistent dataset documentation, which creates risk in high-stakes applications, and propose that datasets be accompanied by documentation covering motivation, composition, collection process, recommended uses, and test results.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint292">(<a
-href="index.html#ref-ageint292" role="doc-biblioref">292 2026</a>)</span></td>
-<td><a
-href="https://www.nist.gov/publications/assessing-risks-and-impacts-ai-aria-pilot-evaluation-report">Assessing
-Risks and Impacts of AI (ARIA): Pilot Evaluation Report</a></td>
-<td>The ARIA 0.1 pilot evaluation report documents NIST’s methodology
-for systematically assessing AI applications for risks and societal
-impacts, using a multi-layered evaluation approach across five
-participating organizations and seven submitted AI applications. The
-pilot employed three evaluation scenarios and three testing levels:
-model testing, red teaming, and field testing, supplemented by dialogue
-annotation, tester questionnaires, and structured measurement
-trees.</td>
+<td><span class="citation" data-cites="ageint292">(<a href="index.html#ref-ageint292" role="doc-biblioref">292 2026</a>)</span></td>
+<td><a href="https://www.nist.gov/publications/assessing-risks-and-impacts-ai-aria-pilot-evaluation-report">Assessing Risks and Impacts of AI (ARIA): Pilot Evaluation Report</a></td>
+<td>The ARIA 0.1 pilot evaluation report documents NIST’s methodology for systematically assessing AI applications for risks and societal impacts, using a multi-layered evaluation approach across five participating organizations and seven submitted AI applications. The pilot employed three evaluation scenarios and three testing levels: model testing, red teaming, and field testing, supplemented by dialogue annotation, tester questionnaires, and structured measurement trees.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint079">(<a
-href="index.html#ref-ageint079" role="doc-biblioref">079 2026</a>)</span></td>
-<td><a href="https://en.wikipedia.org/wiki/FININT">Financial
-intelligence</a></td>
-<td>The Wikipedia article on financial intelligence (FININT), defined as
-gathering information about the financial affairs of entities of
-interest to understand their nature, capabilities, and intentions. It
-outlines two core components: collection, in which Financial
-Intelligence Units gather transaction data and suspicious activity
-reports from banks, and analysis, in which specialists use data mining
-to detect tax evasion, money laundering, and terrorist financing.</td>
-<td>verified source-guide context; do not use as primary analytic
-support</td>
+<td><span class="citation" data-cites="ageint079">(<a href="index.html#ref-ageint079" role="doc-biblioref">079 2026</a>)</span></td>
+<td><a href="https://en.wikipedia.org/wiki/FININT">Financial intelligence</a></td>
+<td>The Wikipedia article on financial intelligence (FININT), defined as gathering information about the financial affairs of entities of interest to understand their nature, capabilities, and intentions. It outlines two core components: collection, in which Financial Intelligence Units gather transaction data and suspicious activity reports from banks, and analysis, in which specialists use data mining to detect tax evasion, money laundering, and terrorist financing.</td>
+<td>verified source-guide context; do not use as primary analytic support</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint080">(<a
-href="index.html#ref-ageint080" role="doc-biblioref">080 2026</a>)</span></td>
-<td><a
-href="https://en.wikipedia.org/wiki/Financial_intelligence">Financial
-intelligence</a></td>
-<td>A Wikipedia article on financial intelligence (FININT), the
-gathering and analysis of information about financial transactions to
-detect illicit activity such as money laundering, tax evasion, and
-terrorist financing. It distinguishes two core functions: collection of
-raw transaction data and suspicious activity reports by government
-financial intelligence units, and analysis using data-matching
-techniques to identify suspicious patterns. The article describes the
-U.S.</td>
-<td>verified source-guide context; do not use as primary analytic
-support</td>
+<td><span class="citation" data-cites="ageint080">(<a href="index.html#ref-ageint080" role="doc-biblioref">080 2026</a>)</span></td>
+<td><a href="https://en.wikipedia.org/wiki/Financial_intelligence">Financial intelligence</a></td>
+<td>A Wikipedia article on financial intelligence (FININT), the gathering and analysis of information about financial transactions to detect illicit activity such as money laundering, tax evasion, and terrorist financing. It distinguishes two core functions: collection of raw transaction data and suspicious activity reports by government financial intelligence units, and analysis using data-matching techniques to identify suspicious patterns. The article describes the U.S.</td>
+<td>verified source-guide context; do not use as primary analytic support</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint081">(<a
-href="index.html#ref-ageint081" role="doc-biblioref">081 2026</a>)</span></td>
-<td><a
-href="https://en.citizendium.org/wiki/Financial_intelligence">Financial
-intelligence</a></td>
-<td>The Citizendium ‘Financial intelligence’ article was never written;
-the page is empty. Use an authoritative alternative source for financial
-intelligence definitions.</td>
+<td><span class="citation" data-cites="ageint081">(<a href="index.html#ref-ageint081" role="doc-biblioref">081 2026</a>)</span></td>
+<td><a href="https://en.citizendium.org/wiki/Financial_intelligence">Financial intelligence</a></td>
+<td>The Citizendium ‘Financial intelligence’ article was never written; the page is empty. Use an authoritative alternative source for financial intelligence definitions.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint082">(<a
-href="index.html#ref-ageint082" role="doc-biblioref">082 2026</a>)</span></td>
-<td><a href="https://www.scirp.org/pdf/me_7204164.pdf">Financial
-Intelligence: A Crucial Pillar of National Security</a></td>
-<td>A 2025 article by Kevin Hk Chow in Modern Economy titled “Financial
-Intelligence: A Crucial Pillar of National Security.” It argues that
-Financial Intelligence (FININT) serves as a critical interface between
-economic systems and national security, used to detect and disrupt
-illicit financial networks tied to money laundering, terrorism
-financing, and transnational crime.</td>
+<td><span class="citation" data-cites="ageint082">(<a href="index.html#ref-ageint082" role="doc-biblioref">082 2026</a>)</span></td>
+<td><a href="https://www.scirp.org/pdf/me_7204164.pdf">Financial Intelligence: A Crucial Pillar of National Security</a></td>
+<td>A 2025 article by Kevin Hk Chow in Modern Economy titled “Financial Intelligence: A Crucial Pillar of National Security.” It argues that Financial Intelligence (FININT) serves as a critical interface between economic systems and national security, used to detect and disrupt illicit financial networks tied to money laundering, terrorism financing, and transnational crime.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint302">(<a
-href="index.html#ref-ageint302" role="doc-biblioref">302 2026</a>)</span></td>
-<td><a href="https://www.nga.mil/about/About_Us.html">National
-Geospatial-Intelligence Agency About Us</a></td>
-<td>The official “About Us” page of the National Geospatial-Intelligence
-Agency (NGA), a U.S. Department of Defense and intelligence community
-organization. It describes NGA’s mission of delivering geospatial
-intelligence, or GEOINT, to support military operations, policymakers,
-and first responders, spanning imagery analysis, mapping, geodesy, and
-navigation safety.</td>
+<td><span class="citation" data-cites="ageint302">(<a href="index.html#ref-ageint302" role="doc-biblioref">302 2026</a>)</span></td>
+<td><a href="https://www.nga.mil/about/About_Us.html">National Geospatial-Intelligence Agency About Us</a></td>
+<td>The official “About Us” page of the National Geospatial-Intelligence Agency (NGA), a U.S. Department of Defense and intelligence community organization. It describes NGA’s mission of delivering geospatial intelligence, or GEOINT, to support military operations, policymakers, and first responders, spanning imagery analysis, mapping, geodesy, and navigation safety.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint297">(<a
-href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span></td>
-<td><a
-href="https://www.odni.gov/files/documents/ICD/ICD-203.pdf">Intelligence
-Community Directive 203: Analytic Standards</a></td>
-<td>Official ODNI Intelligence Community Directive 203 analytic
-standards source for objectivity, independence, timeliness,
-alternatives, confidence, sourcing, and accuracy in analytic
-products.</td>
+<td><span class="citation" data-cites="ageint297">(<a href="index.html#ref-ageint297" role="doc-biblioref">297 2026</a>)</span></td>
+<td><a href="https://www.odni.gov/files/documents/ICD/ICD-203.pdf">Intelligence Community Directive 203: Analytic Standards</a></td>
+<td>Official ODNI Intelligence Community Directive 203 analytic standards source for objectivity, independence, timeliness, alternatives, confidence, sourcing, and accuracy in analytic products.</td>
 <td>original source-guide</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Where this sits.</strong> This module’s overview is <a
-href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; return
-to the curriculum atlas <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a> for the reader paths,
-evidence map, and safety gates that govern this module.</p>
+<p><strong>Where this sits.</strong> This module’s overview is <a href="financial-intelligence-finint__00-overview~0e1a756ce6313464d1071748ab2c696840e103403a9736596ac1aa3941bf3343.html#sec:chapter-financial-intelligence-finint">Section 26</a>; return to the curriculum atlas <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a> for the reader paths, evidence map, and safety gates that govern this module.</p>
 </main>
 </body>
 </html>

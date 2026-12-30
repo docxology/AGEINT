@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,149 +807,35 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="43"
-id="sec:chapter-israeli-and-continental-services"><span
-class="header-section-number">43</span> Israeli and Continental
-Services</h1>
-<h3 data-number="43.0.1"
-id="israeli-and-continental-services-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">43.0.1</span> Israeli and Continental
-Services figures and course links: visual evidence, source flow, and
-navigation</h3>
-<p>The module uses <a
-href="#fig:continental-services-comparative-oversight-structure">Figure 84</a>
-and <a
-href="historical-intelligence-services__unit_intro~31f95472bef976a754944ca239bcd6f330581eb2bb896392a32407d3dea64c80.html#fig:part-historical-intelligence-services-module-map">Figure 79</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="historical-intelligence-services__unit_intro~31f95472bef976a754944ca239bcd6f330581eb2bb896392a32407d3dea64c80.html#sec:part-historical-intelligence-services">Section 39</a>, <a
-href="british-and-allied-intelligence__00-overview~1aa1c5250a45169803250b9049ec252ebb9b72eb6c545540997f05b031f27320.html#sec:chapter-british-and-allied-intelligence">Section 42</a>, <a
-href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#sec:part-ageint-agentic-intelligence">Section 44</a>.</p>
+<h1 data-number="43" id="sec:chapter-israeli-and-continental-services"><span class="header-section-number">43</span> Israeli and Continental Services</h1>
+<h3 data-number="43.0.1" id="israeli-and-continental-services-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">43.0.1</span> Israeli and Continental Services figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:continental-services-comparative-oversight-structure">Figure 84</a> and <a href="historical-intelligence-services__unit_intro~31f95472bef976a754944ca239bcd6f330581eb2bb896392a32407d3dea64c80.html#fig:part-historical-intelligence-services-module-map">Figure 79</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="historical-intelligence-services__unit_intro~31f95472bef976a754944ca239bcd6f330581eb2bb896392a32407d3dea64c80.html#sec:part-historical-intelligence-services">Section 39</a>, <a href="british-and-allied-intelligence__00-overview~1aa1c5250a45169803250b9049ec252ebb9b72eb6c545540997f05b031f27320.html#sec:chapter-british-and-allied-intelligence">Section 42</a>, <a href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#sec:part-ageint-agentic-intelligence">Section 44</a>.</p>
 <figure id="fig:continental-services-comparative-oversight-structure">
-<a class="figure-full-size-link" href="../figures/mermaid/continental-services-comparative-oversight-structure.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 84, A comparative organizational view of allied continental"><img
-src="../figures/mermaid/continental-services-comparative-oversight-structure.png"
-alt="Flowchart. A top node Allied Continental and Israeli Services branches into four service-family nodes: Israel Mossad and Shin Bet, France DGSE and DGSI, Germany BND and BfV, and Italy AISE and AISI. Each pair represents a foreign and domestic function. All four families connect to two functional-role nodes: Foreign Intelligence Collection and Domestic Security and Counterintelligence. Both functional nodes feed a Legal Mandate and Charter node, which leads to a Parliamentary or Ministerial Oversight node, which leads to a Source-Protection and Declassification Rules node." aria-details="fig-continental-services-comparative-oversight-structure-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 84: A comparative organizational
-view of allied continental and Israeli intelligence services showing the
-shared split between foreign collection, domestic security, and the
-oversight bodies that govern them. Its reader value is to make Allied
-Continental and Israeli Services, Israel Mossad and Shin Bet, France
-DGSE and DGSI, and Germany BND and BfV visible at a glance, with the
-historical intelligence services / israeli and continental services
-section as the source section and defensive review as the
-boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/continental-services-comparative-oversight-structure.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 84, A comparative organizational view of allied continental"><img src="../figures/mermaid/continental-services-comparative-oversight-structure.png" alt="Flowchart. A top node Allied Continental and Israeli Services branches into four service-family nodes: Israel Mossad and Shin Bet, France DGSE and DGSI, Germany BND and BfV, and Italy AISE and AISI. Each pair represents a foreign and domestic function. All four families connect to two functional-role nodes: Foreign Intelligence Collection and Domestic Security and Counterintelligence. Both functional nodes feed a Legal Mandate and Charter node, which leads to a Parliamentary or Ministerial Oversight node, which leads to a Source-Protection and Declassification Rules node." aria-details="fig-continental-services-comparative-oversight-structure-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 84: A comparative organizational view of allied continental and Israeli intelligence services showing the shared split between foreign collection, domestic security, and the oversight bodies that govern them. Its reader value is to make Allied Continental and Israeli Services, Israel Mossad and Shin Bet, France DGSE and DGSI, and Germany BND and BfV visible at a glance, with the historical intelligence services / israeli and continental services section as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-continental-services-comparative-oversight-structure-long-description" class="figure-long-description" data-figure-label="fig:continental-services-comparative-oversight-structure"><summary>Detailed description of figure continental services comparative oversight structure</summary><p>This process-flow figure is assigned to the historical intelligence services / israeli and continental services section and should be read as an accessible equivalent for Comparative Continental and Israeli Services: Structure and Oversight. The short alternative identifies the figure as: Flowchart. A top node Allied Continental and Israeli Services branches into four service-family nodes: Israel Mossad and Shin Bet, France DGSE and DGSI, Germany BND and BfV, and Italy AISE and AISI. Each pair represents a foreign and domestic function. All four families connect to two functional-role nodes: Foreign Intelligence Collection and Domestic Security and Counterintelligence. Both functional nodes feed a Legal Mandate and Charter node, which leads to a Parliamentary or Ministerial Oversight node, which leads to a Source-Protection and Declassification Rules node. The full visual conveys Allied Continental and Israeli Services, Israel Mossad and Shin Bet, France DGSE and DGSI, Germany BND and BfV, Italy AISE and AISI, Foreign Intelligence Collection, Domestic Security and Counterintelligence, and Legal Mandate and Charter. The caption explains the reader task as follows: A comparative organizational view of allied continental and Israeli intelligence services showing the shared split between foreign collection, domestic security, and the oversight bodies that govern them. Its reader value is to make Allied Continental and Israeli Services, Israel Mossad and Shin Bet, France DGSE and DGSI, and Germany BND and BfV visible at a glance, with the historical intelligence services / israeli and continental services section as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Historical and Declassified
-Intelligence Services</strong> lane through a bounded, source-backed
-coursebook chapter. <span class="citation" data-cites="ageint266">(<a
-href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>; <span
-class="citation" data-cites="ageint267">(<a href="index.html#ref-ageint267"
-role="doc-biblioref">267 2026</a>)</span>.</p>
-<h2 data-number="43.1"
-id="historical-and-declassified-intelligence-services-frame-for-israeli-and-continental-services-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">43.1</span> Historical and Declassified
-Intelligence Services frame for Israeli and Continental Services: source
-context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-israeli-and-continental-services">Section 43</a>;
-<span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>.</p>
-<h3 data-number="43.1.1"
-id="israeli-and-continental-services-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">43.1.1</span> Israeli and Continental
-Services orientation: reader task, conceptual primer, outcomes, and
-vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-israeli-and-continental-services">Section 43</a>;
-<span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>.</p>
-<h3 data-number="43.1.2"
-id="israeli-and-continental-services-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">43.1.2</span> Israeli and Continental
-Services conceptual primer: source context, core model, and reader
-task</h3>
-<p>This chapter teaches historical intelligence study as declassified
-evidence review: archives teach institutional lessons when provenance,
-redaction, context, and modern boundaries are explicit. The chapter uses
-<strong>Historical Case-Translation Lens</strong> to connect
-definitions, evidence tests, practice artifacts, and review gates for
-<strong>Declassified source-protection and institutional-control case
-study; Declassified cover-identity and source-protection
-case</strong>.</p>
-<p>The central distinction is to separate historical lesson from
-reconstruction of live tactics or current sources and methods. Core
-topics include <strong>Declassified source-protection and
-institutional-control case study; Declassified cover-identity and
-source-protection case; Declassified covert-action oversight and
-source-protection case</strong>. Each topic covers meaning, evidentiary
-support, common misconceptions, and safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_cia_center_for_study_of_intelligence">(<a
-href="index.html#ref-official_cia_center_for_study_of_intelligence"
-role="doc-biblioref">Central Intelligence Agency 2026</a>)</span>; <span
-class="citation" data-cites="official_nsa_historical_releases">(<a
-href="index.html#ref-official_nsa_historical_releases"
-role="doc-biblioref">National Security Agency 2026e</a>)</span>; <span
-class="citation" data-cites="official_nro_declassified_programs">(<a
-href="index.html#ref-official_nro_declassified_programs"
-role="doc-biblioref">National Reconnaissance Office 2026b</a>)</span>.
-Technical, theoretical, or empirical statements require direct domain
-sources and are limited to what those sources establish. <span
-class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>; <span class="citation"
-data-cites="ageint267">(<a href="index.html#ref-ageint267"
-role="doc-biblioref">267 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the <strong>Historical
-Case-Translation Lens</strong> distinction through topic lessons on
-<strong>Declassified source-protection and institutional-control case
-study</strong> with evidence and misconception checks, then assemble a
-<strong>historical case card with provenance, redaction caveats,
-timeline, lesson, and evidence-bounded boundary</strong> with safety and
-rights gates.</p>
-<h3 data-number="43.1.3"
-id="israeli-and-continental-services-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">43.1.3</span> Israeli and Continental
-Services learning outcomes: analytic moves, evidence duties, and
-transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-israeli-and-continental-services">Section 43</a>;
-<span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Historical and Declassified Intelligence Services</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>; <span class="citation" data-cites="ageint267">(<a href="index.html#ref-ageint267" role="doc-biblioref">267 2026</a>)</span>.</p>
+<h2 data-number="43.1" id="historical-and-declassified-intelligence-services-frame-for-israeli-and-continental-services-source-context-topic-focus-and-reader-task"><span class="header-section-number">43.1</span> Historical and Declassified Intelligence Services frame for Israeli and Continental Services: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-israeli-and-continental-services">Section 43</a>; <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>.</p>
+<h3 data-number="43.1.1" id="israeli-and-continental-services-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">43.1.1</span> Israeli and Continental Services orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-israeli-and-continental-services">Section 43</a>; <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>.</p>
+<h3 data-number="43.1.2" id="israeli-and-continental-services-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">43.1.2</span> Israeli and Continental Services conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches historical intelligence study as declassified evidence review: archives teach institutional lessons when provenance, redaction, context, and modern boundaries are explicit. The chapter uses <strong>Historical Case-Translation Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>Declassified source-protection and institutional-control case study; Declassified cover-identity and source-protection case</strong>.</p>
+<p>The central distinction is to separate historical lesson from reconstruction of live tactics or current sources and methods. Core topics include <strong>Declassified source-protection and institutional-control case study; Declassified cover-identity and source-protection case; Declassified covert-action oversight and source-protection case</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_cia_center_for_study_of_intelligence">(<a href="index.html#ref-official_cia_center_for_study_of_intelligence" role="doc-biblioref">Central Intelligence Agency 2026</a>)</span>; <span class="citation" data-cites="official_nsa_historical_releases">(<a href="index.html#ref-official_nsa_historical_releases" role="doc-biblioref">National Security Agency 2026e</a>)</span>; <span class="citation" data-cites="official_nro_declassified_programs">(<a href="index.html#ref-official_nro_declassified_programs" role="doc-biblioref">National Reconnaissance Office 2026b</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>; <span class="citation" data-cites="ageint267">(<a href="index.html#ref-ageint267" role="doc-biblioref">267 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Historical Case-Translation Lens</strong> distinction through topic lessons on <strong>Declassified source-protection and institutional-control case study</strong> with evidence and misconception checks, then assemble a <strong>historical case card with provenance, redaction caveats, timeline, lesson, and evidence-bounded boundary</strong> with safety and rights gates.</p>
+<h3 data-number="43.1.3" id="israeli-and-continental-services-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">43.1.3</span> Israeli and Continental Services learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-israeli-and-continental-services">Section 43</a>; <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>Declassified source-protection and
-institutional-control case study and Declassified cover-identity and
-source-protection case</strong> to <strong>Historical and Declassified
-Intelligence Services</strong> by naming shared vocabulary, evidence
-burden, and audience-facing caveats.</li>
-<li>Build a <strong>historical case card with provenance, redaction
-caveats, timeline, lesson, and evidence-bounded boundary</strong> that
-keeps observation, inference, uncertainty, source quality, reviewer
-decision, and refresh trigger separate.</li>
-<li>Apply the key distinction: separate historical lesson from
-reconstruction of live tactics or current sources and methods; show
-where an apparently useful shortcut would cross that line.</li>
-<li>Diagnose failure modes such as romanticized tradecraft, presentist
-interpretation, redaction overclaiming, decontextualized case reuse, and
-translating history into operational instructions, then write one
-recovery move for each failure mode that preserves the learning
-objective.</li>
-<li>Teach the defensive boundary back to a peer: historical modules use
-declassified or public records for analysis and governance lessons only;
-they do not reconstruct live tactics, sources, methods, or current field
-procedures.</li>
+<li>Connect <strong>Declassified source-protection and institutional-control case study and Declassified cover-identity and source-protection case</strong> to <strong>Historical and Declassified Intelligence Services</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build a <strong>historical case card with provenance, redaction caveats, timeline, lesson, and evidence-bounded boundary</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate historical lesson from reconstruction of live tactics or current sources and methods; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as romanticized tradecraft, presentist interpretation, redaction overclaiming, decontextualized case reuse, and translating history into operational instructions, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: historical modules use declassified or public records for analysis and governance lessons only; they do not reconstruct live tactics, sources, methods, or current field procedures.</li>
 </ul>
-<h3 data-number="43.1.4"
-id="israeli-and-continental-services-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">43.1.4</span> Israeli and Continental
-Services core vocabulary: source terms, method roles, and safety
-limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-israeli-and-continental-services">Section 43</a>;
-<span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>.</p>
+<h3 data-number="43.1.4" id="israeli-and-continental-services-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">43.1.4</span> Israeli and Continental Services core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-israeli-and-continental-services">Section 43</a>; <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -930,8 +850,7 @@ role="doc-biblioref">266 2026</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Declassification context</td>
-<td>the release channel, date, and limits of an official historical
-source</td>
+<td>the release channel, date, and limits of an official historical source</td>
 </tr>
 <tr>
 <td>Redaction caveat</td>
@@ -943,8 +862,7 @@ source</td>
 </tr>
 <tr>
 <td>Presentism</td>
-<td>the error of forcing modern assumptions onto a historical
-record</td>
+<td>the error of forcing modern assumptions onto a historical record</td>
 </tr>
 <tr>
 <td>Modern analogy</td>
@@ -952,13 +870,11 @@ record</td>
 </tr>
 <tr>
 <td>Oversight failure</td>
-<td>a documented breakdown in review, records, or accountability visible
-in the archive</td>
+<td>a documented breakdown in review, records, or accountability visible in the archive</td>
 </tr>
 <tr>
 <td>Source-protection lesson</td>
-<td>the historical principle about protecting people and methods without
-reconstructing live tradecraft</td>
+<td>the historical principle about protecting people and methods without reconstructing live tradecraft</td>
 </tr>
 <tr>
 <td>Declassified source-protection and…</td>

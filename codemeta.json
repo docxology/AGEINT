@@ -3,12 +3,10 @@
   "@type": "SoftwareSourceCode",
   "name": "AGEINT: Agentic Intelligence — A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence",
   "description": "A modular, evidence-bounded curriculum for Agentic Intelligence. AGEINT converts a verified source guide into a semantic manuscript, a registry-backed figure set, generated BibTeX, and auditable runtime variables across 16 parts, 51 chapters, and 9 appendices. All material is educational, synthetic, accountable, defensive, and bounded by legal and human oversight constraints.",
-  "identifier": "10.5281/zenodo.20732274",
   "codeRepository": "https://github.com/docxology/AGEINT",
   "programmingLanguage": "Python",
   "runtimePlatform": "Python 3.11+",
-  "version": "0.1.0",
-  "datePublished": "2026-06-17",
+  "version": "2026.12.30",
   "license": [
     "https://spdx.org/licenses/CC-BY-4.0",
     "https://spdx.org/licenses/Apache-2.0"

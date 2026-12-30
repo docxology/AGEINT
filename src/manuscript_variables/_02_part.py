@@ -203,11 +203,11 @@ def save_variables(variables: dict[str, str], output_path: Path) -> Path:
     return output_path
 
 
-def write_bibtex_files(target_dir: Path, files: dict[str, str]) -> None:
-    """Write BibTeX shard files and remove legacy combined references."""
+def write_bibtex_files(target_dir: Path, files: dict[str, str], *, preserve_source: bool = False) -> None:
+    """Replace generated shards, preserving the authored bibliography in the source tree."""
     target_dir.mkdir(parents=True, exist_ok=True)
     legacy = target_dir / "references.bib"
-    if legacy.exists():
+    if not preserve_source and legacy.exists():
         legacy.unlink()
     for stale in target_dir.glob("references-*.bib"):
         stale.unlink()

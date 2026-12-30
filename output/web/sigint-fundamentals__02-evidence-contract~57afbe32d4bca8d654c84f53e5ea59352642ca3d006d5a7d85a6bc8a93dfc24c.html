@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,178 +807,42 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h2 data-number="13.3"
-id="sigint-fundamentals-assurance-handoff-evidence-governance-refresh-and-capstone"><span
-class="header-section-number">13.3</span> SIGINT Fundamentals assurance
-handoff: evidence, governance, refresh, and capstone</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
-<h3 data-number="13.3.1"
-id="sigint-fundamentals-evidence-contract-source-spine-verified-anchors-transfer-architecture-and-claim-limits"><span
-class="header-section-number">13.3.1</span> SIGINT Fundamentals evidence
-contract: source spine, verified anchors, transfer architecture, and
-claim limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
-<h3 data-number="13.3.2"
-id="sigint-fundamentals-transfer-architecture-module-inputs-outputs-and-review-boundary"><span
-class="header-section-number">13.3.2</span> SIGINT Fundamentals transfer
-architecture: module inputs, outputs, and review boundary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
-<h4 data-number="13.3.2.1"
-id="sigint-fundamentals-lineage-and-source-tradition-profile-concepts-and-first-anchors"><span
-class="header-section-number">13.3.2.1</span> SIGINT Fundamentals
-lineage and source tradition: profile, concepts, and first anchors</h4>
-<p>This sits in the <strong>Collection Management and Multi-INT
-Requirements Discipline</strong> lineage: requirements-driven,
-authority-bounded collection where priorities, legal basis,
-minimization, source protection, and evaluation are explicit. <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>; <span class="citation"
-data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>.</p>
-<h4 data-number="13.3.2.2"
-id="sigint-fundamentals-working-model-inputs-constraints-transforms-outputs-and-oversight"><span
-class="header-section-number">13.3.2.2</span> SIGINT Fundamentals
-working model: inputs, constraints, transforms, outputs, and
-oversight</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
-<p>The work is modeled as inputs, constraints, transforms, outputs,
-feedback, and oversight for <strong>SIGINT legal-authority and
-communications-security governance exercise; WWII Axis SIGINT: SIGINT
-legal-authority and communications-security governance
-exercise</strong>, with provenance and reviewability throughout.</p>
-<h4 data-number="13.3.2.3"
-id="sigint-fundamentals-knowledge-architecture-inputs-transforms-outputs-and-failure-checks"><span
-class="header-section-number">13.3.2.3</span> SIGINT Fundamentals
-knowledge architecture: inputs, transforms, outputs, and failure
-checks</h4>
+<h2 data-number="13.3" id="sigint-fundamentals-assurance-handoff-evidence-governance-refresh-and-capstone"><span class="header-section-number">13.3</span> SIGINT Fundamentals assurance handoff: evidence, governance, refresh, and capstone</h2>
+<p><strong>Evidence anchor.</strong> <a href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
+<h3 data-number="13.3.1" id="sigint-fundamentals-evidence-contract-source-spine-verified-anchors-transfer-architecture-and-claim-limits"><span class="header-section-number">13.3.1</span> SIGINT Fundamentals evidence contract: source spine, verified anchors, transfer architecture, and claim limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
+<h3 data-number="13.3.2" id="sigint-fundamentals-transfer-architecture-module-inputs-outputs-and-review-boundary"><span class="header-section-number">13.3.2</span> SIGINT Fundamentals transfer architecture: module inputs, outputs, and review boundary</h3>
+<p><strong>Evidence anchor.</strong> <a href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
+<h4 data-number="13.3.2.1" id="sigint-fundamentals-lineage-and-source-tradition-profile-concepts-and-first-anchors"><span class="header-section-number">13.3.2.1</span> SIGINT Fundamentals lineage and source tradition: profile, concepts, and first anchors</h4>
+<p>This sits in the <strong>Collection Management and Multi-INT Requirements Discipline</strong> lineage: requirements-driven, authority-bounded collection where priorities, legal basis, minimization, source protection, and evaluation are explicit. <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>.</p>
+<h4 data-number="13.3.2.2" id="sigint-fundamentals-working-model-inputs-constraints-transforms-outputs-and-oversight"><span class="header-section-number">13.3.2.2</span> SIGINT Fundamentals working model: inputs, constraints, transforms, outputs, and oversight</h4>
+<p><strong>Evidence anchor.</strong> <a href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
+<p>The work is modeled as inputs, constraints, transforms, outputs, feedback, and oversight for <strong>SIGINT legal-authority and communications-security governance exercise; WWII Axis SIGINT: SIGINT legal-authority and communications-security governance exercise</strong>, with provenance and reviewability throughout.</p>
+<h4 data-number="13.3.2.3" id="sigint-fundamentals-knowledge-architecture-inputs-transforms-outputs-and-failure-checks"><span class="header-section-number">13.3.2.3</span> SIGINT Fundamentals knowledge architecture: inputs, transforms, outputs, and failure checks</h4>
 <ul>
-<li><strong>Inputs:</strong> accountable requirements, source-discipline
-choices, minimization rules, source-risk notes, and evaluation criteria.
-<span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>; <span class="citation"
-data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>.</li>
-<li><strong>Transforms:</strong> priority mapping, source-discipline
-fit, least-intrusive evidence selection, and feedback review.</li>
-<li><strong>Outputs:</strong> requirements matrix, collection-limit
-note, source-quality card, and gap list.</li>
-<li><strong>Failure modes:</strong> recruitment or interception drift,
-over-collection, weak minimization, and source exposure.</li>
+<li><strong>Inputs:</strong> accountable requirements, source-discipline choices, minimization rules, source-risk notes, and evaluation criteria. <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>.</li>
+<li><strong>Transforms:</strong> priority mapping, source-discipline fit, least-intrusive evidence selection, and feedback review.</li>
+<li><strong>Outputs:</strong> requirements matrix, collection-limit note, source-quality card, and gap list.</li>
+<li><strong>Failure modes:</strong> recruitment or interception drift, over-collection, weak minimization, and source exposure.</li>
 </ul>
-<h4 data-number="13.3.2.4"
-id="sigint-fundamentals-transfer-contracts-authority-evidence-tools-and-auditable-output"><span
-class="header-section-number">13.3.2.4</span> SIGINT Fundamentals
-transfer contracts: authority, evidence, tools, and auditable
-output</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
+<h4 data-number="13.3.2.4" id="sigint-fundamentals-transfer-contracts-authority-evidence-tools-and-auditable-output"><span class="header-section-number">13.3.2.4</span> SIGINT Fundamentals transfer contracts: authority, evidence, tools, and auditable output</h4>
+<p><strong>Evidence anchor.</strong> <a href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
 <ul>
-<li><strong>Authority contract:</strong> define why the work is being
-practiced, who reviews it, and which actions are excluded for
-<strong>SIGINT legal-authority and communications-security governance
-exercise; WWII Axis SIGINT: SIGINT legal-authority and
-communications-security governance exercise</strong>.</li>
-<li><strong>Evidence contract:</strong> keep the <strong>Collection
-Management and Multi-INT Requirements Discipline</strong> source
-descriptors, transformations, claims, uncertainty, and confidence
-separable.</li>
-<li><strong>Tool contract:</strong> bind any agent assistance to
-explicit tools, permissions, budgets, logging, and rollback
-conditions.</li>
-<li><strong>Output contract:</strong> render the chapter artifact as
-requirements matrix, collection-limit note, source-quality card, and gap
-list that another reviewer can audit.</li>
+<li><strong>Authority contract:</strong> define why the work is being practiced, who reviews it, and which actions are excluded for <strong>SIGINT legal-authority and communications-security governance exercise; WWII Axis SIGINT: SIGINT legal-authority and communications-security governance exercise</strong>.</li>
+<li><strong>Evidence contract:</strong> keep the <strong>Collection Management and Multi-INT Requirements Discipline</strong> source descriptors, transformations, claims, uncertainty, and confidence separable.</li>
+<li><strong>Tool contract:</strong> bind any agent assistance to explicit tools, permissions, budgets, logging, and rollback conditions.</li>
+<li><strong>Output contract:</strong> render the chapter artifact as requirements matrix, collection-limit note, source-quality card, and gap list that another reviewer can audit.</li>
 </ul>
-<h4 data-number="13.3.2.5"
-id="sigint-fundamentals-profile-emphasis-and-local-focus-method-stack-and-topic-cluster"><span
-class="header-section-number">13.3.2.5</span> SIGINT Fundamentals
-profile emphasis and local focus: method stack and topic cluster</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
-<p>The matched profile emphasizes requirements-driven, authority-bounded
-collection where priorities, legal basis, minimization, source
-protection, and evaluation are explicit. The method stack is priority
-mapping, requirement decomposition, source-discipline fit, coverage-gap
-review, legal-authority check, and collection-feedback loop; the local
-topic cluster is <strong>SIGINT legal-authority and
-communications-security governance exercise; WWII Axis SIGINT: SIGINT
-legal-authority and communications-security governance
-exercise</strong>.</p>
-<h3 data-number="13.3.3"
-id="sigint-fundamentals-evidence-spine-source-roles-citation-support-and-claim-limits"><span
-class="header-section-number">13.3.3</span> SIGINT Fundamentals evidence
-spine: source roles, citation support, and claim limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
-<p>Guide citations preserve the inherited bibliography, verified anchors
-supply lane constraints, and the <strong>Collection Management and
-Multi-INT Requirements Discipline</strong> profile tells reviewers what
-evidence is strong enough for the module artifact built around
-<strong>SIGINT legal-authority and communications-security governance
-exercise; WWII Axis SIGINT: SIGINT legal-authority and
-communications-security governance exercise</strong>.</p>
-<h4 data-number="13.3.3.1"
-id="sigint-fundamentals-guide-source-spine-inherited-keys-and-local-citation-roles"><span
-class="header-section-number">13.3.3.1</span> SIGINT Fundamentals guide
-source spine: inherited keys and local citation roles</h4>
-<p>Primary guide citations: <span class="citation"
-data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>; <span class="citation"
-data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>; <span class="citation"
-data-cites="ageint261">(<a href="index.html#ref-ageint261"
-role="doc-biblioref">261 2026</a>)</span>; <span class="citation"
-data-cites="ageint279">(<a href="index.html#ref-ageint279"
-role="doc-biblioref">279 2026</a>)</span>; <span class="citation"
-data-cites="ageint282">(<a href="index.html#ref-ageint282"
-role="doc-biblioref">282 2026</a>)</span>; <span class="citation"
-data-cites="ageint284">(<a href="index.html#ref-ageint284"
-role="doc-biblioref">284 2026</a>)</span>; <span class="citation"
-data-cites="ageint289">(<a href="index.html#ref-ageint289"
-role="doc-biblioref">289 2026</a>)</span>; <span class="citation"
-data-cites="ageint291">(<a href="index.html#ref-ageint291"
-role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
-data-cites="ageint296">(<a href="index.html#ref-ageint296"
-role="doc-biblioref">296 2026</a>)</span>; <span class="citation"
-data-cites="ageint035">(<a href="index.html#ref-ageint035"
-role="doc-biblioref">035 2026</a>)</span>; <span class="citation"
-data-cites="ageint036">(<a href="index.html#ref-ageint036"
-role="doc-biblioref">036 2026</a>)</span>; <span class="citation"
-data-cites="ageint037">(<a href="index.html#ref-ageint037"
-role="doc-biblioref">037 2026</a>)</span>; <span class="citation"
-data-cites="ageint038">(<a href="index.html#ref-ageint038"
-role="doc-biblioref">038 2026</a>)</span>; <span class="citation"
-data-cites="ageint039">(<a href="index.html#ref-ageint039"
-role="doc-biblioref">039 2026</a>)</span>; <span class="citation"
-data-cites="ageint040">(<a href="index.html#ref-ageint040"
-role="doc-biblioref">040 2026</a>)</span>.</p>
-<h4 data-number="13.3.3.2"
-id="sigint-fundamentals-verified-source-canon-direct-anchors-and-claim-boundaries"><span
-class="header-section-number">13.3.3.2</span> SIGINT Fundamentals
-verified source canon: direct anchors and claim boundaries</h4>
-<p>The source canon has three tiers; the local spine begins with <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>; <span class="citation"
-data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>.</p>
+<h4 data-number="13.3.2.5" id="sigint-fundamentals-profile-emphasis-and-local-focus-method-stack-and-topic-cluster"><span class="header-section-number">13.3.2.5</span> SIGINT Fundamentals profile emphasis and local focus: method stack and topic cluster</h4>
+<p><strong>Evidence anchor.</strong> <a href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
+<p>The matched profile emphasizes requirements-driven, authority-bounded collection where priorities, legal basis, minimization, source protection, and evaluation are explicit. The method stack is priority mapping, requirement decomposition, source-discipline fit, coverage-gap review, legal-authority check, and collection-feedback loop; the local topic cluster is <strong>SIGINT legal-authority and communications-security governance exercise; WWII Axis SIGINT: SIGINT legal-authority and communications-security governance exercise</strong>.</p>
+<h3 data-number="13.3.3" id="sigint-fundamentals-evidence-spine-source-roles-citation-support-and-claim-limits"><span class="header-section-number">13.3.3</span> SIGINT Fundamentals evidence spine: source roles, citation support, and claim limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
+<p>Guide citations preserve the inherited bibliography, verified anchors supply lane constraints, and the <strong>Collection Management and Multi-INT Requirements Discipline</strong> profile tells reviewers what evidence is strong enough for the module artifact built around <strong>SIGINT legal-authority and communications-security governance exercise; WWII Axis SIGINT: SIGINT legal-authority and communications-security governance exercise</strong>.</p>
+<h4 data-number="13.3.3.1" id="sigint-fundamentals-guide-source-spine-inherited-keys-and-local-citation-roles"><span class="header-section-number">13.3.3.1</span> SIGINT Fundamentals guide source spine: inherited keys and local citation roles</h4>
+<p>Primary guide citations: <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span>; <span class="citation" data-cites="ageint279">(<a href="index.html#ref-ageint279" role="doc-biblioref">279 2026</a>)</span>; <span class="citation" data-cites="ageint282">(<a href="index.html#ref-ageint282" role="doc-biblioref">282 2026</a>)</span>; <span class="citation" data-cites="ageint284">(<a href="index.html#ref-ageint284" role="doc-biblioref">284 2026</a>)</span>; <span class="citation" data-cites="ageint289">(<a href="index.html#ref-ageint289" role="doc-biblioref">289 2026</a>)</span>; <span class="citation" data-cites="ageint291">(<a href="index.html#ref-ageint291" role="doc-biblioref">291 2026</a>)</span>; <span class="citation" data-cites="ageint296">(<a href="index.html#ref-ageint296" role="doc-biblioref">296 2026</a>)</span>; <span class="citation" data-cites="ageint035">(<a href="index.html#ref-ageint035" role="doc-biblioref">035 2026</a>)</span>; <span class="citation" data-cites="ageint036">(<a href="index.html#ref-ageint036" role="doc-biblioref">036 2026</a>)</span>; <span class="citation" data-cites="ageint037">(<a href="index.html#ref-ageint037" role="doc-biblioref">037 2026</a>)</span>; <span class="citation" data-cites="ageint038">(<a href="index.html#ref-ageint038" role="doc-biblioref">038 2026</a>)</span>; <span class="citation" data-cites="ageint039">(<a href="index.html#ref-ageint039" role="doc-biblioref">039 2026</a>)</span>; <span class="citation" data-cites="ageint040">(<a href="index.html#ref-ageint040" role="doc-biblioref">040 2026</a>)</span>.</p>
+<h4 data-number="13.3.3.2" id="sigint-fundamentals-verified-source-canon-direct-anchors-and-claim-boundaries"><span class="header-section-number">13.3.3.2</span> SIGINT Fundamentals verified source canon: direct anchors and claim boundaries</h4>
+<p>The source canon has three tiers; the local spine begins with <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 33%" />
@@ -961,117 +859,32 @@ role="doc-biblioref">258 2026</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Source guide</td>
-<td><span class="citation" data-cites="ageint255">(<a
-href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span
-class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>; <span class="citation"
-data-cites="ageint261">(<a href="index.html#ref-ageint261"
-role="doc-biblioref">261 2026</a>)</span>; <span class="citation"
-data-cites="ageint279">(<a href="index.html#ref-ageint279"
-role="doc-biblioref">279 2026</a>)</span>; <span class="citation"
-data-cites="ageint282">(<a href="index.html#ref-ageint282"
-role="doc-biblioref">282 2026</a>)</span>; <span class="citation"
-data-cites="ageint284">(<a href="index.html#ref-ageint284"
-role="doc-biblioref">284 2026</a>)</span>; <span class="citation"
-data-cites="ageint289">(<a href="index.html#ref-ageint289"
-role="doc-biblioref">289 2026</a>)</span>; <span class="citation"
-data-cites="ageint291">(<a href="index.html#ref-ageint291"
-role="doc-biblioref">291 2026</a>)</span>; <span class="citation"
-data-cites="ageint296">(<a href="index.html#ref-ageint296"
-role="doc-biblioref">296 2026</a>)</span>; <span class="citation"
-data-cites="ageint035">(<a href="index.html#ref-ageint035"
-role="doc-biblioref">035 2026</a>)</span>; <span class="citation"
-data-cites="ageint036">(<a href="index.html#ref-ageint036"
-role="doc-biblioref">036 2026</a>)</span>; <span class="citation"
-data-cites="ageint037">(<a href="index.html#ref-ageint037"
-role="doc-biblioref">037 2026</a>)</span>; <span class="citation"
-data-cites="ageint038">(<a href="index.html#ref-ageint038"
-role="doc-biblioref">038 2026</a>)</span>; <span class="citation"
-data-cites="ageint039">(<a href="index.html#ref-ageint039"
-role="doc-biblioref">039 2026</a>)</span>; <span class="citation"
-data-cites="ageint040">(<a href="index.html#ref-ageint040"
-role="doc-biblioref">040 2026</a>)</span>.</td>
-<td>Preserves the inherited AGEINT outline and <code>ageintNNN</code>
-keys.</td>
+<td><span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>; <span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span>; <span class="citation" data-cites="ageint279">(<a href="index.html#ref-ageint279" role="doc-biblioref">279 2026</a>)</span>; <span class="citation" data-cites="ageint282">(<a href="index.html#ref-ageint282" role="doc-biblioref">282 2026</a>)</span>; <span class="citation" data-cites="ageint284">(<a href="index.html#ref-ageint284" role="doc-biblioref">284 2026</a>)</span>; <span class="citation" data-cites="ageint289">(<a href="index.html#ref-ageint289" role="doc-biblioref">289 2026</a>)</span>; <span class="citation" data-cites="ageint291">(<a href="index.html#ref-ageint291" role="doc-biblioref">291 2026</a>)</span>; <span class="citation" data-cites="ageint296">(<a href="index.html#ref-ageint296" role="doc-biblioref">296 2026</a>)</span>; <span class="citation" data-cites="ageint035">(<a href="index.html#ref-ageint035" role="doc-biblioref">035 2026</a>)</span>; <span class="citation" data-cites="ageint036">(<a href="index.html#ref-ageint036" role="doc-biblioref">036 2026</a>)</span>; <span class="citation" data-cites="ageint037">(<a href="index.html#ref-ageint037" role="doc-biblioref">037 2026</a>)</span>; <span class="citation" data-cites="ageint038">(<a href="index.html#ref-ageint038" role="doc-biblioref">038 2026</a>)</span>; <span class="citation" data-cites="ageint039">(<a href="index.html#ref-ageint039" role="doc-biblioref">039 2026</a>)</span>; <span class="citation" data-cites="ageint040">(<a href="index.html#ref-ageint040" role="doc-biblioref">040 2026</a>)</span>.</td>
+<td>Preserves the inherited AGEINT outline and <code>ageintNNN</code> keys.</td>
 </tr>
 <tr>
 <td>Verified anchors</td>
-<td>Official, standards, public-domain, or scholarly sources in
-<code>references-*.bib</code></td>
-<td>Supplies governance, quality, legal, safety, and technical
-constraints.</td>
+<td>Official, standards, public-domain, or scholarly sources in <code>references-*.bib</code></td>
+<td>Supplies governance, quality, legal, safety, and technical constraints.</td>
 </tr>
 <tr>
 <td>Runtime profile</td>
 <td>The profile matched to the current unit and current module</td>
-<td>Selects the practice lens, method stack, failure modes, and
-defensive boundary for generated prose.</td>
+<td>Selects the practice lens, method stack, failure modes, and defensive boundary for generated prose.</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Triangulation anchors.</strong> In module 7’s source-canon
-section, directly verified anchors for the <strong>Collection Management
-and Multi-INT Requirements Discipline</strong> lane include <span
-class="citation" data-cites="official_intelligence_gov_how_ic_works">(<a
-href="index.html#ref-official_intelligence_gov_how_ic_works"
-role="doc-biblioref">United States Intelligence Community
-2026</a>)</span>; <span class="citation"
-data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
-role="doc-biblioref">Office of the Director of National Intelligence
-2026c</a>)</span>; <span class="citation"
-data-cites="official_joint_pub_2_0">(<a
-href="index.html#ref-official_joint_pub_2_0" role="doc-biblioref">Joint Chiefs of
-Staff 2026</a>)</span>; <span class="citation"
-data-cites="official_ic_osint_strategy">(<a
-href="index.html#ref-official_ic_osint_strategy" role="doc-biblioref">Office of
-the Director of National Intelligence and Central Intelligence Agency
-2024</a>)</span>. Use them to test source-guide claims, method
-boundaries, governance constraints, and safety gates without replacing
-the module’s <code>ageintNNN</code> provenance.</p>
-<p>Maintenance rule: Perplexity may suggest candidates for
-<strong>SIGINT legal-authority and communications-security governance
-exercise; WWII Axis SIGINT: SIGINT legal-authority and
-communications-security governance exercise</strong> and <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>; <span class="citation"
-data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>, but only directly verified
-source URLs are encoded as citations.</p>
-<h4 data-number="13.3.3.3"
-id="sigint-fundamentals-intelligence-practice-lens-evidence-artifact-and-safety-check"><span
-class="header-section-number">13.3.3.3</span> SIGINT Fundamentals
-intelligence practice lens: evidence artifact and safety check</h4>
-<p>Practice lens: <strong>Requirements-to-Evidence Lens</strong> for
-<strong>SIGINT legal-authority and communications-security governance
-exercise; WWII Axis SIGINT: SIGINT legal-authority and
-communications-security governance exercise</strong>. <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>; <span class="citation"
-data-cites="ageint258">(<a href="index.html#ref-ageint258"
-role="doc-biblioref">258 2026</a>)</span>.</p>
-<p><strong>Planning question:</strong> What accountable requirement
-justifies the evidence, and which source discipline is the least
-intrusive fit?</p>
-<p><strong>Evidence artifact:</strong> requirements matrix with source
-descriptors, caveats, and collection limits.</p>
-<p><strong>Validation rule:</strong> show priority, authority,
-minimization, corroboration, and source quality before any claim is
-reused. Applied to <strong>SIGINT legal-authority and
-communications-security governance exercise; WWII Axis SIGINT: SIGINT
-legal-authority and communications-security governance
-exercise</strong>.</p>
-<p><strong>Handoff contract:</strong> deliver metadata-rich evidence
-packets, not unscoped data piles or implicit targeting requests.</p>
-<p><strong>Safety check:</strong> exclude live collection, recruitment,
-surveillance, interception, tracking, and identity exposure.</p>
-<h4 data-number="13.3.3.4"
-id="sigint-fundamentals-runtime-to-reader-map-generated-sections-and-verifier-surfaces"><span
-class="header-section-number">13.3.3.4</span> SIGINT Fundamentals
-runtime-to-reader map: generated sections and verifier surfaces</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
+<p><strong>Triangulation anchors.</strong> In module 7’s source-canon section, directly verified anchors for the <strong>Collection Management and Multi-INT Requirements Discipline</strong> lane include <span class="citation" data-cites="official_intelligence_gov_how_ic_works">(<a href="index.html#ref-official_intelligence_gov_how_ic_works" role="doc-biblioref">United States Intelligence Community 2026</a>)</span>; <span class="citation" data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204" role="doc-biblioref">Office of the Director of National Intelligence 2026c</a>)</span>; <span class="citation" data-cites="official_joint_pub_2_0">(<a href="index.html#ref-official_joint_pub_2_0" role="doc-biblioref">Joint Chiefs of Staff 2026</a>)</span>; <span class="citation" data-cites="official_ic_osint_strategy">(<a href="index.html#ref-official_ic_osint_strategy" role="doc-biblioref">Office of the Director of National Intelligence and Central Intelligence Agency 2024</a>)</span>. Use them to test source-guide claims, method boundaries, governance constraints, and safety gates without replacing the module’s <code>ageintNNN</code> provenance.</p>
+<p>Maintenance rule: Perplexity may suggest candidates for <strong>SIGINT legal-authority and communications-security governance exercise; WWII Axis SIGINT: SIGINT legal-authority and communications-security governance exercise</strong> and <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>, but only directly verified source URLs are encoded as citations.</p>
+<h4 data-number="13.3.3.3" id="sigint-fundamentals-intelligence-practice-lens-evidence-artifact-and-safety-check"><span class="header-section-number">13.3.3.3</span> SIGINT Fundamentals intelligence practice lens: evidence artifact and safety check</h4>
+<p>Practice lens: <strong>Requirements-to-Evidence Lens</strong> for <strong>SIGINT legal-authority and communications-security governance exercise; WWII Axis SIGINT: SIGINT legal-authority and communications-security governance exercise</strong>. <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>; <span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span>.</p>
+<p><strong>Planning question:</strong> What accountable requirement justifies the evidence, and which source discipline is the least intrusive fit?</p>
+<p><strong>Evidence artifact:</strong> requirements matrix with source descriptors, caveats, and collection limits.</p>
+<p><strong>Validation rule:</strong> show priority, authority, minimization, corroboration, and source quality before any claim is reused. Applied to <strong>SIGINT legal-authority and communications-security governance exercise; WWII Axis SIGINT: SIGINT legal-authority and communications-security governance exercise</strong>.</p>
+<p><strong>Handoff contract:</strong> deliver metadata-rich evidence packets, not unscoped data piles or implicit targeting requests.</p>
+<p><strong>Safety check:</strong> exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure.</p>
+<h4 data-number="13.3.3.4" id="sigint-fundamentals-runtime-to-reader-map-generated-sections-and-verifier-surfaces"><span class="header-section-number">13.3.3.4</span> SIGINT Fundamentals runtime-to-reader map: generated sections and verifier surfaces</h4>
+<p><strong>Evidence anchor.</strong> <a href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table style="width:99%;" data-responsive-table="true">
 <colgroup>
 <col style="width: 16%" />
@@ -1095,122 +908,71 @@ role="doc-biblioref">255 2026</a>)</span>.</p>
 <tr>
 <td>Source-lane evidence, public registers, and claim-ledger studio</td>
 <td>7.99</td>
-<td>7.99 source title transformed into safe curriculum treatment;
-original: V2 source-lane extension: bind SIGINT Fundamentals to
-source-lane evidence, claim-ledger review, safe substitution,
-compliance/rights mapping, instructor deliverables, and explicit refresh
-triggers</td>
+<td>7.99 source title transformed into safe curriculum treatment; original: V2 source-lane extension: bind SIGINT Fundamentals to source-lane evidence, claim-ledger review, safe substitution, compliance/rights mapping, instructor deliverables, and explicit refresh triggers</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
-<td>Bounded autonomy, procurement, incident-response, and assurance
-studio</td>
+<td>Bounded autonomy, procurement, incident-response, and assurance studio</td>
 <td>7.101</td>
-<td>7.101 source title transformed into safe curriculum treatment;
-original: Deep expansion: add accessibility/UDL review,
-procurement/vendor oversight, HRIA/DPIA worksheet, data-lineage
-registry, assessment-integrity protocol, agent incident drill,
-role-based competency map, and adversarial assurance cycle for SIGINT
-Fundamentals</td>
+<td>7.101 source title transformed into safe curriculum treatment; original: Deep expansion: add accessibility/UDL review, procurement/vendor oversight, HRIA/DPIA worksheet, data-lineage registry, assessment-integrity protocol, agent incident drill, role-based competency map, and adversarial assurance cycle for SIGINT Fundamentals</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
-<td>Model-card, recoverability, retention, and learner-support evidence
-package</td>
+<td>Model-card, recoverability, retention, and learner-support evidence package</td>
 <td>7.102</td>
-<td>7.102 source title transformed into safe curriculum treatment;
-original: Evidence-package expansion: add model/dataset documentation
-cards, transparency notice, records-retention audit trail,
-release/change-control gate, risk-exception memo, learner support plan,
-instructor question bank, and remediation backlog for SIGINT
-Fundamentals</td>
+<td>7.102 source title transformed into safe curriculum treatment; original: Evidence-package expansion: add model/dataset documentation cards, transparency notice, records-retention audit trail, release/change-control gate, risk-exception memo, learner support plan, instructor question bank, and remediation backlog for SIGINT Fundamentals</td>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
-<td>SIGINT legal-authority and communications-security governance
-exercise</td>
+<td>SIGINT legal-authority and communications-security governance exercise</td>
 <td>7.1</td>
-<td>7.1 source title transformed into safe curriculum treatment;
-original: COMINT and ELINT: Definitions and Distinctions</td>
+<td>7.1 source title transformed into safe curriculum treatment; original: COMINT and ELINT: Definitions and Distinctions</td>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 <tr>
-<td>SIGINT legal-authority and communications-security governance
-exercise</td>
+<td>SIGINT legal-authority and communications-security governance exercise</td>
 <td>7.2</td>
-<td>7.2 source title transformed into safe curriculum treatment;
-original: Historical Foundations: WWII Axis SIGINT (NSA Declassified 9
-Volumes)</td>
+<td>7.2 source title transformed into safe curriculum treatment; original: Historical Foundations: WWII Axis SIGINT (NSA Declassified 9 Volumes)</td>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 <tr>
-<td>SIGINT legal-authority and communications-security governance
-exercise</td>
+<td>SIGINT legal-authority and communications-security governance exercise</td>
 <td>7.3</td>
-<td>7.3 source title transformed into safe curriculum treatment;
-original: Spartans in Darkness: SIGINT in the Indochina War,
-1945–1975</td>
+<td>7.3 source title transformed into safe curriculum treatment; original: Spartans in Darkness: SIGINT in the Indochina War, 1945–1975</td>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 <tr>
-<td>SIGINT legal-authority and communications-security governance
-exercise</td>
+<td>SIGINT legal-authority and communications-security governance exercise</td>
 <td>7.4</td>
-<td>7.4 source title transformed into safe curriculum treatment;
-original: CIA–NSA SIGINT Relationship, 1947–1970</td>
+<td>7.4 source title transformed into safe curriculum treatment; original: CIA–NSA SIGINT Relationship, 1947–1970</td>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 <tr>
-<td>SIGINT legal-authority and communications-security governance
-exercise</td>
+<td>SIGINT legal-authority and communications-security governance exercise</td>
 <td>7.5</td>
-<td>7.5 source title transformed into safe curriculum treatment;
-original: NSA Basic Cryptography (Friedman Documents)</td>
+<td>7.5 source title transformed into safe curriculum treatment; original: NSA Basic Cryptography (Friedman Documents)</td>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 </tbody>
 </table></div>
-<h4 data-number="13.3.3.5"
-id="sigint-fundamentals-reusable-subsection-contract-topic-rows-artifacts-and-safety-duties"><span
-class="header-section-number">13.3.3.5</span> SIGINT Fundamentals
-reusable subsection contract: topic rows, artifacts, and safety
-duties</h4>
-<p><strong>Evidence anchor.</strong> <a
-href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span
-class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255"
-role="doc-biblioref">255 2026</a>)</span>.</p>
+<h4 data-number="13.3.3.5" id="sigint-fundamentals-reusable-subsection-contract-topic-rows-artifacts-and-safety-duties"><span class="header-section-number">13.3.3.5</span> SIGINT Fundamentals reusable subsection contract: topic rows, artifacts, and safety duties</h4>
+<p><strong>Evidence anchor.</strong> <a href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; <span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 25%" />
@@ -1228,62 +990,39 @@ role="doc-biblioref">255 2026</a>)</span>.</p>
 </thead>
 <tbody>
 <tr>
-<td>SIGINT legal-authority and communications-security governance
-exercise</td>
+<td>SIGINT legal-authority and communications-security governance exercise</td>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 <tr>
-<td>WWII Axis SIGINT: SIGINT legal-authority and communications-security
-governance exercise</td>
+<td>WWII Axis SIGINT: SIGINT legal-authority and communications-security governance exercise</td>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 <tr>
-<td>Spartans in Darkness: SIGINT legal-authority and
-communications-security governance exercise</td>
+<td>Spartans in Darkness: SIGINT legal-authority and communications-security governance exercise</td>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 <tr>
-<td>CIA NSA SIGINT Relationship: SIGINT legal-authority and
-communications-security governance exercise</td>
+<td>CIA NSA SIGINT Relationship: SIGINT legal-authority and communications-security governance exercise</td>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 <tr>
-<td>NSA Basic Cryptography: SIGINT legal-authority and
-communications-security governance exercise</td>
+<td>NSA Basic Cryptography: SIGINT legal-authority and communications-security governance exercise</td>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 </tbody>
 </table></div>
-<h4 data-number="13.3.3.6"
-id="sigint-fundamentals-annotated-source-ledger-real-titles-and-local-contribution"><span
-class="header-section-number">13.3.3.6</span> SIGINT Fundamentals
-annotated source ledger: real titles and local contribution</h4>
-<p>Each source cited by this <strong>Collection Management and Multi-INT
-Requirements Discipline</strong> module is paired below with its real
-title and a one-line note on what it contributes to <strong>SIGINT
-legal-authority and communications-security governance exercise; WWII
-Axis SIGINT: SIGINT legal-authority and communications-security
-governance exercise</strong>.</p>
+<h4 data-number="13.3.3.6" id="sigint-fundamentals-annotated-source-ledger-real-titles-and-local-contribution"><span class="header-section-number">13.3.3.6</span> SIGINT Fundamentals annotated source ledger: real titles and local contribution</h4>
+<p>Each source cited by this <strong>Collection Management and Multi-INT Requirements Discipline</strong> module is paired below with its real title and a one-line note on what it contributes to <strong>SIGINT legal-authority and communications-security governance exercise; WWII Axis SIGINT: SIGINT legal-authority and communications-security governance exercise</strong>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 25%" />
@@ -1301,206 +1040,98 @@ governance exercise</strong>.</p>
 </thead>
 <tbody>
 <tr>
-<td><span class="citation" data-cites="ageint255">(<a
-href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span></td>
-<td><a href="https://www.w3.org/TR/wot-architecture11/">Web of Things
-(WoT) Architecture 1.1</a></td>
-<td>The W3C Recommendation for Web of Things Architecture 1.1, published
-in December 2023, defining an abstract architecture for interoperability
-across diverse Internet of Things platforms. It introduces core concepts
-including Things described by machine-readable Thing Descriptions,
-reusable Thing Models, and Consumers that interpret descriptions to
-interact via Properties, Actions, and Events.</td>
+<td><span class="citation" data-cites="ageint255">(<a href="index.html#ref-ageint255" role="doc-biblioref">255 2026</a>)</span></td>
+<td><a href="https://www.w3.org/TR/wot-architecture11/">Web of Things (WoT) Architecture 1.1</a></td>
+<td>The W3C Recommendation for Web of Things Architecture 1.1, published in December 2023, defining an abstract architecture for interoperability across diverse Internet of Things platforms. It introduces core concepts including Things described by machine-readable Thing Descriptions, reusable Thing Models, and Consumers that interpret descriptions to interact via Properties, Actions, and Events.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint258">(<a
-href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span></td>
-<td><a href="https://spec.openapis.org/oas/">OpenAPI
-Specification</a></td>
-<td>The official OpenAPI Initiative publications page, serving as a
-central index for the OpenAPI Specification and related standards
-including the Arazzo and Overlay specifications. It provides access to
-multiple specification versions (2.0, 3.0, 3.1, and 3.2) and their
-corresponding downloadable schemas identified by release date, along
-with a registry of extensions, formats, media types, and other
-resources.</td>
+<td><span class="citation" data-cites="ageint258">(<a href="index.html#ref-ageint258" role="doc-biblioref">258 2026</a>)</span></td>
+<td><a href="https://spec.openapis.org/oas/">OpenAPI Specification</a></td>
+<td>The official OpenAPI Initiative publications page, serving as a central index for the OpenAPI Specification and related standards including the Arazzo and Overlay specifications. It provides access to multiple specification versions (2.0, 3.0, 3.1, and 3.2) and their corresponding downloadable schemas identified by release date, along with a registry of extensions, formats, media types, and other resources.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint261">(<a
-href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span></td>
-<td><a href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110: HTTP
-Semantics</a></td>
-<td>RFC 9110, the official IETF standards document defining the core
-semantics and architecture of HTTP, published in June 2022 and
-consolidating nine earlier RFCs. It establishes terminology and protocol
-aspects shared across HTTP versions, including methods, status codes,
-header fields, content negotiation, conditional and range requests,
-authentication, and the http and https URI schemes.</td>
+<td><span class="citation" data-cites="ageint261">(<a href="index.html#ref-ageint261" role="doc-biblioref">261 2026</a>)</span></td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110: HTTP Semantics</a></td>
+<td>RFC 9110, the official IETF standards document defining the core semantics and architecture of HTTP, published in June 2022 and consolidating nine earlier RFCs. It establishes terminology and protocol aspects shared across HTTP versions, including methods, status codes, header fields, content negotiation, conditional and range requests, authentication, and the http and https URI schemes.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint279">(<a
-href="index.html#ref-ageint279" role="doc-biblioref">279 2026</a>)</span></td>
-<td><a href="https://standard.open-contracting.org/latest/en/">Open
-Contracting Data Standard</a></td>
-<td>The documentation homepage for the Open Contracting Data Standard,
-version 1.1.5, maintained by the Open Contracting Partnership to support
-disclosure of government contracting data across the procurement
-lifecycle. It provides a common data model spanning planning, tender,
-award, contract, and implementation stages, along with a primer,
-implementation guidance, technical schemas, and validation tooling.</td>
+<td><span class="citation" data-cites="ageint279">(<a href="index.html#ref-ageint279" role="doc-biblioref">279 2026</a>)</span></td>
+<td><a href="https://standard.open-contracting.org/latest/en/">Open Contracting Data Standard</a></td>
+<td>The documentation homepage for the Open Contracting Data Standard, version 1.1.5, maintained by the Open Contracting Partnership to support disclosure of government contracting data across the procurement lifecycle. It provides a common data model spanning planning, tender, award, contract, and implementation stages, along with a primer, implementation guidance, technical schemas, and validation tooling.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint282">(<a
-href="index.html#ref-ageint282" role="doc-biblioref">282 2026</a>)</span></td>
-<td><a
-href="https://www.nist.gov/artificial-intelligence/ai-research-security-and-resilience">AI
-Research: Security and Resilience</a></td>
-<td>A NIST page on AI research focused on security and resilience,
-framing these as core characteristics of trustworthy AI under the NIST
-AI Risk Management Framework.</td>
+<td><span class="citation" data-cites="ageint282">(<a href="index.html#ref-ageint282" role="doc-biblioref">282 2026</a>)</span></td>
+<td><a href="https://www.nist.gov/artificial-intelligence/ai-research-security-and-resilience">AI Research: Security and Resilience</a></td>
+<td>A NIST page on AI research focused on security and resilience, framing these as core characteristics of trustworthy AI under the NIST AI Risk Management Framework.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint284">(<a
-href="index.html#ref-ageint284" role="doc-biblioref">284 2026</a>)</span></td>
-<td><a href="https://www.w3.org/TR/vc-data-integrity/">Verifiable
-Credential Data Integrity 1.0</a></td>
-<td>The W3C Recommendation for Verifiable Credential Data Integrity 1.0,
-published May 2025, defining mechanisms for ensuring the authenticity
-and integrity of verifiable credentials using cryptographic proofs. It
-specifies a process of data transformation, hashing, and proof
-generation, and a corresponding verification procedure, along with a
-proof data model containing properties such as type, verification
-method, purpose, and proof value.</td>
+<td><span class="citation" data-cites="ageint284">(<a href="index.html#ref-ageint284" role="doc-biblioref">284 2026</a>)</span></td>
+<td><a href="https://www.w3.org/TR/vc-data-integrity/">Verifiable Credential Data Integrity 1.0</a></td>
+<td>The W3C Recommendation for Verifiable Credential Data Integrity 1.0, published May 2025, defining mechanisms for ensuring the authenticity and integrity of verifiable credentials using cryptographic proofs. It specifies a process of data transformation, hashing, and proof generation, and a corresponding verification procedure, along with a proof data model containing properties such as type, verification method, purpose, and proof value.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint289">(<a
-href="index.html#ref-ageint289" role="doc-biblioref">289 2026</a>)</span></td>
-<td><a
-href="https://www.gov.uk/government/publications/guidance-for-organisations-using-the-algorithmic-transparency-recording-standard">Guidance
-for Organisations Using the Algorithmic Transparency Recording
-Standard</a></td>
-<td>This is a GOV.UK guidance page published by the Government Digital
-Service that instructs public sector organizations on completing the
-Algorithmic Transparency Recording Standard (ATRS) template and
-publishing their records to the GOV.UK repository. It applies both to
-central government bodies required to publish under mandatory policy and
-to other public sector bodies doing so voluntarily.</td>
+<td><span class="citation" data-cites="ageint289">(<a href="index.html#ref-ageint289" role="doc-biblioref">289 2026</a>)</span></td>
+<td><a href="https://www.gov.uk/government/publications/guidance-for-organisations-using-the-algorithmic-transparency-recording-standard">Guidance for Organisations Using the Algorithmic Transparency Recording Standard</a></td>
+<td>This is a GOV.UK guidance page published by the Government Digital Service that instructs public sector organizations on completing the Algorithmic Transparency Recording Standard (ATRS) template and publishing their records to the GOV.UK repository. It applies both to central government bodies required to publish under mandatory policy and to other public sector bodies doing so voluntarily.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint291">(<a
-href="index.html#ref-ageint291" role="doc-biblioref">291 2026</a>)</span></td>
-<td><a href="https://www.access-board.gov/ict/">Revised 508 Standards
-and 255 Guidelines</a></td>
-<td>Official documentation from the U.S. Access Board on the Revised 508
-Standards and 255 Guidelines for information and communication
-technology accessibility. It establishes mandatory accessibility
-requirements for federal agencies and voluntary guidelines for
-telecommunications manufacturers, covering hardware, software, websites,
-electronic documents, and support services.</td>
+<td><span class="citation" data-cites="ageint291">(<a href="index.html#ref-ageint291" role="doc-biblioref">291 2026</a>)</span></td>
+<td><a href="https://www.access-board.gov/ict/">Revised 508 Standards and 255 Guidelines</a></td>
+<td>Official documentation from the U.S. Access Board on the Revised 508 Standards and 255 Guidelines for information and communication technology accessibility. It establishes mandatory accessibility requirements for federal agencies and voluntary guidelines for telecommunications manufacturers, covering hardware, software, websites, electronic documents, and support services.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint296">(<a
-href="index.html#ref-ageint296" role="doc-biblioref">296 2026</a>)</span></td>
-<td><a
-href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">Artificial
-Intelligence Risk Management Framework: Generative Artificial
-Intelligence Profile</a></td>
-<td>NIST AI 600-1, the Artificial Intelligence Risk Management
-Framework: Generative Artificial Intelligence Profile, a cross-sectoral
-companion resource to the NIST AI RMF 1.0 issued pursuant to Executive
-Order 14110. It identifies risks that are unique to or amplified by
-generative AI and organizes suggested actions for managing those risks,
-mapped to the AI RMF functions.</td>
+<td><span class="citation" data-cites="ageint296">(<a href="index.html#ref-ageint296" role="doc-biblioref">296 2026</a>)</span></td>
+<td><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</a></td>
+<td>NIST AI 600-1, the Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile, a cross-sectoral companion resource to the NIST AI RMF 1.0 issued pursuant to Executive Order 14110. It identifies risks that are unique to or amplified by generative AI and organizes suggested actions for managing those risks, mapped to the AI RMF functions.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint035">(<a
-href="index.html#ref-ageint035" role="doc-biblioref">035 2026</a>)</span></td>
-<td><a href="https://www.nsa.gov/Signals-Intelligence/Overview/">Signals
-Intelligence (SIGINT) Overview</a></td>
-<td>SIGINT is intelligence derived from electronic signals and systems
-used by foreign targets.</td>
+<td><span class="citation" data-cites="ageint035">(<a href="index.html#ref-ageint035" role="doc-biblioref">035 2026</a>)</span></td>
+<td><a href="https://www.nsa.gov/Signals-Intelligence/Overview/">Signals Intelligence (SIGINT) Overview</a></td>
+<td>SIGINT is intelligence derived from electronic signals and systems used by foreign targets.</td>
 <td>original source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint036">(<a
-href="index.html#ref-ageint036" role="doc-biblioref">036 2026</a>)</span></td>
-<td><a
-href="https://www.nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/Historical-Releases/European-Axis-SIGINT/">European
-Axis Signal Intelligence in World War II</a></td>
-<td>Volumes 1 - 9 of the European Axis Signal Intelligence in WWII
-documentation.</td>
+<td><span class="citation" data-cites="ageint036">(<a href="index.html#ref-ageint036" role="doc-biblioref">036 2026</a>)</span></td>
+<td><a href="https://www.nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/Historical-Releases/European-Axis-SIGINT/">European Axis Signal Intelligence in World War II</a></td>
+<td>Volumes 1 - 9 of the European Axis Signal Intelligence in WWII documentation.</td>
 <td>original source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint037">(<a
-href="index.html#ref-ageint037" role="doc-biblioref">037 2026</a>)</span></td>
-<td><a
-href="https://fas.org/publication/nsa_releases_history_of_americ/">NSA
-Releases History of American SIGINT and the Vietnam War</a></td>
-<td>This Federation of American Scientists article reports on the NSA’s
-declassification of a roughly 500-page historical study titled “Spartans
-in Darkness,” which examines American signals intelligence during the
-Vietnam War from 1945 to 1975. Author Robert J. Hanyok documents that no
-second attack occurred during the 1964 Gulf of Tonkin Incident,
-contradicting prior official testimony, and also covers episodes such as
-the Tet Offensive and the Son Tay prison rescue.</td>
+<td><span class="citation" data-cites="ageint037">(<a href="index.html#ref-ageint037" role="doc-biblioref">037 2026</a>)</span></td>
+<td><a href="https://fas.org/publication/nsa_releases_history_of_americ/">NSA Releases History of American SIGINT and the Vietnam War</a></td>
+<td>This Federation of American Scientists article reports on the NSA’s declassification of a roughly 500-page historical study titled “Spartans in Darkness,” which examines American signals intelligence during the Vietnam War from 1945 to 1975. Author Robert J. Hanyok documents that no second attack occurred during the 1964 Gulf of Tonkin Incident, contradicting prior official testimony, and also covers episodes such as the Tet Offensive and the Son Tay prison rescue.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint038">(<a
-href="index.html#ref-ageint038" role="doc-biblioref">038 2026</a>)</span></td>
-<td><a
-href="https://open-int.blog/2018/01/15/history-of-signals-intelligence-at-the-cia/">History
-of signals intelligence at the CIA - Open INT</a></td>
-<td>A January 2018 blog post on Open INT recounting the CIA’s role in
-signals intelligence from roughly 1947 to 1970, noting that SIGINT is
-often associated with the NSA but the CIA also participated. It
-distinguishes communications intelligence from electronic intelligence
-and references declassified Cold War operations including U-2 collection
-and a Berlin communications-tapping effort.</td>
+<td><span class="citation" data-cites="ageint038">(<a href="index.html#ref-ageint038" role="doc-biblioref">038 2026</a>)</span></td>
+<td><a href="https://open-int.blog/2018/01/15/history-of-signals-intelligence-at-the-cia/">History of signals intelligence at the CIA - Open INT</a></td>
+<td>A January 2018 blog post on Open INT recounting the CIA’s role in signals intelligence from roughly 1947 to 1970, noting that SIGINT is often associated with the NSA but the CIA also participated. It distinguishes communications intelligence from electronic intelligence and references declassified Cold War operations including U-2 collection and a Berlin communications-tapping effort.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint039">(<a
-href="index.html#ref-ageint039" role="doc-biblioref">039 2026</a>)</span></td>
-<td><a
-href="https://nsarchive.gwu.edu/briefing-book/cyber-vault-intelligence/2015-03-20/cia-and-signals-intelligence">The
-CIA and Signals Intelligence / National Security Archive</a></td>
-<td>A 2015 briefing book from the National Security Archive, compiled by
-Jeffrey T. Richelson, presenting declassified documents on the CIA’s
-signals intelligence activities from roughly 1947 to 1970. It documents
-the CIA’s parallel SIGINT operations alongside the NSA during the Cold
-War, covering programs and collection efforts as well as recurring
-friction between the two agencies over mission overlap, budgets, and
-access to intelligence.</td>
+<td><span class="citation" data-cites="ageint039">(<a href="index.html#ref-ageint039" role="doc-biblioref">039 2026</a>)</span></td>
+<td><a href="https://nsarchive.gwu.edu/briefing-book/cyber-vault-intelligence/2015-03-20/cia-and-signals-intelligence">The CIA and Signals Intelligence / National Security Archive</a></td>
+<td>A 2015 briefing book from the National Security Archive, compiled by Jeffrey T. Richelson, presenting declassified documents on the CIA’s signals intelligence activities from roughly 1947 to 1970. It documents the CIA’s parallel SIGINT operations alongside the NSA during the Cold War, covering programs and collection efforts as well as recurring friction between the two agencies over mission overlap, budgets, and access to intelligence.</td>
 <td>verified source-guide</td>
 </tr>
 <tr>
-<td><span class="citation" data-cites="ageint040">(<a
-href="index.html#ref-ageint040" role="doc-biblioref">040 2026</a>)</span></td>
-<td><a
-href="https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/FOLDER_238/41748889078809.pdf">BASIC
-CRYPTOGRAPHY</a></td>
-<td>Codes will first be considered, but as they do not fulfill the
-conditions required of a means.</td>
+<td><span class="citation" data-cites="ageint040">(<a href="index.html#ref-ageint040" role="doc-biblioref">040 2026</a>)</span></td>
+<td><a href="https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/FOLDER_238/41748889078809.pdf">BASIC CRYPTOGRAPHY</a></td>
+<td>Codes will first be considered, but as they do not fulfill the conditions required of a means.</td>
 <td>original source-guide</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Where this sits.</strong> This module’s overview is <a
-href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; return to the
-curriculum atlas <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a> for
-the reader paths, evidence map, and safety gates that govern this
-module.</p>
+<p><strong>Where this sits.</strong> This module’s overview is <a href="sigint-fundamentals__00-overview~60175959caa0a8e362d83c8439cf53fdf9bf241a076008903a37c1e2139cd0b2.html#sec:chapter-sigint-fundamentals">Section 13</a>; return to the curriculum atlas <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a> for the reader paths, evidence map, and safety gates that govern this module.</p>
 </main>
 </body>
 </html>

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ageint_curriculum"
-version = "0.1.0"
+version = "2026.12.30"
 description = "Shard-first Agentic Intelligence modular curriculum and manuscript build"
 authors = [{name = "DAF"}]
 requires-python = ">=3.11"

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,9 +807,7 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h2 data-number="2.12" id="sec:source-lane-map"><span
-class="header-section-number">2.12</span> Source lane map: provenance
-lanes, support strength, and refresh context</h2>
+<h2 data-number="2.12" id="sec:source-lane-map"><span class="header-section-number">2.12</span> Source lane map: provenance lanes, support strength, and refresh context</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table style="width:99%;" data-responsive-table="true">
 <colgroup>
 <col style="width: 23%" />
@@ -802,47 +834,31 @@ lanes, support strength, and refresh context</h2>
 <td>active_measures_attribution</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of active_measures_attribution
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of active_measures_attribution and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>active_measures_disinformation</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of active_measures_disinformation
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of active_measures_disinformation and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>active_measures_information_operations</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-active_measures_information_operations and related source evidence. It
-does not authorize collection tasking, exploit steps, covert-action
-guidance, manipulation playbooks, unsafe cyber-physical actions, or
-live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of active_measures_information_operations and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>adversarial_ai_security</td>
 <td style="text-align: right;">1</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of adversarial_ai_security and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of adversarial_ai_security and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>agent_foundations</td>
 <td style="text-align: right;">2</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of agent_foundations and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of agent_foundations and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>agent_incident_response</td>
@@ -872,52 +888,37 @@ cyber-physical actions, or live-target procedures.</td>
 <td>agentic_ai_security_governance</td>
 <td style="text-align: right;">1</td>
 <td>quarterly</td>
-<td>agentic AI adoption and security-governance context, not an AGEINT
-benchmark</td>
+<td>agentic AI adoption and security-governance context, not an AGEINT benchmark</td>
 </tr>
 <tr>
 <td>agentic_analytic_assistance</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded claims that AI-enabled reasoning systems can assist
-evidence discovery and reasoning review while retaining analyst
-responsibility.</td>
+<td>Supports bounded claims that AI-enabled reasoning systems can assist evidence discovery and reasoning review while retaining analyst responsibility.</td>
 </tr>
 <tr>
 <td>agentic_design_principles</td>
 <td style="text-align: right;">1</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of agentic_design_principles and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of agentic_design_principles and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>agentic_framework_docs</td>
 <td style="text-align: right;">3</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of agentic_framework_docs and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of agentic_framework_docs and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>agentic_memory</td>
 <td style="text-align: right;">1</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of agentic_memory and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of agentic_memory and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>agentic_reasoning</td>
 <td style="text-align: right;">1</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of agentic_reasoning and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of agentic_reasoning and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>ai_conformity_compliance</td>
@@ -959,8 +960,7 @@ cyber-physical actions, or live-target procedures.</td>
 <td>analytic_epistemology</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>epistemic-framing support for calibrated claims and reviewer
-challengeability</td>
+<td>epistemic-framing support for calibrated claims and reviewer challengeability</td>
 </tr>
 <tr>
 <td>analytic_method_design</td>
@@ -978,22 +978,19 @@ challengeability</td>
 <td>analytic_outreach_governance</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>analytic-outreach governance support for expert engagement and risk
-controls</td>
+<td>analytic-outreach governance support for expert engagement and risk controls</td>
 </tr>
 <tr>
 <td>analytic_product_dissemination</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>analytic-product utility, discoverability, and
-dissemination-governance support</td>
+<td>analytic-product utility, discoverability, and dissemination-governance support</td>
 </tr>
 <tr>
 <td>analytic_production_workflow</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>workflow and analytic-production support for iterative, reviewable
-tradecraft artifacts</td>
+<td>workflow and analytic-production support for iterative, reviewable tradecraft artifacts</td>
 </tr>
 <tr>
 <td>analytic_tradecraft</td>
@@ -1011,11 +1008,7 @@ tradecraft artifacts</td>
 <td>analytic_tradecraft_forecasting</td>
 <td style="text-align: right;">2</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-analytic_tradecraft_forecasting and related source evidence. It does not
-authorize collection tasking, exploit steps, covert-action guidance,
-manipulation playbooks, unsafe cyber-physical actions, or live-target
-procedures.</td>
+<td>Supports bounded AGEINT discussion of analytic_tradecraft_forecasting and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>analytic_uncertainty_language</td>
@@ -1027,10 +1020,7 @@ procedures.</td>
 <td>apt_threat_intelligence</td>
 <td style="text-align: right;">3</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of apt_threat_intelligence and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of apt_threat_intelligence and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>assurance_evaluation_evidence</td>
@@ -1042,8 +1032,7 @@ cyber-physical actions, or live-target procedures.</td>
 <td>classification_marking_governance</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>classification-marking context for caveat and dissemination-boundary
-lessons</td>
+<td>classification-marking context for caveat and dissemination-boundary lessons</td>
 </tr>
 <tr>
 <td>cognitive_active_inference</td>
@@ -1055,10 +1044,7 @@ lessons</td>
 <td>cognitive_bias_foundations</td>
 <td style="text-align: right;">2</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of cognitive_bias_foundations and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of cognitive_bias_foundations and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>cognitive_influence_security</td>
@@ -1070,37 +1056,25 @@ cyber-physical actions, or live-target procedures.</td>
 <td>cognitive_performance</td>
 <td style="text-align: right;">4</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of cognitive_performance and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of cognitive_performance and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>cognitive_resilience_evidence</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Peer-reviewed Science Advances study testing psychological
-inoculation videos for improving misinformation resilience at scale,
-with bounded transfer from measured outcomes to curriculum claims</td>
+<td>Peer-reviewed Science Advances study testing psychological inoculation videos for improving misinformation resilience at scale, with bounded transfer from measured outcomes to curriculum claims</td>
 </tr>
 <tr>
 <td>cognitive_security_inoculation</td>
 <td style="text-align: right;">2</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of cognitive_security_inoculation
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of cognitive_security_inoculation and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>cognitive_security_misinformation</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-cognitive_security_misinformation and related source evidence. It does
-not authorize collection tasking, exploit steps, covert-action guidance,
-manipulation playbooks, unsafe cyber-physical actions, or live-target
-procedures.</td>
+<td>Supports bounded AGEINT discussion of cognitive_security_misinformation and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>collection_management</td>
@@ -1112,10 +1086,7 @@ procedures.</td>
 <td>collection_management_doctrine</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of collection_management_doctrine
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of collection_management_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>counterintelligence_program_governance</td>
@@ -1133,10 +1104,7 @@ cyber-physical actions, or live-target procedures.</td>
 <td>counterintelligence_strategy</td>
 <td style="text-align: right;">2</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of counterintelligence_strategy
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of counterintelligence_strategy and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>cross_border_data_spaces</td>
@@ -1148,33 +1116,25 @@ cyber-physical actions, or live-target procedures.</td>
 <td>cryptographic_standards</td>
 <td style="text-align: right;">1</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of cryptographic_standards and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of cryptographic_standards and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>cryptography_standards</td>
 <td style="text-align: right;">3</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of cryptography_standards and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of cryptography_standards and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>current_threat_baseline</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>public threat-context grounding and warning-topic baseline, not
-operational targeting or AGEINT benchmark evidence</td>
+<td>public threat-context grounding and warning-topic baseline, not operational targeting or AGEINT benchmark evidence</td>
 </tr>
 <tr>
 <td>cyber_defense_guidance_index</td>
 <td style="text-align: right;">1</td>
 <td>quarterly</td>
-<td>defensive cyber guidance index support for source routing and
-refresh duties</td>
+<td>defensive cyber guidance index support for source routing and refresh duties</td>
 </tr>
 <tr>
 <td>cyber_threat_intelligence</td>
@@ -1198,42 +1158,31 @@ refresh duties</td>
 <td>declassified_reconnaissance_history</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>declassified reconnaissance history support for historical and
-GEOINT source-provenance lessons</td>
+<td>declassified reconnaissance history support for historical and GEOINT source-provenance lessons</td>
 </tr>
 <tr>
 <td>defense_osint_governance</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>public OSINT governance and professionalization support, not
-collection procedure or live targeting guidance</td>
+<td>public OSINT governance and professionalization support, not collection procedure or live targeting guidance</td>
 </tr>
 <tr>
 <td>disinformation_cognitive_psychology</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-disinformation_cognitive_psychology and related source evidence. It does
-not authorize collection tasking, exploit steps, covert-action guidance,
-manipulation playbooks, unsafe cyber-physical actions, or live-target
-procedures.</td>
+<td>Supports bounded AGEINT discussion of disinformation_cognitive_psychology and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>disinformation_misinformation_science</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-disinformation_misinformation_science and related source evidence. It
-does not authorize collection tasking, exploit steps, covert-action
-guidance, manipulation playbooks, unsafe cyber-physical actions, or
-live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of disinformation_misinformation_science and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>economic_security_review</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>economic-security and due-diligence governance support for
-threat-analysis framing</td>
+<td>economic-security and due-diligence governance support for threat-analysis framing</td>
 </tr>
 <tr>
 <td>education_assessment</td>
@@ -1245,10 +1194,7 @@ threat-analysis framing</td>
 <td>ethics_of_intelligence</td>
 <td style="text-align: right;">3</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of ethics_of_intelligence and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of ethics_of_intelligence and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>financial_economic_security</td>
@@ -1260,29 +1206,19 @@ cyber-physical actions, or live-target procedures.</td>
 <td>finint_aml_cft_international</td>
 <td style="text-align: right;">2</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of finint_aml_cft_international
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of finint_aml_cft_international and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>finint_international_cooperation</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-finint_international_cooperation and related source evidence. It does
-not authorize collection tasking, exploit steps, covert-action guidance,
-manipulation playbooks, unsafe cyber-physical actions, or live-target
-procedures.</td>
+<td>Supports bounded AGEINT discussion of finint_international_cooperation and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>finint_sar_reporting</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of finint_sar_reporting and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of finint_sar_reporting and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>forecasting_calibration_evidence</td>
@@ -1294,24 +1230,19 @@ cyber-physical actions, or live-target procedures.</td>
 <td>foreign_disclosure_governance</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>foreign-disclosure governance support for release-boundary and
-control-marking lessons</td>
+<td>foreign-disclosure governance support for release-boundary and control-marking lessons</td>
 </tr>
 <tr>
 <td>geoint_data_governance</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>GEOINT data-governance and digital-transformation context for
-modular source substrate claims</td>
+<td>GEOINT data-governance and digital-transformation context for modular source substrate claims</td>
 </tr>
 <tr>
 <td>geoint_doctrine</td>
 <td style="text-align: right;">2</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of geoint_doctrine and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of geoint_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>geoint_professional_doctrine</td>
@@ -1323,10 +1254,7 @@ cyber-physical actions, or live-target procedures.</td>
 <td>geoint_tradecraft</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of geoint_tradecraft and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of geoint_tradecraft and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>governed_intelligence_cycle</td>
@@ -1338,10 +1266,7 @@ cyber-physical actions, or live-target procedures.</td>
 <td>gray_zone_competition_doctrine</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of gray_zone_competition_doctrine
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of gray_zone_competition_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>historical_declassified_sources</td>
@@ -1353,10 +1278,7 @@ cyber-physical actions, or live-target procedures.</td>
 <td>historical_ics_incidents</td>
 <td style="text-align: right;">4</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of historical_ics_incidents and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of historical_ics_incidents and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>human_rights_governance</td>
@@ -1368,37 +1290,25 @@ cyber-physical actions, or live-target procedures.</td>
 <td>humint_doctrine</td>
 <td style="text-align: right;">4</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of humint_doctrine and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of humint_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>humint_oversight_history</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of humint_oversight_history and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of humint_oversight_history and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>hybrid_warfare_doctrine</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of hybrid_warfare_doctrine and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of hybrid_warfare_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>hybrid_warfare_stratcom</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of hybrid_warfare_stratcom and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of hybrid_warfare_stratcom and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>ic_information_environment_risk</td>
@@ -1428,35 +1338,25 @@ cyber-physical actions, or live-target procedures.</td>
 <td>imint_joint_intelligence_doctrine</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-imint_joint_intelligence_doctrine and related source evidence. It does
-not authorize collection tasking, exploit steps, covert-action guidance,
-manipulation playbooks, unsafe cyber-physical actions, or live-target
-procedures.</td>
+<td>Supports bounded AGEINT discussion of imint_joint_intelligence_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>information_operations_doctrine</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-information_operations_doctrine and related source evidence. It does not
-authorize collection tasking, exploit steps, covert-action guidance,
-manipulation playbooks, unsafe cyber-physical actions, or live-target
-procedures.</td>
+<td>Supports bounded AGEINT discussion of information_operations_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>integrated_mission_management</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>mission-management governance support for requirements-to-evidence
-substrate design</td>
+<td>mission-management governance support for requirements-to-evidence substrate design</td>
 </tr>
 <tr>
 <td>intelligence_diplomacy_governance</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>governance context for intelligence diplomacy and partner-engagement
-boundaries</td>
+<td>governance context for intelligence diplomacy and partner-engagement boundaries</td>
 </tr>
 <tr>
 <td>intelligence_failure_postmortem</td>
@@ -1468,29 +1368,19 @@ boundaries</td>
 <td>intelligence_history_american</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of intelligence_history_american
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of intelligence_history_american and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>intelligence_history_british_allied</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-intelligence_history_british_allied and related source evidence. It does
-not authorize collection tasking, exploit steps, covert-action guidance,
-manipulation playbooks, unsafe cyber-physical actions, or live-target
-procedures.</td>
+<td>Supports bounded AGEINT discussion of intelligence_history_british_allied and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>intelligence_history_soviet</td>
 <td style="text-align: right;">2</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of intelligence_history_soviet
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of intelligence_history_soviet and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>intelligence_profession_literature</td>
@@ -1508,36 +1398,25 @@ cyber-physical actions, or live-target procedures.</td>
 <td>irregular_warfare_strategy</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of irregular_warfare_strategy and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of irregular_warfare_strategy and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>learner_support_accommodations</td>
 <td style="text-align: right;">1</td>
 <td>semiannual</td>
-<td>learner support plans, accessibility exception documentation,
-alternative means, and artifact remediation</td>
+<td>learner support plans, accessibility exception documentation, alternative means, and artifact remediation</td>
 </tr>
 <tr>
 <td>legal_authorities_intelligence_collection</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-legal_authorities_intelligence_collection and related source evidence.
-It does not authorize collection tasking, exploit steps, covert-action
-guidance, manipulation playbooks, unsafe cyber-physical actions, or
-live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of legal_authorities_intelligence_collection and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>legal_authorities_surveillance</td>
 <td style="text-align: right;">3</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of legal_authorities_surveillance
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of legal_authorities_surveillance and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>legal_oversight</td>
@@ -1549,35 +1428,25 @@ cyber-physical actions, or live-target procedures.</td>
 <td>legal_oversight_intelligence</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of legal_oversight_intelligence
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of legal_oversight_intelligence and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>llm_architecture</td>
 <td style="text-align: right;">1</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of llm_architecture and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of llm_architecture and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>llm_evaluation</td>
 <td style="text-align: right;">2</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of llm_evaluation and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of llm_evaluation and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>model_card_reporting</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>model documentation cards, intended-use statements, evaluation
-caveats, and release notes</td>
+<td>model documentation cards, intended-use statements, evaluation caveats, and release notes</td>
 </tr>
 <tr>
 <td>model_data_provenance</td>
@@ -1589,10 +1458,7 @@ caveats, and release notes</td>
 <td>multi_agent_frameworks</td>
 <td style="text-align: right;">1</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of multi_agent_frameworks and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of multi_agent_frameworks and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>national_intelligence_governance</td>
@@ -1604,25 +1470,19 @@ cyber-physical actions, or live-target procedures.</td>
 <td>non_state_engagement_governance</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>non-state engagement governance support for source, outreach, and
-no-tasking boundaries</td>
+<td>non-state engagement governance support for source, outreach, and no-tasking boundaries</td>
 </tr>
 <tr>
 <td>opsec_doctrine_governance</td>
 <td style="text-align: right;">1</td>
 <td>biennial</td>
-<td>Provides official historical OPSEC policy context for
-critical-information protection and public doctrine framing; not an
-operational OPSEC playbook.</td>
+<td>Provides official historical OPSEC policy context for critical-information protection and public doctrine framing; not an operational OPSEC playbook.</td>
 </tr>
 <tr>
 <td>osint_doctrine</td>
 <td style="text-align: right;">3</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of osint_doctrine and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of osint_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>osint_geoint</td>
@@ -1634,10 +1494,7 @@ cyber-physical actions, or live-target procedures.</td>
 <td>osint_methodology</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of osint_methodology and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of osint_methodology and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>privacy_ip_governance</td>
@@ -1649,8 +1506,7 @@ cyber-physical actions, or live-target procedures.</td>
 <td>procurement_performance_monitoring</td>
 <td style="text-align: right;">1</td>
 <td>quarterly</td>
-<td>AI procurement monitoring, vendor demonstrations, acquisition
-criteria, QASP evidence, and performance review</td>
+<td>AI procurement monitoring, vendor demonstrations, acquisition criteria, QASP evidence, and performance review</td>
 </tr>
 <tr>
 <td>procurement_vendor_governance</td>
@@ -1662,10 +1518,7 @@ criteria, QASP evidence, and performance review</td>
 <td>psyop_miso_doctrine</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of psyop_miso_doctrine and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of psyop_miso_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>public_sector_agentic_ai</td>
@@ -1695,8 +1548,7 @@ cyber-physical actions, or live-target procedures.</td>
 <td>risk_exception_governance</td>
 <td style="text-align: right;">1</td>
 <td>quarterly</td>
-<td>risk exception governance, AI maturity plans, data traceability,
-public trust, and oversight capacity</td>
+<td>risk exception governance, AI maturity plans, data traceability, public trust, and oversight capacity</td>
 </tr>
 <tr>
 <td>sat_evaluation_evidence</td>
@@ -1714,72 +1566,49 @@ public trust, and oversight capacity</td>
 <td>sigint_emanations_intelligence</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of sigint_emanations_intelligence
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of sigint_emanations_intelligence and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>sigint_history</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of sigint_history and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of sigint_history and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>sigint_oversight_history</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of sigint_oversight_history and
-related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of sigint_oversight_history and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>social_engineering_influence_psychology</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of
-social_engineering_influence_psychology and related source evidence. It
-does not authorize collection tasking, exploit steps, covert-action
-guidance, manipulation playbooks, unsafe cyber-physical actions, or
-live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of social_engineering_influence_psychology and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>source_construction_reporting</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>PRISMA-S reporting guideline for documenting literature searches,
-search strategies, information sources, limits, records, and
-reproducibility details</td>
+<td>PRISMA-S reporting guideline for documenting literature searches, search strategies, information sources, limits, records, and reproducibility details</td>
 </tr>
 <tr>
 <td>special_operations_doctrine</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>Supports bounded AGEINT discussion of special_operations_doctrine
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of special_operations_doctrine and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>supply_chain_intelligence_attacks</td>
 <td style="text-align: right;">3</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of
-supply_chain_intelligence_attacks and related source evidence. It does
-not authorize collection tasking, exploit steps, covert-action guidance,
-manipulation playbooks, unsafe cyber-physical actions, or live-target
-procedures.</td>
+<td>Supports bounded AGEINT discussion of supply_chain_intelligence_attacks and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>supply_chain_risk_governance</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>supply-chain risk governance support for defensive procurement and
-assurance lessons</td>
+<td>supply-chain risk governance support for defensive procurement and assurance lessons</td>
 </tr>
 <tr>
 <td>synthetic_media_provenance</td>
@@ -1791,26 +1620,19 @@ assurance lessons</td>
 <td>tearlines_and_release_governance</td>
 <td style="text-align: right;">1</td>
 <td>annual</td>
-<td>tearline and release-governance support for public-facing evidence
-boundaries</td>
+<td>tearline and release-governance support for public-facing evidence boundaries</td>
 </tr>
 <tr>
 <td>threat_intel_sharing_standards</td>
 <td style="text-align: right;">1</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of threat_intel_sharing_standards
-and related source evidence. It does not authorize collection tasking,
-exploit steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of threat_intel_sharing_standards and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>tool_use_agents</td>
 <td style="text-align: right;">2</td>
 <td>semiannual</td>
-<td>Supports bounded AGEINT discussion of tool_use_agents and related
-source evidence. It does not authorize collection tasking, exploit
-steps, covert-action guidance, manipulation playbooks, unsafe
-cyber-physical actions, or live-target procedures.</td>
+<td>Supports bounded AGEINT discussion of tool_use_agents and related source evidence. It does not authorize collection tasking, exploit steps, covert-action guidance, manipulation playbooks, unsafe cyber-physical actions, or live-target procedures.</td>
 </tr>
 <tr>
 <td>warning_intelligence</td>
