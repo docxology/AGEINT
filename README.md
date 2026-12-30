@@ -49,8 +49,10 @@ covers keyboard navigation, progress export and catalog verification.
 > 2026). Active Inference Institute. <https://github.com/docxology/AGEINT>.
 > <https://doi.org/10.5281/zenodo.20732274>.
 
-The DOI and repository are baked into the rendered title page and citation block
-of `output/pdf/AGEINT_combined.pdf`.
+The identifiers above describe the published book. Development builds show
+the calendar version and carry no release DOI. Cite the commit you used.
+See the [version guide](docs/guides/versioning-and-releases.md) for the
+original records and the distinction between the two editions.
 
 ## Run a checkout
 

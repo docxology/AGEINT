@@ -41,6 +41,28 @@ def test_write_bibtex_files_replaces_legacy_combined_bib(tmp_path: Path) -> None
     assert (target / "references-source-guide-001-050.bib").is_file()
 
 
+def test_source_bibliography_survives_shard_refresh_and_is_stamped(tmp_path: Path) -> None:
+    from orchestration_contracts import source_freshness_roots
+
+    source = tmp_path / "docs" / "manuscript"
+    source.mkdir(parents=True)
+    authored = source / "references.bib"
+    content = b"@misc{standard, title={Standard reader}}\r\n"
+    authored.write_bytes(content)
+    (source / "references-obsolete.bib").write_bytes(b"stale")
+    shards = {"references-guide.bib": "@misc{chapter}"}
+    write_bibtex_files(source, shards, preserve_source=True)
+    assert authored.read_bytes() == content
+    assert not (source / "references-obsolete.bib").exists()
+    assert (source / "references-guide.bib").read_text() == shards["references-guide.bib"]
+    assert authored.relative_to(tmp_path) in source_freshness_roots()
+
+
+def test_generated_reader_keeps_the_standard_bibliography(built_output: Path) -> None:
+    source = PROJECT_ROOT / "docs" / "manuscript" / "references.bib"
+    assert (built_output / "manuscript" / source.name).read_bytes() == source.read_bytes()
+
+
 def test_reference_bibtex_files_include_research_anchor_shards() -> None:
     curriculum = load_curriculum(PROJECT_ROOT / "data" / "curriculum")
     files = reference_bibtex_files(curriculum.references)

@@ -145,7 +145,13 @@ def pipeline_contract_by_id() -> dict[str, PipelineStageContract]:
 
 def source_freshness_roots() -> tuple[Path, ...]:
     """Return unique source paths to scan for freshness, including optional inputs."""
-    paths: list[Path] = [Path("pyproject.toml"), Path("scripts/build_curriculum.py"), Path("scripts/generate_figures.py"), Path("scripts/z_generate_manuscript_variables.py")]
+    paths: list[Path] = [
+        Path("pyproject.toml"),
+        Path("docs/manuscript/references.bib"),
+        Path("scripts/build_curriculum.py"),
+        Path("scripts/generate_figures.py"),
+        Path("scripts/z_generate_manuscript_variables.py"),
+    ]
     for stage in PIPELINE_STAGE_CONTRACTS:
         for path in stage.inputs:
             if path.parts and path.parts[0] == "output":

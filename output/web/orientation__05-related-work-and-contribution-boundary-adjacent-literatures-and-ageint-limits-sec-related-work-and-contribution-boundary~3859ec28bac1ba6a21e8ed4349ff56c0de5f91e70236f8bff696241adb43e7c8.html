@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,94 +807,9 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h2 data-number="2.6"
-id="sec:related-work-and-contribution-boundary"><span
-class="header-section-number">2.6</span> Related work and contribution
-boundary: adjacent literatures and AGEINT limits</h2>
-<p>AGEINT sits between several bodies of work rather than inside only
-one of them: AI risk-management guidance, generative-AI profiles,
-public-sector agentic-AI controls, model and dataset documentation
-practices, active-inference theory, agent security, and source-reporting
-methods <span class="citation" data-cites="official_nist_ai_rmf">(<a
-href="index.html#ref-official_nist_ai_rmf" role="doc-biblioref">National Institute
-of Standards and Technology 2023</a>)</span>; <span class="citation"
-data-cites="official_nist_ai_600_1">(<a
-href="index.html#ref-official_nist_ai_600_1" role="doc-biblioref">National
-Institute of Standards and Technology 2024c</a>)</span>; <span
-class="citation" data-cites="official_canada_agentic_ai_guide">(<a
-href="index.html#ref-official_canada_agentic_ai_guide"
-role="doc-biblioref">Treasury Board of Canada Secretariat
-2026b</a>)</span>; <span class="citation"
-data-cites="scholarly_model_cards_model_reporting">(<a
-href="index.html#ref-scholarly_model_cards_model_reporting"
-role="doc-biblioref">Margaret Mitchell, Simone Wu, Andrew Zaldivar,
-Parker Barnes, Lucy Vasserman, Ben Hutchinson, Elena Spitzer, Inioluwa
-Deborah Raji, and Timnit Gebru 2019</a>)</span>; <span class="citation"
-data-cites="scholarly_datasheets_for_datasets">(<a
-href="index.html#ref-scholarly_datasheets_for_datasets"
-role="doc-biblioref">Timnit Gebru, Jamie Morgenstern, Briana Vecchione,
-Jennifer Wortman Vaughan, Hanna Wallach, Hal Daume III, and Kate
-Crawford 2021</a>)</span>; <span class="citation"
-data-cites="scholarly_data_cards_dataset_documentation">(<a
-href="index.html#ref-scholarly_data_cards_dataset_documentation"
-role="doc-biblioref">Mahima Pushkarna, Andrew Zaldivar, and Oddur
-Kjartansson 2022</a>)</span>; <span class="citation"
-data-cites="scholarly_friston_2010_fep">(<a
-href="index.html#ref-scholarly_friston_2010_fep" role="doc-biblioref">Friston, K.
-2010</a>)</span>; <span class="citation"
-data-cites="scholarly_buckley_2017_fep_mathematical_review">(<a
-href="index.html#ref-scholarly_buckley_2017_fep_mathematical_review"
-role="doc-biblioref">Christopher L. Buckley, Chang Sub Kim, Simon
-McGregor, and Anil K. Seth 2017</a>)</span>; <span class="citation"
-data-cites="scholarly_greshake_2023_indirect_prompt_injection">(<a
-href="index.html#ref-scholarly_greshake_2023_indirect_prompt_injection"
-role="doc-biblioref">Kai Greshake, Sahar Abdelnabi, Shailesh Mishra,
-Christoph Endres, Thorsten Holz, and Mario Fritz 2023</a>)</span>; <span
-class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a
-href="index.html#ref-scholarly_rethlefsen_2021_prisma_s"
-role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw
-Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page,
-Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>. Its
-contribution is not a new agent architecture, cognitive theory, attack
-benchmark, or measured learning outcome. The contribution is a versioned
-curriculum-and-assurance framework that links source identity, claim
-classes, safe exercises, figures, capstone artifacts, and rebuildable
-review gates for bounded agentic-intelligence education.</p>
-<p>The four-domain convergence map <a
-href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-si-tradecraft-opsec-cogsec-convergence">Figure 8</a>
-makes that boundary visible. Synthetic-intelligence support is treated
-as useful only when analytic tradecraft standards, OPSEC and zero-trust
-constraints, and cognitive-security safeguards remain separate review
-gates <span class="citation"
-data-cites="scholarly_dylan_stivang_2025_emerging_tech_intelligence">(<a
-href="index.html#ref-scholarly_dylan_stivang_2025_emerging_tech_intelligence"
-role="doc-biblioref">Huw Dylan and Nicholas Stivang 2025</a>)</span>;
-<span class="citation"
-data-cites="scholarly_caballero_jenkins_2024_llm_national_security">(<a
-href="index.html#ref-scholarly_caballero_jenkins_2024_llm_national_security"
-role="doc-biblioref">William N. Caballero and Phillip R. Jenkins
-2024</a>)</span>; <span class="citation"
-data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a
-href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards"
-role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>; <span
-class="citation" data-cites="official_reagan_nsdd_298_opsec">(<a
-href="index.html#ref-official_reagan_nsdd_298_opsec" role="doc-biblioref">The
-White House, National Security Decision Directive 298 1988</a>)</span>;
-<span class="citation"
-data-cites="official_nist_zero_trust_sp_800_207">(<a
-href="index.html#ref-official_nist_zero_trust_sp_800_207"
-role="doc-biblioref">National Institute of Standards and Technology
-2020b</a>)</span>; <span class="citation"
-data-cites="public_council_europe_information_disorder">(<a
-href="index.html#ref-public_council_europe_information_disorder"
-role="doc-biblioref">Claire Wardle and Hossein Derakhshan
-2017</a>)</span>; <span class="citation"
-data-cites="scholarly_terp_breuer_2022_disarm">(<a
-href="index.html#ref-scholarly_terp_breuer_2022_disarm" role="doc-biblioref">Terp
-and Breuer 2022</a>)</span>. The map therefore routes AI, OPSEC, and
-cognitive-security claims into source-backed classroom artifacts while
-blocking autonomous strategic-judgment claims, manipulation guidance,
-live-targeting workflows, and unsupported efficacy claims.</p>
+<h2 data-number="2.6" id="sec:related-work-and-contribution-boundary"><span class="header-section-number">2.6</span> Related work and contribution boundary: adjacent literatures and AGEINT limits</h2>
+<p>AGEINT sits between several bodies of work rather than inside only one of them: AI risk-management guidance, generative-AI profiles, public-sector agentic-AI controls, model and dataset documentation practices, active-inference theory, agent security, and source-reporting methods <span class="citation" data-cites="official_nist_ai_rmf">(<a href="index.html#ref-official_nist_ai_rmf" role="doc-biblioref">National Institute of Standards and Technology 2023</a>)</span>; <span class="citation" data-cites="official_nist_ai_600_1">(<a href="index.html#ref-official_nist_ai_600_1" role="doc-biblioref">National Institute of Standards and Technology 2024c</a>)</span>; <span class="citation" data-cites="official_canada_agentic_ai_guide">(<a href="index.html#ref-official_canada_agentic_ai_guide" role="doc-biblioref">Treasury Board of Canada Secretariat 2026b</a>)</span>; <span class="citation" data-cites="scholarly_model_cards_model_reporting">(<a href="index.html#ref-scholarly_model_cards_model_reporting" role="doc-biblioref">Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson, Elena Spitzer, Inioluwa Deborah Raji, and Timnit Gebru 2019</a>)</span>; <span class="citation" data-cites="scholarly_datasheets_for_datasets">(<a href="index.html#ref-scholarly_datasheets_for_datasets" role="doc-biblioref">Timnit Gebru, Jamie Morgenstern, Briana Vecchione, Jennifer Wortman Vaughan, Hanna Wallach, Hal Daume III, and Kate Crawford 2021</a>)</span>; <span class="citation" data-cites="scholarly_data_cards_dataset_documentation">(<a href="index.html#ref-scholarly_data_cards_dataset_documentation" role="doc-biblioref">Mahima Pushkarna, Andrew Zaldivar, and Oddur Kjartansson 2022</a>)</span>; <span class="citation" data-cites="scholarly_friston_2010_fep">(<a href="index.html#ref-scholarly_friston_2010_fep" role="doc-biblioref">Friston, K. 2010</a>)</span>; <span class="citation" data-cites="scholarly_buckley_2017_fep_mathematical_review">(<a href="index.html#ref-scholarly_buckley_2017_fep_mathematical_review" role="doc-biblioref">Christopher L. Buckley, Chang Sub Kim, Simon McGregor, and Anil K. Seth 2017</a>)</span>; <span class="citation" data-cites="scholarly_greshake_2023_indirect_prompt_injection">(<a href="index.html#ref-scholarly_greshake_2023_indirect_prompt_injection" role="doc-biblioref">Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, and Mario Fritz 2023</a>)</span>; <span class="citation" data-cites="scholarly_rethlefsen_2021_prisma_s">(<a href="index.html#ref-scholarly_rethlefsen_2021_prisma_s" role="doc-biblioref">Melissa L. Rethlefsen, Shona Kirtley, Siw Waffenschmidt, Ana Patricia Ayala, David Moher, Matthew J. Page, Jonathan B. Koffel, and the PRISMA-S Group 2021</a>)</span>. Its contribution is not a new agent architecture, cognitive theory, attack benchmark, or measured learning outcome. The contribution is a versioned curriculum-and-assurance framework that links source identity, claim classes, safe exercises, figures, capstone artifacts, and rebuildable review gates for bounded agentic-intelligence education.</p>
+<p>The four-domain convergence map <a href="orientation__33-orientation-figures-and-course-links-visual-evidence-source-flow-and-navigation-sec-orientation-figures-and-course-links~acaf20217b2bbf03a2c3b49dcbeee17dda6d4aa1c1afef12a0eb1b97763cdd17.html#fig:ageint-si-tradecraft-opsec-cogsec-convergence">Figure 8</a> makes that boundary visible. Synthetic-intelligence support is treated as useful only when analytic tradecraft standards, OPSEC and zero-trust constraints, and cognitive-security safeguards remain separate review gates <span class="citation" data-cites="scholarly_dylan_stivang_2025_emerging_tech_intelligence">(<a href="index.html#ref-scholarly_dylan_stivang_2025_emerging_tech_intelligence" role="doc-biblioref">Huw Dylan and Nicholas Stivang 2025</a>)</span>; <span class="citation" data-cites="scholarly_caballero_jenkins_2024_llm_national_security">(<a href="index.html#ref-scholarly_caballero_jenkins_2024_llm_national_security" role="doc-biblioref">William N. Caballero and Phillip R. Jenkins 2024</a>)</span>; <span class="citation" data-cites="official_belfer_mcmahon_2024_ai_tradecraft_standards">(<a href="index.html#ref-official_belfer_mcmahon_2024_ai_tradecraft_standards" role="doc-biblioref">Gerald M. McMahon 2024</a>)</span>; <span class="citation" data-cites="official_reagan_nsdd_298_opsec">(<a href="index.html#ref-official_reagan_nsdd_298_opsec" role="doc-biblioref">The White House, National Security Decision Directive 298 1988</a>)</span>; <span class="citation" data-cites="official_nist_zero_trust_sp_800_207">(<a href="index.html#ref-official_nist_zero_trust_sp_800_207" role="doc-biblioref">National Institute of Standards and Technology 2020b</a>)</span>; <span class="citation" data-cites="public_council_europe_information_disorder">(<a href="index.html#ref-public_council_europe_information_disorder" role="doc-biblioref">Claire Wardle and Hossein Derakhshan 2017</a>)</span>; <span class="citation" data-cites="scholarly_terp_breuer_2022_disarm">(<a href="index.html#ref-scholarly_terp_breuer_2022_disarm" role="doc-biblioref">Terp and Breuer 2022</a>)</span>. The map therefore routes AI, OPSEC, and cognitive-security claims into source-backed classroom artifacts while blocking autonomous strategic-judgment claims, manipulation guidance, live-targeting workflows, and unsupported efficacy claims.</p>
 </main>
 </body>
 </html>

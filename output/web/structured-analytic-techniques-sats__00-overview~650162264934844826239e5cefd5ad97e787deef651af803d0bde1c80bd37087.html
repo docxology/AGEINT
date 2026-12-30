@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,206 +807,51 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="57"
-id="sec:chapter-structured-analytic-techniques-sats"><span
-class="header-section-number">57</span> Structured Analytic Techniques
-(SATs)</h1>
-<h3 data-number="57.0.1"
-id="structured-analytic-techniques-sats-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">57.0.1</span> Structured Analytic
-Techniques (SATs) figures and course links: visual evidence, source
-flow, and navigation</h3>
-<p>The module uses <a
-href="#fig:competing-hypotheses-analysis-workflow">Figure 120</a>, <a
-href="#fig:ageint-analytic-tradecraft-evidence-ladder">Figure 121</a>,
-<a href="#fig:ageint-sat-evidence-boundary">Figure 122</a>, <a
-href="#fig:ageint-first-principles-tradecraft-decomposition">Figure 123</a>,
-<a href="#fig:ageint-analytic-source-quality-boundary">Figure 124</a>,
-and <a
-href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#fig:part-epistemic-rigor-and-analytic-tradecraft-module-map">Figure 116</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#sec:part-epistemic-rigor-and-analytic-tradecraft">Section 56</a>,
-<a href="advanced-analysis-methods__00-overview~725d488d8b81ba93da1bb886ec9533978ba0460a6a49ac6e6fd7176ecea229a1.html#sec:chapter-advanced-analysis-methods">Section 58</a>.</p>
+<h1 data-number="57" id="sec:chapter-structured-analytic-techniques-sats"><span class="header-section-number">57</span> Structured Analytic Techniques (SATs)</h1>
+<h3 data-number="57.0.1" id="structured-analytic-techniques-sats-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">57.0.1</span> Structured Analytic Techniques (SATs) figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:competing-hypotheses-analysis-workflow">Figure 120</a>, <a href="#fig:ageint-analytic-tradecraft-evidence-ladder">Figure 121</a>, <a href="#fig:ageint-sat-evidence-boundary">Figure 122</a>, <a href="#fig:ageint-first-principles-tradecraft-decomposition">Figure 123</a>, <a href="#fig:ageint-analytic-source-quality-boundary">Figure 124</a>, and <a href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#fig:part-epistemic-rigor-and-analytic-tradecraft-module-map">Figure 116</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#sec:part-epistemic-rigor-and-analytic-tradecraft">Section 56</a>, <a href="advanced-analysis-methods__00-overview~725d488d8b81ba93da1bb886ec9533978ba0460a6a49ac6e6fd7176ecea229a1.html#sec:chapter-advanced-analysis-methods">Section 58</a>.</p>
 <figure id="fig:competing-hypotheses-analysis-workflow">
-<a class="figure-full-size-link" href="../figures/mermaid/competing-hypotheses-analysis-workflow.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 120, This diagram walks through the structured analytic sequence that scores evidence against…"><img
-src="../figures/mermaid/competing-hypotheses-analysis-workflow.png"
-alt="A workflow. Frame the analytic question feeds enumeration of a full set of competing hypotheses and, in parallel, collection of evidence and assumptions. Both feed a hypothesis-by-evidence matrix. Each cell is rated for consistency or inconsistency. Diagnostic evidence is identified. The least-disconfirmed hypothesis is selected. A sensitivity check tests reliance on key items: if findings are not robust, it loops back to revisit hypotheses; if robust, the analyst reports the conclusion with confidence levels and flags indicators to watch." aria-details="fig-competing-hypotheses-analysis-workflow-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 120: This diagram walks through
-the structured analytic sequence that scores evidence against rival
-hypotheses to find the one with the least disconfirming evidence, under
-formal tradecraft standards. It is anchored to the epistemic rigor and
-analytic tradecraft / structured analytic techniques sats section; use
-it to inspect A workflow. Frame the analytic question feeds enumeration
-of a full set of competing hypotheses, in parallel, collection of
-evidence, and assumptions. Both feed a hypothesis-by-evidence . Each
-cell is rated for consistency or inconsistency. Diagnostic evidence is
-identified. The least-disconfirmed hypothesis is selected. A sensitivity
-check tests reliance on key items: if findings are not robust while
-preserving the distinction between curriculum structure, evidence
-boundary, and accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/competing-hypotheses-analysis-workflow.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 120, This diagram walks through the structured analytic sequence that scores evidence against…"><img src="../figures/mermaid/competing-hypotheses-analysis-workflow.png" alt="A workflow. Frame the analytic question feeds enumeration of a full set of competing hypotheses and, in parallel, collection of evidence and assumptions. Both feed a hypothesis-by-evidence matrix. Each cell is rated for consistency or inconsistency. Diagnostic evidence is identified. The least-disconfirmed hypothesis is selected. A sensitivity check tests reliance on key items: if findings are not robust, it loops back to revisit hypotheses; if robust, the analyst reports the conclusion with confidence levels and flags indicators to watch." aria-details="fig-competing-hypotheses-analysis-workflow-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 120: This diagram walks through the structured analytic sequence that scores evidence against rival hypotheses to find the one with the least disconfirming evidence, under formal tradecraft standards. It is anchored to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section; use it to inspect A workflow. Frame the analytic question feeds enumeration of a full set of competing hypotheses, in parallel, collection of evidence, and assumptions. Both feed a hypothesis-by-evidence . Each cell is rated for consistency or inconsistency. Diagnostic evidence is identified. The least-disconfirmed hypothesis is selected. A sensitivity check tests reliance on key items: if findings are not robust while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-competing-hypotheses-analysis-workflow-long-description" class="figure-long-description" data-figure-label="fig:competing-hypotheses-analysis-workflow"><summary>Detailed description of figure competing hypotheses analysis workflow</summary><p>This matrix-style figure is assigned to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section and should be read as an accessible equivalent for Analysis of Competing Hypotheses Workflow. The short alternative identifies the figure as: A workflow. Frame the analytic question feeds enumeration of a full set of competing hypotheses and, in parallel, collection of evidence and assumptions. Both feed a hypothesis-by-evidence matrix. Each cell is rated for consistency or inconsistency. Diagnostic evidence is identified. The least-disconfirmed hypothesis is selected. A sensitivity check tests reliance on key items: if findings are not robust, it loops back to revisit hypotheses; if robust, the analyst reports the conclusion with confidence levels and flags indicators to watch. The full visual conveys A workflow. Frame the analytic question feeds enumeration of a full set of competing hypotheses, in parallel, collection of evidence, assumptions. Both feed a hypothesis-by-evidence . Each cell is rated for consistency or inconsistency. Diagnostic evidence is identified. The least-disconfirmed hypothesis is selected. A sensitivity check tests reliance on key items: if findings are not robust, it loops back to revisit hypotheses, if robust, the analyst reports the conclusion with confidence levels, and flags indicators to watch. This walks through the structured analytic sequence that scores evidence against rival hypotheses to find the one with the least disconfirming evidence. The caption explains the reader task as follows: This diagram walks through the structured analytic sequence that scores evidence against rival hypotheses to find the one with the least disconfirming evidence, under formal tradecraft standards. It is anchored to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section; use it to inspect A workflow. Frame the analytic question feeds enumeration of a full set of competing hypotheses, in parallel, collection of evidence, and assumptions. Both feed a hypothesis-by-evidence . Each cell is rated for consistency or inconsistency. Diagnostic evidence is identified. The least-disconfirmed hypothesis is selected. A sensitivity check tests reliance on key items: if findings are not robust while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-analytic-tradecraft-evidence-ladder">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-analytic-tradecraft-evidence-ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 121, Source-backed conceptual schematic comparing the source classes behind analytic-tradecraft…"><img
-src="../figures/mermaid/ageint-analytic-tradecraft-evidence-ladder.png"
-alt="Mermaid evidence ladder comparing professional standards, ICD 203 doctrine, postmortem evidence, SAT catalogues, empirical SAT studies, forecasting calibration, AI reasoning-support programs, and a bounded claim gate that stops universal debiasing or autonomous judgment claims." aria-details="fig-ageint-analytic-tradecraft-evidence-ladder-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 121: Source-backed conceptual
-schematic comparing the source classes behind analytic-tradecraft
-claims: professional standards, official reform and postmortems, SAT
-catalogues, empirical SAT studies, forecasting calibration, and AI
-reasoning-support programs. The denominator is AGEINT’s curated
-analytic-tradecraft anchor set, and the figure fails closed when
-doctrine, adoption, or postmortem pressure becomes an empirical accuracy
-score or universal debiasing overclaim.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-analytic-tradecraft-evidence-ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 121, Source-backed conceptual schematic comparing the source classes behind analytic-tradecraft…"><img src="../figures/mermaid/ageint-analytic-tradecraft-evidence-ladder.png" alt="Mermaid evidence ladder comparing professional standards, ICD 203 doctrine, postmortem evidence, SAT catalogues, empirical SAT studies, forecasting calibration, AI reasoning-support programs, and a bounded claim gate that stops universal debiasing or autonomous judgment claims." aria-details="fig-ageint-analytic-tradecraft-evidence-ladder-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 121: Source-backed conceptual schematic comparing the source classes behind analytic-tradecraft claims: professional standards, official reform and postmortems, SAT catalogues, empirical SAT studies, forecasting calibration, and AI reasoning-support programs. The denominator is AGEINT’s curated analytic-tradecraft anchor set, and the figure fails closed when doctrine, adoption, or postmortem pressure becomes an empirical accuracy score or universal debiasing overclaim.</figcaption>
 <details id="fig-ageint-analytic-tradecraft-evidence-ladder-long-description" class="figure-long-description" data-figure-label="fig:ageint-analytic-tradecraft-evidence-ladder"><summary>Detailed description of figure ageint analytic tradecraft evidence ladder</summary><p>This diagram is assigned to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section and should be read as an accessible equivalent for Analytic Tradecraft Evidence Ladder. The short alternative identifies the figure as: Mermaid evidence ladder comparing professional standards, ICD 203 doctrine, postmortem evidence, SAT catalogues, empirical SAT studies, forecasting calibration, AI reasoning-support programs, and a bounded claim gate that stops universal debiasing or autonomous judgment claims. The full visual conveys Professional standards Kent + CIA CSI, Analytic standards ICD 203, Reform and failure evidence IRTPA, 9/11, WMD, Senate Iraq, SAT catalogues and pedagogy CIA, NATO, Heuer, FOI, JIPS, SAGE, Empirical SAT evidence RAND, Coulthart, Ard, ACH studies, Decision science calibration, aggregation, coherence, Reasoning support IARPA ACE / REASON analyst accountable, and Reviewable tradecraft claim. The caption explains the reader task as follows: Source-backed conceptual schematic comparing the source classes behind analytic-tradecraft claims: professional standards, official reform and postmortems, SAT catalogues, empirical SAT studies, forecasting calibration, and AI reasoning-support programs. The denominator is AGEINT&#x27;s curated analytic-tradecraft anchor set, and the figure fails closed when doctrine, adoption, or postmortem pressure becomes an empirical accuracy score or universal debiasing overclaim. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-sat-evidence-boundary">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-sat-evidence-boundary.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 122, Source-backed conceptual schematic comparing SAT purpose, doctrine, classroom artifacts…"><img src="../figures/mermaid/ageint-sat-evidence-boundary.png"
-alt="Mermaid diagram showing SAT purpose, doctrine and pedagogy sources, a classroom artifact, adoption evidence, empirical SAT studies, ACH critique, decision-science complement, reviewer action cues, and stop paths for universal bias-remedy or autonomous judgment claims." aria-details="fig-ageint-sat-evidence-boundary-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 122: Source-backed conceptual
-schematic comparing SAT purpose, doctrine, classroom artifacts, adoption
-studies, technique-specific experiments, ACH critiques, and
-decision-science complements. The local artifact set is the chapter 41
-SAT lesson and its curated anchors; the figure fails closed on overclaim
-language that treats SATs as a proven universal bias remedy, an
-empirical score, or a replacement for analyst
-accountability.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-sat-evidence-boundary.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 122, Source-backed conceptual schematic comparing SAT purpose, doctrine, classroom artifacts…"><img src="../figures/mermaid/ageint-sat-evidence-boundary.png" alt="Mermaid diagram showing SAT purpose, doctrine and pedagogy sources, a classroom artifact, adoption evidence, empirical SAT studies, ACH critique, decision-science complement, reviewer action cues, and stop paths for universal bias-remedy or autonomous judgment claims." aria-details="fig-ageint-sat-evidence-boundary-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 122: Source-backed conceptual schematic comparing SAT purpose, doctrine, classroom artifacts, adoption studies, technique-specific experiments, ACH critiques, and decision-science complements. The local artifact set is the chapter 41 SAT lesson and its curated anchors; the figure fails closed on overclaim language that treats SATs as a proven universal bias remedy, an empirical score, or a replacement for analyst accountability.</figcaption>
 <details id="fig-ageint-sat-evidence-boundary-long-description" class="figure-long-description" data-figure-label="fig:ageint-sat-evidence-boundary"><summary>Detailed description of figure ageint sat evidence boundary</summary><p>This data-visualization figure is assigned to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section and should be read as an accessible equivalent for Structured Analytic Technique Evidence Boundary. The short alternative identifies the figure as: Mermaid diagram showing SAT purpose, doctrine and pedagogy sources, a classroom artifact, adoption evidence, empirical SAT studies, ACH critique, decision-science complement, reviewer action cues, and stop paths for universal bias-remedy or autonomous judgment claims. The full visual conveys Technique purpose externalize reasoning, Doctrine and pedagogy CIA, NATO, Heuer, FOI, JIPS, SAGE, Allowed classroom artifact matrix, assumptions, alternatives, dissent, Use and adoption evidence Coulthart, fusion-centre survey, Technique evidence RAND, Coulthart, Ard, Denzler, ACH boundary Whitesmith, Karvetski/Mandel, Wilcox/Mandel, Decision-science complement calibration, aggregation, coherence, and Adoption is not efficacy. The caption explains the reader task as follows: Source-backed conceptual schematic comparing SAT purpose, doctrine, classroom artifacts, adoption studies, technique-specific experiments, ACH critiques, and decision-science complements. The local artifact set is the chapter 41 SAT lesson and its curated anchors; the figure fails closed on overclaim language that treats SATs as a proven universal bias remedy, an empirical score, or a replacement for analyst accountability. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-first-principles-tradecraft-decomposition">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-first-principles-tradecraft-decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 123, Source-backed conceptual schematic decomposing analytic tradecraft claims"><img
-src="../figures/mermaid/ageint-first-principles-tradecraft-decomposition.png"
-alt="Mermaid diagram showing source observation, evidence quality, inference, assumption register, likelihood term, confidence basis, dissent, and decision boundary feeding a bounded claim gate, with a stop path for collapsed probability or confidence language." aria-details="fig-ageint-first-principles-tradecraft-decomposition-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 123: Source-backed conceptual
-schematic decomposing analytic tradecraft claims while separating
-observation, inference, assumption, likelihood, confidence, dissent, and
-decision-boundary fields before any manuscript claim is treated as
-reviewable. Its reader value is to make Observation what the source
-says, Evidence quality access, reliability, gap, Inference what analyst
-adds, and Assumption register what must be true visible at a glance,
-with the epistemic rigor and analytic tradecraft / structured analytic
-techniques sats section as the source section and defensive review as
-the boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-first-principles-tradecraft-decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 123, Source-backed conceptual schematic decomposing analytic tradecraft claims"><img src="../figures/mermaid/ageint-first-principles-tradecraft-decomposition.png" alt="Mermaid diagram showing source observation, evidence quality, inference, assumption register, likelihood term, confidence basis, dissent, and decision boundary feeding a bounded claim gate, with a stop path for collapsed probability or confidence language." aria-details="fig-ageint-first-principles-tradecraft-decomposition-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 123: Source-backed conceptual schematic decomposing analytic tradecraft claims while separating observation, inference, assumption, likelihood, confidence, dissent, and decision-boundary fields before any manuscript claim is treated as reviewable. Its reader value is to make Observation what the source says, Evidence quality access, reliability, gap, Inference what analyst adds, and Assumption register what must be true visible at a glance, with the epistemic rigor and analytic tradecraft / structured analytic techniques sats section as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-ageint-first-principles-tradecraft-decomposition-long-description" class="figure-long-description" data-figure-label="fig:ageint-first-principles-tradecraft-decomposition"><summary>Detailed description of figure ageint first principles tradecraft decomposition</summary><p>This diagram is assigned to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section and should be read as an accessible equivalent for First-Principles Tradecraft Decomposition. The short alternative identifies the figure as: Mermaid diagram showing source observation, evidence quality, inference, assumption register, likelihood term, confidence basis, dissent, and decision boundary feeding a bounded claim gate, with a stop path for collapsed probability or confidence language. The full visual conveys Observation what the source says, Evidence quality access, reliability, gap, Inference what analyst adds, Assumption register what must be true, Likelihood term what may happen, Confidence basis why support is strong/weak, Alternatives + dissent, and Bounded claim. The caption explains the reader task as follows: Source-backed conceptual schematic decomposing analytic tradecraft claims while separating observation, inference, assumption, likelihood, confidence, dissent, and decision-boundary fields before any manuscript claim is treated as reviewable. Its reader value is to make Observation what the source says, Evidence quality access, reliability, gap, Inference what analyst adds, and Assumption register what must be true visible at a glance, with the epistemic rigor and analytic tradecraft / structured analytic techniques sats section as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-analytic-source-quality-boundary">
-<a class="figure-full-size-link" href="../figures/python/ageint-analytic-source-quality-boundary.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 124, Source-backed evidence-derived chart from local research-anchor metadata showing official…"><img
-src="../figures/python/ageint-analytic-source-quality-boundary.png"
-alt="Chart grouping analytic-tradecraft research anchors by source lane, evidence tier, verification method, and claim boundary. Labeled content highlights analytic source quality boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section." aria-details="fig-ageint-analytic-source-quality-boundary-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 124: Source-backed
-evidence-derived chart from local research-anchor metadata showing
-official, standards, statutory, postmortem, scholarly evaluation, and
-forecasting evidence lanes for analytic-tradecraft claims. The captioned
-view belongs to the epistemic rigor and analytic tradecraft / structured
-analytic techniques sats section and should be read as a map of analytic
-source quality boundary categories, denominators, evidence lanes,
-limitations, and reviewer-use cautions, not as a capability score or
-live-task instruction.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-analytic-source-quality-boundary.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 124, Source-backed evidence-derived chart from local research-anchor metadata showing official…"><img src="../figures/python/ageint-analytic-source-quality-boundary.png" alt="Chart grouping analytic-tradecraft research anchors by source lane, evidence tier, verification method, and claim boundary. Labeled content highlights analytic source quality boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section." aria-details="fig-ageint-analytic-source-quality-boundary-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 124: Source-backed evidence-derived chart from local research-anchor metadata showing official, standards, statutory, postmortem, scholarly evaluation, and forecasting evidence lanes for analytic-tradecraft claims. The captioned view belongs to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section and should be read as a map of analytic source quality boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions, not as a capability score or live-task instruction.</figcaption>
 <details id="fig-ageint-analytic-source-quality-boundary-long-description" class="figure-long-description" data-figure-label="fig:ageint-analytic-source-quality-boundary"><summary>Detailed description of figure ageint analytic source quality boundary</summary><p>This data-visualization figure is assigned to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section and should be read as an accessible equivalent for Analytic Tradecraft Source Quality Boundary. The short alternative identifies the figure as: Chart grouping analytic-tradecraft research anchors by source lane, evidence tier, verification method, and claim boundary. Labeled content highlights analytic source quality boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section. The full visual conveys analytic source quality boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions. The caption explains the reader task as follows: Source-backed evidence-derived chart from local research-anchor metadata showing official, standards, statutory, postmortem, scholarly evaluation, and forecasting evidence lanes for analytic-tradecraft claims. The captioned view belongs to the epistemic rigor and analytic tradecraft / structured analytic techniques sats section and should be read as a map of analytic source quality boundary categories, denominators, evidence lanes, limitations, and reviewer-use cautions, not as a capability score or live-task instruction. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Analytic Tradecraft and Source
-Integrity</strong> lane through a bounded, source-backed coursebook
-chapter. <span class="citation" data-cites="ageint237">(<a
-href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span
-class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>.</p>
-<h2 data-number="57.1"
-id="analytic-tradecraft-and-source-integrity-frame-for-structured-analytic-techniques-sats-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">57.1</span> Analytic Tradecraft and Source
-Integrity frame for Structured Analytic Techniques (SATs): source
-context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-structured-analytic-techniques-sats">Section 57</a>;
-<span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
-role="doc-biblioref">237 2026</a>)</span>.</p>
-<h3 data-number="57.1.1"
-id="structured-analytic-techniques-sats-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">57.1.1</span> Structured Analytic
-Techniques (SATs) orientation: reader task, conceptual primer, outcomes,
-and vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-structured-analytic-techniques-sats">Section 57</a>;
-<span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
-role="doc-biblioref">237 2026</a>)</span>.</p>
-<h3 data-number="57.1.2"
-id="structured-analytic-techniques-sats-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">57.1.2</span> Structured Analytic
-Techniques (SATs) conceptual primer: source context, core model, and
-reader task</h3>
-<p>This chapter teaches analytic tradecraft as disciplined judgment
-under uncertainty: claims become useful only when evidence, assumptions,
-alternatives, confidence, and dissent remain visible. The chapter uses
-<strong>Structured-Judgment Lens</strong> to connect definitions,
-evidence tests, practice artifacts, and review gates for <strong>CIA
-Tradecraft Primer: SATs for Intelligence Analysis; ICD 203 Analytic
-Standards: The Nine Tradecraft Standards</strong>.</p>
-<p>The central distinction is to separate reporting from inference, and
-inference from judgment. Core topics include <strong>CIA Tradecraft
-Primer: SATs for Intelligence Analysis; ICD 203 Analytic Standards: The
-Nine Tradecraft Standards; Psychology of Intelligence Analysis (Heuer,
-CIA 1999)</strong>. Each topic covers meaning, evidentiary support,
-common misconceptions, and safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
-role="doc-biblioref">Office of the Director of National Intelligence
-2015</a>)</span>; <span class="citation"
-data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
-role="doc-biblioref">Office of the Director of National Intelligence
-2026d</a>)</span>; <span class="citation"
-data-cites="official_odni_objectivity">(<a
-href="index.html#ref-official_odni_objectivity" role="doc-biblioref">Office of the
-Director of National Intelligence 2026e</a>)</span>. Technical,
-theoretical, or empirical statements require direct domain sources and
-are limited to what those sources establish. <span class="citation"
-data-cites="ageint237">(<a href="index.html#ref-ageint237"
-role="doc-biblioref">237 2026</a>)</span>; <span class="citation"
-data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the <strong>Structured-Judgment
-Lens</strong> distinction through topic lessons on <strong>CIA
-Tradecraft Primer: SATs for Intelligence Analysis</strong> with evidence
-and misconception checks, then assemble an <strong>analytic note with
-hypotheses, evidence table, confidence, and dissent fields</strong> with
-safety and rights gates.</p>
-<h3 data-number="57.1.3"
-id="structured-analytic-techniques-sats-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">57.1.3</span> Structured Analytic
-Techniques (SATs) learning outcomes: analytic moves, evidence duties,
-and transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-structured-analytic-techniques-sats">Section 57</a>;
-<span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
-role="doc-biblioref">237 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Analytic Tradecraft and Source Integrity</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>.</p>
+<h2 data-number="57.1" id="analytic-tradecraft-and-source-integrity-frame-for-structured-analytic-techniques-sats-source-context-topic-focus-and-reader-task"><span class="header-section-number">57.1</span> Analytic Tradecraft and Source Integrity frame for Structured Analytic Techniques (SATs): source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-structured-analytic-techniques-sats">Section 57</a>; <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>.</p>
+<h3 data-number="57.1.1" id="structured-analytic-techniques-sats-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">57.1.1</span> Structured Analytic Techniques (SATs) orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-structured-analytic-techniques-sats">Section 57</a>; <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>.</p>
+<h3 data-number="57.1.2" id="structured-analytic-techniques-sats-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">57.1.2</span> Structured Analytic Techniques (SATs) conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches analytic tradecraft as disciplined judgment under uncertainty: claims become useful only when evidence, assumptions, alternatives, confidence, and dissent remain visible. The chapter uses <strong>Structured-Judgment Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>CIA Tradecraft Primer: SATs for Intelligence Analysis; ICD 203 Analytic Standards: The Nine Tradecraft Standards</strong>.</p>
+<p>The central distinction is to separate reporting from inference, and inference from judgment. Core topics include <strong>CIA Tradecraft Primer: SATs for Intelligence Analysis; ICD 203 Analytic Standards: The Nine Tradecraft Standards; Psychology of Intelligence Analysis (Heuer, CIA 1999)</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the Director of National Intelligence 2015</a>)</span>; <span class="citation" data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the Director of National Intelligence 2026d</a>)</span>; <span class="citation" data-cites="official_odni_objectivity">(<a href="index.html#ref-official_odni_objectivity" role="doc-biblioref">Office of the Director of National Intelligence 2026e</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Structured-Judgment Lens</strong> distinction through topic lessons on <strong>CIA Tradecraft Primer: SATs for Intelligence Analysis</strong> with evidence and misconception checks, then assemble an <strong>analytic note with hypotheses, evidence table, confidence, and dissent fields</strong> with safety and rights gates.</p>
+<h3 data-number="57.1.3" id="structured-analytic-techniques-sats-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">57.1.3</span> Structured Analytic Techniques (SATs) learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-structured-analytic-techniques-sats">Section 57</a>; <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>CIA Tradecraft Primer: SATs for Intelligence
-Analysis and ICD 203 Analytic Standards: The Nine Tradecraft
-Standards</strong> to <strong>Analytic Tradecraft and Source
-Integrity</strong> by naming shared vocabulary, evidence burden, and
-audience-facing caveats.</li>
-<li>Build an <strong>analytic note with hypotheses, evidence table,
-confidence, and dissent fields</strong> that keeps observation,
-inference, uncertainty, source quality, reviewer decision, and refresh
-trigger separate.</li>
-<li>Apply the key distinction: separate reporting from inference, and
-inference from judgment; show where an apparently useful shortcut would
-cross that line.</li>
-<li>Diagnose failure modes such as source laundering, automation bias,
-hidden assumptions, collapsed likelihood/confidence language, hindsight
-certainty, SAT-as-bias-cure overclaiming, and visually persuasive but
-weakly sourced claims, then write one recovery move for each failure
-mode that preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: analysis remains
-educational and decision-supportive; it does not become tasking,
-targeting, covert collection, or policy advocacy.</li>
+<li>Connect <strong>CIA Tradecraft Primer: SATs for Intelligence Analysis and ICD 203 Analytic Standards: The Nine Tradecraft Standards</strong> to <strong>Analytic Tradecraft and Source Integrity</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build an <strong>analytic note with hypotheses, evidence table, confidence, and dissent fields</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate reporting from inference, and inference from judgment; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as source laundering, automation bias, hidden assumptions, collapsed likelihood/confidence language, hindsight certainty, SAT-as-bias-cure overclaiming, and visually persuasive but weakly sourced claims, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: analysis remains educational and decision-supportive; it does not become tasking, targeting, covert collection, or policy advocacy.</li>
 </ul>
-<h3 data-number="57.1.4"
-id="structured-analytic-techniques-sats-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">57.1.4</span> Structured Analytic
-Techniques (SATs) core vocabulary: source terms, method roles, and
-safety limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-structured-analytic-techniques-sats">Section 57</a>;
-<span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
-role="doc-biblioref">237 2026</a>)</span>.</p>
+<h3 data-number="57.1.4" id="structured-analytic-techniques-sats-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">57.1.4</span> Structured Analytic Techniques (SATs) core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-structured-analytic-techniques-sats">Section 57</a>; <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -987,8 +866,7 @@ role="doc-biblioref">237 2026</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Source descriptor</td>
-<td>a compact statement of where evidence came from and what it can
-support</td>
+<td>a compact statement of where evidence came from and what it can support</td>
 </tr>
 <tr>
 <td>Assumption</td>
@@ -1000,13 +878,11 @@ support</td>
 </tr>
 <tr>
 <td>Confidence</td>
-<td>a calibrated expression of evidentiary strength and analytic
-uncertainty</td>
+<td>a calibrated expression of evidentiary strength and analytic uncertainty</td>
 </tr>
 <tr>
 <td>Dissent</td>
-<td>a documented disagreement that preserves minority reasoning for
-review</td>
+<td>a documented disagreement that preserves minority reasoning for review</td>
 </tr>
 <tr>
 <td>CIA Tradecraft Primer: SATs for Intelligence…</td>

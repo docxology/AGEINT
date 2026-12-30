@@ -27,9 +27,9 @@ Requirement words: **MUST** = required (checker failure if absent),
 | File | Requirement | Purpose |
 | --- | --- | --- |
 | `README.md` | MUST | Front door; MUST mention docs (`docs/`), tests, license, and citation |
-| `LICENSE` | MUST | OSI-approved license (Apache-2.0 for docxology) |
+| `LICENSE` | MUST | Declare the license for code (Apache-2.0) and curriculum text (CC BY 4.0) |
 | `CITATION.cff` | MUST | CFF 1.2.0 with `title`, `authors`, `license`, `repository-code`, `version` |
-| `CHANGELOG.md` | MUST | Keep a Changelog format; newest released heading matches the package version; keeps `Unreleased` (SHOULD) |
+| `CHANGELOG.md` | MUST | Keep a Changelog format; a numbered heading identifies the package version (section 7), with `Unreleased` (SHOULD) |
 | `AGENTS.md` | MUST | Working rules for human and AI contributors |
 | `CONTRIBUTING.md` | MUST | Development setup, contribution workflow, checks, release steps |
 | `pyproject.toml` | MUST | PEP 621 metadata declaring `[project].version` and dependencies (other stacks: equivalent manifest plus documented mapping) |
@@ -48,8 +48,8 @@ Every repository MUST keep its documentation under `docs/`:
 | `docs/repository-standard.md` | MUST | Repository-specific or inherited standard it abides by |
 | `docs/verification.md` | MUST | Exact reproducible verification commands and what they prove |
 | `docs/guides/*.md` | MUST (≥2) | Task-oriented guides (getting started, testing, rendering, release, …) |
-| `docs/manuscript/` | MUST | Canonical manuscript sources (Section 4) |
-| `docs/api/` | MUST | API reference (Section 5) |
+| `docs/manuscript/` | MUST | [Canonical manuscript sources](#4-docsmanuscript-contract) |
+| `docs/api/` | MUST | [API reference](#5-docsapi-contract) |
 | `docs/releases/*.md` | SHOULD | Release notes per version |
 | `docs/architecture.md` | SHOULD | How the repository is structured |
 
@@ -114,7 +114,7 @@ Additional rules:
   1. `pyproject.toml` → `[project].version`
   2. package `__version__` (`src/<package>/__init__.py`)
   3. `CITATION.cff` → `version`
-  4. newest released `CHANGELOG.md` heading
+  4. first planned `CHANGELOG.md` heading during development or newest released heading on publication
 - `CHANGELOG.md` MUST follow Keep a Changelog and SHOULD keep an `Unreleased`
   section.
 - Releases SHOULD add `docs/releases/v<version>.md` and record validation
@@ -125,8 +125,8 @@ Additional rules:
 
 ## 8. Licensing, citation, and integrity
 
-- LICENSE MUST be OSI-approved; docxology defaults to Apache-2.0 for code and
-  mixed public repositories unless a repository declares otherwise.
+- Code MUST use an OSI-approved license. AGEINT uses Apache-2.0 for code
+  and CC BY 4.0 for curriculum and manuscript text. See [LICENSE](../LICENSE).
 - `CITATION.cff` MUST carry accurate title, authors, repository code, license,
   and version; DOIs MUST NOT be invented.
 - `AGENTS.md` MUST prohibit secrets in tracked files, force-pushes, moving
@@ -149,12 +149,17 @@ meta-repo. Compliance with its conventions means, at minimum:
 
 ## 10. Fleet conformance workflow
 
-Run the checker against one repository or a directory of checkouts:
+Run the public standard checker from the AGEINT root. These examples
+assume a sibling checkout of
+[template_docxology_public](https://github.com/docxology/template_docxology_public)
+with its dependencies installed. The fleet option checks the parent
+directory containing both repositories.
 
 ```bash
-python scripts/check_compliance.py --root /path/to/repo
-python scripts/check_compliance.py --root /path/to/repo --json
-python scripts/check_compliance.py --fleet /Volumes/GitVault/Username/docxology/Public
+checker=../template_docxology_public/scripts/check_compliance.py
+python "$checker" --root .
+python "$checker" --root . --json
+python "$checker" --fleet ..
 ```
 
 Discovery issues across the fleet use five severity labels in the title prefix:

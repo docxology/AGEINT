@@ -2,7 +2,7 @@
 
 - Do not hand-author source counts; derive from `data/curriculum/`.
 - Author reusable manuscript structure in `templates/` with generic tokens such as `{{SECTION_TITLE}}`.
-- Do not add numbered chapter Markdown files under `docs/manuscript/`.
+- Keep the six numbered summary files and `references.bib`. Do not add numbered textbook chapters under `docs/manuscript/`.
 - Full config surface: see [`config.yaml.example`](config.yaml.example); live values in [`config.yaml`](config.yaml).
 - Generated semantic prose lives only under `output/manuscript/` (not under `docs/manuscript/`). Never hand-edit generated markdown; fix templates, `src/manuscript_manifest/`, or `src/figures/`, then rebuild.
 - Cross-references use Pandoc-crossref labels (`{#sec:…}`, `{#fig:…}`, `[@sec:…]`, `[@fig:…]`), not hard-coded Figure/Section numbers and not the template exemplar `[[FIG:…]]` / `[[VAR:…]]` injector pattern.

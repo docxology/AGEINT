@@ -332,13 +332,30 @@ def test_exact_source_filename_matters_even_when_page_counts_match(tmp_path: Pat
     _assert_unverified(tmp_path)
 
 
-@pytest.mark.parametrize("change", ["input_order", "input_digest", "combined_digest", "binding", "ordinal", "project"])
+@pytest.mark.parametrize(("version", "accepted"), [("v2", True), ("v3", True), ("v30", False), ("", False)])
+def test_composition_requires_a_supported_web_context(tmp_path: Path, manifest: dict[str, Any], version: str, accepted: bool) -> None:
+    receipt = json.loads((tmp_path / RECEIPT).read_text())
+    path = tmp_path / COMPOSITION
+    composition = json.loads(path.read_text())
+    composition["algorithm"] = f"web-renderer-source-context-{version}"
+    content = json.dumps(composition).encode()
+    path.write_bytes(content)
+    row = next(row for row in receipt["entries"] if row["path"] == COMPOSITION.as_posix())
+    row.update(sha256=sha256(content).hexdigest(), size_bytes=len(content))
+    write_receipt(tmp_path, manifest, receipt)
+    assert artifact_manifest_status(tmp_path)["ok"] is accepted
+
+
+@pytest.mark.parametrize("change", ["input_order", "input_digest", "combined_digest", "binding", "ordinal", "project", "v3_stale_digest"])
 def test_composition_must_describe_the_current_ordered_reader(tmp_path: Path, manifest: dict[str, Any], change: str) -> None:
     receipt = json.loads((tmp_path / RECEIPT).read_text())
     path = tmp_path / COMPOSITION
     composition = json.loads(path.read_text())
     if change == "input_order":
         composition["ordered_inputs"].reverse()
+    elif change == "v3_stale_digest":
+        composition["algorithm"] = "web-renderer-source-context-v3"
+        composition["combined_sha256"] = "0" * 64
     elif change == "input_digest":
         composition["ordered_inputs"][0]["sha256"] = "0" * 64
     elif change == "combined_digest":

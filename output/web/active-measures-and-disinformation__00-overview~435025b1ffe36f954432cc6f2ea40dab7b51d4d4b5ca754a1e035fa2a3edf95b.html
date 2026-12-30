@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,146 +807,35 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="29"
-id="sec:chapter-active-measures-and-disinformation"><span
-class="header-section-number">29</span> Active Measures and
-Disinformation</h1>
-<h3 data-number="29.0.1"
-id="active-measures-and-disinformation-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">29.0.1</span> Active Measures and
-Disinformation figures and course links: visual evidence, source flow,
-and navigation</h3>
-<p>The module uses <a
-href="#fig:disinformation-detection-attribution-confidence">Figure 67</a>
-and <a
-href="psychological-operations-and-influence__unit_intro~ae8a283e2f1dd7abf4d13113a6dfb919783af9c05f0b44f9fdc05ac43a0e68ae.html#fig:part-psychological-operations-and-influence-module-map">Figure 64</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="psychological-operations-and-influence__unit_intro~ae8a283e2f1dd7abf4d13113a6dfb919783af9c05f0b44f9fdc05ac43a0e68ae.html#sec:part-psychological-operations-and-influence">Section 27</a>,
-<a href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>, <a
-href="social-engineering__00-overview~37b21959ea2139d6007693bcfac94b46c62e766d67de02cb05fb2c6e86abce73.html#sec:chapter-social-engineering">Section 30</a>.</p>
+<h1 data-number="29" id="sec:chapter-active-measures-and-disinformation"><span class="header-section-number">29</span> Active Measures and Disinformation</h1>
+<h3 data-number="29.0.1" id="active-measures-and-disinformation-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">29.0.1</span> Active Measures and Disinformation figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:disinformation-detection-attribution-confidence">Figure 67</a> and <a href="psychological-operations-and-influence__unit_intro~ae8a283e2f1dd7abf4d13113a6dfb919783af9c05f0b44f9fdc05ac43a0e68ae.html#fig:part-psychological-operations-and-influence-module-map">Figure 64</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="psychological-operations-and-influence__unit_intro~ae8a283e2f1dd7abf4d13113a6dfb919783af9c05f0b44f9fdc05ac43a0e68ae.html#sec:part-psychological-operations-and-influence">Section 27</a>, <a href="psyop-and-miso-doctrine__00-overview~71863ad7f44abf18c5d715f8d2c16c8f48a7d2749088e8857ecb2bb3a2039a64.html#sec:chapter-psyop-and-miso-doctrine">Section 28</a>, <a href="social-engineering__00-overview~37b21959ea2139d6007693bcfac94b46c62e766d67de02cb05fb2c6e86abce73.html#sec:chapter-social-engineering">Section 30</a>.</p>
 <figure id="fig:disinformation-detection-attribution-confidence">
-<a class="figure-full-size-link" href="../figures/mermaid/disinformation-detection-attribution-confidence.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 67, How analysts move a suspected influence narrative from raw signals through evidence gating…"><img
-src="../figures/mermaid/disinformation-detection-attribution-confidence.png"
-alt="Top-down flowchart starting at a suspected coordinated narrative, branching into three evidence streams (technical, behavioral, content), feeding an evidence-quality gate, then a confidence-grading node that splits into three labeled outputs: low, moderate, and high attribution confidence, each routing to a corresponding governed response posture, all wrapping back to a documentation and review node." aria-details="fig-disinformation-detection-attribution-confidence-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 67: How analysts move a suspected
-influence narrative from raw signals through evidence gating to a
-graded, defensible attribution-confidence judgment. The captioned view
-belongs to the psychological operations and influence / active measures
-and disinformation section and should be read as a map of Suspected
-coordinated narrative, Technical indicators, Behavioral indicators, and
-Content and provenance, not as a capability score or live-task
-instruction.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/disinformation-detection-attribution-confidence.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 67, How analysts move a suspected influence narrative from raw signals through evidence gating…"><img src="../figures/mermaid/disinformation-detection-attribution-confidence.png" alt="Top-down flowchart starting at a suspected coordinated narrative, branching into three evidence streams (technical, behavioral, content), feeding an evidence-quality gate, then a confidence-grading node that splits into three labeled outputs: low, moderate, and high attribution confidence, each routing to a corresponding governed response posture, all wrapping back to a documentation and review node." aria-details="fig-disinformation-detection-attribution-confidence-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 67: How analysts move a suspected influence narrative from raw signals through evidence gating to a graded, defensible attribution-confidence judgment. The captioned view belongs to the psychological operations and influence / active measures and disinformation section and should be read as a map of Suspected coordinated narrative, Technical indicators, Behavioral indicators, and Content and provenance, not as a capability score or live-task instruction.</figcaption>
 <details id="fig-disinformation-detection-attribution-confidence-long-description" class="figure-long-description" data-figure-label="fig:disinformation-detection-attribution-confidence"><summary>Detailed description of figure disinformation detection attribution confidence</summary><p>This process-flow figure is assigned to the psychological operations and influence / active measures and disinformation section and should be read as an accessible equivalent for Disinformation Detection and Attribution-Confidence Taxonomy. The short alternative identifies the figure as: Top-down flowchart starting at a suspected coordinated narrative, branching into three evidence streams (technical, behavioral, content), feeding an evidence-quality gate, then a confidence-grading node that splits into three labeled outputs: low, moderate, and high attribution confidence, each routing to a corresponding governed response posture, all wrapping back to a documentation and review node. The full visual conveys Suspected coordinated narrative, Technical indicators, Behavioral indicators, Content and provenance, Confidence grading, Low confidence, Moderate confidence, and High confidence. The caption explains the reader task as follows: How analysts move a suspected influence narrative from raw signals through evidence gating to a graded, defensible attribution-confidence judgment. The captioned view belongs to the psychological operations and influence / active measures and disinformation section and should be read as a map of Suspected coordinated narrative, Technical indicators, Behavioral indicators, and Content and provenance, not as a capability score or live-task instruction. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Cognitive Security and Influence
-Resilience</strong> lane through a bounded, source-backed coursebook
-chapter. <span class="citation" data-cites="ageint238">(<a
-href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
-class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span>.</p>
-<h2 data-number="29.1"
-id="cognitive-security-and-influence-resilience-frame-for-active-measures-and-disinformation-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">29.1</span> Cognitive Security and
-Influence Resilience frame for Active Measures and Disinformation:
-source context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-active-measures-and-disinformation">Section 29</a>;
-<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
-<h3 data-number="29.1.1"
-id="active-measures-and-disinformation-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">29.1.1</span> Active Measures and
-Disinformation orientation: reader task, conceptual primer, outcomes,
-and vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-active-measures-and-disinformation">Section 29</a>;
-<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
-<h3 data-number="29.1.2"
-id="active-measures-and-disinformation-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">29.1.2</span> Active Measures and
-Disinformation conceptual primer: source context, core model, and reader
-task</h3>
-<p>This chapter teaches cognitive security as protection of attention,
-trust, memory, and decision quality without creating manipulation. The
-chapter uses <strong>Cognitive-Resilience Lens</strong> to connect
-definitions, evidence tests, practice artifacts, and review gates for
-<strong>Cognitive influence-analysis case review using sample materials;
-Dezinformatsiya: Forgery, Front Organizations, Media
-Manipulation</strong>.</p>
-<p>The central distinction is to separate analysis of influence from
-persuasion design. Core topics include <strong>Cognitive
-influence-analysis case review using sample materials; Dezinformatsiya:
-Forgery, Front Organizations, Media Manipulation; Declassified
-source-protection and institutional-control case study</strong>. Each
-topic covers meaning, evidentiary support, common misconceptions, and
-safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_cisa_foreign_influence">(<a
-href="index.html#ref-official_cisa_foreign_influence"
-role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
-2024b</a>)</span>; <span class="citation"
-data-cites="official_nato_counter_information_threats">(<a
-href="index.html#ref-official_nato_counter_information_threats"
-role="doc-biblioref">North Atlantic Treaty Organization
-2026b</a>)</span>; <span class="citation"
-data-cites="official_cisa_election_security_influence">(<a
-href="index.html#ref-official_cisa_election_security_influence"
-role="doc-biblioref">Cybersecurity and Infrastructure Security Agency
-2026c</a>)</span>. Technical, theoretical, or empirical statements
-require direct domain sources and are limited to what those sources
-establish. <span class="citation" data-cites="ageint238">(<a
-href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span
-class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the <strong>Cognitive-Resilience
-Lens</strong> distinction through topic lessons on <strong>Cognitive
-influence-analysis case review using sample materials</strong> with
-evidence and misconception checks, then assemble a
-<strong>narrative-risk map with provenance, uncertainty, audience harms,
-and response options</strong> with safety and rights gates.</p>
-<h3 data-number="29.1.3"
-id="active-measures-and-disinformation-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">29.1.3</span> Active Measures and
-Disinformation learning outcomes: analytic moves, evidence duties, and
-transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-active-measures-and-disinformation">Section 29</a>;
-<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Cognitive Security and Influence Resilience</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>.</p>
+<h2 data-number="29.1" id="cognitive-security-and-influence-resilience-frame-for-active-measures-and-disinformation-source-context-topic-focus-and-reader-task"><span class="header-section-number">29.1</span> Cognitive Security and Influence Resilience frame for Active Measures and Disinformation: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-active-measures-and-disinformation">Section 29</a>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
+<h3 data-number="29.1.1" id="active-measures-and-disinformation-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">29.1.1</span> Active Measures and Disinformation orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-active-measures-and-disinformation">Section 29</a>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
+<h3 data-number="29.1.2" id="active-measures-and-disinformation-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">29.1.2</span> Active Measures and Disinformation conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches cognitive security as protection of attention, trust, memory, and decision quality without creating manipulation. The chapter uses <strong>Cognitive-Resilience Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>Cognitive influence-analysis case review using sample materials; Dezinformatsiya: Forgery, Front Organizations, Media Manipulation</strong>.</p>
+<p>The central distinction is to separate analysis of influence from persuasion design. Core topics include <strong>Cognitive influence-analysis case review using sample materials; Dezinformatsiya: Forgery, Front Organizations, Media Manipulation; Declassified source-protection and institutional-control case study</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_cisa_foreign_influence">(<a href="index.html#ref-official_cisa_foreign_influence" role="doc-biblioref">Cybersecurity and Infrastructure Security Agency 2024b</a>)</span>; <span class="citation" data-cites="official_nato_counter_information_threats">(<a href="index.html#ref-official_nato_counter_information_threats" role="doc-biblioref">North Atlantic Treaty Organization 2026b</a>)</span>; <span class="citation" data-cites="official_cisa_election_security_influence">(<a href="index.html#ref-official_cisa_election_security_influence" role="doc-biblioref">Cybersecurity and Infrastructure Security Agency 2026c</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Cognitive-Resilience Lens</strong> distinction through topic lessons on <strong>Cognitive influence-analysis case review using sample materials</strong> with evidence and misconception checks, then assemble a <strong>narrative-risk map with provenance, uncertainty, audience harms, and response options</strong> with safety and rights gates.</p>
+<h3 data-number="29.1.3" id="active-measures-and-disinformation-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">29.1.3</span> Active Measures and Disinformation learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-active-measures-and-disinformation">Section 29</a>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>Cognitive influence-analysis case review using
-sample materials and Dezinformatsiya: Forgery, Front Organizations,
-Media Manipulation</strong> to <strong>Cognitive Security and Influence
-Resilience</strong> by naming shared vocabulary, evidence burden, and
-audience-facing caveats.</li>
-<li>Build a <strong>narrative-risk map with provenance, uncertainty,
-audience harms, and response options</strong> that keeps observation,
-inference, uncertainty, source quality, reviewer decision, and refresh
-trigger separate.</li>
-<li>Apply the key distinction: separate analysis of influence from
-persuasion design; show where an apparently useful shortcut would cross
-that line.</li>
-<li>Diagnose failure modes such as counter-messaging as manipulation,
-overclaiming intent, pathologizing audiences, and collapsing uncertainty
-into moral certainty, then write one recovery move for each failure mode
-that preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: practice uses benign
-simulations and resilience education; it does not create persuasion
-campaigns, impersonation, or deception plans.</li>
+<li>Connect <strong>Cognitive influence-analysis case review using sample materials and Dezinformatsiya: Forgery, Front Organizations, Media Manipulation</strong> to <strong>Cognitive Security and Influence Resilience</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build a <strong>narrative-risk map with provenance, uncertainty, audience harms, and response options</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate analysis of influence from persuasion design; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as counter-messaging as manipulation, overclaiming intent, pathologizing audiences, and collapsing uncertainty into moral certainty, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: practice uses benign simulations and resilience education; it does not create persuasion campaigns, impersonation, or deception plans.</li>
 </ul>
-<h3 data-number="29.1.4"
-id="active-measures-and-disinformation-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">29.1.4</span> Active Measures and
-Disinformation core vocabulary: source terms, method roles, and safety
-limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-active-measures-and-disinformation">Section 29</a>;
-<span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238"
-role="doc-biblioref">238 2026</a>)</span>.</p>
+<h3 data-number="29.1.4" id="active-measures-and-disinformation-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">29.1.4</span> Active Measures and Disinformation core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-active-measures-and-disinformation">Section 29</a>; <span class="citation" data-cites="ageint238">(<a href="index.html#ref-ageint238" role="doc-biblioref">238 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -931,13 +854,11 @@ role="doc-biblioref">238 2026</a>)</span>.</p>
 </tr>
 <tr>
 <td>Prebunking</td>
-<td>transparent education that helps people recognize misleading
-patterns before exposure</td>
+<td>transparent education that helps people recognize misleading patterns before exposure</td>
 </tr>
 <tr>
 <td>Audience harm</td>
-<td>a privacy, dignity, autonomy, or trust risk for people receiving
-information</td>
+<td>a privacy, dignity, autonomy, or trust risk for people receiving information</td>
 </tr>
 <tr>
 <td>Attribution caution</td>
@@ -945,18 +866,15 @@ information</td>
 </tr>
 <tr>
 <td>Resilience response</td>
-<td>a transparent education, correction, or process improvement that
-avoids manipulation</td>
+<td>a transparent education, correction, or process improvement that avoids manipulation</td>
 </tr>
 <tr>
 <td>MISO boundary</td>
-<td>the line between accountable public messaging analysis and covert
-influence design</td>
+<td>the line between accountable public messaging analysis and covert influence design</td>
 </tr>
 <tr>
 <td>Inoculation</td>
-<td>building recognition of manipulation tactics without deploying
-persuasion against a population</td>
+<td>building recognition of manipulation tactics without deploying persuasion against a population</td>
 </tr>
 <tr>
 <td>Cognitive influence-analysis case review using…</td>

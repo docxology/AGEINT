@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,148 +807,35 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="60"
-id="sec:chapter-the-intelligent-operator-as-cognitive-athlete"><span
-class="header-section-number">60</span> The Intelligent Operator as
-Cognitive Athlete</h1>
-<h3 data-number="60.0.1"
-id="the-intelligent-operator-as-cognitive-athlete-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">60.0.1</span> The Intelligent Operator as
-Cognitive Athlete figures and course links: visual evidence, source
-flow, and navigation</h3>
-<p>The module uses <a
-href="#fig:operator-workload-hygiene-loop">Figure 131</a> and <a
-href="productivity-intelligence-and-cognitive-performance__unit_intro~fe3148d210b98d4c05f5b0e48651d6ee27795ff44dba271dbc413b91956e88c8.html#fig:part-productivity-intelligence-and-cognitive-performance-module-map">Figure 129</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="productivity-intelligence-and-cognitive-performance__unit_intro~fe3148d210b98d4c05f5b0e48651d6ee27795ff44dba271dbc413b91956e88c8.html#sec:part-productivity-intelligence-and-cognitive-performance">Section 59</a>,
-<a
-href="information-architecture-for-intelligence-work__00-overview~fc1104441ebacc2be4f1f5869b4dcd781e5e6502d06f88f7745188ec08fd49c2.html#sec:chapter-information-architecture-for-intelligence-work">Section 61</a>.</p>
+<h1 data-number="60" id="sec:chapter-the-intelligent-operator-as-cognitive-athlete"><span class="header-section-number">60</span> The Intelligent Operator as Cognitive Athlete</h1>
+<h3 data-number="60.0.1" id="the-intelligent-operator-as-cognitive-athlete-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">60.0.1</span> The Intelligent Operator as Cognitive Athlete figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:operator-workload-hygiene-loop">Figure 131</a> and <a href="productivity-intelligence-and-cognitive-performance__unit_intro~fe3148d210b98d4c05f5b0e48651d6ee27795ff44dba271dbc413b91956e88c8.html#fig:part-productivity-intelligence-and-cognitive-performance-module-map">Figure 129</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="productivity-intelligence-and-cognitive-performance__unit_intro~fe3148d210b98d4c05f5b0e48651d6ee27795ff44dba271dbc413b91956e88c8.html#sec:part-productivity-intelligence-and-cognitive-performance">Section 59</a>, <a href="information-architecture-for-intelligence-work__00-overview~fc1104441ebacc2be4f1f5869b4dcd781e5e6502d06f88f7745188ec08fd49c2.html#sec:chapter-information-architecture-for-intelligence-work">Section 61</a>.</p>
 <figure id="fig:operator-workload-hygiene-loop">
-<a class="figure-full-size-link" href="../figures/mermaid/operator-workload-hygiene-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 131, This diagram teaches how an intelligence operator sustains performance by capturing open…"><img
-src="../figures/mermaid/operator-workload-hygiene-loop.png"
-alt="A top-to-bottom cycle starting at Cognitive Athlete, flowing through Capture and Engage into a Load monitor that branches to either Within-capacity sustaining deep work and flow conditions, or an Overload signal leading to Recovery and weekly Reflect-and-review, which loops back to Capture." aria-details="fig-operator-workload-hygiene-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 131: This diagram teaches how an
-intelligence operator sustains performance by capturing open loops,
-protecting focus, monitoring cognitive load, and routing overload into
-deliberate recovery. In the productivity intelligence and cognitive
-performance / the intelligent operator as cognitive athlete section, it
-lets readers compare Cognitive Athlete workload hygiene loop for the
-intelligence operator, Capture offload tasks and cues to a trusted
-system, Engage focused analytic work in protected windows, and Load
-monitor NASA-TLX self-check and fatigue signals so the visual functions
-as a traceable course aid rather than an unscoped
-assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/operator-workload-hygiene-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 131, This diagram teaches how an intelligence operator sustains performance by capturing open…"><img src="../figures/mermaid/operator-workload-hygiene-loop.png" alt="A top-to-bottom cycle starting at Cognitive Athlete, flowing through Capture and Engage into a Load monitor that branches to either Within-capacity sustaining deep work and flow conditions, or an Overload signal leading to Recovery and weekly Reflect-and-review, which loops back to Capture." aria-details="fig-operator-workload-hygiene-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 131: This diagram teaches how an intelligence operator sustains performance by capturing open loops, protecting focus, monitoring cognitive load, and routing overload into deliberate recovery. In the productivity intelligence and cognitive performance / the intelligent operator as cognitive athlete section, it lets readers compare Cognitive Athlete workload hygiene loop for the intelligence operator, Capture offload tasks and cues to a trusted system, Engage focused analytic work in protected windows, and Load monitor NASA-TLX self-check and fatigue signals so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-operator-workload-hygiene-loop-long-description" class="figure-long-description" data-figure-label="fig:operator-workload-hygiene-loop"><summary>Detailed description of figure operator workload hygiene loop</summary><p>This process-flow figure is assigned to the productivity intelligence and cognitive performance / the intelligent operator as cognitive athlete section and should be read as an accessible equivalent for The Cognitive Athlete&#x27;s Workload Hygiene Loop. The short alternative identifies the figure as: A top-to-bottom cycle starting at Cognitive Athlete, flowing through Capture and Engage into a Load monitor that branches to either Within-capacity sustaining deep work and flow conditions, or an Overload signal leading to Recovery and weekly Reflect-and-review, which loops back to Capture. The full visual conveys Cognitive Athlete workload hygiene loop for the intelligence operator, Capture offload tasks and cues to a trusted system, Engage focused analytic work in protected windows, Load monitor NASA-TLX self-check and fatigue signals, Flow conditions clear goals, feedback, skill-challenge balance, Recovery rest, circadian timing, stress decompression, Reflect and review weekly cadence on open loops and capacity, and Within capacity sustain deep work. The caption explains the reader task as follows: This diagram teaches how an intelligence operator sustains performance by capturing open loops, protecting focus, monitoring cognitive load, and routing overload into deliberate recovery. In the productivity intelligence and cognitive performance / the intelligent operator as cognitive athlete section, it lets readers compare Cognitive Athlete workload hygiene loop for the intelligence operator, Capture offload tasks and cues to a trusted system, Engage focused analytic work in protected windows, and Load monitor NASA-TLX self-check and fatigue signals so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Operator Productivity and Cognitive
-Performance</strong> lane through a bounded, source-backed coursebook
-chapter. <span class="citation" data-cites="ageint262">(<a
-href="index.html#ref-ageint262" role="doc-biblioref">262 2026</a>)</span>; <span
-class="citation" data-cites="ageint263">(<a href="index.html#ref-ageint263"
-role="doc-biblioref">263 2026</a>)</span>.</p>
-<h2 data-number="60.1"
-id="operator-productivity-and-cognitive-performance-frame-for-the-intelligent-operator-as-cognitive-athlete-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">60.1</span> Operator Productivity and
-Cognitive Performance frame for The Intelligent Operator as Cognitive
-Athlete: source context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-the-intelligent-operator-as-cognitive-athlete">Section 60</a>;
-<span class="citation" data-cites="ageint262">(<a href="index.html#ref-ageint262"
-role="doc-biblioref">262 2026</a>)</span>.</p>
-<h3 data-number="60.1.1"
-id="the-intelligent-operator-as-cognitive-athlete-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">60.1.1</span> The Intelligent Operator as
-Cognitive Athlete orientation: reader task, conceptual primer, outcomes,
-and vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-the-intelligent-operator-as-cognitive-athlete">Section 60</a>;
-<span class="citation" data-cites="ageint262">(<a href="index.html#ref-ageint262"
-role="doc-biblioref">262 2026</a>)</span>.</p>
-<h3 data-number="60.1.2"
-id="the-intelligent-operator-as-cognitive-athlete-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">60.1.2</span> The Intelligent Operator as
-Cognitive Athlete conceptual primer: source context, core model, and
-reader task</h3>
-<p>This chapter teaches intelligence productivity as governed cognitive
-performance: external memory, workload limits, flow conditions, and
-explicit review handoffs keep judgment reliable under sustained tempo.
-The chapter uses <strong>Operator-Workload Hygiene Lens</strong> to
-connect definitions, evidence tests, practice artifacts, and review
-gates for <strong>Productivity Tradecraft: Managing Cognitive Resources
-for Sustained Operations; The Science Behind Getting Things Done:
-Cognitive Foundations</strong>.</p>
-<p>The central distinction is to separate cognitive hygiene from
-heroics, and workload signals from unreviewed urgency. Core topics
-include <strong>Productivity Tradecraft: Managing Cognitive Resources
-for Sustained Operations; The Science Behind Getting Things Done (GTD):
-Cognitive Foundations; GTD as External Memory and Affordance
-System</strong>. Each topic covers meaning, evidentiary support, common
-misconceptions, and safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
-role="doc-biblioref">Office of the Director of National Intelligence
-2015</a>)</span>; <span class="citation"
-data-cites="scholarly_heuer_psychology_intelligence_analysis">(<a
-href="index.html#ref-scholarly_heuer_psychology_intelligence_analysis"
-role="doc-biblioref">Richards J. Heuer Jr. 2007</a>)</span>; <span
-class="citation" data-cites="official_nist_sp_800_161r1">(<a
-href="index.html#ref-official_nist_sp_800_161r1" role="doc-biblioref">National
-Institute of Standards and Technology 2022a</a>)</span>. Technical,
-theoretical, or empirical statements require direct domain sources and
-are limited to what those sources establish. <span class="citation"
-data-cites="ageint262">(<a href="index.html#ref-ageint262"
-role="doc-biblioref">262 2026</a>)</span>; <span class="citation"
-data-cites="ageint263">(<a href="index.html#ref-ageint263"
-role="doc-biblioref">263 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the <strong>Operator-Workload
-Hygiene Lens</strong> distinction through topic lessons on
-<strong>Productivity Tradecraft: Managing Cognitive Resources for
-Sustained Operations</strong> with evidence and misconception checks,
-then assemble an <strong>operator workload card with queue state,
-NASA-TLX ratings, focus plan, handoff owner, and rest boundary</strong>
-with safety and rights gates.</p>
-<h3 data-number="60.1.3"
-id="the-intelligent-operator-as-cognitive-athlete-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">60.1.3</span> The Intelligent Operator as
-Cognitive Athlete learning outcomes: analytic moves, evidence duties,
-and transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-the-intelligent-operator-as-cognitive-athlete">Section 60</a>;
-<span class="citation" data-cites="ageint262">(<a href="index.html#ref-ageint262"
-role="doc-biblioref">262 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Operator Productivity and Cognitive Performance</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint262">(<a href="index.html#ref-ageint262" role="doc-biblioref">262 2026</a>)</span>; <span class="citation" data-cites="ageint263">(<a href="index.html#ref-ageint263" role="doc-biblioref">263 2026</a>)</span>.</p>
+<h2 data-number="60.1" id="operator-productivity-and-cognitive-performance-frame-for-the-intelligent-operator-as-cognitive-athlete-source-context-topic-focus-and-reader-task"><span class="header-section-number">60.1</span> Operator Productivity and Cognitive Performance frame for The Intelligent Operator as Cognitive Athlete: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-the-intelligent-operator-as-cognitive-athlete">Section 60</a>; <span class="citation" data-cites="ageint262">(<a href="index.html#ref-ageint262" role="doc-biblioref">262 2026</a>)</span>.</p>
+<h3 data-number="60.1.1" id="the-intelligent-operator-as-cognitive-athlete-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">60.1.1</span> The Intelligent Operator as Cognitive Athlete orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-the-intelligent-operator-as-cognitive-athlete">Section 60</a>; <span class="citation" data-cites="ageint262">(<a href="index.html#ref-ageint262" role="doc-biblioref">262 2026</a>)</span>.</p>
+<h3 data-number="60.1.2" id="the-intelligent-operator-as-cognitive-athlete-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">60.1.2</span> The Intelligent Operator as Cognitive Athlete conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches intelligence productivity as governed cognitive performance: external memory, workload limits, flow conditions, and explicit review handoffs keep judgment reliable under sustained tempo. The chapter uses <strong>Operator-Workload Hygiene Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>Productivity Tradecraft: Managing Cognitive Resources for Sustained Operations; The Science Behind Getting Things Done: Cognitive Foundations</strong>.</p>
+<p>The central distinction is to separate cognitive hygiene from heroics, and workload signals from unreviewed urgency. Core topics include <strong>Productivity Tradecraft: Managing Cognitive Resources for Sustained Operations; The Science Behind Getting Things Done (GTD): Cognitive Foundations; GTD as External Memory and Affordance System</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the Director of National Intelligence 2015</a>)</span>; <span class="citation" data-cites="scholarly_heuer_psychology_intelligence_analysis">(<a href="index.html#ref-scholarly_heuer_psychology_intelligence_analysis" role="doc-biblioref">Richards J. Heuer Jr. 2007</a>)</span>; <span class="citation" data-cites="official_nist_sp_800_161r1">(<a href="index.html#ref-official_nist_sp_800_161r1" role="doc-biblioref">National Institute of Standards and Technology 2022a</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint262">(<a href="index.html#ref-ageint262" role="doc-biblioref">262 2026</a>)</span>; <span class="citation" data-cites="ageint263">(<a href="index.html#ref-ageint263" role="doc-biblioref">263 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Operator-Workload Hygiene Lens</strong> distinction through topic lessons on <strong>Productivity Tradecraft: Managing Cognitive Resources for Sustained Operations</strong> with evidence and misconception checks, then assemble an <strong>operator workload card with queue state, NASA-TLX ratings, focus plan, handoff owner, and rest boundary</strong> with safety and rights gates.</p>
+<h3 data-number="60.1.3" id="the-intelligent-operator-as-cognitive-athlete-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">60.1.3</span> The Intelligent Operator as Cognitive Athlete learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-the-intelligent-operator-as-cognitive-athlete">Section 60</a>; <span class="citation" data-cites="ageint262">(<a href="index.html#ref-ageint262" role="doc-biblioref">262 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>Productivity Tradecraft: Managing Cognitive
-Resources for Sustained Operations and The Science Behind Getting Things
-Done (GTD): Cognitive Foundations</strong> to <strong>Operator
-Productivity and Cognitive Performance</strong> by naming shared
-vocabulary, evidence burden, and audience-facing caveats.</li>
-<li>Build an <strong>operator workload card with queue state, NASA-TLX
-ratings, focus plan, handoff owner, and rest boundary</strong> that
-keeps observation, inference, uncertainty, source quality, reviewer
-decision, and refresh trigger separate.</li>
-<li>Apply the key distinction: separate cognitive hygiene from heroics,
-and workload signals from unreviewed urgency; show where an apparently
-useful shortcut would cross that line.</li>
-<li>Diagnose failure modes such as heroic overtime, invisible cognitive
-debt, context-switch thrash, uncalibrated confidence under load, and
-skipping handoff review, then write one recovery move for each failure
-mode that preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: productivity material
-stays educational and synthetic; it does not prescribe live operational
-tempo, surveillance of people, or performance coercion.</li>
+<li>Connect <strong>Productivity Tradecraft: Managing Cognitive Resources for Sustained Operations and The Science Behind Getting Things Done (GTD): Cognitive Foundations</strong> to <strong>Operator Productivity and Cognitive Performance</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build an <strong>operator workload card with queue state, NASA-TLX ratings, focus plan, handoff owner, and rest boundary</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate cognitive hygiene from heroics, and workload signals from unreviewed urgency; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as heroic overtime, invisible cognitive debt, context-switch thrash, uncalibrated confidence under load, and skipping handoff review, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: productivity material stays educational and synthetic; it does not prescribe live operational tempo, surveillance of people, or performance coercion.</li>
 </ul>
-<h3 data-number="60.1.4"
-id="the-intelligent-operator-as-cognitive-athlete-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">60.1.4</span> The Intelligent Operator as
-Cognitive Athlete core vocabulary: source terms, method roles, and
-safety limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-the-intelligent-operator-as-cognitive-athlete">Section 60</a>;
-<span class="citation" data-cites="ageint262">(<a href="index.html#ref-ageint262"
-role="doc-biblioref">262 2026</a>)</span>.</p>
+<h3 data-number="60.1.4" id="the-intelligent-operator-as-cognitive-athlete-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">60.1.4</span> The Intelligent Operator as Cognitive Athlete core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-the-intelligent-operator-as-cognitive-athlete">Section 60</a>; <span class="citation" data-cites="ageint262">(<a href="index.html#ref-ageint262" role="doc-biblioref">262 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -929,28 +850,23 @@ role="doc-biblioref">262 2026</a>)</span>.</p>
 <tbody>
 <tr>
 <td>External memory</td>
-<td>a trusted capture system that holds tasks and commitments outside
-working memory</td>
+<td>a trusted capture system that holds tasks and commitments outside working memory</td>
 </tr>
 <tr>
 <td>NASA-TLX</td>
-<td>a subjective workload instrument for rating mental, temporal, and
-effort demands</td>
+<td>a subjective workload instrument for rating mental, temporal, and effort demands</td>
 </tr>
 <tr>
 <td>Flow precondition</td>
-<td>task clarity, challenge-skill balance, and feedback that enable
-focused work</td>
+<td>task clarity, challenge-skill balance, and feedback that enable focused work</td>
 </tr>
 <tr>
 <td>Decision hygiene</td>
-<td>habits that preserve evidence review, handoffs, and rest boundaries
-under load</td>
+<td>habits that preserve evidence review, handoffs, and rest boundaries under load</td>
 </tr>
 <tr>
 <td>Task switching</td>
-<td>context change with measurable recovery cost and explicit re-entry
-notes</td>
+<td>context change with measurable recovery cost and explicit re-entry notes</td>
 </tr>
 <tr>
 <td>Productivity Tradecraft: Managing Cognitive…</td>

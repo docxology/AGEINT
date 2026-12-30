@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,145 +807,35 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="10"
-id="sec:chapter-agent-handling-and-management"><span
-class="header-section-number">10</span> Agent Handling and
-Management</h1>
-<h3 data-number="10.0.1"
-id="agent-handling-and-management-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">10.0.1</span> Agent Handling and
-Management figures and course links: visual evidence, source flow, and
-navigation</h3>
-<p>The module uses <a
-href="#fig:source-duty-of-care-oversight-loop">Figure 39</a> and <a
-href="human-intelligence-humint__unit_intro~e037782a6ef8eea2734b9a297fb0b349418d3a076052158376fb6b92cdfa8fce.html#fig:part-human-intelligence-humint-module-map">Figure 36</a> to
-map its evidence flow, safety boundaries, review artifacts, and refresh
-cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="human-intelligence-humint__unit_intro~e037782a6ef8eea2734b9a297fb0b349418d3a076052158376fb6b92cdfa8fce.html#sec:part-human-intelligence-humint">Section 8</a>, <a
-href="agent-recruitment__00-overview~bcb01dc5caf6a4c84f2b7b5112b1a8c8b3263872b353e95c50aa29544d5b14b0.html#sec:chapter-agent-recruitment">Section 9</a>, <a
-href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>.</p>
+<h1 data-number="10" id="sec:chapter-agent-handling-and-management"><span class="header-section-number">10</span> Agent Handling and Management</h1>
+<h3 data-number="10.0.1" id="agent-handling-and-management-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">10.0.1</span> Agent Handling and Management figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:source-duty-of-care-oversight-loop">Figure 39</a> and <a href="human-intelligence-humint__unit_intro~e037782a6ef8eea2734b9a297fb0b349418d3a076052158376fb6b92cdfa8fce.html#fig:part-human-intelligence-humint-module-map">Figure 36</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="human-intelligence-humint__unit_intro~e037782a6ef8eea2734b9a297fb0b349418d3a076052158376fb6b92cdfa8fce.html#sec:part-human-intelligence-humint">Section 8</a>, <a href="agent-recruitment__00-overview~bcb01dc5caf6a4c84f2b7b5112b1a8c8b3263872b353e95c50aa29544d5b14b0.html#sec:chapter-agent-recruitment">Section 9</a>, <a href="source-protection-and-ci-integration__00-overview~f088e451be01267dbabff81a2032a0af0d22f33601593ccdea814cecf394561a.html#sec:chapter-source-protection-and-ci-integration">Section 11</a>.</p>
 <figure id="fig:source-duty-of-care-oversight-loop">
-<a class="figure-full-size-link" href="../figures/mermaid/source-duty-of-care-oversight-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 39, The governed review cycle for documenting source relationships, protection"><img
-src="../figures/mermaid/source-duty-of-care-oversight-loop.png"
-alt="Cyclic flowchart starting at a governed source-relationship frame, moving through validation and consent review, source-protection and minimization, documentation of evidence and caveats, reviewer challenge and sign-off, and a duty-of-care welfare check, with a protected-tradecraft boundary feeding back to the relationship frame." aria-details="fig-source-duty-of-care-oversight-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 39: The governed review cycle for
-documenting source relationships, protection, and reviewer
-accountability without recreating handling procedures. In the human
-intelligence humint / agent handling and management section, it lets
-readers compare Governed source-relationship frame, Validation and
-consent review, Source-protection and minimization, and Evidence and
-caveat documentation so the visual functions as a traceable course aid
-rather than an unscoped assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/source-duty-of-care-oversight-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 39, The governed review cycle for documenting source relationships, protection"><img src="../figures/mermaid/source-duty-of-care-oversight-loop.png" alt="Cyclic flowchart starting at a governed source-relationship frame, moving through validation and consent review, source-protection and minimization, documentation of evidence and caveats, reviewer challenge and sign-off, and a duty-of-care welfare check, with a protected-tradecraft boundary feeding back to the relationship frame." aria-details="fig-source-duty-of-care-oversight-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 39: The governed review cycle for documenting source relationships, protection, and reviewer accountability without recreating handling procedures. In the human intelligence humint / agent handling and management section, it lets readers compare Governed source-relationship frame, Validation and consent review, Source-protection and minimization, and Evidence and caveat documentation so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-source-duty-of-care-oversight-loop-long-description" class="figure-long-description" data-figure-label="fig:source-duty-of-care-oversight-loop"><summary>Detailed description of figure source duty of care oversight loop</summary><p>This process-flow figure is assigned to the human intelligence humint / agent handling and management section and should be read as an accessible equivalent for Source Duty-of-Care and Oversight Loop. The short alternative identifies the figure as: Cyclic flowchart starting at a governed source-relationship frame, moving through validation and consent review, source-protection and minimization, documentation of evidence and caveats, reviewer challenge and sign-off, and a duty-of-care welfare check, with a protected-tradecraft boundary feeding back to the relationship frame. The full visual conveys Governed source-relationship frame, Validation and consent review, Source-protection and minimization, Evidence and caveat documentation, Reviewer challenge and sign-off, Duty-of-care welfare check, Protected-tradecraft boundary, and Stop condition and escalation. The caption explains the reader task as follows: The governed review cycle for documenting source relationships, protection, and reviewer accountability without recreating handling procedures. In the human intelligence humint / agent handling and management section, it lets readers compare Governed source-relationship frame, Validation and consent review, Source-protection and minimization, and Evidence and caveat documentation so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Collection Management and Multi-INT
-Requirements Discipline</strong> lane through a bounded, source-backed
-coursebook chapter. <span class="citation" data-cites="ageint239">(<a
-href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>; <span
-class="citation" data-cites="ageint240">(<a href="index.html#ref-ageint240"
-role="doc-biblioref">240 2026</a>)</span>.</p>
-<h2 data-number="10.1"
-id="collection-management-and-multi-int-requirements-discipline-frame-for-agent-handling-and-management-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">10.1</span> Collection Management and
-Multi-INT Requirements Discipline frame for Agent Handling and
-Management: source context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-agent-handling-and-management">Section 10</a>; <span
-class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span>.</p>
-<h3 data-number="10.1.1"
-id="agent-handling-and-management-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">10.1.1</span> Agent Handling and
-Management orientation: reader task, conceptual primer, outcomes, and
-vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-agent-handling-and-management">Section 10</a>; <span
-class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span>.</p>
-<h3 data-number="10.1.2"
-id="agent-handling-and-management-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">10.1.2</span> Agent Handling and
-Management conceptual primer: source context, core model, and reader
-task</h3>
-<p>This chapter teaches collection management as requirements
-discipline: a source method is considered only after the priority,
-authority, minimization rule, source risk, and evaluation plan are
-explicit. The chapter uses <strong>Requirements-to-Evidence
-Lens</strong> to connect definitions, evidence tests, practice
-artifacts, and review gates for <strong>The Case Officer–Agent
-Relationship: Building, Maintaining, Testing Trust; Historical
-meeting-structure ethics</strong>.</p>
-<p>The central distinction is to separate collection discipline concepts
-from operational recruitment, interception, or tasking procedures. Core
-topics include <strong>The Case Officer–Agent Relationship: Building,
-Maintaining, Testing Trust; Historical meeting-structure ethics;
-Historical surveillance-risk and source-protection</strong>. Each topic
-covers meaning, evidentiary support, common misconceptions, and safety
-boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_intelligence_gov_how_ic_works">(<a
-href="index.html#ref-official_intelligence_gov_how_ic_works"
-role="doc-biblioref">United States Intelligence Community
-2026</a>)</span>; <span class="citation"
-data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204"
-role="doc-biblioref">Office of the Director of National Intelligence
-2026c</a>)</span>; <span class="citation"
-data-cites="official_joint_pub_2_0">(<a
-href="index.html#ref-official_joint_pub_2_0" role="doc-biblioref">Joint Chiefs of
-Staff 2026</a>)</span>. Technical, theoretical, or empirical statements
-require direct domain sources and are limited to what those sources
-establish. <span class="citation" data-cites="ageint239">(<a
-href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>; <span
-class="citation" data-cites="ageint240">(<a href="index.html#ref-ageint240"
-role="doc-biblioref">240 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the
-<strong>Requirements-to-Evidence Lens</strong> distinction through topic
-lessons on <strong>The Case Officer–Agent Relationship: Building,
-Maintaining, Testing Trust</strong> with evidence and misconception
-checks, then assemble a <strong>requirements matrix with source
-descriptors, caveats, and collection limits</strong> with safety and
-rights gates.</p>
-<h3 data-number="10.1.3"
-id="agent-handling-and-management-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">10.1.3</span> Agent Handling and
-Management learning outcomes: analytic moves, evidence duties, and
-transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-agent-handling-and-management">Section 10</a>; <span
-class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Collection Management and Multi-INT Requirements Discipline</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>; <span class="citation" data-cites="ageint240">(<a href="index.html#ref-ageint240" role="doc-biblioref">240 2026</a>)</span>.</p>
+<h2 data-number="10.1" id="collection-management-and-multi-int-requirements-discipline-frame-for-agent-handling-and-management-source-context-topic-focus-and-reader-task"><span class="header-section-number">10.1</span> Collection Management and Multi-INT Requirements Discipline frame for Agent Handling and Management: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-agent-handling-and-management">Section 10</a>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>.</p>
+<h3 data-number="10.1.1" id="agent-handling-and-management-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">10.1.1</span> Agent Handling and Management orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-agent-handling-and-management">Section 10</a>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>.</p>
+<h3 data-number="10.1.2" id="agent-handling-and-management-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">10.1.2</span> Agent Handling and Management conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches collection management as requirements discipline: a source method is considered only after the priority, authority, minimization rule, source risk, and evaluation plan are explicit. The chapter uses <strong>Requirements-to-Evidence Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>The Case Officer–Agent Relationship: Building, Maintaining, Testing Trust; Historical meeting-structure ethics</strong>.</p>
+<p>The central distinction is to separate collection discipline concepts from operational recruitment, interception, or tasking procedures. Core topics include <strong>The Case Officer–Agent Relationship: Building, Maintaining, Testing Trust; Historical meeting-structure ethics; Historical surveillance-risk and source-protection</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_intelligence_gov_how_ic_works">(<a href="index.html#ref-official_intelligence_gov_how_ic_works" role="doc-biblioref">United States Intelligence Community 2026</a>)</span>; <span class="citation" data-cites="official_odni_icd_204">(<a href="index.html#ref-official_odni_icd_204" role="doc-biblioref">Office of the Director of National Intelligence 2026c</a>)</span>; <span class="citation" data-cites="official_joint_pub_2_0">(<a href="index.html#ref-official_joint_pub_2_0" role="doc-biblioref">Joint Chiefs of Staff 2026</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>; <span class="citation" data-cites="ageint240">(<a href="index.html#ref-ageint240" role="doc-biblioref">240 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Requirements-to-Evidence Lens</strong> distinction through topic lessons on <strong>The Case Officer–Agent Relationship: Building, Maintaining, Testing Trust</strong> with evidence and misconception checks, then assemble a <strong>requirements matrix with source descriptors, caveats, and collection limits</strong> with safety and rights gates.</p>
+<h3 data-number="10.1.3" id="agent-handling-and-management-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">10.1.3</span> Agent Handling and Management learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-agent-handling-and-management">Section 10</a>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>The Case Officer–Agent Relationship: Building,
-Maintaining, Testing Trust and Historical meeting-structure
-ethics</strong> to <strong>Collection Management and Multi-INT
-Requirements Discipline</strong> by naming shared vocabulary, evidence
-burden, and audience-facing caveats.</li>
-<li>Build a <strong>requirements matrix with source descriptors,
-caveats, and collection limits</strong> that keeps observation,
-inference, uncertainty, source quality, reviewer decision, and refresh
-trigger separate.</li>
-<li>Apply the key distinction: separate collection discipline concepts
-from operational recruitment, interception, or tasking procedures; show
-where an apparently useful shortcut would cross that line.</li>
-<li>Diagnose failure modes such as opportunistic collection, priority
-drift, over-collection, weak minimization, source exposure, and
-confusing availability with authority, then write one recovery move for
-each failure mode that preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: collection material
-remains doctrinal and governance-oriented; it does not teach
-recruitment, interception, surveillance, or tasking procedures.</li>
+<li>Connect <strong>The Case Officer–Agent Relationship: Building, Maintaining, Testing Trust and Historical meeting-structure ethics</strong> to <strong>Collection Management and Multi-INT Requirements Discipline</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build a <strong>requirements matrix with source descriptors, caveats, and collection limits</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate collection discipline concepts from operational recruitment, interception, or tasking procedures; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as opportunistic collection, priority drift, over-collection, weak minimization, source exposure, and confusing availability with authority, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: collection material remains doctrinal and governance-oriented; it does not teach recruitment, interception, surveillance, or tasking procedures.</li>
 </ul>
-<h3 data-number="10.1.4"
-id="agent-handling-and-management-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">10.1.4</span> Agent Handling and
-Management core vocabulary: source terms, method roles, and safety
-limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-agent-handling-and-management">Section 10</a>; <span
-class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239"
-role="doc-biblioref">239 2026</a>)</span>.</p>
+<h3 data-number="10.1.4" id="agent-handling-and-management-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">10.1.4</span> Agent Handling and Management core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-agent-handling-and-management">Section 10</a>; <span class="citation" data-cites="ageint239">(<a href="index.html#ref-ageint239" role="doc-biblioref">239 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -930,33 +854,27 @@ role="doc-biblioref">239 2026</a>)</span>.</p>
 </tr>
 <tr>
 <td>Source discipline</td>
-<td>a broad evidence channel such as HUMINT, SIGINT, GEOINT, OSINT, or
-FININT</td>
+<td>a broad evidence channel such as HUMINT, SIGINT, GEOINT, OSINT, or FININT</td>
 </tr>
 <tr>
 <td>Minimization</td>
-<td>the rule that limits acquisition, retention, or use of unnecessary
-information</td>
+<td>the rule that limits acquisition, retention, or use of unnecessary information</td>
 </tr>
 <tr>
 <td>Source protection</td>
-<td>the duty to reduce risk to people, methods, and sensitive
-relationships</td>
+<td>the duty to reduce risk to people, methods, and sensitive relationships</td>
 </tr>
 <tr>
 <td>Evaluation</td>
-<td>the feedback step that tests whether the evidence satisfied the
-requirement</td>
+<td>the feedback step that tests whether the evidence satisfied the requirement</td>
 </tr>
 <tr>
 <td>Gray-zone indicator</td>
-<td>an observable signal of ambiguous coercion below armed conflict
-thresholds</td>
+<td>an observable signal of ambiguous coercion below armed conflict thresholds</td>
 </tr>
 <tr>
 <td>Proxy pattern</td>
-<td>a relationship suggesting indirect sponsorship without confirmed
-operational control</td>
+<td>a relationship suggesting indirect sponsorship without confirmed operational control</td>
 </tr>
 <tr>
 <td>The Case Officer–Agent Relationship: Building,…</td>

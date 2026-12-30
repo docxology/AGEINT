@@ -16,6 +16,12 @@ action — cutting a release, minting a DOI, or publishing to an archive. Routin
 pushes of content/doc work to `main` under a standing dispatch (e.g. a fleet
 brief) are normal operation, not release actions.
 
+## Repository safeguards
+
+Keep secrets out of tracked files. Never force-push, move tags, bypass
+failing gates or hand-edit generated artifacts. Change the source and
+regenerate outputs with their documented commands.
+
 ## System map
 
 ```mermaid
@@ -92,7 +98,7 @@ flowchart LR
   `src/manuscript_manifest/`, source profiles/anchors in
   `src/intelligence_content/`, or neutral templates, not in
   `output/manuscript`.
-- Do not restore numbered source Markdown files under `docs/manuscript/`; semantic generated files live only under `output/manuscript/`.
+- Keep the six numbered Markdown files in `docs/manuscript/` for the standard summary. Do not add numbered textbook chapters there. Build the book under `output/manuscript/`.
 - Preserve citation keys `ageintNNN` when the numbered source identity is unchanged.
 - Append new source-guide references after the locked range; do not renumber existing references.
 - Use Pandoc citation keys and Pandoc-crossref labels; do not hard-code Figure, Section, or Equation numbers.

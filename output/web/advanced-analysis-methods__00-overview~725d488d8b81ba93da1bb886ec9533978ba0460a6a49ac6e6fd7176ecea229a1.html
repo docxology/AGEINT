@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,188 +807,47 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="58" id="sec:chapter-advanced-analysis-methods"><span
-class="header-section-number">58</span> Advanced Analysis Methods</h1>
-<h3 data-number="58.0.1"
-id="advanced-analysis-methods-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">58.0.1</span> Advanced Analysis Methods
-figures and course links: visual evidence, source flow, and
-navigation</h3>
-<p>The module uses <a
-href="#fig:advanced-analysis-method-selection">Figure 125</a>, <a
-href="#fig:ageint-icd203-probability-confidence-boundary">Figure 126</a>,
-<a href="#fig:ageint-warning-failure-feedback-loop">Figure 127</a>, <a
-href="#fig:ageint-redteam-tradecraft-negative-control-loop">Figure 128</a>,
-and <a
-href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#fig:part-epistemic-rigor-and-analytic-tradecraft-module-map">Figure 116</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#sec:part-epistemic-rigor-and-analytic-tradecraft">Section 56</a>,
-<a
-href="structured-analytic-techniques-sats__00-overview~650162264934844826239e5cefd5ad97e787deef651af803d0bde1c80bd37087.html#sec:chapter-structured-analytic-techniques-sats">Section 57</a>,
-<a
-href="productivity-intelligence-and-cognitive-performance__unit_intro~fe3148d210b98d4c05f5b0e48651d6ee27795ff44dba271dbc413b91956e88c8.html#sec:part-productivity-intelligence-and-cognitive-performance">Section 59</a>.</p>
+<h1 data-number="58" id="sec:chapter-advanced-analysis-methods"><span class="header-section-number">58</span> Advanced Analysis Methods</h1>
+<h3 data-number="58.0.1" id="advanced-analysis-methods-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">58.0.1</span> Advanced Analysis Methods figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:advanced-analysis-method-selection">Figure 125</a>, <a href="#fig:ageint-icd203-probability-confidence-boundary">Figure 126</a>, <a href="#fig:ageint-warning-failure-feedback-loop">Figure 127</a>, <a href="#fig:ageint-redteam-tradecraft-negative-control-loop">Figure 128</a>, and <a href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#fig:part-epistemic-rigor-and-analytic-tradecraft-module-map">Figure 116</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="epistemic-rigor-and-analytic-tradecraft__unit_intro~dbf584b1a76ba1ffe04612a6eb07dd7e6aaceb09bcd3aa9bd7b4a665f9d82f32.html#sec:part-epistemic-rigor-and-analytic-tradecraft">Section 56</a>, <a href="structured-analytic-techniques-sats__00-overview~650162264934844826239e5cefd5ad97e787deef651af803d0bde1c80bd37087.html#sec:chapter-structured-analytic-techniques-sats">Section 57</a>, <a href="productivity-intelligence-and-cognitive-performance__unit_intro~fe3148d210b98d4c05f5b0e48651d6ee27795ff44dba271dbc413b91956e88c8.html#sec:part-productivity-intelligence-and-cognitive-performance">Section 59</a>.</p>
 <figure id="fig:advanced-analysis-method-selection">
-<a class="figure-full-size-link" href="../figures/mermaid/advanced-analysis-method-selection.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 125, A decision tree that helps an analyst choose a structured method by the shape of the question"><img
-src="../figures/mermaid/advanced-analysis-method-selection.png"
-alt="Flowchart for selecting an advanced analysis method. It starts by framing the analytic question and separating reporting from inference, then asks what the question needs. Branches lead to competing-hypotheses testing for explanation, network and link analysis for relationships, timeline and event sequencing for chronology, and red cell adversarial wargaming for assumption stress-testing. All branches converge on building an evidence table with confidence, then recording dissent and alternatives, passing a reviewer calibration check, and producing an analytic note with a refresh trigger." aria-details="fig-advanced-analysis-method-selection-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 125: A decision tree that helps an
-analyst choose a structured method by the shape of the question while
-keeping evidence, confidence, and dissent visible. It is anchored to the
-epistemic rigor and analytic tradecraft / advanced analysis methods
-section; use it to inspect Frame question, separate reporting from
-inference, Competing hypotheses testing, Network and link analysis, and
-Timeline and event sequencing while preserving the distinction between
-curriculum structure, evidence boundary, and accountable
-practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/advanced-analysis-method-selection.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 125, A decision tree that helps an analyst choose a structured method by the shape of the question"><img src="../figures/mermaid/advanced-analysis-method-selection.png" alt="Flowchart for selecting an advanced analysis method. It starts by framing the analytic question and separating reporting from inference, then asks what the question needs. Branches lead to competing-hypotheses testing for explanation, network and link analysis for relationships, timeline and event sequencing for chronology, and red cell adversarial wargaming for assumption stress-testing. All branches converge on building an evidence table with confidence, then recording dissent and alternatives, passing a reviewer calibration check, and producing an analytic note with a refresh trigger." aria-details="fig-advanced-analysis-method-selection-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 125: A decision tree that helps an analyst choose a structured method by the shape of the question while keeping evidence, confidence, and dissent visible. It is anchored to the epistemic rigor and analytic tradecraft / advanced analysis methods section; use it to inspect Frame question, separate reporting from inference, Competing hypotheses testing, Network and link analysis, and Timeline and event sequencing while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-advanced-analysis-method-selection-long-description" class="figure-long-description" data-figure-label="fig:advanced-analysis-method-selection"><summary>Detailed description of figure advanced analysis method selection</summary><p>This process-flow figure is assigned to the epistemic rigor and analytic tradecraft / advanced analysis methods section and should be read as an accessible equivalent for Advanced Analysis Method Selection. The short alternative identifies the figure as: Flowchart for selecting an advanced analysis method. It starts by framing the analytic question and separating reporting from inference, then asks what the question needs. Branches lead to competing-hypotheses testing for explanation, network and link analysis for relationships, timeline and event sequencing for chronology, and red cell adversarial wargaming for assumption stress-testing. All branches converge on building an evidence table with confidence, then recording dissent and alternatives, passing a reviewer calibration check, and producing an analytic note with a refresh trigger. The full visual conveys Frame question, separate reporting from inference, Competing hypotheses testing, Network and link analysis, Timeline and event sequencing, Red cell adversarial wargaming, Build evidence table with confidence, Record dissent and alternative hypotheses, and Analytic note with confidence and refresh trigger. The caption explains the reader task as follows: A decision tree that helps an analyst choose a structured method by the shape of the question while keeping evidence, confidence, and dissent visible. It is anchored to the epistemic rigor and analytic tradecraft / advanced analysis methods section; use it to inspect Frame question, separate reporting from inference, Competing hypotheses testing, Network and link analysis, and Timeline and event sequencing while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-icd203-probability-confidence-boundary">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-icd203-probability-confidence-boundary.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 126, Source-backed conceptual schematic for ICD 203-style analytic statements: likelihood terms…"><img
-src="../figures/mermaid/ageint-icd203-probability-confidence-boundary.png"
-alt="Mermaid diagram separating probability term, analytic confidence, source quality, assumptions, alternatives, dissent, and reviewer release gate with a stop path when likelihood and confidence are merged." aria-details="fig-ageint-icd203-probability-confidence-boundary-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 126: Source-backed conceptual
-schematic for ICD 203-style analytic statements: likelihood terms,
-confidence, source quality, assumptions, alternatives, and dissent are
-recorded as separate fields before release. It is anchored to the
-epistemic rigor and analytic tradecraft / advanced analysis methods
-section; use it to inspect Evidence base, Likelihood term what may
-happen, Source quality access, reliability, gaps, and Analytic
-confidence basis for judgment while preserving the distinction between
-curriculum structure, evidence boundary, and accountable
-practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-icd203-probability-confidence-boundary.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 126, Source-backed conceptual schematic for ICD 203-style analytic statements: likelihood terms…"><img src="../figures/mermaid/ageint-icd203-probability-confidence-boundary.png" alt="Mermaid diagram separating probability term, analytic confidence, source quality, assumptions, alternatives, dissent, and reviewer release gate with a stop path when likelihood and confidence are merged." aria-details="fig-ageint-icd203-probability-confidence-boundary-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 126: Source-backed conceptual schematic for ICD 203-style analytic statements: likelihood terms, confidence, source quality, assumptions, alternatives, and dissent are recorded as separate fields before release. It is anchored to the epistemic rigor and analytic tradecraft / advanced analysis methods section; use it to inspect Evidence base, Likelihood term what may happen, Source quality access, reliability, gaps, and Analytic confidence basis for judgment while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-icd203-probability-confidence-boundary-long-description" class="figure-long-description" data-figure-label="fig:ageint-icd203-probability-confidence-boundary"><summary>Detailed description of figure ageint icd203 probability confidence boundary</summary><p>This diagram is assigned to the epistemic rigor and analytic tradecraft / advanced analysis methods section and should be read as an accessible equivalent for ICD 203 Probability and Confidence Boundary. The short alternative identifies the figure as: Mermaid diagram separating probability term, analytic confidence, source quality, assumptions, alternatives, dissent, and reviewer release gate with a stop path when likelihood and confidence are merged. The full visual conveys Evidence base, Likelihood term what may happen, Source quality access, reliability, gaps, Analytic confidence basis for judgment, Assumptions, Alternatives, Dissent or caveat, and Publish bounded judgment. The caption explains the reader task as follows: Source-backed conceptual schematic for ICD 203-style analytic statements: likelihood terms, confidence, source quality, assumptions, alternatives, and dissent are recorded as separate fields before release. It is anchored to the epistemic rigor and analytic tradecraft / advanced analysis methods section; use it to inspect Evidence base, Likelihood term what may happen, Source quality access, reliability, gaps, and Analytic confidence basis for judgment while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-warning-failure-feedback-loop">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-warning-failure-feedback-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 127, Source-backed conceptual schematic linking warning indicators, assumptions, collection gaps…"><img
-src="../figures/mermaid/ageint-warning-failure-feedback-loop.png"
-alt="Mermaid loop from indicators and assumptions to collection gaps, analytic judgment, decision uptake, outcome/postmortem, reform lesson, and updated warning register with caveat gates for surprise and policy friction." aria-details="fig-ageint-warning-failure-feedback-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 127: Source-backed conceptual
-schematic linking warning indicators, assumptions, collection gaps,
-decision uptake, postmortem findings, and reform learning without
-implying that any single technique can eliminate surprise. In the
-epistemic rigor and analytic tradecraft / advanced analysis methods
-section, it lets readers compare Indicators Grabo / warning practice,
-Assumptions made explicit, Collection gaps what is unknown, and Analytic
-judgment likelihood + confidence so the visual functions as a traceable
-course aid rather than an unscoped assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-warning-failure-feedback-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 127, Source-backed conceptual schematic linking warning indicators, assumptions, collection gaps…"><img src="../figures/mermaid/ageint-warning-failure-feedback-loop.png" alt="Mermaid loop from indicators and assumptions to collection gaps, analytic judgment, decision uptake, outcome/postmortem, reform lesson, and updated warning register with caveat gates for surprise and policy friction." aria-details="fig-ageint-warning-failure-feedback-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 127: Source-backed conceptual schematic linking warning indicators, assumptions, collection gaps, decision uptake, postmortem findings, and reform learning without implying that any single technique can eliminate surprise. In the epistemic rigor and analytic tradecraft / advanced analysis methods section, it lets readers compare Indicators Grabo / warning practice, Assumptions made explicit, Collection gaps what is unknown, and Analytic judgment likelihood + confidence so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-ageint-warning-failure-feedback-loop-long-description" class="figure-long-description" data-figure-label="fig:ageint-warning-failure-feedback-loop"><summary>Detailed description of figure ageint warning failure feedback loop</summary><p>This process-flow figure is assigned to the epistemic rigor and analytic tradecraft / advanced analysis methods section and should be read as an accessible equivalent for Warning and Failure Feedback Loop. The short alternative identifies the figure as: Mermaid loop from indicators and assumptions to collection gaps, analytic judgment, decision uptake, outcome/postmortem, reform lesson, and updated warning register with caveat gates for surprise and policy friction. The full visual conveys Indicators Grabo / warning practice, Assumptions made explicit, Collection gaps what is unknown, Analytic judgment likelihood + confidence, Decision uptake policy and communication boundary, Outcome and surprise 9/11 / WMD / Pearl Harbor lessons, Postmortem evidence vs assumption, and Reform and training standards, review, alternatives. The caption explains the reader task as follows: Source-backed conceptual schematic linking warning indicators, assumptions, collection gaps, decision uptake, postmortem findings, and reform learning without implying that any single technique can eliminate surprise. In the epistemic rigor and analytic tradecraft / advanced analysis methods section, it lets readers compare Indicators Grabo / warning practice, Assumptions made explicit, Collection gaps what is unknown, and Analytic judgment likelihood + confidence so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-redteam-tradecraft-negative-control-loop">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-redteam-tradecraft-negative-control-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 128, Source-backed conceptual schematic showing how AGEINT treats validators, rubrics"><img
-src="../figures/mermaid/ageint-redteam-tradecraft-negative-control-loop.png"
-alt="Mermaid loop from review oracle to false-certification scenario, negative-control test, artifact repair, verifier recheck, and bounded claim, with stop paths for missing negative controls or weak oracle coverage." aria-details="fig-ageint-redteam-tradecraft-negative-control-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 128: Source-backed conceptual
-schematic showing how AGEINT treats validators, rubrics, and rendered
-claims as attackable artifacts: a false-certification scenario creates a
-negative control before the claim is repaired and rechecked. In the
-epistemic rigor and analytic tradecraft / advanced analysis methods
-section, it lets readers compare Oracle test, rubric, validator, Attack
-the verifier, False-certification scenario, and Negative-control test so
-the visual functions as a traceable course aid rather than an unscoped
-assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-redteam-tradecraft-negative-control-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 128, Source-backed conceptual schematic showing how AGEINT treats validators, rubrics"><img src="../figures/mermaid/ageint-redteam-tradecraft-negative-control-loop.png" alt="Mermaid loop from review oracle to false-certification scenario, negative-control test, artifact repair, verifier recheck, and bounded claim, with stop paths for missing negative controls or weak oracle coverage." aria-details="fig-ageint-redteam-tradecraft-negative-control-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 128: Source-backed conceptual schematic showing how AGEINT treats validators, rubrics, and rendered claims as attackable artifacts: a false-certification scenario creates a negative control before the claim is repaired and rechecked. In the epistemic rigor and analytic tradecraft / advanced analysis methods section, it lets readers compare Oracle test, rubric, validator, Attack the verifier, False-certification scenario, and Negative-control test so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-ageint-redteam-tradecraft-negative-control-loop-long-description" class="figure-long-description" data-figure-label="fig:ageint-redteam-tradecraft-negative-control-loop"><summary>Detailed description of figure ageint redteam tradecraft negative control loop</summary><p>This process-flow figure is assigned to the epistemic rigor and analytic tradecraft / advanced analysis methods section and should be read as an accessible equivalent for Red-Team Tradecraft Negative-Control Loop. The short alternative identifies the figure as: Mermaid loop from review oracle to false-certification scenario, negative-control test, artifact repair, verifier recheck, and bounded claim, with stop paths for missing negative controls or weak oracle coverage. The full visual conveys Oracle test, rubric, validator, Attack the verifier, False-certification scenario, Negative-control test, Repair artifact or oracle, Re-run verifier, Use bounded claim, and Do not certify. The caption explains the reader task as follows: Source-backed conceptual schematic showing how AGEINT treats validators, rubrics, and rendered claims as attackable artifacts: a false-certification scenario creates a negative control before the claim is repaired and rechecked. In the epistemic rigor and analytic tradecraft / advanced analysis methods section, it lets readers compare Oracle test, rubric, validator, Attack the verifier, False-certification scenario, and Negative-control test so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Analytic Tradecraft and Source
-Integrity</strong> lane through a bounded, source-backed coursebook
-chapter. <span class="citation" data-cites="ageint237">(<a
-href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span
-class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>.</p>
-<h2 data-number="58.1"
-id="analytic-tradecraft-and-source-integrity-frame-for-advanced-analysis-methods-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">58.1</span> Analytic Tradecraft and Source
-Integrity frame for Advanced Analysis Methods: source context, topic
-focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-advanced-analysis-methods">Section 58</a>; <span
-class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
-role="doc-biblioref">237 2026</a>)</span>.</p>
-<h3 data-number="58.1.1"
-id="advanced-analysis-methods-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">58.1.1</span> Advanced Analysis Methods
-orientation: reader task, conceptual primer, outcomes, and
-vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-advanced-analysis-methods">Section 58</a>; <span
-class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
-role="doc-biblioref">237 2026</a>)</span>.</p>
-<h3 data-number="58.1.2"
-id="advanced-analysis-methods-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">58.1.2</span> Advanced Analysis Methods
-conceptual primer: source context, core model, and reader task</h3>
-<p>This chapter teaches analytic tradecraft as disciplined judgment
-under uncertainty: claims become useful only when evidence, assumptions,
-alternatives, confidence, and dissent remain visible. The chapter uses
-<strong>Structured-Judgment Lens</strong> to connect definitions,
-evidence tests, practice artifacts, and review gates for <strong>Red
-Cell Analysis and Adversarial Wargaming; Network Analysis: Link Charts,
-Activity Matrices, Social Network Analysis</strong>.</p>
-<p>The central distinction is to separate reporting from inference, and
-inference from judgment. Core topics include <strong>Red Cell Analysis
-and Adversarial Wargaming; Network Analysis: Link Charts, Activity
-Matrices, Social Network Analysis; Timeline Analysis and Event
-Sequencing</strong>. Each topic covers meaning, evidentiary support,
-common misconceptions, and safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
-role="doc-biblioref">Office of the Director of National Intelligence
-2015</a>)</span>; <span class="citation"
-data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
-role="doc-biblioref">Office of the Director of National Intelligence
-2026d</a>)</span>; <span class="citation"
-data-cites="official_odni_objectivity">(<a
-href="index.html#ref-official_odni_objectivity" role="doc-biblioref">Office of the
-Director of National Intelligence 2026e</a>)</span>. Technical,
-theoretical, or empirical statements require direct domain sources and
-are limited to what those sources establish. <span class="citation"
-data-cites="ageint237">(<a href="index.html#ref-ageint237"
-role="doc-biblioref">237 2026</a>)</span>; <span class="citation"
-data-cites="ageint266">(<a href="index.html#ref-ageint266"
-role="doc-biblioref">266 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the <strong>Structured-Judgment
-Lens</strong> distinction through topic lessons on <strong>Red Cell
-Analysis and Adversarial Wargaming</strong> with evidence and
-misconception checks, then assemble an <strong>analytic note with
-hypotheses, evidence table, confidence, and dissent fields</strong> with
-safety and rights gates.</p>
-<h3 data-number="58.1.3"
-id="advanced-analysis-methods-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">58.1.3</span> Advanced Analysis Methods
-learning outcomes: analytic moves, evidence duties, and transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-advanced-analysis-methods">Section 58</a>; <span
-class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
-role="doc-biblioref">237 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Analytic Tradecraft and Source Integrity</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>.</p>
+<h2 data-number="58.1" id="analytic-tradecraft-and-source-integrity-frame-for-advanced-analysis-methods-source-context-topic-focus-and-reader-task"><span class="header-section-number">58.1</span> Analytic Tradecraft and Source Integrity frame for Advanced Analysis Methods: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-advanced-analysis-methods">Section 58</a>; <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>.</p>
+<h3 data-number="58.1.1" id="advanced-analysis-methods-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">58.1.1</span> Advanced Analysis Methods orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-advanced-analysis-methods">Section 58</a>; <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>.</p>
+<h3 data-number="58.1.2" id="advanced-analysis-methods-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">58.1.2</span> Advanced Analysis Methods conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches analytic tradecraft as disciplined judgment under uncertainty: claims become useful only when evidence, assumptions, alternatives, confidence, and dissent remain visible. The chapter uses <strong>Structured-Judgment Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>Red Cell Analysis and Adversarial Wargaming; Network Analysis: Link Charts, Activity Matrices, Social Network Analysis</strong>.</p>
+<p>The central distinction is to separate reporting from inference, and inference from judgment. Core topics include <strong>Red Cell Analysis and Adversarial Wargaming; Network Analysis: Link Charts, Activity Matrices, Social Network Analysis; Timeline Analysis and Event Sequencing</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the Director of National Intelligence 2015</a>)</span>; <span class="citation" data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the Director of National Intelligence 2026d</a>)</span>; <span class="citation" data-cites="official_odni_objectivity">(<a href="index.html#ref-official_odni_objectivity" role="doc-biblioref">Office of the Director of National Intelligence 2026e</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>; <span class="citation" data-cites="ageint266">(<a href="index.html#ref-ageint266" role="doc-biblioref">266 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Structured-Judgment Lens</strong> distinction through topic lessons on <strong>Red Cell Analysis and Adversarial Wargaming</strong> with evidence and misconception checks, then assemble an <strong>analytic note with hypotheses, evidence table, confidence, and dissent fields</strong> with safety and rights gates.</p>
+<h3 data-number="58.1.3" id="advanced-analysis-methods-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">58.1.3</span> Advanced Analysis Methods learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-advanced-analysis-methods">Section 58</a>; <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>Red Cell Analysis and Adversarial Wargaming and
-Network Analysis: Link Charts, Activity Matrices, Social Network
-Analysis</strong> to <strong>Analytic Tradecraft and Source
-Integrity</strong> by naming shared vocabulary, evidence burden, and
-audience-facing caveats.</li>
-<li>Build an <strong>analytic note with hypotheses, evidence table,
-confidence, and dissent fields</strong> that keeps observation,
-inference, uncertainty, source quality, reviewer decision, and refresh
-trigger separate.</li>
-<li>Apply the key distinction: separate reporting from inference, and
-inference from judgment; show where an apparently useful shortcut would
-cross that line.</li>
-<li>Diagnose failure modes such as source laundering, automation bias,
-hidden assumptions, collapsed likelihood/confidence language, hindsight
-certainty, SAT-as-bias-cure overclaiming, and visually persuasive but
-weakly sourced claims, then write one recovery move for each failure
-mode that preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: analysis remains
-educational and decision-supportive; it does not become tasking,
-targeting, covert collection, or policy advocacy.</li>
+<li>Connect <strong>Red Cell Analysis and Adversarial Wargaming and Network Analysis: Link Charts, Activity Matrices, Social Network Analysis</strong> to <strong>Analytic Tradecraft and Source Integrity</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build an <strong>analytic note with hypotheses, evidence table, confidence, and dissent fields</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate reporting from inference, and inference from judgment; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as source laundering, automation bias, hidden assumptions, collapsed likelihood/confidence language, hindsight certainty, SAT-as-bias-cure overclaiming, and visually persuasive but weakly sourced claims, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: analysis remains educational and decision-supportive; it does not become tasking, targeting, covert collection, or policy advocacy.</li>
 </ul>
-<h3 data-number="58.1.4"
-id="advanced-analysis-methods-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">58.1.4</span> Advanced Analysis Methods
-core vocabulary: source terms, method roles, and safety limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-advanced-analysis-methods">Section 58</a>; <span
-class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237"
-role="doc-biblioref">237 2026</a>)</span>.</p>
+<h3 data-number="58.1.4" id="advanced-analysis-methods-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">58.1.4</span> Advanced Analysis Methods core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-advanced-analysis-methods">Section 58</a>; <span class="citation" data-cites="ageint237">(<a href="index.html#ref-ageint237" role="doc-biblioref">237 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -969,8 +862,7 @@ role="doc-biblioref">237 2026</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Source descriptor</td>
-<td>a compact statement of where evidence came from and what it can
-support</td>
+<td>a compact statement of where evidence came from and what it can support</td>
 </tr>
 <tr>
 <td>Assumption</td>
@@ -982,13 +874,11 @@ support</td>
 </tr>
 <tr>
 <td>Confidence</td>
-<td>a calibrated expression of evidentiary strength and analytic
-uncertainty</td>
+<td>a calibrated expression of evidentiary strength and analytic uncertainty</td>
 </tr>
 <tr>
 <td>Dissent</td>
-<td>a documented disagreement that preserves minority reasoning for
-review</td>
+<td>a documented disagreement that preserves minority reasoning for review</td>
 </tr>
 <tr>
 <td>Red Cell Analysis and Adversarial Wargaming</td>

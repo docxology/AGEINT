@@ -303,9 +303,13 @@ def _composition_matches(output: Path, entries: dict[Path, _Entry], native: dict
         digest.update(f"{ordinal}\0{name}\0{size}\0{sha}\n".encode())
     combined = f"output/{_WEB_COMBINED.as_posix()}"
     size, sha = entries[_WEB_COMBINED].fingerprint
+    actual = json.loads(raw, object_pairs_hook=_unique_fields)
+    # The original reader uses v2. The v3 renderer rebases inline figure destinations.
+    if not isinstance(actual, dict) or actual.get("algorithm") not in ("web-renderer-source-context-v2", "web-renderer-source-context-v3"):
+        return False
     expected = {
         "schema_version": "template-manuscript-composition-v1",
-        "algorithm": "web-renderer-source-context-v2",
+        "algorithm": actual["algorithm"],
         "project": "AGEINT",
         "input_root_kind": "hydrated",
         "ordered_inputs": rows,
@@ -316,7 +320,6 @@ def _composition_matches(output: Path, entries: dict[Path, _Entry], native: dict
         "binding_sha256": hashlib.sha256(f"{digest.hexdigest()}\0{combined}\0{sha}\n".encode()).hexdigest(),
     }
     # JSON comparison distinguishes booleans and floats from integer ordinals.
-    actual = json.loads(raw, object_pairs_hook=_unique_fields)
     return json.dumps(actual, sort_keys=True) == json.dumps(expected, sort_keys=True)
 
 

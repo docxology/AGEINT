@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,145 +807,35 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="6"
-id="sec:chapter-intelligence-community-architectures"><span
-class="header-section-number">6</span> Intelligence Community
-Architectures</h1>
-<h3 data-number="6.0.1"
-id="intelligence-community-architectures-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">6.0.1</span> Intelligence Community
-Architectures figures and course links: visual evidence, source flow,
-and navigation</h3>
-<p>The module uses <a
-href="#fig:ic-oversight-architecture">Figure 34</a> and <a
-href="foundations-of-intelligence-tradecraft__unit_intro~ec8bb8213c70a9be5b22e56fd81371d730d7a26278b2607171d2f08b897b0c22.html#fig:part-foundations-of-intelligence-tradecraft-module-map">Figure 30</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="foundations-of-intelligence-tradecraft__unit_intro~ec8bb8213c70a9be5b22e56fd81371d730d7a26278b2607171d2f08b897b0c22.html#sec:part-foundations-of-intelligence-tradecraft">Section 4</a>,
-<a href="the-nature-of-intelligence__00-overview~0830d98a73bbfe9750e543c8d554297e4ccc0d430eb9851307b9a8945c529bfa.html#sec:chapter-the-nature-of-intelligence">Section 5</a>, <a
-href="tradecraft-core-principles__00-overview~9f8178f7683df43d7685e9853be88ab84441ac26060cc5736f203ca2f65c3228.html#sec:chapter-tradecraft-core-principles">Section 7</a>.</p>
+<h1 data-number="6" id="sec:chapter-intelligence-community-architectures"><span class="header-section-number">6</span> Intelligence Community Architectures</h1>
+<h3 data-number="6.0.1" id="intelligence-community-architectures-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">6.0.1</span> Intelligence Community Architectures figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:ic-oversight-architecture">Figure 34</a> and <a href="foundations-of-intelligence-tradecraft__unit_intro~ec8bb8213c70a9be5b22e56fd81371d730d7a26278b2607171d2f08b897b0c22.html#fig:part-foundations-of-intelligence-tradecraft-module-map">Figure 30</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="foundations-of-intelligence-tradecraft__unit_intro~ec8bb8213c70a9be5b22e56fd81371d730d7a26278b2607171d2f08b897b0c22.html#sec:part-foundations-of-intelligence-tradecraft">Section 4</a>, <a href="the-nature-of-intelligence__00-overview~0830d98a73bbfe9750e543c8d554297e4ccc0d430eb9851307b9a8945c529bfa.html#sec:chapter-the-nature-of-intelligence">Section 5</a>, <a href="tradecraft-core-principles__00-overview~9f8178f7683df43d7685e9853be88ab84441ac26060cc5736f203ca2f65c3228.html#sec:chapter-tradecraft-core-principles">Section 7</a>.</p>
 <figure id="fig:ic-oversight-architecture">
-<a class="figure-full-size-link" href="../figures/mermaid/ic-oversight-architecture.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 34, This diagram teaches how executive, legislative"><img src="../figures/mermaid/ic-oversight-architecture.png"
-alt="A top-to-bottom flowchart showing Intelligence Community Activity at the center, supervised by three oversight branches. Executive oversight includes the National Security Council, Inspectors General, and Privacy and Civil Liberties review. Legislative oversight includes Intelligence Committees, the Budget and Appropriations process, and Reporting Requirements. Judicial oversight includes the Surveillance Court and Warrant Review. All three branches feed into an Accountability and Reporting node that loops back to constrain the activity." aria-details="fig-ic-oversight-architecture-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 34: This diagram teaches how
-executive, legislative, and judicial oversight mechanisms jointly
-constrain and supervise intelligence community activity. It is anchored
-to the foundations of intelligence tradecraft / intelligence community
-architectures section; use it to inspect Intelligence Community
-Activity, Executive Oversight, Legislative Oversight, and Judicial
-Oversight while preserving the distinction between curriculum structure,
-evidence boundary, and accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ic-oversight-architecture.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 34, This diagram teaches how executive, legislative"><img src="../figures/mermaid/ic-oversight-architecture.png" alt="A top-to-bottom flowchart showing Intelligence Community Activity at the center, supervised by three oversight branches. Executive oversight includes the National Security Council, Inspectors General, and Privacy and Civil Liberties review. Legislative oversight includes Intelligence Committees, the Budget and Appropriations process, and Reporting Requirements. Judicial oversight includes the Surveillance Court and Warrant Review. All three branches feed into an Accountability and Reporting node that loops back to constrain the activity." aria-details="fig-ic-oversight-architecture-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 34: This diagram teaches how executive, legislative, and judicial oversight mechanisms jointly constrain and supervise intelligence community activity. It is anchored to the foundations of intelligence tradecraft / intelligence community architectures section; use it to inspect Intelligence Community Activity, Executive Oversight, Legislative Oversight, and Judicial Oversight while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ic-oversight-architecture-long-description" class="figure-long-description" data-figure-label="fig:ic-oversight-architecture"><summary>Detailed description of figure ic oversight architecture</summary><p>This process-flow figure is assigned to the foundations of intelligence tradecraft / intelligence community architectures section and should be read as an accessible equivalent for Intelligence Oversight: Three-Branch Accountability. The short alternative identifies the figure as: A top-to-bottom flowchart showing Intelligence Community Activity at the center, supervised by three oversight branches. Executive oversight includes the National Security Council, Inspectors General, and Privacy and Civil Liberties review. Legislative oversight includes Intelligence Committees, the Budget and Appropriations process, and Reporting Requirements. Judicial oversight includes the Surveillance Court and Warrant Review. All three branches feed into an Accountability and Reporting node that loops back to constrain the activity. The full visual conveys Intelligence Community Activity, Executive Oversight, Legislative Oversight, Judicial Oversight, and Accountability and Reporting. The caption explains the reader task as follows: This diagram teaches how executive, legislative, and judicial oversight mechanisms jointly constrain and supervise intelligence community activity. It is anchored to the foundations of intelligence tradecraft / intelligence community architectures section; use it to inspect Intelligence Community Activity, Executive Oversight, Legislative Oversight, and Judicial Oversight while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Analytic Tradecraft and Source
-Integrity</strong> lane through a bounded, source-backed coursebook
-chapter. <span class="citation" data-cites="ageint234">(<a
-href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span
-class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247"
-role="doc-biblioref">247 2026</a>)</span>.</p>
-<h2 data-number="6.1"
-id="analytic-tradecraft-and-source-integrity-frame-for-intelligence-community-architectures-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">6.1</span> Analytic Tradecraft and Source
-Integrity frame for Intelligence Community Architectures: source
-context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-intelligence-community-architectures">Section 6</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
-<h3 data-number="6.1.1"
-id="intelligence-community-architectures-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">6.1.1</span> Intelligence Community
-Architectures orientation: reader task, conceptual primer, outcomes, and
-vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-intelligence-community-architectures">Section 6</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
-<h3 data-number="6.1.2"
-id="intelligence-community-architectures-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">6.1.2</span> Intelligence Community
-Architectures conceptual primer: source context, core model, and reader
-task</h3>
-<p>This chapter teaches analytic tradecraft as disciplined judgment
-under uncertainty: claims become useful only when evidence, assumptions,
-alternatives, confidence, and dissent remain visible. The chapter uses
-<strong>Dissemination-and-Marking Control Lens</strong> to connect
-definitions, evidence tests, practice artifacts, and review gates for
-<strong>U.S. Intelligence Community: 18 Agencies, Authorities, and
-Relationships; Declassified source-protection and institutional-control
-case study</strong>.</p>
-<p>The central distinction is to separate reporting from inference, and
-inference from judgment. Core topics include <strong>U.S. Intelligence
-Community: 18 Agencies, Authorities, and Relationships; Declassified
-source-protection and institutional-control case study; British
-Architecture: Declassified source-protection and institutional-control
-case study</strong>. Each topic covers meaning, evidentiary support,
-common misconceptions, and safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203"
-role="doc-biblioref">Office of the Director of National Intelligence
-2015</a>)</span>; <span class="citation"
-data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206"
-role="doc-biblioref">Office of the Director of National Intelligence
-2026d</a>)</span>; <span class="citation"
-data-cites="official_odni_objectivity">(<a
-href="index.html#ref-official_odni_objectivity" role="doc-biblioref">Office of the
-Director of National Intelligence 2026e</a>)</span>. Technical,
-theoretical, or empirical statements require direct domain sources and
-are limited to what those sources establish. <span class="citation"
-data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>; <span class="citation"
-data-cites="ageint247">(<a href="index.html#ref-ageint247"
-role="doc-biblioref">247 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the
-<strong>Dissemination-and-Marking Control Lens</strong> distinction
-through topic lessons on <strong>U.S. Intelligence Community: 18
-Agencies, Authorities, and Relationships</strong> with evidence and
-misconception checks, then assemble a <strong>dissemination map with
-audience, caveat, marking, records, and feedback fields</strong> with
-safety and rights gates.</p>
-<h3 data-number="6.1.3"
-id="intelligence-community-architectures-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">6.1.3</span> Intelligence Community
-Architectures learning outcomes: analytic moves, evidence duties, and
-transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-intelligence-community-architectures">Section 6</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Analytic Tradecraft and Source Integrity</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>.</p>
+<h2 data-number="6.1" id="analytic-tradecraft-and-source-integrity-frame-for-intelligence-community-architectures-source-context-topic-focus-and-reader-task"><span class="header-section-number">6.1</span> Analytic Tradecraft and Source Integrity frame for Intelligence Community Architectures: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-intelligence-community-architectures">Section 6</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
+<h3 data-number="6.1.1" id="intelligence-community-architectures-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">6.1.1</span> Intelligence Community Architectures orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-intelligence-community-architectures">Section 6</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
+<h3 data-number="6.1.2" id="intelligence-community-architectures-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">6.1.2</span> Intelligence Community Architectures conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches analytic tradecraft as disciplined judgment under uncertainty: claims become useful only when evidence, assumptions, alternatives, confidence, and dissent remain visible. The chapter uses <strong>Dissemination-and-Marking Control Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>U.S. Intelligence Community: 18 Agencies, Authorities, and Relationships; Declassified source-protection and institutional-control case study</strong>.</p>
+<p>The central distinction is to separate reporting from inference, and inference from judgment. Core topics include <strong>U.S. Intelligence Community: 18 Agencies, Authorities, and Relationships; Declassified source-protection and institutional-control case study; British Architecture: Declassified source-protection and institutional-control case study</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_odni_icd_203">(<a href="index.html#ref-official_odni_icd_203" role="doc-biblioref">Office of the Director of National Intelligence 2015</a>)</span>; <span class="citation" data-cites="official_odni_icd_206">(<a href="index.html#ref-official_odni_icd_206" role="doc-biblioref">Office of the Director of National Intelligence 2026d</a>)</span>; <span class="citation" data-cites="official_odni_objectivity">(<a href="index.html#ref-official_odni_objectivity" role="doc-biblioref">Office of the Director of National Intelligence 2026e</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span class="citation" data-cites="ageint247">(<a href="index.html#ref-ageint247" role="doc-biblioref">247 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Dissemination-and-Marking Control Lens</strong> distinction through topic lessons on <strong>U.S. Intelligence Community: 18 Agencies, Authorities, and Relationships</strong> with evidence and misconception checks, then assemble a <strong>dissemination map with audience, caveat, marking, records, and feedback fields</strong> with safety and rights gates.</p>
+<h3 data-number="6.1.3" id="intelligence-community-architectures-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">6.1.3</span> Intelligence Community Architectures learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-intelligence-community-architectures">Section 6</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>U.S. Intelligence Community: 18 Agencies,
-Authorities, and Relationships and Declassified source-protection and
-institutional-control case study</strong> to <strong>Analytic Tradecraft
-and Source Integrity</strong> by naming shared vocabulary, evidence
-burden, and audience-facing caveats.</li>
-<li>Build a <strong>dissemination map with audience, caveat, marking,
-records, and feedback fields</strong> that keeps observation, inference,
-uncertainty, source quality, reviewer decision, and refresh trigger
-separate.</li>
-<li>Apply the key distinction: separate reporting from inference, and
-inference from judgment; show where an apparently useful shortcut would
-cross that line.</li>
-<li>Diagnose failure modes such as source laundering, automation bias,
-hidden assumptions, collapsed likelihood/confidence language, hindsight
-certainty, SAT-as-bias-cure overclaiming, and visually persuasive but
-weakly sourced claims, then write one recovery move for each failure
-mode that preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: analysis remains
-educational and decision-supportive; it does not become tasking,
-targeting, covert collection, or policy advocacy.</li>
+<li>Connect <strong>U.S. Intelligence Community: 18 Agencies, Authorities, and Relationships and Declassified source-protection and institutional-control case study</strong> to <strong>Analytic Tradecraft and Source Integrity</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build a <strong>dissemination map with audience, caveat, marking, records, and feedback fields</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate reporting from inference, and inference from judgment; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as source laundering, automation bias, hidden assumptions, collapsed likelihood/confidence language, hindsight certainty, SAT-as-bias-cure overclaiming, and visually persuasive but weakly sourced claims, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: analysis remains educational and decision-supportive; it does not become tasking, targeting, covert collection, or policy advocacy.</li>
 </ul>
-<h3 data-number="6.1.4"
-id="intelligence-community-architectures-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">6.1.4</span> Intelligence Community
-Architectures core vocabulary: source terms, method roles, and safety
-limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-intelligence-community-architectures">Section 6</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
+<h3 data-number="6.1.4" id="intelligence-community-architectures-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">6.1.4</span> Intelligence Community Architectures core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-intelligence-community-architectures">Section 6</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -926,8 +850,7 @@ role="doc-biblioref">234 2026</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Source descriptor</td>
-<td>a compact statement of where evidence came from and what it can
-support</td>
+<td>a compact statement of where evidence came from and what it can support</td>
 </tr>
 <tr>
 <td>Assumption</td>
@@ -939,13 +862,11 @@ support</td>
 </tr>
 <tr>
 <td>Confidence</td>
-<td>a calibrated expression of evidentiary strength and analytic
-uncertainty</td>
+<td>a calibrated expression of evidentiary strength and analytic uncertainty</td>
 </tr>
 <tr>
 <td>Dissent</td>
-<td>a documented disagreement that preserves minority reasoning for
-review</td>
+<td>a documented disagreement that preserves minority reasoning for review</td>
 </tr>
 <tr>
 <td>U.S. Intelligence Community: 18 Agencies,…</td>

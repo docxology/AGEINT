@@ -50,7 +50,7 @@ _OUTPUT_DOCS: dict[str, tuple[str, str, str]] = {
     ),
     "reports": (
         "AGEINT Reports",
-        "Test, validation, statistics, and project-quality reports are written here during pipeline execution.",
+        "External test logs, telemetry and temporary validation reports are not committed. Keep the publication inventory and its verified reader receipt here.",
         "Use reports for diagnostics and audit evidence. Keep durable fixes in source modules, tests, manifests, or configuration.",
     ),
     "slides": (

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,9 +807,7 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h2 data-number="2.10" id="sec:intelligence-practice-lenses"><span
-class="header-section-number">2.10</span> Intelligence practice lenses:
-artifact expectations, safety checks, and review questions</h2>
+<h2 data-number="2.10" id="sec:intelligence-practice-lenses"><span class="header-section-number">2.10</span> Intelligence practice lenses: artifact expectations, safety checks, and review questions</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 25%" />
@@ -794,132 +826,87 @@ artifact expectations, safety checks, and review questions</h2>
 <tbody>
 <tr>
 <td>Dissemination-and-Marking Control Lens</td>
-<td>dissemination map with audience, caveat, marking, records, and
-feedback fields</td>
-<td>verify source authority, public/classification status, CAPCO-safe
-vocabulary, audience need, and records disposition before reuse</td>
-<td>exclude classified content, live release decisions, source-method
-exposure, and improvised control markings</td>
+<td>dissemination map with audience, caveat, marking, records, and feedback fields</td>
+<td>verify source authority, public/classification status, CAPCO-safe vocabulary, audience need, and records disposition before reuse</td>
+<td>exclude classified content, live release decisions, source-method exposure, and improvised control markings</td>
 </tr>
 <tr>
 <td>Requirements-to-Evidence Lens</td>
-<td>requirements matrix with source descriptors, caveats, and collection
-limits</td>
-<td>show priority, authority, minimization, corroboration, and source
-quality before any claim is reused</td>
-<td>exclude live collection, recruitment, surveillance, interception,
-tracking, and identity exposure</td>
+<td>requirements matrix with source descriptors, caveats, and collection limits</td>
+<td>show priority, authority, minimization, corroboration, and source quality before any claim is reused</td>
+<td>exclude live collection, recruitment, surveillance, interception, tracking, and identity exposure</td>
 </tr>
 <tr>
 <td>AI/Data Accountability Lens</td>
-<td>AI/data impact card with authority, provenance, model version,
-impact score, register status, human owner, and review cadence</td>
-<td>confirm lawful data use, limitations, bias and accuracy testing,
-public-register fit, human accountability, and rights escalation</td>
-<td>reject automated adverse action, hidden surveillance expansion,
-unowned outputs, unreviewed model drift, and opaque downstream
-reuse</td>
+<td>AI/data impact card with authority, provenance, model version, impact score, register status, human owner, and review cadence</td>
+<td>confirm lawful data use, limitations, bias and accuracy testing, public-register fit, human accountability, and rights escalation</td>
+<td>reject automated adverse action, hidden surveillance expansion, unowned outputs, unreviewed model drift, and opaque downstream reuse</td>
 </tr>
 <tr>
 <td>Active-Inference Boundary Lens</td>
-<td>theory-to-governance card with source, analogy limit, assumption,
-reviewer, and stop condition</td>
-<td>separate formal claim, pedagogical analogy, implementation
-assumption, evaluation evidence, and governance duty before reuse</td>
-<td>reject claims that the free-energy principle proves autonomous
-agency, intent, detection performance, or oversight-free action</td>
+<td>theory-to-governance card with source, analogy limit, assumption, reviewer, and stop condition</td>
+<td>separate formal claim, pedagogical analogy, implementation assumption, evaluation evidence, and governance duty before reuse</td>
+<td>reject claims that the free-energy principle proves autonomous agency, intent, detection performance, or oversight-free action</td>
 </tr>
 <tr>
 <td>Structured-Judgment Lens</td>
-<td>analytic note with hypotheses, evidence table, confidence, and
-dissent fields</td>
-<td>separate raw reporting, inference, judgment, and recommendation
-before synthesis</td>
-<td>avoid policy advocacy, certainty inflation, source laundering, and
-claims without traceable evidence</td>
+<td>analytic note with hypotheses, evidence table, confidence, and dissent fields</td>
+<td>separate raw reporting, inference, judgment, and recommendation before synthesis</td>
+<td>avoid policy advocacy, certainty inflation, source laundering, and claims without traceable evidence</td>
 </tr>
 <tr>
 <td>Operator-Workload Hygiene Lens</td>
-<td>operator workload card with queue state, NASA-TLX ratings, focus
-plan, handoff owner, and rest boundary</td>
-<td>separate urgency from authority, workload from quality, and personal
-tempo claims from measured task-switching cost</td>
-<td>exclude live operational tempo mandates, surveillance of people,
-performance coercion, and unreviewed tasking under fatigue</td>
+<td>operator workload card with queue state, NASA-TLX ratings, focus plan, handoff owner, and rest boundary</td>
+<td>separate urgency from authority, workload from quality, and personal tempo claims from measured task-switching cost</td>
+<td>exclude live operational tempo mandates, surveillance of people, performance coercion, and unreviewed tasking under fatigue</td>
 </tr>
 <tr>
 <td>Historical Case-Translation Lens</td>
-<td>historical case card with provenance, redaction caveats, timeline,
-lesson, and evidence-bounded boundary</td>
-<td>distinguish what the record shows, what remains redacted or unknown,
-and which governance lesson is defensibly transferable</td>
-<td>exclude reconstruction of current sources, methods, tactics, cover,
-or collection workflows from historical material</td>
+<td>historical case card with provenance, redaction caveats, timeline, lesson, and evidence-bounded boundary</td>
+<td>distinguish what the record shows, what remains redacted or unknown, and which governance lesson is defensibly transferable</td>
+<td>exclude reconstruction of current sources, methods, tactics, cover, or collection workflows from historical material</td>
 </tr>
 <tr>
 <td>Economic-Security Due-Diligence Lens</td>
-<td>economic-security packet with entity evidence, sanctions program,
-red flags, supplier context, uncertainty, and compliance boundary</td>
-<td>verify official list source, typology provenance,
-beneficial-ownership uncertainty, export-control relevance, and
-non-evasion framing</td>
-<td>exclude sanctions evasion, laundering methods, threshold gaming,
-procurement bypasses, and tailored targeting of real firms</td>
+<td>economic-security packet with entity evidence, sanctions program, red flags, supplier context, uncertainty, and compliance boundary</td>
+<td>verify official list source, typology provenance, beneficial-ownership uncertainty, export-control relevance, and non-evasion framing</td>
+<td>exclude sanctions evasion, laundering methods, threshold gaming, procurement bypasses, and tailored targeting of real firms</td>
 </tr>
 <tr>
 <td>Agentic Tool-Governance Lens</td>
-<td>agent run card with tool allowlist, identity, logs, autonomy limit,
-approval gates, and recovery path</td>
-<td>verify least privilege, prompt-injection exposure, provenance,
-observability, stop conditions, and incident-reporting triggers</td>
-<td>block excessive agency, shadow tools, credential leakage, autonomous
-deployment, and irreversible actions</td>
+<td>agent run card with tool allowlist, identity, logs, autonomy limit, approval gates, and recovery path</td>
+<td>verify least privilege, prompt-injection exposure, provenance, observability, stop conditions, and incident-reporting triggers</td>
+<td>block excessive agency, shadow tools, credential leakage, autonomous deployment, and irreversible actions</td>
 </tr>
 <tr>
 <td>Defensive Cyber-Intelligence Lens</td>
-<td>defensive CTI packet with indicator context, taxonomy mapping,
-confidence, handling rule, and control implication</td>
-<td>verify that taxonomy labels are descriptive, indicators are
-contextualized, incident categories are reviewable, and outputs remain
-detection or assurance oriented</td>
-<td>exclude exploit steps, evasion instructions, malware construction,
-credential misuse, phishing instructions, and live response actions</td>
+<td>defensive CTI packet with indicator context, taxonomy mapping, confidence, handling rule, and control implication</td>
+<td>verify that taxonomy labels are descriptive, indicators are contextualized, incident categories are reviewable, and outputs remain detection or assurance oriented</td>
+<td>exclude exploit steps, evasion instructions, malware construction, credential misuse, phishing instructions, and live response actions</td>
 </tr>
 <tr>
 <td>Software-Supply-Chain Assurance Lens</td>
-<td>software-supply-chain assurance packet with package provenance,
-maintainer-risk notes, build-integrity evidence, and control gaps</td>
-<td>separate provenance evidence, social-trust signals, build controls,
-vulnerability claims, and attribution uncertainty</td>
-<td>exclude exploit reproduction, maintainer targeting, backdoor
-mechanics, credential hunting, and live repository interference</td>
+<td>software-supply-chain assurance packet with package provenance, maintainer-risk notes, build-integrity evidence, and control gaps</td>
+<td>separate provenance evidence, social-trust signals, build controls, vulnerability claims, and attribution uncertainty</td>
+<td>exclude exploit reproduction, maintainer targeting, backdoor mechanics, credential hunting, and live repository interference</td>
 </tr>
 <tr>
 <td>Cognitive-Resilience Lens</td>
-<td>narrative-risk map with provenance, uncertainty, audience harms, and
-response options</td>
-<td>distinguish observation, attribution, impact assessment, and
-resilience response</td>
-<td>exclude manipulation scripts, impersonation, persuasion targeting,
-and operational influence planning</td>
+<td>narrative-risk map with provenance, uncertainty, audience harms, and response options</td>
+<td>distinguish observation, attribution, impact assessment, and resilience response</td>
+<td>exclude manipulation scripts, impersonation, persuasion targeting, and operational influence planning</td>
 </tr>
 <tr>
 <td>Cyber-Physical Readiness Lens</td>
-<td>tabletop packet with OT asset inventory, architecture record,
-consequences, injects, and debrief rubric</td>
-<td>validate against safety, availability, engineering state, incident
-scope, and after-action learning</td>
-<td>keep exercises lab-only or tabletop; exclude exploitation, process
-manipulation, unsafe actuation, and live-control actions</td>
+<td>tabletop packet with OT asset inventory, architecture record, consequences, injects, and debrief rubric</td>
+<td>validate against safety, availability, engineering state, incident scope, and after-action learning</td>
+<td>keep exercises lab-only or tabletop; exclude exploitation, process manipulation, unsafe actuation, and live-control actions</td>
 </tr>
 <tr>
 <td>Oversight-and-Rights Lens</td>
-<td>authority-and-impact register with approvals, limits, public notice,
-audit owners, and review dates</td>
-<td>confirm lawful purpose, proportionality, retention, review, and
-appeal or redress paths</td>
-<td>reject authority laundering, privacy overreach, unmanaged retention,
-and governance-as-afterthought</td>
+<td>authority-and-impact register with approvals, limits, public notice, audit owners, and review dates</td>
+<td>confirm lawful purpose, proportionality, retention, review, and appeal or redress paths</td>
+<td>reject authority laundering, privacy overreach, unmanaged retention, and governance-as-afterthought</td>
 </tr>
 </tbody>
 </table></div>

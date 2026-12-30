@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,304 +807,79 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="48"
-id="sec:chapter-ageint-security-and-adversarial-considerations"><span
-class="header-section-number">48</span> AGEINT Security and Adversarial
-Considerations</h1>
-<h3 data-number="48.0.1"
-id="ageint-security-and-adversarial-considerations-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span
-class="header-section-number">48.0.1</span> AGEINT Security and
-Adversarial Considerations figures and course links: visual evidence,
-source flow, and navigation</h3>
-<p>The module uses <a
-href="#fig:ageint-maestro-seven-layer">Figure 92</a>, <a
-href="#fig:ageint-sre-circuit-breaker">Figure 93</a>, <a
-href="#fig:ageint-governance-loop-oversight">Figure 94</a>, <a
-href="#fig:ageint-agentic-standards-landscape">Figure 95</a>, <a
-href="#fig:ageint-agent-evaluation-evidence-ladder">Figure 96</a>, <a
-href="#fig:ageint-agent-evaluation-loop">Figure 97</a>, <a
-href="#fig:ageint-agent-incident-lifecycle">Figure 98</a>, <a
-href="#fig:ageint-bounded-autonomy-recoverability">Figure 99</a>, <a
-href="#fig:ageint-ai-incident-reporting-loop">Figure 100</a>, <a
-href="#fig:ageint-adversarial-assurance-cycle">Figure 101</a>, <a
-href="#fig:ageint-memory-governance-plate">Figure 102</a>, <a
-href="#fig:ageint-ai-data-security-lifecycle-plate">Figure 103</a>, and
-<a href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#fig:part-ageint-agentic-intelligence-module-map">Figure 85</a>
-to map its evidence flow, safety boundaries, review artifacts, and
-refresh cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#sec:part-ageint-agentic-intelligence">Section 44</a>, <a
-href="ageint-frameworks-and-infrastructure__00-overview~5033398023d06ef097c9dd3ad67a26eb95919f52ca0629889d78461854f3f357.html#sec:chapter-ageint-frameworks-and-infrastructure">Section 47</a>,
-<a href="active-inference-and-ageint__00-overview~0568f5ea29be56875752d04869f731f0207b2dbcb5fab444d2a9e8c55bf84641.html#sec:chapter-active-inference-and-ageint">Section 49</a>.</p>
+<h1 data-number="48" id="sec:chapter-ageint-security-and-adversarial-considerations"><span class="header-section-number">48</span> AGEINT Security and Adversarial Considerations</h1>
+<h3 data-number="48.0.1" id="ageint-security-and-adversarial-considerations-figures-and-course-links-visual-evidence-source-flow-and-navigation"><span class="header-section-number">48.0.1</span> AGEINT Security and Adversarial Considerations figures and course links: visual evidence, source flow, and navigation</h3>
+<p>The module uses <a href="#fig:ageint-maestro-seven-layer">Figure 92</a>, <a href="#fig:ageint-sre-circuit-breaker">Figure 93</a>, <a href="#fig:ageint-governance-loop-oversight">Figure 94</a>, <a href="#fig:ageint-agentic-standards-landscape">Figure 95</a>, <a href="#fig:ageint-agent-evaluation-evidence-ladder">Figure 96</a>, <a href="#fig:ageint-agent-evaluation-loop">Figure 97</a>, <a href="#fig:ageint-agent-incident-lifecycle">Figure 98</a>, <a href="#fig:ageint-bounded-autonomy-recoverability">Figure 99</a>, <a href="#fig:ageint-ai-incident-reporting-loop">Figure 100</a>, <a href="#fig:ageint-adversarial-assurance-cycle">Figure 101</a>, <a href="#fig:ageint-memory-governance-plate">Figure 102</a>, <a href="#fig:ageint-ai-data-security-lifecycle-plate">Figure 103</a>, and <a href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#fig:part-ageint-agentic-intelligence-module-map">Figure 85</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="ageint-agentic-intelligence__unit_intro~6d8f95e02082bc120d6e85cff644b859d4e84538e75f385d01098b5f8edef43a.html#sec:part-ageint-agentic-intelligence">Section 44</a>, <a href="ageint-frameworks-and-infrastructure__00-overview~5033398023d06ef097c9dd3ad67a26eb95919f52ca0629889d78461854f3f357.html#sec:chapter-ageint-frameworks-and-infrastructure">Section 47</a>, <a href="active-inference-and-ageint__00-overview~0568f5ea29be56875752d04869f731f0207b2dbcb5fab444d2a9e8c55bf84641.html#sec:chapter-active-inference-and-ageint">Section 49</a>.</p>
 <figure id="fig:ageint-maestro-seven-layer">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-maestro-seven-layer.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 92, The CSA MAESTRO model stacks seven layers of the agentic AI lifecycle, with the L6…"><img src="../figures/mermaid/ageint-maestro-seven-layer.png"
-alt="Mermaid diagram of MAESTRO layers L1 through L7 in a vertical stack, with L6 Security and Compliance drawn as a cross-cutting node linked to all other layers." aria-details="fig-ageint-maestro-seven-layer-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 92: The CSA MAESTRO model stacks
-seven layers of the agentic AI lifecycle, with the L6
-Security/Compliance layer cross-cutting every other layer because
-security agents are themselves attack surfaces. It is anchored to the
-ageint agentic intelligence / ageint security and adversarial
-considerations section; use it to inspect L6: Security and Compliance
-cross-cutting layer security agents are themselves attack surfaces
-monitor the monitors, MAESTRO lifecycle stack, L7: Agent Ecosystem
-impersonation, marketplace manipulation, goal manipulation, and L5:
-Evaluation and Observability metric manipulation, detection evasion
-while preserving the distinction between curriculum structure, evidence
-boundary, and accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-maestro-seven-layer.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 92, The CSA MAESTRO model stacks seven layers of the agentic AI lifecycle, with the L6…"><img src="../figures/mermaid/ageint-maestro-seven-layer.png" alt="Mermaid diagram of MAESTRO layers L1 through L7 in a vertical stack, with L6 Security and Compliance drawn as a cross-cutting node linked to all other layers." aria-details="fig-ageint-maestro-seven-layer-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 92: The CSA MAESTRO model stacks seven layers of the agentic AI lifecycle, with the L6 Security/Compliance layer cross-cutting every other layer because security agents are themselves attack surfaces. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect L6: Security and Compliance cross-cutting layer security agents are themselves attack surfaces monitor the monitors, MAESTRO lifecycle stack, L7: Agent Ecosystem impersonation, marketplace manipulation, goal manipulation, and L5: Evaluation and Observability metric manipulation, detection evasion while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-maestro-seven-layer-long-description" class="figure-long-description" data-figure-label="fig:ageint-maestro-seven-layer"><summary>Detailed description of figure ageint maestro seven layer</summary><p>This process-flow figure is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for AGEINT MAESTRO Seven-Layer Threat Model. The short alternative identifies the figure as: Mermaid diagram of MAESTRO layers L1 through L7 in a vertical stack, with L6 Security and Compliance drawn as a cross-cutting node linked to all other layers. The full visual conveys L6: Security and Compliance cross-cutting layer security agents are themselves attack surfaces monitor the monitors, MAESTRO lifecycle stack, L7: Agent Ecosystem impersonation, marketplace manipulation, goal manipulation, L5: Evaluation and Observability metric manipulation, detection evasion, L4: Deployment and Infrastructure container escape, lateral movement, L3: Agent Frameworks supply chain, compromised components, input validation, L2: Data Operations data poisoning, RAG pipeline compromise, and L1: Foundation Models adversarial examples, model stealing, backdoors. The caption explains the reader task as follows: The CSA MAESTRO model stacks seven layers of the agentic AI lifecycle, with the L6 Security/Compliance layer cross-cutting every other layer because security agents are themselves attack surfaces. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect L6: Security and Compliance cross-cutting layer security agents are themselves attack surfaces monitor the monitors, MAESTRO lifecycle stack, L7: Agent Ecosystem impersonation, marketplace manipulation, goal manipulation, and L5: Evaluation and Observability metric manipulation, detection evasion while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-sre-circuit-breaker">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-sre-circuit-breaker.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 93, The author-defined SRE circuit-breaker teaching pattern state diagram shows when a…"><img src="../figures/mermaid/ageint-sre-circuit-breaker.png"
-alt="State diagram with CLOSED, OPEN, and HALF_OPEN circuit-breaker states, safety-budget exhaustion, recovery validation, clean-record restoration, and immediate reopening on a new violation. Labeled content highlights CLOSED normal supervised operation, OPEN human takeover after policy, provider, timeout, trust, or reasoning-loop triggers, HALF_OPEN limited restoration after recovery validation, clean-record return path, and new-violation stop path, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-sre-circuit-breaker-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 93: The author-defined SRE
-circuit-breaker teaching pattern state diagram shows when a supervised
-agent remains CLOSED, when safety-budget exhaustion forces OPEN human
-takeover, and how HALF_OPEN restoration is constrained by validation
-evidence. It is anchored to the ageint agentic intelligence / ageint
-security and adversarial considerations section; use it to inspect
-CLOSED normal supervised operation, OPEN human takeover after policy,
-provider, timeout, trust, or reasoning-loop triggers, HALF_OPEN limited
-restoration after recovery validation, and clean-record return path
-while preserving the distinction between curriculum structure, evidence
-boundary, and accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-sre-circuit-breaker.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 93, The author-defined SRE circuit-breaker teaching pattern state diagram shows when a…"><img src="../figures/mermaid/ageint-sre-circuit-breaker.png" alt="State diagram with CLOSED, OPEN, and HALF_OPEN circuit-breaker states, safety-budget exhaustion, recovery validation, clean-record restoration, and immediate reopening on a new violation. Labeled content highlights CLOSED normal supervised operation, OPEN human takeover after policy, provider, timeout, trust, or reasoning-loop triggers, HALF_OPEN limited restoration after recovery validation, clean-record return path, and new-violation stop path, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-sre-circuit-breaker-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 93: The author-defined SRE circuit-breaker teaching pattern state diagram shows when a supervised agent remains CLOSED, when safety-budget exhaustion forces OPEN human takeover, and how HALF_OPEN restoration is constrained by validation evidence. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect CLOSED normal supervised operation, OPEN human takeover after policy, provider, timeout, trust, or reasoning-loop triggers, HALF_OPEN limited restoration after recovery validation, and clean-record return path while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-sre-circuit-breaker-long-description" class="figure-long-description" data-figure-label="fig:ageint-sre-circuit-breaker"><summary>Detailed description of figure ageint sre circuit breaker</summary><p>This diagram is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for AGEINT SRE Circuit-Breaker States for Agent Safety Budgets. The short alternative identifies the figure as: State diagram with CLOSED, OPEN, and HALF_OPEN circuit-breaker states, safety-budget exhaustion, recovery validation, clean-record restoration, and immediate reopening on a new violation. Labeled content highlights CLOSED normal supervised operation, OPEN human takeover after policy, provider, timeout, trust, or reasoning-loop triggers, HALF_OPEN limited restoration after recovery validation, clean-record return path, and new-violation stop path, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section. The full visual conveys CLOSED normal supervised operation, OPEN human takeover after policy, provider, timeout, trust, or reasoning-loop triggers, HALF_OPEN limited restoration after recovery validation, clean-record return path, and new-violation stop path. The caption explains the reader task as follows: The author-defined SRE circuit-breaker teaching pattern state diagram shows when a supervised agent remains CLOSED, when safety-budget exhaustion forces OPEN human takeover, and how HALF_OPEN restoration is constrained by validation evidence. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect CLOSED normal supervised operation, OPEN human takeover after policy, provider, timeout, trust, or reasoning-loop triggers, HALF_OPEN limited restoration after recovery validation, and clean-record return path while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-governance-loop-oversight">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-governance-loop-oversight.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 94, This diagram shows how an agentic intelligence system is bounded by least-privilege tooling…"><img
-src="../figures/mermaid/ageint-governance-loop-oversight.png"
-alt="A top-to-bottom governance loop. Perception feeds belief update, which feeds intent formation. Intent passes through a policy and tool-allowlist gate. A risk classifier branches to either a human-in-the-loop review gate for high-risk actions or a bounded action executor for low-risk actions. The human gate also reaches the executor. The executor sends results to an observability log, which feeds both a kill-switch loop detector and the human review gate, and loops back to perception. The kill-switch can halt the executor." aria-details="fig-ageint-governance-loop-oversight-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 94: This diagram shows how an
-agentic intelligence system is bounded by least-privilege tooling, human
-review gates, observability, and kill-switch stop conditions before any
-action takes effect. It is anchored to the ageint agentic intelligence /
-ageint security and adversarial considerations section; use it to
-inspect A top-to-bottom governance . Perception feeds belief update,
-which feeds intent formation. Intent passes through a policy,
-tool-allowlist gate. A risk classifier branches to either a
-human-in-the- review gate for high-risk actions or a bounded action
-executor for low-risk actions. The human gate also reaches the executor.
-The executor sends results to an observability log, and which feeds both
-a kill-switch detector while preserving the distinction between
-curriculum structure, evidence boundary, and accountable
-practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-governance-loop-oversight.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 94, This diagram shows how an agentic intelligence system is bounded by least-privilege tooling…"><img src="../figures/mermaid/ageint-governance-loop-oversight.png" alt="A top-to-bottom governance loop. Perception feeds belief update, which feeds intent formation. Intent passes through a policy and tool-allowlist gate. A risk classifier branches to either a human-in-the-loop review gate for high-risk actions or a bounded action executor for low-risk actions. The human gate also reaches the executor. The executor sends results to an observability log, which feeds both a kill-switch loop detector and the human review gate, and loops back to perception. The kill-switch can halt the executor." aria-details="fig-ageint-governance-loop-oversight-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 94: This diagram shows how an agentic intelligence system is bounded by least-privilege tooling, human review gates, observability, and kill-switch stop conditions before any action takes effect. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect A top-to-bottom governance . Perception feeds belief update, which feeds intent formation. Intent passes through a policy, tool-allowlist gate. A risk classifier branches to either a human-in-the- review gate for high-risk actions or a bounded action executor for low-risk actions. The human gate also reaches the executor. The executor sends results to an observability log, and which feeds both a kill-switch detector while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-governance-loop-oversight-long-description" class="figure-long-description" data-figure-label="fig:ageint-governance-loop-oversight"><summary>Detailed description of figure ageint governance loop oversight</summary><p>This process-flow figure is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for AGEINT Agentic Governance and Oversight Loop. The short alternative identifies the figure as: A top-to-bottom governance loop. Perception feeds belief update, which feeds intent formation. Intent passes through a policy and tool-allowlist gate. A risk classifier branches to either a human-in-the-loop review gate for high-risk actions or a bounded action executor for low-risk actions. The human gate also reaches the executor. The executor sends results to an observability log, which feeds both a kill-switch loop detector and the human review gate, and loops back to perception. The kill-switch can halt the executor. The full visual conveys A top-to-bottom governance . Perception feeds belief update, which feeds intent formation. Intent passes through a policy, tool-allowlist gate. A risk classifier branches to either a human-in-the- review gate for high-risk actions or a bounded action executor for low-risk actions. The human gate also reaches the executor. The executor sends results to an observability log, which feeds both a kill-switch detector, the human review gate, loops back to perception. The kill-switch can halt the executor. This shows how an agentic intelligence system is bounded by least-privilege tooling, human review gates, and kill-switch stop conditions before any action takes effect. The caption explains the reader task as follows: This diagram shows how an agentic intelligence system is bounded by least-privilege tooling, human review gates, observability, and kill-switch stop conditions before any action takes effect. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect A top-to-bottom governance . Perception feeds belief update, which feeds intent formation. Intent passes through a policy, tool-allowlist gate. A risk classifier branches to either a human-in-the- review gate for high-risk actions or a bounded action executor for low-risk actions. The human gate also reaches the executor. The executor sends results to an observability log, and which feeds both a kill-switch detector while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-agentic-standards-landscape">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-agentic-standards-landscape.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 95, Source-backed conceptual schematic crosswalking current official"><img
-src="../figures/mermaid/ageint-agentic-standards-landscape.png"
-alt="Mermaid crosswalk connecting NIST agent standards, OECD agentic AI, MCP, OWASP Agentic Top 10, MITRE ATLAS, and CISA/NSA AI data security to AGEINT claim boundaries." aria-details="fig-ageint-agentic-standards-landscape-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 95: Source-backed conceptual
-schematic crosswalking current official and standards sources for agent
-identity, protocol boundaries, security threats, data provenance, and
-adversarial assurance. In the ageint agentic intelligence / ageint
-security and adversarial considerations section, it lets readers compare
-Source families, NIST agent standards / AI RMF, OECD agentic AI
-concepts, and MCP spec + security so the visual functions as a traceable
-course aid rather than an unscoped assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-agentic-standards-landscape.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 95, Source-backed conceptual schematic crosswalking current official"><img src="../figures/mermaid/ageint-agentic-standards-landscape.png" alt="Mermaid crosswalk connecting NIST agent standards, OECD agentic AI, MCP, OWASP Agentic Top 10, MITRE ATLAS, and CISA/NSA AI data security to AGEINT claim boundaries." aria-details="fig-ageint-agentic-standards-landscape-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 95: Source-backed conceptual schematic crosswalking current official and standards sources for agent identity, protocol boundaries, security threats, data provenance, and adversarial assurance. In the ageint agentic intelligence / ageint security and adversarial considerations section, it lets readers compare Source families, NIST agent standards / AI RMF, OECD agentic AI concepts, and MCP spec + security so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-ageint-agentic-standards-landscape-long-description" class="figure-long-description" data-figure-label="fig:ageint-agentic-standards-landscape"><summary>Detailed description of figure ageint agentic standards landscape</summary><p>This diagram is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for Agentic Standards Landscape Crosswalk. The short alternative identifies the figure as: Mermaid crosswalk connecting NIST agent standards, OECD agentic AI, MCP, OWASP Agentic Top 10, MITRE ATLAS, and CISA/NSA AI data security to AGEINT claim boundaries. The full visual conveys Source families, NIST agent standards / AI RMF, OECD agentic AI concepts, MCP spec + security, OWASP agentic risks, MITRE ATLAS adversarial AI, CISA/NSA AI data security, and AGEINT boundary. The caption explains the reader task as follows: Source-backed conceptual schematic crosswalking current official and standards sources for agent identity, protocol boundaries, security threats, data provenance, and adversarial assurance. In the ageint agentic intelligence / ageint security and adversarial considerations section, it lets readers compare Source families, NIST agent standards / AI RMF, OECD agentic AI concepts, and MCP spec + security so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-agent-evaluation-evidence-ladder">
-<a class="figure-full-size-link" href="../figures/mermaid/ageint-agent-evaluation-evidence-ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 96, The agent-evaluation sequence shows how benchmark purpose, context, automated runs, TEVV or…"><img
-src="../figures/mermaid/ageint-agent-evaluation-evidence-ladder.png"
-alt="Sequence diagram from evaluation purpose through benchmark context, automated benchmark run, challenge evidence, evaluation report, reviewer decision, and either bounded claim release or revise-and-retest path." aria-details="fig-ageint-agent-evaluation-evidence-ladder-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 96: The agent-evaluation sequence
-shows how benchmark purpose, context, automated runs, TEVV or red-team
-challenge, report caveats, and reviewer decisions must stay separate
-before AGEINT allows a bounded claim. Its reader value is to make
-evaluation purpose owner, benchmark context, automated benchmark
-evidence, TEVV or red-team challenge, report caveats, reviewer decision,
-bounded claim release, revise-and-retest loop for insufficient evidence
-visible at a glance, with the ageint agentic intelligence / ageint
-security and adversarial considerations section as the source section
-and defensive review as the boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/mermaid/ageint-agent-evaluation-evidence-ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 96, The agent-evaluation sequence shows how benchmark purpose, context, automated runs, TEVV or…"><img src="../figures/mermaid/ageint-agent-evaluation-evidence-ladder.png" alt="Sequence diagram from evaluation purpose through benchmark context, automated benchmark run, challenge evidence, evaluation report, reviewer decision, and either bounded claim release or revise-and-retest path." aria-details="fig-ageint-agent-evaluation-evidence-ladder-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 96: The agent-evaluation sequence shows how benchmark purpose, context, automated runs, TEVV or red-team challenge, report caveats, and reviewer decisions must stay separate before AGEINT allows a bounded claim. Its reader value is to make evaluation purpose owner, benchmark context, automated benchmark evidence, TEVV or red-team challenge, report caveats, reviewer decision, bounded claim release, revise-and-retest loop for insufficient evidence visible at a glance, with the ageint agentic intelligence / ageint security and adversarial considerations section as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-ageint-agent-evaluation-evidence-ladder-long-description" class="figure-long-description" data-figure-label="fig:ageint-agent-evaluation-evidence-ladder"><summary>Detailed description of figure ageint agent evaluation evidence ladder</summary><p>This diagram is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for Agent Evaluation Evidence Sequence from Benchmark Purpose to Release Decision. The short alternative identifies the figure as: Sequence diagram from evaluation purpose through benchmark context, automated benchmark run, challenge evidence, evaluation report, reviewer decision, and either bounded claim release or revise-and-retest path. The full visual conveys evaluation purpose owner, benchmark context, automated benchmark evidence, TEVV or red-team challenge, report caveats, reviewer decision, bounded claim release, revise-and-retest loop for insufficient evidence. The caption explains the reader task as follows: The agent-evaluation sequence shows how benchmark purpose, context, automated runs, TEVV or red-team challenge, report caveats, and reviewer decisions must stay separate before AGEINT allows a bounded claim. Its reader value is to make evaluation purpose owner, benchmark context, automated benchmark evidence, TEVV or red-team challenge, report caveats, reviewer decision, bounded claim release, revise-and-retest loop for insufficient evidence visible at a glance, with the ageint agentic intelligence / ageint security and adversarial considerations section as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-agent-evaluation-loop">
-<a class="figure-full-size-link" href="../figures/python/ageint-agent-evaluation-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 97, The agent evaluation loop places assurance, human review, and rollback before reuse."><img src="../figures/python/ageint-agent-evaluation-loop.png"
-alt="Loop diagram for AGEINT agent evaluation and assurance. Labeled content highlights agent evaluation loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-agent-evaluation-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 97: The agent evaluation loop
-places assurance, human review, and rollback before reuse. It is
-anchored to the ageint agentic intelligence / ageint security and
-adversarial considerations section; use it to inspect agent evaluation
-loop steps, decision gates, owner handoffs, refresh triggers, and
-closure evidence while preserving the distinction between curriculum
-structure, evidence boundary, and accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-agent-evaluation-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 97, The agent evaluation loop places assurance, human review, and rollback before reuse."><img src="../figures/python/ageint-agent-evaluation-loop.png" alt="Loop diagram for AGEINT agent evaluation and assurance. Labeled content highlights agent evaluation loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-agent-evaluation-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 97: The agent evaluation loop places assurance, human review, and rollback before reuse. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect agent evaluation loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-agent-evaluation-loop-long-description" class="figure-long-description" data-figure-label="fig:ageint-agent-evaluation-loop"><summary>Detailed description of figure ageint agent evaluation loop</summary><p>This process-flow figure is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for AGEINT Agent Evaluation Loop. The short alternative identifies the figure as: Loop diagram for AGEINT agent evaluation and assurance. Labeled content highlights agent evaluation loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section. The full visual conveys agent evaluation loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence. The caption explains the reader task as follows: The agent evaluation loop places assurance, human review, and rollback before reuse. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect agent evaluation loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-agent-incident-lifecycle">
-<a class="figure-full-size-link" href="../figures/python/ageint-agent-incident-lifecycle.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 98, The agent incident lifecycle organizes preparation, detection, containment, recovery"><img
-src="../figures/python/ageint-agent-incident-lifecycle.png"
-alt="Loop diagram for AGEINT agent incident response lifecycle. Labeled content highlights agent incident lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-agent-incident-lifecycle-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 98: The agent incident lifecycle
-organizes preparation, detection, containment, recovery, and debrief
-learning. It is anchored to the ageint agentic intelligence / ageint
-security and adversarial considerations section; use it to inspect agent
-incident lifecycle steps, decision gates, owner handoffs, refresh
-triggers, and closure evidence while preserving the distinction between
-curriculum structure, evidence boundary, and accountable
-practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-agent-incident-lifecycle.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 98, The agent incident lifecycle organizes preparation, detection, containment, recovery"><img src="../figures/python/ageint-agent-incident-lifecycle.png" alt="Loop diagram for AGEINT agent incident response lifecycle. Labeled content highlights agent incident lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-agent-incident-lifecycle-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 98: The agent incident lifecycle organizes preparation, detection, containment, recovery, and debrief learning. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect agent incident lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-agent-incident-lifecycle-long-description" class="figure-long-description" data-figure-label="fig:ageint-agent-incident-lifecycle"><summary>Detailed description of figure ageint agent incident lifecycle</summary><p>This process-flow figure is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for AGEINT Agent Incident Lifecycle. The short alternative identifies the figure as: Loop diagram for AGEINT agent incident response lifecycle. Labeled content highlights agent incident lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section. The full visual conveys agent incident lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence. The caption explains the reader task as follows: The agent incident lifecycle organizes preparation, detection, containment, recovery, and debrief learning. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect agent incident lifecycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-bounded-autonomy-recoverability">
-<a class="figure-full-size-link" href="../figures/python/ageint-bounded-autonomy-recoverability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 99, The bounded-autonomy view pairs delegated action with approval thresholds, stop conditions"><img
-src="../figures/python/ageint-bounded-autonomy-recoverability.png"
-alt="Matrix showing AGEINT bounded autonomy, authority, tool control, logging, and recoverability evidence. Labeled content highlights bounded autonomy recoverability labels, source records, review gates, refresh cues, and reader-use boundaries, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-bounded-autonomy-recoverability-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 99: The bounded-autonomy view
-pairs delegated action with approval thresholds, stop conditions, and
-recovery evidence. It is anchored to the ageint agentic intelligence /
-ageint security and adversarial considerations section; use it to
-inspect bounded autonomy recoverability labels, source records, review
-gates, refresh cues, and reader-use boundaries while preserving the
-distinction between curriculum structure, evidence boundary, and
-accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-bounded-autonomy-recoverability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 99, The bounded-autonomy view pairs delegated action with approval thresholds, stop conditions"><img src="../figures/python/ageint-bounded-autonomy-recoverability.png" alt="Matrix showing AGEINT bounded autonomy, authority, tool control, logging, and recoverability evidence. Labeled content highlights bounded autonomy recoverability labels, source records, review gates, refresh cues, and reader-use boundaries, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-bounded-autonomy-recoverability-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 99: The bounded-autonomy view pairs delegated action with approval thresholds, stop conditions, and recovery evidence. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect bounded autonomy recoverability labels, source records, review gates, refresh cues, and reader-use boundaries while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-bounded-autonomy-recoverability-long-description" class="figure-long-description" data-figure-label="fig:ageint-bounded-autonomy-recoverability"><summary>Detailed description of figure ageint bounded autonomy recoverability</summary><p>This matrix-style figure is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for AGEINT Bounded Autonomy and Recoverability. The short alternative identifies the figure as: Matrix showing AGEINT bounded autonomy, authority, tool control, logging, and recoverability evidence. Labeled content highlights bounded autonomy recoverability labels, source records, review gates, refresh cues, and reader-use boundaries, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section. The full visual conveys bounded autonomy recoverability labels, source records, review gates, refresh cues, and reader-use boundaries. The caption explains the reader task as follows: The bounded-autonomy view pairs delegated action with approval thresholds, stop conditions, and recovery evidence. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect bounded autonomy recoverability labels, source records, review gates, refresh cues, and reader-use boundaries while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-ai-incident-reporting-loop">
-<a class="figure-full-size-link" href="../figures/python/ageint-ai-incident-reporting-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 100, The AI incident reporting loop turns detection, classification, reporting, remediation"><img
-src="../figures/python/ageint-ai-incident-reporting-loop.png"
-alt="Loop diagram for AGEINT AI incident detection, classification, reporting, remediation, and learning. Labeled content highlights ai incident reporting loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-ai-incident-reporting-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 100: The AI incident reporting
-loop turns detection, classification, reporting, remediation, and
-learning into evidence. It is anchored to the ageint agentic
-intelligence / ageint security and adversarial considerations section;
-use it to inspect ai incident reporting loop steps, decision gates,
-owner handoffs, refresh triggers, and closure evidence while preserving
-the distinction between curriculum structure, evidence boundary, and
-accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-ai-incident-reporting-loop.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 100, The AI incident reporting loop turns detection, classification, reporting, remediation"><img src="../figures/python/ageint-ai-incident-reporting-loop.png" alt="Loop diagram for AGEINT AI incident detection, classification, reporting, remediation, and learning. Labeled content highlights ai incident reporting loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-ai-incident-reporting-loop-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 100: The AI incident reporting loop turns detection, classification, reporting, remediation, and learning into evidence. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect ai incident reporting loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-ai-incident-reporting-loop-long-description" class="figure-long-description" data-figure-label="fig:ageint-ai-incident-reporting-loop"><summary>Detailed description of figure ageint ai incident reporting loop</summary><p>This process-flow figure is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for AGEINT AI Incident Reporting Loop. The short alternative identifies the figure as: Loop diagram for AGEINT AI incident detection, classification, reporting, remediation, and learning. Labeled content highlights ai incident reporting loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section. The full visual conveys ai incident reporting loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence. The caption explains the reader task as follows: The AI incident reporting loop turns detection, classification, reporting, remediation, and learning into evidence. It is anchored to the ageint agentic intelligence / ageint security and adversarial considerations section; use it to inspect ai incident reporting loop steps, decision gates, owner handoffs, refresh triggers, and closure evidence while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-adversarial-assurance-cycle">
-<a class="figure-full-size-link" href="../figures/python/ageint-adversarial-assurance-cycle.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 101, The adversarial assurance cycle turns misuse cases, control challenges, evidence attacks…"><img
-src="../figures/python/ageint-adversarial-assurance-cycle.png"
-alt="Loop diagram for AGEINT adversarial assurance cycle. Labeled content highlights adversarial assurance cycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-adversarial-assurance-cycle-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 101: The adversarial assurance
-cycle turns misuse cases, control challenges, evidence attacks, incident
-rehearsal, and remediation into review evidence. Its reader value is to
-make adversarial assurance cycle steps, decision gates, owner handoffs,
-refresh triggers, and closure evidence visible at a glance, with the
-ageint agentic intelligence / ageint security and adversarial
-considerations section as the source section and defensive review as the
-boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-adversarial-assurance-cycle.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 101, The adversarial assurance cycle turns misuse cases, control challenges, evidence attacks…"><img src="../figures/python/ageint-adversarial-assurance-cycle.png" alt="Loop diagram for AGEINT adversarial assurance cycle. Labeled content highlights adversarial assurance cycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-adversarial-assurance-cycle-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 101: The adversarial assurance cycle turns misuse cases, control challenges, evidence attacks, incident rehearsal, and remediation into review evidence. Its reader value is to make adversarial assurance cycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence visible at a glance, with the ageint agentic intelligence / ageint security and adversarial considerations section as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-ageint-adversarial-assurance-cycle-long-description" class="figure-long-description" data-figure-label="fig:ageint-adversarial-assurance-cycle"><summary>Detailed description of figure ageint adversarial assurance cycle</summary><p>This process-flow figure is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for AGEINT Adversarial Assurance Cycle. The short alternative identifies the figure as: Loop diagram for AGEINT adversarial assurance cycle. Labeled content highlights adversarial assurance cycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section. The full visual conveys adversarial assurance cycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence. The caption explains the reader task as follows: The adversarial assurance cycle turns misuse cases, control challenges, evidence attacks, incident rehearsal, and remediation into review evidence. Its reader value is to make adversarial assurance cycle steps, decision gates, owner handoffs, refresh triggers, and closure evidence visible at a glance, with the ageint agentic intelligence / ageint security and adversarial considerations section as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-memory-governance-plate">
-<a class="figure-full-size-link" href="../figures/ai/ageint-memory-governance-plate.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 102, Deterministic teaching plate showing governed memory intake, retention, review"><img src="../figures/ai/ageint-memory-governance-plate.png"
-alt="Deterministic teaching plate with labeled memory intake, retention policy, review gate, rollback path, and deletion duty zones. Labeled content highlights Intake boundary, Retention policy, Review gate, Rollback path, and Deletion duty, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-memory-governance-plate-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 102: Deterministic teaching plate
-showing governed memory intake, retention, review, and rollback
-boundaries for AGEINT agentic assistance. Its reader value is to make
-Intake boundary, Retention policy, Review gate, and Rollback path
-visible at a glance, with the ageint agentic intelligence / ageint
-security and adversarial considerations section as the source section
-and defensive review as the boundary.</figcaption>
+<a class="figure-full-size-link" href="../figures/ai/ageint-memory-governance-plate.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 102, Deterministic teaching plate showing governed memory intake, retention, review"><img src="../figures/ai/ageint-memory-governance-plate.png" alt="Deterministic teaching plate with labeled memory intake, retention policy, review gate, rollback path, and deletion duty zones. Labeled content highlights Intake boundary, Retention policy, Review gate, Rollback path, and Deletion duty, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-memory-governance-plate-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 102: Deterministic teaching plate showing governed memory intake, retention, review, and rollback boundaries for AGEINT agentic assistance. Its reader value is to make Intake boundary, Retention policy, Review gate, and Rollback path visible at a glance, with the ageint agentic intelligence / ageint security and adversarial considerations section as the source section and defensive review as the boundary.</figcaption>
 <details id="fig-ageint-memory-governance-plate-long-description" class="figure-long-description" data-figure-label="fig:ageint-memory-governance-plate"><summary>Detailed description of figure ageint memory governance plate</summary><p>This synthetic concept plate is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for Memory Governance Teaching Plate. The short alternative identifies the figure as: Deterministic teaching plate with labeled memory intake, retention policy, review gate, rollback path, and deletion duty zones. Labeled content highlights Intake boundary, Retention policy, Review gate, Rollback path, and Deletion duty, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section. The full visual conveys Intake boundary, Retention policy, Review gate, Rollback path, and Deletion duty. The caption explains the reader task as follows: Deterministic teaching plate showing governed memory intake, retention, review, and rollback boundaries for AGEINT agentic assistance. Its reader value is to make Intake boundary, Retention policy, Review gate, and Rollback path visible at a glance, with the ageint agentic intelligence / ageint security and adversarial considerations section as the source section and defensive review as the boundary. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-ai-data-security-lifecycle-plate">
-<a class="figure-full-size-link" href="../figures/ai/ageint-ai-data-security-lifecycle-plate.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 103, Deterministic teaching plate showing CISA/NSA-style AI data security as source reliability…"><img
-src="../figures/ai/ageint-ai-data-security-lifecycle-plate.png"
-alt="Deterministic teaching plate with source reliability, provenance trail, integrity check, access boundary, and lifecycle review zones for AI data security. Labeled content highlights Reliable source, Provenance trail, Integrity check, Access boundary, and Lifecycle review, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-ai-data-security-lifecycle-plate-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 103: Deterministic teaching plate
-showing CISA/NSA-style AI data security as source reliability,
-provenance, integrity, access control, and lifecycle review. The
-captioned view belongs to the ageint agentic intelligence / ageint
-security and adversarial considerations section and should be read as a
-map of Reliable source, Provenance trail, Integrity check, and Access
-boundary, not as a capability score or live-task
-instruction.</figcaption>
+<a class="figure-full-size-link" href="../figures/ai/ageint-ai-data-security-lifecycle-plate.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 103, Deterministic teaching plate showing CISA/NSA-style AI data security as source reliability…"><img src="../figures/ai/ageint-ai-data-security-lifecycle-plate.png" alt="Deterministic teaching plate with source reliability, provenance trail, integrity check, access boundary, and lifecycle review zones for AI data security. Labeled content highlights Reliable source, Provenance trail, Integrity check, Access boundary, and Lifecycle review, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section." aria-details="fig-ageint-ai-data-security-lifecycle-plate-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 103: Deterministic teaching plate showing CISA/NSA-style AI data security as source reliability, provenance, integrity, access control, and lifecycle review. The captioned view belongs to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as a map of Reliable source, Provenance trail, Integrity check, and Access boundary, not as a capability score or live-task instruction.</figcaption>
 <details id="fig-ageint-ai-data-security-lifecycle-plate-long-description" class="figure-long-description" data-figure-label="fig:ageint-ai-data-security-lifecycle-plate"><summary>Detailed description of figure ageint ai data security lifecycle plate</summary><p>This process-flow figure is assigned to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as an accessible equivalent for AI Data Security Lifecycle Teaching Plate. The short alternative identifies the figure as: Deterministic teaching plate with source reliability, provenance trail, integrity check, access boundary, and lifecycle review zones for AI data security. Labeled content highlights Reliable source, Provenance trail, Integrity check, Access boundary, and Lifecycle review, with the visual tied back to the ageint agentic intelligence / ageint security and adversarial considerations section. The full visual conveys Reliable source, Provenance trail, Integrity check, Access boundary, and Lifecycle review. The caption explains the reader task as follows: Deterministic teaching plate showing CISA/NSA-style AI data security as source reliability, provenance, integrity, access control, and lifecycle review. The captioned view belongs to the ageint agentic intelligence / ageint security and adversarial considerations section and should be read as a map of Reliable source, Provenance trail, Integrity check, and Access boundary, not as a capability score or live-task instruction. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
-<p>This module teaches the <strong>Agentic AI Governance and Tool
-Security</strong> lane through a bounded, source-backed coursebook
-chapter. <span class="citation" data-cites="ageint234">(<a
-href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span
-class="citation" data-cites="ageint235">(<a href="index.html#ref-ageint235"
-role="doc-biblioref">235 2026</a>)</span>.</p>
-<h2 data-number="48.1"
-id="agentic-ai-governance-and-tool-security-frame-for-ageint-security-and-adversarial-considerations-source-context-topic-focus-and-reader-task"><span
-class="header-section-number">48.1</span> Agentic AI Governance and Tool
-Security frame for AGEINT Security and Adversarial Considerations:
-source context, topic focus, and reader task</h2>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-ageint-security-and-adversarial-considerations">Section 48</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
-<h3 data-number="48.1.1"
-id="ageint-security-and-adversarial-considerations-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span
-class="header-section-number">48.1.1</span> AGEINT Security and
-Adversarial Considerations orientation: reader task, conceptual primer,
-outcomes, and vocabulary</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-ageint-security-and-adversarial-considerations">Section 48</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
-<h3 data-number="48.1.2"
-id="ageint-security-and-adversarial-considerations-conceptual-primer-source-context-core-model-and-reader-task"><span
-class="header-section-number">48.1.2</span> AGEINT Security and
-Adversarial Considerations conceptual primer: source context, core
-model, and reader task</h3>
-<p>This chapter teaches agentic AI as delegated action under control:
-identity, authority, tool permissions, memory, logs, stop conditions,
-and recoverability define what an agent may do. The chapter uses
-<strong>Defensive Cyber-Intelligence Lens</strong> to connect
-definitions, evidence tests, practice artifacts, and review gates for
-<strong>Agent Framework Security Vulnerabilities; Python REPL sandbox
-and approval-gate</strong>.</p>
-<p>The central distinction is to separate agent assistance from
-autonomous external action. Core topics include <strong>Agent Framework
-Security Vulnerabilities; Python REPL sandbox and approval-gate; Cyber
-credential-and-movement taxonomy review using fabricated
-alerts</strong>. Each topic covers meaning, evidentiary support, common
-misconceptions, and safety boundaries.</p>
-<p>Governance requirements use verified official, standards,
-public-domain, or scholarly anchors such as <span class="citation"
-data-cites="official_oecd_agentic_ai">(<a
-href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD
-2026c</a>)</span>; <span class="citation"
-data-cites="official_canada_agentic_ai_guide">(<a
-href="index.html#ref-official_canada_agentic_ai_guide"
-role="doc-biblioref">Treasury Board of Canada Secretariat
-2026b</a>)</span>; <span class="citation"
-data-cites="official_nist_ai_rmf">(<a href="index.html#ref-official_nist_ai_rmf"
-role="doc-biblioref">National Institute of Standards and Technology
-2023</a>)</span>. Technical, theoretical, or empirical statements
-require direct domain sources and are limited to what those sources
-establish. <span class="citation" data-cites="ageint234">(<a
-href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span
-class="citation" data-cites="ageint235">(<a href="index.html#ref-ageint235"
-role="doc-biblioref">235 2026</a>)</span>.</p>
-<p>Learners move from vocabulary and the <strong>Defensive
-Cyber-Intelligence Lens</strong> distinction through topic lessons on
-<strong>Agent Framework Security Vulnerabilities</strong> with evidence
-and misconception checks, then assemble a <strong>defensive CTI packet
-with indicator context, taxonomy mapping, confidence, handling rule, and
-control implication</strong> with safety and rights gates.</p>
-<h3 data-number="48.1.3"
-id="ageint-security-and-adversarial-considerations-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span
-class="header-section-number">48.1.3</span> AGEINT Security and
-Adversarial Considerations learning outcomes: analytic moves, evidence
-duties, and transfer</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-ageint-security-and-adversarial-considerations">Section 48</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
+<p>This module teaches the <strong>Agentic AI Governance and Tool Security</strong> lane through a bounded, source-backed coursebook chapter. <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span class="citation" data-cites="ageint235">(<a href="index.html#ref-ageint235" role="doc-biblioref">235 2026</a>)</span>.</p>
+<h2 data-number="48.1" id="agentic-ai-governance-and-tool-security-frame-for-ageint-security-and-adversarial-considerations-source-context-topic-focus-and-reader-task"><span class="header-section-number">48.1</span> Agentic AI Governance and Tool Security frame for AGEINT Security and Adversarial Considerations: source context, topic focus, and reader task</h2>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-ageint-security-and-adversarial-considerations">Section 48</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
+<h3 data-number="48.1.1" id="ageint-security-and-adversarial-considerations-orientation-reader-task-conceptual-primer-outcomes-and-vocabulary"><span class="header-section-number">48.1.1</span> AGEINT Security and Adversarial Considerations orientation: reader task, conceptual primer, outcomes, and vocabulary</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-ageint-security-and-adversarial-considerations">Section 48</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
+<h3 data-number="48.1.2" id="ageint-security-and-adversarial-considerations-conceptual-primer-source-context-core-model-and-reader-task"><span class="header-section-number">48.1.2</span> AGEINT Security and Adversarial Considerations conceptual primer: source context, core model, and reader task</h3>
+<p>This chapter teaches agentic AI as delegated action under control: identity, authority, tool permissions, memory, logs, stop conditions, and recoverability define what an agent may do. The chapter uses <strong>Defensive Cyber-Intelligence Lens</strong> to connect definitions, evidence tests, practice artifacts, and review gates for <strong>Agent Framework Security Vulnerabilities; Python REPL sandbox and approval-gate</strong>.</p>
+<p>The central distinction is to separate agent assistance from autonomous external action. Core topics include <strong>Agent Framework Security Vulnerabilities; Python REPL sandbox and approval-gate; Cyber credential-and-movement taxonomy review using fabricated alerts</strong>. Each topic covers meaning, evidentiary support, common misconceptions, and safety boundaries.</p>
+<p>Governance requirements use verified official, standards, public-domain, or scholarly anchors such as <span class="citation" data-cites="official_oecd_agentic_ai">(<a href="index.html#ref-official_oecd_agentic_ai" role="doc-biblioref">OECD 2026c</a>)</span>; <span class="citation" data-cites="official_canada_agentic_ai_guide">(<a href="index.html#ref-official_canada_agentic_ai_guide" role="doc-biblioref">Treasury Board of Canada Secretariat 2026b</a>)</span>; <span class="citation" data-cites="official_nist_ai_rmf">(<a href="index.html#ref-official_nist_ai_rmf" role="doc-biblioref">National Institute of Standards and Technology 2023</a>)</span>. Technical, theoretical, or empirical statements require direct domain sources and are limited to what those sources establish. <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>; <span class="citation" data-cites="ageint235">(<a href="index.html#ref-ageint235" role="doc-biblioref">235 2026</a>)</span>.</p>
+<p>Learners move from vocabulary and the <strong>Defensive Cyber-Intelligence Lens</strong> distinction through topic lessons on <strong>Agent Framework Security Vulnerabilities</strong> with evidence and misconception checks, then assemble a <strong>defensive CTI packet with indicator context, taxonomy mapping, confidence, handling rule, and control implication</strong> with safety and rights gates.</p>
+<h3 data-number="48.1.3" id="ageint-security-and-adversarial-considerations-learning-outcomes-analytic-moves-evidence-duties-and-transfer"><span class="header-section-number">48.1.3</span> AGEINT Security and Adversarial Considerations learning outcomes: analytic moves, evidence duties, and transfer</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-ageint-security-and-adversarial-considerations">Section 48</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
 <ul>
-<li>Connect <strong>Agent Framework Security Vulnerabilities and Python
-REPL sandbox and approval-gate</strong> to <strong>Agentic AI Governance
-and Tool Security</strong> by naming shared vocabulary, evidence burden,
-and audience-facing caveats.</li>
-<li>Build a <strong>defensive CTI packet with indicator context,
-taxonomy mapping, confidence, handling rule, and control
-implication</strong> that keeps observation, inference, uncertainty,
-source quality, reviewer decision, and refresh trigger separate.</li>
-<li>Apply the key distinction: separate agent assistance from autonomous
-external action; show where an apparently useful shortcut would cross
-that line.</li>
-<li>Diagnose failure modes such as excessive agency, shadow tools,
-indirect prompt injection, memory poisoning, confused authority, and
-unbounded action chains, then write one recovery move for each failure
-mode that preserves the learning objective.</li>
-<li>Teach the defensive boundary back to a peer: agentic workflows stay
-synthetic, owned-lab, supervised, logged, rate-limited, and reversible
-unless a lawful production authority exists.</li>
+<li>Connect <strong>Agent Framework Security Vulnerabilities and Python REPL sandbox and approval-gate</strong> to <strong>Agentic AI Governance and Tool Security</strong> by naming shared vocabulary, evidence burden, and audience-facing caveats.</li>
+<li>Build a <strong>defensive CTI packet with indicator context, taxonomy mapping, confidence, handling rule, and control implication</strong> that keeps observation, inference, uncertainty, source quality, reviewer decision, and refresh trigger separate.</li>
+<li>Apply the key distinction: separate agent assistance from autonomous external action; show where an apparently useful shortcut would cross that line.</li>
+<li>Diagnose failure modes such as excessive agency, shadow tools, indirect prompt injection, memory poisoning, confused authority, and unbounded action chains, then write one recovery move for each failure mode that preserves the learning objective.</li>
+<li>Teach the defensive boundary back to a peer: agentic workflows stay synthetic, owned-lab, supervised, logged, rate-limited, and reversible unless a lawful production authority exists.</li>
 </ul>
-<h3 data-number="48.1.4"
-id="ageint-security-and-adversarial-considerations-core-vocabulary-source-terms-method-roles-and-safety-limits"><span
-class="header-section-number">48.1.4</span> AGEINT Security and
-Adversarial Considerations core vocabulary: source terms, method roles,
-and safety limits</h3>
-<p><strong>Evidence anchor.</strong> <a
-href="#sec:chapter-ageint-security-and-adversarial-considerations">Section 48</a>;
-<span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234"
-role="doc-biblioref">234 2026</a>)</span>.</p>
+<h3 data-number="48.1.4" id="ageint-security-and-adversarial-considerations-core-vocabulary-source-terms-method-roles-and-safety-limits"><span class="header-section-number">48.1.4</span> AGEINT Security and Adversarial Considerations core vocabulary: source terms, method roles, and safety limits</h3>
+<p><strong>Evidence anchor.</strong> <a href="#sec:chapter-ageint-security-and-adversarial-considerations">Section 48</a>; <span class="citation" data-cites="ageint234">(<a href="index.html#ref-ageint234" role="doc-biblioref">234 2026</a>)</span>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
 <col style="width: 50%" />
@@ -1085,8 +894,7 @@ role="doc-biblioref">234 2026</a>)</span>.</p>
 <tbody>
 <tr>
 <td>Agent identity</td>
-<td>the named software actor, role, and authorization context for a
-run</td>
+<td>the named software actor, role, and authorization context for a run</td>
 </tr>
 <tr>
 <td>Tool allowlist</td>
@@ -1098,33 +906,27 @@ run</td>
 </tr>
 <tr>
 <td>Bounded autonomy</td>
-<td>the documented ceiling on what an agent may decide or request
-without review</td>
+<td>the documented ceiling on what an agent may decide or request without review</td>
 </tr>
 <tr>
 <td>Recoverability</td>
-<td>the path back to a known-safe state after a bad output or action
-request</td>
+<td>the path back to a known-safe state after a bad output or action request</td>
 </tr>
 <tr>
 <td>AI incident</td>
-<td>a logged event where an AI system creates or plausibly creates harm
-or loss of control</td>
+<td>a logged event where an AI system creates or plausibly creates harm or loss of control</td>
 </tr>
 <tr>
 <td>Prompt injection</td>
-<td>untrusted content that attempts to override instructions or
-authority boundaries</td>
+<td>untrusted content that attempts to override instructions or authority boundaries</td>
 </tr>
 <tr>
 <td>Pattern registry</td>
-<td>the catalog of approved agent behaviors, prompts, and evaluation
-hooks</td>
+<td>the catalog of approved agent behaviors, prompts, and evaluation hooks</td>
 </tr>
 <tr>
 <td>Adversarial eval</td>
-<td>structured tests that probe agent misuse, injection, and
-over-delegation before release</td>
+<td>structured tests that probe agent misuse, injection, and over-delegation before release</td>
 </tr>
 <tr>
 <td>Agent Framework Security Vulnerabilities</td>

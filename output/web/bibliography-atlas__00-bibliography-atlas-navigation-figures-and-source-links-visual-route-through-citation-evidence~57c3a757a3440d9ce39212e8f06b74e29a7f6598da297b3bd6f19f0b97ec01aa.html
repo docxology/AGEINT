@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="A Modular Atlas, Library, Course, Textbook, Cookbook, and Playbook for Agentic Intelligence" />
@@ -143,6 +143,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -185,26 +206,6 @@
     }
     div.csl-indent {
       margin-left: 2em;
-    }@media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
@@ -214,7 +215,7 @@ window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
-  displayOverflow: "scroll",
+  displayOverflow: "scale",
   linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
     inline: false,
     width: "100%",
@@ -301,7 +302,8 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
       window.normalizeTemplateMathJaxAria
     );
     function reflowDisplayMath() {
-      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      if (reflowQueued || document.documentElement.clientWidth <= 1) return;
+      if (document.documentElement.clientWidth === measuredWidth) return;
       reflowQueued = true;
       window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
         .catch(function () { /* A later resize may retry a failed render. */ })
@@ -332,8 +334,7 @@ window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
   }
 });
 </script>
-<script defer=""
-  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+<script defer=""  type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -385,7 +386,8 @@ pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
 div.sourceCode { max-width: 100%; overflow: visible; }
 pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
 pre.sourceCode code,
-pre.sourceCode code span { color: inherit; }
+pre.sourceCode code span { color: inherit; font-style: inherit; font-weight: inherit; }
+blockquote { color: inherit; }
 pre > code.sourceCode { white-space: pre-wrap; }
 pre > code.sourceCode > span {
   display: block;
@@ -412,7 +414,7 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   outline: 3px solid var(--brand-1);
   outline-offset: 3px;
 }
-.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+.table-scroll > table { margin-block: 0; display: table; min-width: 0; width: 100%; }
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -483,16 +485,11 @@ figcaption {
 
   th, td {
     padding: 4px 5px;
-    font-size: 0.85em;
+    font-size: max(12px, 0.85em);
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  th code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 }
 
 @media (max-width: 800px) {
@@ -518,12 +515,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 code {
+  /* Nested code inherits Pandoc's reduced mobile and table text sizes. */
+  font-size: max(12px, 0.85em);
   background-color: #ecf0f1;
   padding: 2px 4px;
   border-radius: 3px;
   font-family: 'Liberation Mono', 'Courier New', monospace;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+small, sub, sup {
+  font-size: max(12px, 0.75em);
 }
 
 pre {
@@ -560,6 +563,12 @@ pre.sourceCode {
 pre.sourceCode code,
 pre.sourceCode code span {
   color: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+blockquote {
+  color: inherit;
 }
 
 pre > code.sourceCode {
@@ -575,7 +584,11 @@ pre > code.sourceCode > span {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 0;
+  max-width: none;
   width: 100%;
   margin: 20px 0;
 }
@@ -595,7 +608,7 @@ table {
 .table-scroll > table {
   margin-block: 0;
   display: table;
-  min-width: 100%;
+  min-width: 0;
   width: 100%;
 }
 
@@ -605,7 +618,11 @@ figure {
 }
 
 th, td {
-  border: 1px solid #bdc3c7;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #bdc3c7;
+  overflow-wrap: anywhere;
   padding: 8px;
   text-align: left;
 }
@@ -624,11 +641,21 @@ th code {
   word-break: normal;
 }
 
+@media (max-width: 600px) {
+  /* Keep inline-code headers inside the narrow mobile table instead of
+     forcing horizontal overflow past the reader viewport. */
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid #bdc3c7;
-  border-radius: 5px;
+  border: 0;
+  outline: 1px solid #bdc3c7;
   margin: 20px 0;
   display: block;
   margin-left: auto;
@@ -698,6 +725,14 @@ mjx-container[display="true"] {
   padding-bottom: 0.25rem;
 }
 
+/* MathJax's empty speech overlay is transparent and noninteractive. Keeping
+   it in normal stacking order avoids a negative-z-index paint layer that
+   shifts Chromium's scaled-image resampling phase. */
+mjx-speech {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
 .figure {
   text-align: center;
   margin: 30px 0;
@@ -706,8 +741,7 @@ mjx-container[display="true"] {
 .figure img {
   max-width: 100%;
   height: auto;
-  border: 2px solid #3498db;
-  border-radius: 8px;
+  outline: 2px solid #3498db;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
@@ -729,7 +763,7 @@ mjx-container[display="true"] {
 .figure-full-size-label {
   color: #1f6f8b;
   display: inline-block;
-  font-family: sans-serif;
+  font-family: 'Liberation Sans', sans-serif;
   font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -773,104 +807,34 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="80" id="sec:bibliography_atlas"><span
-class="header-section-number">80</span> Bibliography Atlas: source keys,
-refresh evidence, and citation workflow</h1>
-<p>The bibliography atlas is generated from the parsed source-guide
-reference list plus official source-quality anchors. Citation keys are
-cited in prose with Pandoc citations. Treat this appendix as the
-source-audit surface: each curated anchor keeps its source URL, source
-lane, checked date, refresh trigger, and verification note visible so
-moved pages, blocked automated fetches, and volatile standards can be
-reviewed without changing citation keys.</p>
-<h2 data-number="80.1"
-id="bibliography-atlas-navigation-figures-and-source-links-visual-route-through-citation-evidence"><span
-class="header-section-number">80.1</span> Bibliography atlas navigation
-figures and source links: visual route through citation evidence</h2>
-<p>The bibliography appendix uses <a
-href="#fig:ageint-source-quality-spine">Figure 172</a>, <a
-href="#fig:ageint-source-freshness-coverage">Figure 173</a>, <a
-href="#fig:ageint-reference-coverage">Figure 174</a>, <a
-href="#fig:ageint-source-refresh-due-dashboard">Figure 175</a>, <a
-href="#fig:ageint-agency-source-coverage">Figure 176</a>, and <a
-href="#fig:ageint-web-source-refresh-plate">Figure 177</a> to map its
-evidence flow, safety boundaries, review artifacts, and refresh
-cues.</p>
-<p>Navigation links: <a
-href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a
-href="appendices__instructor-capstone-rubric-and-red-team-review-pack~24959fbe3b24f9ba0fb9fb94bd40cd09d0d9cb031c3e29c3353f82fe883ff270.html#sec:appendix-instructor-capstone-rubric-and-red-team-review-pack">Section 79</a>.</p>
+<h1 data-number="80" id="sec:bibliography_atlas"><span class="header-section-number">80</span> Bibliography Atlas: source keys, refresh evidence, and citation workflow</h1>
+<p>The bibliography atlas is generated from the parsed source-guide reference list plus official source-quality anchors. Citation keys are cited in prose with Pandoc citations. Treat this appendix as the source-audit surface: each curated anchor keeps its source URL, source lane, checked date, refresh trigger, and verification note visible so moved pages, blocked automated fetches, and volatile standards can be reviewed without changing citation keys.</p>
+<h2 data-number="80.1" id="bibliography-atlas-navigation-figures-and-source-links-visual-route-through-citation-evidence"><span class="header-section-number">80.1</span> Bibliography atlas navigation figures and source links: visual route through citation evidence</h2>
+<p>The bibliography appendix uses <a href="#fig:ageint-source-quality-spine">Figure 172</a>, <a href="#fig:ageint-source-freshness-coverage">Figure 173</a>, <a href="#fig:ageint-reference-coverage">Figure 174</a>, <a href="#fig:ageint-source-refresh-due-dashboard">Figure 175</a>, <a href="#fig:ageint-agency-source-coverage">Figure 176</a>, and <a href="#fig:ageint-web-source-refresh-plate">Figure 177</a> to map its evidence flow, safety boundaries, review artifacts, and refresh cues.</p>
+<p>Navigation links: <a href="orientation__00-how-to-use-this-atlas-navigation-path-evidence-checks-and-verifier-handoff-sec-how-to-use-this-atlas~44ba9f86e65df8f592d99d9cbfc8a2bb6b2f8c23aa837421c3b74ec0e960bc53.html#sec:curriculum_orientation">Section 2</a>, <a href="appendices__instructor-capstone-rubric-and-red-team-review-pack~24959fbe3b24f9ba0fb9fb94bd40cd09d0d9cb031c3e29c3353f82fe883ff270.html#sec:appendix-instructor-capstone-rubric-and-red-team-review-pack">Section 79</a>.</p>
 <figure id="fig:ageint-source-quality-spine">
-<a class="figure-full-size-link" href="../figures/python/ageint-source-quality-spine.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 172, Compact audit matrix listing official source-quality anchors, their source tier, claim role…"><img src="../figures/python/ageint-source-quality-spine.png"
-alt="Audit matrix of official source-quality anchors, source tiers, roles, and refresh duties. Labeled content highlights source quality spine categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the bibliography atlas." aria-details="fig-ageint-source-quality-spine-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 172: Compact audit matrix listing
-official source-quality anchors, their source tier, claim role, evidence
-use, and refresh duty; it is a source-management view, not quantitative
-evidence. It is anchored to the bibliography atlas; use it to inspect
-source quality spine categories, denominators, evidence lanes,
-limitations, and reviewer-use cautions while preserving the distinction
-between curriculum structure, evidence boundary, and accountable
-practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-source-quality-spine.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 172, Compact audit matrix listing official source-quality anchors, their source tier, claim role…"><img src="../figures/python/ageint-source-quality-spine.png" alt="Audit matrix of official source-quality anchors, source tiers, roles, and refresh duties. Labeled content highlights source quality spine categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the bibliography atlas." aria-details="fig-ageint-source-quality-spine-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 172: Compact audit matrix listing official source-quality anchors, their source tier, claim role, evidence use, and refresh duty; it is a source-management view, not quantitative evidence. It is anchored to the bibliography atlas; use it to inspect source quality spine categories, denominators, evidence lanes, limitations, and reviewer-use cautions while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-source-quality-spine-long-description" class="figure-long-description" data-figure-label="fig:ageint-source-quality-spine"><summary>Detailed description of figure ageint source quality spine</summary><p>This matrix-style figure is assigned to the bibliography atlas and should be read as an accessible equivalent for AGEINT Source-Quality Spine. The short alternative identifies the figure as: Audit matrix of official source-quality anchors, source tiers, roles, and refresh duties. Labeled content highlights source quality spine categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the bibliography atlas. The full visual conveys source quality spine categories, denominators, evidence lanes, limitations, and reviewer-use cautions. The caption explains the reader task as follows: Compact audit matrix listing official source-quality anchors, their source tier, claim role, evidence use, and refresh duty; it is a source-management view, not quantitative evidence. It is anchored to the bibliography atlas; use it to inspect source quality spine categories, denominators, evidence lanes, limitations, and reviewer-use cautions while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-source-freshness-coverage">
-<a class="figure-full-size-link" href="../figures/python/ageint-source-freshness-coverage.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 173, Evidence-derived chart summarizing curated research-anchor freshness, source lanes"><img src="../figures/python/ageint-source-freshness-coverage.png"
-alt="Chart of AGEINT research-anchor counts by freshness bucket, evidence tier, and largest source lanes. Labeled content highlights source freshness coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the bibliography atlas." aria-details="fig-ageint-source-freshness-coverage-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 173: Evidence-derived chart
-summarizing curated research-anchor freshness, source lanes, and
-evidence tiers from local metadata; counts are audit coverage signals,
-not source-quality scores. In the bibliography atlas, it lets readers
-compare source freshness coverage categories, denominators, evidence
-lanes, limitations, and reviewer-use cautions so the visual functions as
-a traceable course aid rather than an unscoped assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-source-freshness-coverage.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 173, Evidence-derived chart summarizing curated research-anchor freshness, source lanes"><img src="../figures/python/ageint-source-freshness-coverage.png" alt="Chart of AGEINT research-anchor counts by freshness bucket, evidence tier, and largest source lanes. Labeled content highlights source freshness coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the bibliography atlas." aria-details="fig-ageint-source-freshness-coverage-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 173: Evidence-derived chart summarizing curated research-anchor freshness, source lanes, and evidence tiers from local metadata; counts are audit coverage signals, not source-quality scores. In the bibliography atlas, it lets readers compare source freshness coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-ageint-source-freshness-coverage-long-description" class="figure-long-description" data-figure-label="fig:ageint-source-freshness-coverage"><summary>Detailed description of figure ageint source freshness coverage</summary><p>This data-visualization figure is assigned to the bibliography atlas and should be read as an accessible equivalent for AGEINT Source Freshness and Coverage. The short alternative identifies the figure as: Chart of AGEINT research-anchor counts by freshness bucket, evidence tier, and largest source lanes. Labeled content highlights source freshness coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the bibliography atlas. The full visual conveys source freshness coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions. The caption explains the reader task as follows: Evidence-derived chart summarizing curated research-anchor freshness, source lanes, and evidence tiers from local metadata; counts are audit coverage signals, not source-quality scores. In the bibliography atlas, it lets readers compare source freshness coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-reference-coverage">
-<a class="figure-full-size-link" href="../figures/python/ageint-reference-coverage.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 174, Audit table defining heterogeneous count types: parsed source-guide references, curated…"><img src="../figures/python/ageint-reference-coverage.png"
-alt="Reference coverage table with count type, denominator, source surface, and use. Labeled content highlights reference coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the bibliography atlas." aria-details="fig-ageint-reference-coverage-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 174: Audit table defining
-heterogeneous count types: parsed source-guide references, curated
-research anchors, methods appendices, and named AGEINT patterns. In the
-bibliography atlas, it lets readers compare reference coverage
-categories, denominators, evidence lanes, limitations, and reviewer-use
-cautions so the visual functions as a traceable course aid rather than
-an unscoped assertion.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-reference-coverage.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 174, Audit table defining heterogeneous count types: parsed source-guide references, curated…"><img src="../figures/python/ageint-reference-coverage.png" alt="Reference coverage table with count type, denominator, source surface, and use. Labeled content highlights reference coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the bibliography atlas." aria-details="fig-ageint-reference-coverage-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 174: Audit table defining heterogeneous count types: parsed source-guide references, curated research anchors, methods appendices, and named AGEINT patterns. In the bibliography atlas, it lets readers compare reference coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions so the visual functions as a traceable course aid rather than an unscoped assertion.</figcaption>
 <details id="fig-ageint-reference-coverage-long-description" class="figure-long-description" data-figure-label="fig:ageint-reference-coverage"><summary>Detailed description of figure ageint reference coverage</summary><p>This matrix-style figure is assigned to the bibliography atlas and should be read as an accessible equivalent for AGEINT Reference Coverage. The short alternative identifies the figure as: Reference coverage table with count type, denominator, source surface, and use. Labeled content highlights reference coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions, with the visual tied back to the bibliography atlas. The full visual conveys reference coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions. The caption explains the reader task as follows: Audit table defining heterogeneous count types: parsed source-guide references, curated research anchors, methods appendices, and named AGEINT patterns. In the bibliography atlas, it lets readers compare reference coverage categories, denominators, evidence lanes, limitations, and reviewer-use cautions so the visual functions as a traceable course aid rather than an unscoped assertion. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-source-refresh-due-dashboard">
-<a class="figure-full-size-link" href="../figures/python/ageint-source-refresh-due-dashboard.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 175, The source refresh due-date dashboard turns checked_as_of dates"><img
-src="../figures/python/ageint-source-refresh-due-dashboard.png"
-alt="Dashboard showing AGEINT source anchors by refresh status, cadence coverage, missing checked dates, unknown cadences, the local row denominator, reviewer action cues, and the release preflight gate that fails due or stale rows." aria-details="fig-ageint-source-refresh-due-dashboard-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 175: The source refresh due-date
-dashboard turns checked_as_of dates and refresh cadence metadata into a
-release-readiness control. It separates the 472-row local source
-denominator, current anchors, due-soon rows, due or stale rows, cadence
-coverage, missing metadata, reviewer refresh actions, and the
-publication-preflight failure path so source dates cannot silently age
-past their review window while citation, link, figure, and PDF
-validators remain green. The visual is not a score or empirical
-performance claim.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-source-refresh-due-dashboard.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 175, The source refresh due-date dashboard turns checked_as_of dates"><img src="../figures/python/ageint-source-refresh-due-dashboard.png" alt="Dashboard showing AGEINT source anchors by refresh status, cadence coverage, missing checked dates, unknown cadences, the local row denominator, reviewer action cues, and the release preflight gate that fails due or stale rows." aria-details="fig-ageint-source-refresh-due-dashboard-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 175: The source refresh due-date dashboard turns checked_as_of dates and refresh cadence metadata into a release-readiness control. It separates the 472-row local source denominator, current anchors, due-soon rows, due or stale rows, cadence coverage, missing metadata, reviewer refresh actions, and the publication-preflight failure path so source dates cannot silently age past their review window while citation, link, figure, and PDF validators remain green. The visual is not a score or empirical performance claim.</figcaption>
 <details id="fig-ageint-source-refresh-due-dashboard-long-description" class="figure-long-description" data-figure-label="fig:ageint-source-refresh-due-dashboard"><summary>Detailed description of figure ageint source refresh due dashboard</summary><p>This data-visualization figure is assigned to the bibliography atlas and should be read as an accessible equivalent for AGEINT Source Refresh Due-Date Dashboard. The short alternative identifies the figure as: Dashboard showing AGEINT source anchors by refresh status, cadence coverage, missing checked dates, unknown cadences, the local row denominator, reviewer action cues, and the release preflight gate that fails due or stale rows. The full visual conveys source refresh denominator, current and stale date states, cadence coverage, missing-date checks, source_refresh_due_ok failure path, reviewer refresh action, and the limit that the view is release-readiness telemetry rather than empirical source performance. The caption explains the reader task as follows: The source refresh due-date dashboard turns checked_as_of dates and refresh cadence metadata into a release-readiness control. It separates the 472-row local source denominator, current anchors, due-soon rows, due or stale rows, cadence coverage, missing metadata, reviewer refresh actions, and the publication-preflight failure path so source dates cannot silently age past their review window while citation, link, figure, and PDF validators remain green. The visual is not a score or empirical performance claim. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-agency-source-coverage">
-<a class="figure-full-size-link" href="../figures/python/ageint-agency-source-coverage.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 176, The agency-source coverage figure summarizes the official US Intelligence Community source…"><img src="../figures/python/ageint-agency-source-coverage.png"
-alt="Agency-source coverage dashboard for AGEINT showing the new official US Intelligence Community anchors, agency distribution, source-pack routing, metadata completeness, profile routing, reviewer action cues, denominator context, and the agency_source_coverage_ok gate used by artifact evidence and publication readiness." aria-details="fig-ageint-agency-source-coverage-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 176: The agency-source coverage
-figure summarizes the official US Intelligence Community source
-expansion as agency-source coverage telemetry, not an endorsement or
-source-quality score. It shows the 56-anchor denominator for the new
-official US IC tranche, the CIA, DIA, ODNI, Intelligence.gov, NSA, NGA,
-FBI, and NRO agency distribution, deterministic source-pack routing into
-profiles, reviewer routing actions, and the artifact-evidence failure
-path that blocks a new agency anchor when source_agency, source_pack,
-source_lane, source_tier, checked_as_of, claim_scope, assurance_use, or
-rights_dimension metadata is missing.</figcaption>
+<a class="figure-full-size-link" href="../figures/python/ageint-agency-source-coverage.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 176, The agency-source coverage figure summarizes the official US Intelligence Community source…"><img src="../figures/python/ageint-agency-source-coverage.png" alt="Agency-source coverage dashboard for AGEINT showing the new official US Intelligence Community anchors, agency distribution, source-pack routing, metadata completeness, profile routing, reviewer action cues, denominator context, and the agency_source_coverage_ok gate used by artifact evidence and publication readiness." aria-details="fig-ageint-agency-source-coverage-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 176: The agency-source coverage figure summarizes the official US Intelligence Community source expansion as agency-source coverage telemetry, not an endorsement or source-quality score. It shows the 56-anchor denominator for the new official US IC tranche, the CIA, DIA, ODNI, Intelligence.gov, NSA, NGA, FBI, and NRO agency distribution, deterministic source-pack routing into profiles, reviewer routing actions, and the artifact-evidence failure path that blocks a new agency anchor when source_agency, source_pack, source_lane, source_tier, checked_as_of, claim_scope, assurance_use, or rights_dimension metadata is missing.</figcaption>
 <details id="fig-ageint-agency-source-coverage-long-description" class="figure-long-description" data-figure-label="fig:ageint-agency-source-coverage"><summary>Detailed description of figure ageint agency source coverage</summary><p>This data-visualization figure is assigned to the bibliography atlas and should be read as an accessible equivalent for AGEINT Agency-Source Coverage and Pack Routing. The short alternative identifies the figure as: Agency-source coverage dashboard for AGEINT showing the new official US Intelligence Community anchors, agency distribution, source-pack routing, metadata completeness, profile routing, reviewer action cues, denominator context, and the agency_source_coverage_ok gate used by artifact evidence and publication readiness. The full visual conveys official-source denominator, agency distribution, source-pack routing, profile coverage, agency_source_coverage_ok failure path, reviewer routing checks, and the limit that coverage telemetry is not an agency ranking. The caption explains the reader task as follows: The agency-source coverage figure summarizes the official US Intelligence Community source expansion as agency-source coverage telemetry, not an endorsement or source-quality score. It shows the 56-anchor denominator for the new official US IC tranche, the CIA, DIA, ODNI, Intelligence.gov, NSA, NGA, FBI, and NRO agency distribution, deterministic source-pack routing into profiles, reviewer routing actions, and the artifact-evidence failure path that blocks a new agency anchor when source_agency, source_pack, source_lane, source_tier, checked_as_of, claim_scope, assurance_use, or rights_dimension metadata is missing. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 <figure id="fig:ageint-web-source-refresh-plate">
-<a class="figure-full-size-link" href="../figures/ai/ageint-web-source-refresh-plate.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 177, Deterministic teaching plate showing how web-discovered sources enter AGEINT only after…"><img src="../figures/ai/ageint-web-source-refresh-plate.png"
-alt="Deterministic teaching plate with direct web source, verification record, anchor metadata, visual linkage, and refresh duty zones. Labeled content highlights Direct source, Verification record, Anchor metadata, Visual linkage, and Refresh duty, with the visual tied back to the bibliography atlas." aria-details="fig-ageint-web-source-refresh-plate-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 177: Deterministic teaching plate
-showing how web-discovered sources enter AGEINT only after direct
-verification, anchor metadata, figure linkage, and reviewer refresh
-duty. It is anchored to the bibliography atlas; use it to inspect Direct
-source, Verification record, Anchor metadata, and Visual linkage while
-preserving the distinction between curriculum structure, evidence
-boundary, and accountable practice.</figcaption>
+<a class="figure-full-size-link" href="../figures/ai/ageint-web-source-refresh-plate.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 177, Deterministic teaching plate showing how web-discovered sources enter AGEINT only after…"><img src="../figures/ai/ageint-web-source-refresh-plate.png" alt="Deterministic teaching plate with direct web source, verification record, anchor metadata, visual linkage, and refresh duty zones. Labeled content highlights Direct source, Verification record, Anchor metadata, Visual linkage, and Refresh duty, with the visual tied back to the bibliography atlas." aria-details="fig-ageint-web-source-refresh-plate-long-description" /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 177: Deterministic teaching plate showing how web-discovered sources enter AGEINT only after direct verification, anchor metadata, figure linkage, and reviewer refresh duty. It is anchored to the bibliography atlas; use it to inspect Direct source, Verification record, Anchor metadata, and Visual linkage while preserving the distinction between curriculum structure, evidence boundary, and accountable practice.</figcaption>
 <details id="fig-ageint-web-source-refresh-plate-long-description" class="figure-long-description" data-figure-label="fig:ageint-web-source-refresh-plate"><summary>Detailed description of figure ageint web source refresh plate</summary><p>This synthetic concept plate is assigned to the bibliography atlas and should be read as an accessible equivalent for Internet Source Refresh Teaching Plate. The short alternative identifies the figure as: Deterministic teaching plate with direct web source, verification record, anchor metadata, visual linkage, and refresh duty zones. Labeled content highlights Direct source, Verification record, Anchor metadata, Visual linkage, and Refresh duty, with the visual tied back to the bibliography atlas. The full visual conveys Direct source, Verification record, Anchor metadata, Visual linkage, and Refresh duty. The caption explains the reader task as follows: Deterministic teaching plate showing how web-discovered sources enter AGEINT only after direct verification, anchor metadata, figure linkage, and reviewer refresh duty. It is anchored to the bibliography atlas; use it to inspect Direct source, Verification record, Anchor metadata, and Visual linkage while preserving the distinction between curriculum structure, evidence boundary, and accountable practice. Use the figure to inspect structure, evidence boundaries, provenance cues, review ownership, and refresh triggers; do not treat color, placement, or arrow direction as hidden scoring, operational instruction, or empirical measurement unless the caption explicitly says a count or metric is being shown.</p></details></figure>
 </main>
 </body>
